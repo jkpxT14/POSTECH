@@ -1,0 +1,542 @@
+\documentclass[11pt,oneside]{article}
+
+\pdfminorversion=7
+\usepackage{QuizStyle}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+
+\hypersetup{
+    pdftitle={20261210 Quiz for MATH102 Calculus II},
+    pdfauthor={Jungwoo Kim},
+    pdfsubject={Quiz for MATH102 Calculus II},
+    pdfcreator={LaTeX}
+}
+
+\begin{document}
+
+\quiztitle{20261210 Quiz}
+
+\begin{problem}{7.1}
+Let $C$ be a line segment in the $xy$-plane with endpoints $\mathbf A$ and
+$\mathbf B$. Consider two parametrizations of $C$:
+\[
+\begin{aligned}
+    \mathbf r_1(t)&=\mathbf A+t(\mathbf B-\mathbf A), & 0\le t\le1,\\
+    \mathbf r_2(u)&=\mathbf B+\frac12u(\mathbf A-\mathbf B), & 0\le u\le2.
+\end{aligned}
+\]
+Calculate the following using both parametrizations.
+\begin{problemsubparts}
+    \item $\displaystyle\int_C\dd s$.
+    \item $\displaystyle\int_C y\,\dd s$.
+    \item The average of $y$ on $C$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+Write $\mathbf A=(a_1, a_2)^{\mathrm T}$, $\mathbf B=(b_1, b_2)^{\mathrm T}$,
+and let $L=\|\mathbf B-\mathbf A\|$. The two parametrizations have speeds
+\[
+    \|\mathbf r_1'(t)\|=L,\qquad
+    \|\mathbf r_2'(u)\|=\frac L2.
+\]
+Recall that for a parametrization $\mathbf r$ on $[\alpha, \beta]$,
+\[
+    \int_C f\,\dd s=\int_\alpha^\beta f(\mathbf r(t))\|\mathbf r'(t)\|\,\dd t.
+\]
+\begin{problemsubparts}
+    \item Using the first and second parametrizations, respectively,
+    \[
+        \int_0^1 L\,\dd t=L,\qquad
+        \int_0^2\frac L2\,\dd u=L.
+    \]
+    Hence $\displaystyle\int_C\dd s=\boxed{\|\mathbf B-\mathbf A\|}$.
+    \item The $y$-coordinates of the two parametrizations are
+    \[
+        y_1(t)=a_2+t(b_2-a_2),\qquad
+        y_2(u)=b_2+\frac u2(a_2-b_2).
+    \]
+    Using $\mathbf r_1$,
+    \[
+    \begin{aligned}
+        \int_C y\,\dd s
+        &=L\int_0^1(a_2+t(b_2-a_2))\,\dd t\\
+        &=L\left[a_2t+\frac{b_2-a_2}{2}t^2\right]_0^1
+         =\frac L2(a_2+b_2).
+    \end{aligned}
+    \]
+    Using $\mathbf r_2$,
+    \[
+    \begin{aligned}
+        \int_C y\,\dd s
+        &=\frac L2\int_0^2\left(b_2+\frac u2(a_2-b_2)\right)\dd u\\
+        &=\frac L2\left[b_2u+\frac{a_2-b_2}{4}u^2\right]_0^2\\
+        &=\boxed{\frac L2(a_2+b_2)}.
+    \end{aligned}
+    \]
+    \item Both parametrizations give the same length and the same integral
+    of $y$. Dividing by the length of the nondegenerate segment gives
+    \[
+        y_{\mathrm{avg}}=\frac{1}{L}\int_C y\,\dd s
+        =\boxed{\frac{a_2+b_2}{2}}.
+    \]
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{7.2}
+Let $C_1$ and $C_2$ be the line segments in Figure 7.11, and denote by
+$C_1\cup C_2$ the combined curve consisting of $C_1$ followed by $C_2$.
+Find the values of the line integrals by using their geometric meaning.
+\begin{center}
+\begin{tikzpicture}[x=0.86cm,y=0.86cm,>=Stealth]
+    \draw[->] (-0.6,0) -- (6,0) node[right] {$x$};
+    \draw[->] (0,-0.35) -- (0,2.8) node[above] {$y$};
+    \foreach \x in {3,5} {\draw (\x,0.07)--(\x,-0.07) node[below] {$\x$};}
+    \foreach \y in {1,2} {\draw (0.07,\y)--(-0.07,\y) node[left] {$\y$};}
+    \draw[thick] (0,0)--(3,2) node[pos=0.47,above left] {$C_1$}
+        --(5,1) node[pos=0.53,above right] {$C_2$};
+    \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+
+\small Figure 7.11. The curves $C_1$ and $C_2$.
+\end{center}
+\begin{problemsubparts}
+    \item $\displaystyle\int_{C_1}\dd s$.
+    \item $\displaystyle\int_{C_2}\dd s$.
+    \item $\displaystyle\int_{C_1\cup C_2}\dd s$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+The integral of $1$ with respect to arc length is the length of the curve.
+We read the vertices as $(0, 0)$, $(3, 2)$, and $(5, 1)$ from the figure.
+\begin{problemsubparts}
+    \item The length of the first segment is
+    \[
+        \int_{C_1}\dd s=\sqrt{3^2+2^2}=\boxed{\sqrt{13}}.
+    \]
+    \item The length of the second segment is
+    \[
+        \int_{C_2}\dd s=\sqrt{(5-3)^2+(1-2)^2}=\boxed{\sqrt5}.
+    \]
+    \item The lengths add, so
+    \[
+        \int_{C_1\cup C_2}\dd s
+        =\int_{C_1}\dd s+\int_{C_2}\dd s
+        =\boxed{\sqrt{13}+\sqrt5}.
+    \]
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{7.6}
+Let
+\[
+    \mathbf F(x, y)=\frac{1}{x^2+y^2}(-y, x)^{\mathrm T},
+\]
+and let $C_R$ be the circle of radius $R$ centered at the origin and traversed
+counterclockwise. Use the parametrization
+$\mathbf r(t)=(R\cos t, R\sin t)^{\mathrm T}$, $0\le t\le2\pi$, to calculate
+\[
+    \oint_{C_R}\mathbf F\cdot\mathbf t\,\dd s,
+\]
+where $\mathbf t$ is the unit tangent vector in the direction of traversal.
+\end{problem}
+\begin{solution}
+Since $R>0$,
+\[
+\begin{aligned}
+    \mathbf r'(t)&=(-R\sin t, R\cos t)^{\mathrm T},\\
+    \|\mathbf r'(t)\|&=R,\\
+    \mathbf t(t)&=(-\sin t, \cos t)^{\mathrm T}.
+\end{aligned}
+\]
+On $C_R$, we have $x^2+y^2=R^2$. Thus
+\[
+    \mathbf F(\mathbf r(t))=\frac1R(-\sin t, \cos t)^{\mathrm T},
+    \qquad \dd s=R\,\dd t.
+\]
+The field points in the unit tangent direction, and its tangential component
+is $1/R$. Therefore
+\[
+\begin{aligned}
+    \oint_{C_R}\mathbf F\cdot\mathbf t\,\dd s
+    &=\int_0^{2\pi}\frac1R(\sin^2t+\cos^2t)R\,\dd t\\
+    &=\int_0^{2\pi}1\,\dd t=\boxed{2\pi}.
+\end{aligned}
+\]
+\end{solution}
+
+\begin{problem}{7.7}
+Let $C$ be the triangular curve with vertices $(0, 0)$, $(1, 0)$, and
+$(1, 1)$, traversed counterclockwise. Evaluate
+\[
+    \oint_C y^2\,\dd x+x\,\dd y.
+\]
+\end{problem}
+\begin{solution}
+Let $C_1$, $C_2$, and $C_3$ be the consecutive sides in the stated order,
+with the last side returning to $(0, 0)$. Parametrize each on $[0, 1]$:
+\[
+\begin{aligned}
+    \mathbf r_1(t)&=(t, 0)^{\mathrm T},\\
+    \mathbf r_2(t)&=(1, t)^{\mathrm T},\\
+    \mathbf r_3(t)&=(1-t, 1-t)^{\mathrm T}.
+\end{aligned}
+\]
+Along each side, the integrand is $y(t)^2x'(t)+x(t)y'(t)$, integrated
+with respect to $t$. Hence
+\[
+\begin{aligned}
+    \int_{C_1}y^2\,\dd x+x\,\dd y
+    &=\int_0^1(0\cdot1+t\cdot0)\,\dd t=0,\\
+    \int_{C_2}y^2\,\dd x+x\,\dd y
+    &=\int_0^1(t^2\cdot0+1\cdot1)\,\dd t=1,\\
+    \int_{C_3}y^2\,\dd x+x\,\dd y
+    &=-\int_0^1((1-t)^2+(1-t))\,\dd t\\
+    &=-\frac13-\frac12=-\frac56.
+\end{aligned}
+\]
+By additivity over the three sides,
+\[
+    \oint_C y^2\,\dd x+x\,\dd y=0+1-\frac56=\boxed{\frac16}.
+\]
+\end{solution}
+
+\begin{problem}{7.8}
+Let $\mathbf F=(p, q)^{\mathrm T}$ be a constant vector field, and let $C$ be a
+line segment in the plane. Choose one of the two unit normal vectors
+$\mathbf n$ for $C$. Show that the flux of $\mathbf F$ across $C$ is
+\[
+    \int_C\mathbf F\cdot\mathbf n\,\dd s
+    =\mathbf F\cdot\mathbf n\,\operatorname{Length}(C).
+\]
+\end{problem}
+\begin{solution}
+A line segment has a constant unit normal $\mathbf n$ in the chosen direction.
+Since $\mathbf F$ is also constant, $\mathbf F\cdot\mathbf n$ is constant
+along $C$ and can be taken outside the integral. Therefore
+\[
+\begin{aligned}
+    \int_C\mathbf F\cdot\mathbf n\,\dd s
+    &=(\mathbf F\cdot\mathbf n)\int_C\dd s\\
+    &=(\mathbf F\cdot\mathbf n)\operatorname{Length}(C).
+\end{aligned}
+\]
+\end{solution}
+
+\begin{problem}{7.9}
+A smooth curve $C$ has unit tangent vectors $\mathbf t=(t_1, t_2)^{\mathrm T}$.
+Take the unit normal to $C$ to be $\mathbf n=(t_2, -t_1)^{\mathrm T}$ at each point.
+Let $\mathbf F=(f_1, f_2)^{\mathrm T}$ be a vector field, and define
+$\mathbf G=(f_2, -f_1)^{\mathrm T}$ at each point. Show that
+\[
+    \int_C\mathbf F\cdot\mathbf t\,\dd s
+    =\int_C\mathbf G\cdot\mathbf n\,\dd s.
+\]
+\end{problem}
+\begin{solution}
+At each point of $C$, both the vector field and the unit tangent are rotated
+clockwise by $90^\circ$ to obtain $\mathbf G$ and $\mathbf n$, respectively.
+Their dot products agree:
+\[
+\begin{aligned}
+    \mathbf G\cdot\mathbf n
+    &=f_2t_2+(-f_1)(-t_1)\\
+    &=f_1t_1+f_2t_2=\mathbf F\cdot\mathbf t.
+\end{aligned}
+\]
+Integrating this pointwise identity with respect to arc length gives
+\[
+    \int_C\mathbf F\cdot\mathbf t\,\dd s
+    =\int_C\mathbf G\cdot\mathbf n\,\dd s.
+\]
+\end{solution}
+
+\begin{problem}{7.11}
+Let a smooth curve $C$ be the graph of $y=f(x)$ on $[a, b]$. Use the
+parametrization
+\[
+    \mathbf r(t)=(t, f(t))^{\mathrm T},\qquad a\le t\le b,
+\]
+to show that the length of $C$ is given by
+\[
+    \int_a^b\sqrt{1+(f'(t))^2}\,\dd t.
+\]
+Verify that it gives the right answer for $y=3x$, $0\le x\le1$.
+\end{problem}
+\begin{solution}
+Differentiating the parametrization gives
+\[
+    \mathbf r'(t)=(1, f'(t))^{\mathrm T},\qquad
+    \|\mathbf r'(t)\|=\sqrt{1+(f'(t))^2}.
+\]
+By the definition of arc length,
+\[
+    \operatorname{Length}(C)=\int_a^b\|\mathbf r'(t)\|\,\dd t
+    =\int_a^b\sqrt{1+(f'(t))^2}\,\dd t.
+\]
+For $f(t)=3t$, we have $f'(t)=3$. The formula gives
+\[
+    \operatorname{Length}(C)=\int_0^1\sqrt{1+3^2}\,\dd t=\boxed{\sqrt{10}}.
+\]
+The curve is a line segment from $(0, 0)$ to $(1, 3)$, whose length is
+$\sqrt{(1-0)^2+(3-0)^2}=\sqrt{10}$ by the Pythagorean theorem.
+\end{solution}
+
+\begin{problem}{7.12}
+Find the work done by $\mathbf F(x, y, z)=(y, -x, z)^{\mathrm T}$ in moving
+from $(1, 0, 2\pi)$ to $(1, 0, 0)$ along a straight segment $C$. Create two
+smooth parametrizations for $C$ and verify that you get the same total work
+with each one.
+\end{problem}
+\begin{solution}
+The work is the tangential line integral of $\mathbf F$. We may use either
+of the following parametrizations, both directed from $(1, 0, 2\pi)$ to
+$(1, 0, 0)$:
+\[
+\begin{aligned}
+    \mathbf r_1(t)&=(1, 0, 2\pi-t)^{\mathrm T}, &0\le t\le2\pi,\\
+    \mathbf r_2(u)&=(1, 0, 2\pi(1-u))^{\mathrm T}, &0\le u\le1.
+\end{aligned}
+\]
+For $\mathbf r_1$,
+\[
+\begin{aligned}
+    \mathbf r_1'(t)&=(0, 0, -1)^{\mathrm T},\\
+    \mathbf F(\mathbf r_1(t))&=(0, -1, 2\pi-t)^{\mathrm T}.
+\end{aligned}
+\]
+Thus the work is
+\[
+\begin{aligned}
+    W&=\int_C\mathbf F\cdot\dd\mathbf r\\
+     &=\int_0^{2\pi}\mathbf F(\mathbf r_1(t))\cdot\mathbf r_1'(t)\,\dd t\\
+     &=\int_0^{2\pi}(t-2\pi)\,\dd t
+      =\left[\frac{t^2}{2}-2\pi t\right]_0^{2\pi}=-2\pi^2.
+\end{aligned}
+\]
+For $\mathbf r_2$,
+\[
+\begin{aligned}
+    \mathbf r_2'(u)&=(0, 0, -2\pi)^{\mathrm T},\\
+    \mathbf F(\mathbf r_2(u))&=(0, -1, 2\pi(1-u))^{\mathrm T}.
+\end{aligned}
+\]
+The work is again
+\[
+\begin{aligned}
+    W&=\int_0^1\mathbf F(\mathbf r_2(u))\cdot\mathbf r_2'(u)\,\dd u\\
+     &=-4\pi^2\int_0^1(1-u)\,\dd u\\
+     &=-4\pi^2\left[u-\frac{u^2}{2}\right]_0^1=\boxed{-2\pi^2}.
+\end{aligned}
+\]
+\end{solution}
+
+\begin{problem}{7.14}
+Let $C$ be the piecewise smooth closed curve shown in Figure 7.12 consisting
+of the graphs $C_1$ and $C_2$ of two functions $g_1$ and $g_2$, traversed
+clockwise. Let $\mathbf F(x, y)=(y, 0)^{\mathrm T}$. The work done by
+$\mathbf F$ is
+\[
+\begin{aligned}
+    \oint_C\mathbf F\cdot\mathbf t\,\dd s
+    &=\int_{C_1}\mathbf F\cdot\mathbf t\,\dd s
+      +\int_{C_2}\mathbf F\cdot\mathbf t\,\dd s\\
+    &=\oint_C y\,\dd x.
+\end{aligned}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+    directed/.style={thick,postaction={decorate},decoration={markings,
+        mark=at position 0.48 with {\arrow{Stealth}}}}]
+    \draw[->] (0,0)--(5.7,0) node[right] {$x$};
+    \draw[->] (0,0)--(0,3.2) node[above] {$y$};
+    \draw (0.45,0.07)--(0.45,-0.07) node[below] {$a$};
+    \draw (5,0.07)--(5,-0.07) node[below] {$b$};
+    \draw[directed] (0.45,2.85) .. controls (1.75,1.27) and (3.15,0.72) .. (5,0.42);
+    \draw[directed] (5,0.42) .. controls (2.50,0.15) and (0.94,0.84) .. (0.45,2.85);
+    \node[above right] at (2.08,1.43) {$g_2$};
+    \node[below left] at (1.75,0.96) {$g_1$};
+\end{tikzpicture}
+
+\small Figure 7.12. The curves in Problem 7.14.
+\end{center}
+\begin{problemsubparts}
+    \item Write a parametrization for $C_2$ in terms of $g_2$, and show that
+    \[
+        \int_{C_2}\mathbf F\cdot\mathbf t\,\dd s=\int_a^b g_2(x)\,\dd x.
+    \]
+    \item Write a parametrization for $C_1$ in terms of $g_1$, and show that
+    \[
+        \int_{C_1}\mathbf F\cdot\mathbf t\,\dd s=-\int_a^b g_1(x)\,\dd x.
+    \]
+    \item Show that the area between the graphs of $g_1$ and $g_2$ is
+    $\displaystyle\oint_C y\,\dd x$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+The upper graph $g_2$ is traversed from left to right and the lower graph
+$g_1$ from right to left, giving the clockwise orientation in the figure.
+\begin{problemsubparts}
+    \item Parametrize $C_2$ by
+    \[
+        \mathbf r_2(t)=(t, g_2(t))^{\mathrm T},\qquad a\le t\le b.
+    \]
+    Since $\mathbf r_2'(t)=(1, g_2'(t))^{\mathrm T}$ and
+    $\mathbf F(\mathbf r_2(t))=(g_2(t), 0)^{\mathrm T}$,
+    \[
+    \begin{aligned}
+        \int_{C_2}\mathbf F\cdot\mathbf t\,\dd s
+        &=\int_a^b\mathbf F(\mathbf r_2(t))\cdot\mathbf r_2'(t)\,\dd t\\
+        &=\int_a^b g_2(t)\,\dd t=\int_a^b g_2(x)\,\dd x.
+    \end{aligned}
+    \]
+    \item To follow $C_1$ from right to left while the parameter increases,
+    take
+    \[
+        \mathbf r_1(t)=(a+b-t, g_1(a+b-t))^{\mathrm T},\quad a\le t\le b.
+    \]
+    The derivative is $\mathbf r_1'(t)=(-1, -g_1'(a+b-t))^{\mathrm T}$,
+    and $\mathbf F(\mathbf r_1(t))=(g_1(a+b-t), 0)^{\mathrm T}$. Hence
+    \[
+    \begin{aligned}
+        \int_{C_1}\mathbf F\cdot\mathbf t\,\dd s
+        &=\int_a^b\mathbf F(\mathbf r_1(t))\cdot\mathbf r_1'(t)\,\dd t\\
+        &=-\int_a^b g_1(a+b-t)\,\dd t\\
+        &=-\int_a^b g_1(x)\,\dd x,
+    \end{aligned}
+    \]
+    where the last equality follows by substituting $x=a+b-t$.
+    \item Adding the two oriented integrals gives
+    \[
+    \begin{aligned}
+        \oint_C y\,\dd x
+        &=\int_a^b g_2(x)\,\dd x-\int_a^b g_1(x)\,\dd x\\
+        &=\int_a^b(g_2(x)-g_1(x))\,\dd x.
+    \end{aligned}
+    \]
+    Since $g_2(x)\ge g_1(x)$ on $[a, b]$, the final integral is the area
+    between the graphs, as required.
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{7.16}
+Find the circulation of the vector fields
+\begin{problemsubparts}
+    \item $\mathbf U(x, y)=(-3y, 2x)^{\mathrm T}$,
+    \item $\mathbf V(x, y)=-5\mathbf U(x, y)=(15y, -10x)^{\mathrm T}$,
+\end{problemsubparts}
+counterclockwise around the circle $C$ of radius $R$, $x^2+y^2=R^2$.
+\end{problem}
+\begin{solution}
+Use $\mathbf r(t)=(R\cos t, R\sin t)^{\mathrm T}$, $0\le t\le2\pi$,
+so that $\mathbf r'(t)=(-R\sin t, R\cos t)^{\mathrm T}$.
+\begin{problemsubparts}
+    \item On the circle,
+    $\mathbf U(\mathbf r(t))=(-3R\sin t, 2R\cos t)^{\mathrm T}$, and hence
+    \[
+        \mathbf U(\mathbf r(t))\cdot\mathbf r'(t)
+        =R^2(3\sin^2t+2\cos^2t).
+    \]
+    By the double-angle identities,
+    $3\sin^2t+2\cos^2t=\frac52-\frac12\cos(2t)$. Therefore
+    \[
+    \begin{aligned}
+        \oint_C\mathbf U\cdot\dd\mathbf r
+        &=R^2\int_0^{2\pi}\left(\frac52-\frac12\cos(2t)\right)\dd t\\
+        &=R^2\left[\frac52t-\frac14\sin(2t)\right]_0^{2\pi}\\
+        &=\boxed{5\pi R^2}.
+    \end{aligned}
+    \]
+    \item Since $\mathbf V=-5\mathbf U$, linearity gives
+    \[
+        \oint_C\mathbf V\cdot\dd\mathbf r
+        =-5\oint_C\mathbf U\cdot\dd\mathbf r
+        =\boxed{-25\pi R^2}.
+    \]
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{7.18}
+Let $\mathbf F(x, y)=\nabla\ln r$, where $r=\sqrt{x^2+y^2}$, and let $C$ be the
+circle $x^2+y^2=a^2$. Find the flux of $\mathbf F$ outward across $C$, and
+show that it is independent of the radius $a$.
+\end{problem}
+\begin{solution}
+For $r>0$, the chain rule gives
+\[
+\begin{aligned}
+    \mathbf F(x, y)
+    &=\nabla\left(\frac12\ln(x^2+y^2)\right)\\
+    &=\frac{1}{x^2+y^2}(x, y)^{\mathrm T}.
+\end{aligned}
+\]
+Parametrize the circle of radius $a>0$ by
+$\mathbf r(t)=(a\cos t, a\sin t)^{\mathrm T}$, $0\le t\le2\pi$.
+The outward unit normal points radially away from the origin, so
+\[
+\begin{aligned}
+    \mathbf n(t)&=(\cos t, \sin t)^{\mathrm T},\\
+    \mathbf F(\mathbf r(t))&=\frac1a(\cos t, \sin t)^{\mathrm T},\\
+    \dd s&=a\,\dd t.
+\end{aligned}
+\]
+Consequently,
+\[
+\begin{aligned}
+    \oint_C\mathbf F\cdot\mathbf n\,\dd s
+    &=\int_0^{2\pi}\frac1a(\cos^2t+\sin^2t)a\,\dd t\\
+    &=\int_0^{2\pi}1\,\dd t=\boxed{2\pi}.
+\end{aligned}
+\]
+The factor $1/a$ from the field cancels the factor $a$ from the arc length
+element, so the flux is independent of the radius.
+\end{solution}
+
+\begin{problem}{7.19}
+Evaluate the following line integrals along $C$, the line segment from
+$A=(0, 0)$ to $B=(3, 4)$. Which ones are equal to the expressions on the
+right-hand sides?
+\begin{problemsubparts}
+    \item $\displaystyle\int_C x\,\dd x\stackrel{?}{=}\left[\frac12x^2\right]_A^B$.
+    \item $\displaystyle\int_C x\,\dd y\stackrel{?}{=}[xy]_A^B$.
+    \item $\displaystyle\int_C\dd x+5\,\dd y\stackrel{?}{=}[x+5y]_A^B$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+Use the parametrization $\mathbf r(t)=(3t, 4t)^{\mathrm T}$ for $0\le t\le1$.
+Then
+\[
+    x=3t,\qquad y=4t,\qquad \dd x=3\,\dd t,\qquad \dd y=4\,\dd t.
+\]
+\begin{problemsubparts}
+    \item Direct integration gives
+    \[
+        \int_C x\,\dd x=\int_0^1 9t\,\dd t=\frac92.
+    \]
+    Also,
+    \[
+        \left[\frac12x^2\right]_A^B=\frac12(3)^2-\frac12(0)^2=\frac92.
+    \]
+    The two expressions are equal.
+    \item Direct integration gives
+    \[
+        \int_C x\,\dd y=\int_0^1 12t\,\dd t=6.
+    \]
+    But
+    \[
+        [xy]_A^B=3\cdot4-0\cdot0=12.
+    \]
+    They are not equal: $\dd(xy)=x\,\dd y+y\,\dd x$, not just $x\,\dd y$.
+    \item Direct integration gives
+    \[
+        \int_C\dd x+5\,\dd y=\int_0^1(3+5\cdot4)\,\dd t=23.
+    \]
+    Also,
+    \[
+        [x+5y]_A^B=(3+5\cdot4)-(0+5\cdot0)=23.
+    \]
+    The two expressions are equal.
+\end{problemsubparts}
+Thus the proposed equalities hold in $\boxed{\textup{(a) and (c)}}$.
+\end{solution}
+
+\end{document}

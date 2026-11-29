@@ -1,0 +1,250 @@
+\documentclass[11pt,oneside]{article}
+
+\pdfminorversion=7
+\usepackage{QuizStyle}
+
+\hypersetup{
+    pdftitle={20261202 Quiz for MATH200 Differential Equations},
+    pdfauthor={Jungwoo Kim},
+    pdfsubject={Quiz for MATH200 Differential Equations},
+    pdfcreator={LaTeX}
+}
+
+\begin{document}
+
+\quiztitle{20261202 Quiz}
+
+% Boyce Section 10.1, Problem 1.
+\begin{problem}{10.1.1}
+Solve the boundary value problem or show that it has no solution:
+\[
+    y''+y=0, \qquad y(0)=0, \qquad y'(\pi)=2.
+\]
+\end{problem}
+
+\begin{solution}
+The characteristic equation $r^2+1=0$ has roots $r=\pm i$. Hence
+\[
+    y(x)=c_1\cos x+c_2\sin x, \qquad y'(x)=-c_1\sin x+c_2\cos x.
+\]
+The boundary conditions give $y(0)=c_1=0$ and $y'(\pi)=-c_2=2$. Thus $c_2=-2$, and the unique solution is
+\[
+    \boxed{y(x)=-2\sin x}.
+\]
+\end{solution}
+
+% Boyce Section 10.1, Problem 2.
+\begin{problem}{10.1.2}
+Solve the boundary value problem or show that it has no solution:
+\[
+    y''+2y=0, \qquad y'(0)=2, \qquad y'(\pi)=0.
+\]
+\end{problem}
+
+\begin{solution}
+The characteristic roots are $r=\pm\sqrt{2}i$, so
+\[
+    y(x)=c_1\cos(\sqrt{2}x)+c_2\sin(\sqrt{2}x).
+\]
+Differentiating and applying the boundary conditions gives
+\[
+    \begin{aligned}
+        y'(0)&=\sqrt{2}c_2=2,\\
+        y'(\pi)&=-\sqrt{2}c_1\sin(\sqrt{2}\pi)+\sqrt{2}c_2\cos(\sqrt{2}\pi)=0.
+    \end{aligned}
+\]
+Since $\sqrt{2}$ is not an integer, $\sin(\sqrt{2}\pi)\ne0$. Consequently,
+\[
+    c_2=\sqrt{2}, \qquad c_1=\sqrt{2}\cot(\sqrt{2}\pi).
+\]
+The unique solution is
+\[
+    \boxed{y(x)=\sqrt{2}(\cot(\sqrt{2}\pi)\cos(\sqrt{2}x)+\sin(\sqrt{2}x))}.
+\]
+\end{solution}
+
+% Boyce Section 10.1, Problem 4.
+\begin{problem}{10.1.4}
+Solve the boundary value problem or show that it has no solution:
+\[
+    y''+y=0, \qquad y'(0)=1, \qquad y(L)=0.
+\]
+\end{problem}
+
+\begin{solution}
+The general solution is $y(x)=c_1\cos x+c_2\sin x$. Since $y'(0)=c_2=1$, the second boundary condition becomes
+\[
+    c_1\cos L+\sin L=0.
+\]
+If $\cos L\ne0$, then $c_1=-\tan L$, and there is a unique solution
+\[
+    \boxed{y(x)=-\tan L\cos x+\sin x}.
+\]
+If $\cos L=0$, then $\sin L=\pm1$, so the boundary condition cannot be satisfied for any $c_1$. Hence there is $\boxed{\text{no solution}}$ in this case.
+\end{solution}
+
+% Boyce Section 10.1, Problem 5.
+\begin{problem}{10.1.5}
+Solve the boundary value problem or show that it has no solution:
+\[
+    y''+4y=x, \qquad y(0)=0, \qquad y(\pi)=0.
+\]
+\end{problem}
+
+\begin{solution}
+The homogeneous equation has the general solution
+$y_{\mathrm{h}}(x)=c_1\cos(2x)+c_2\sin(2x)$.
+A particular solution is $y_{\mathrm{p}}(x)=x/4$, so
+\[
+    y(x)=c_1\cos(2x)+c_2\sin(2x)+\frac{x}{4}.
+\]
+The boundary condition $y(0)=0$ gives $c_1=0$. However,
+\[
+    y(\pi)=c_1\cos(2\pi)+c_2\sin(2\pi)+\frac{\pi}{4}=\frac{\pi}{4}\ne0
+\]
+for every $c_2$. Hence the boundary conditions are incompatible: $\boxed{\text{no solution}}$.
+\end{solution}
+
+% Boyce Section 10.1, Problem 14.
+\begin{problem}{10.1.14}
+Find the eigenvalues and eigenfunctions of the boundary value problem
+\[
+    y''+\lambda y=0, \qquad y'(0)=0, \qquad y(\pi)=0.
+\]
+Assume that all eigenvalues are real.
+\end{problem}
+
+\begin{solution}
+An eigenvalue is a value of $\lambda$ for which the boundary value problem admits a nontrivial solution. Consider the three possible signs of $\lambda$.
+
+If $\lambda<0$, write $\lambda=-\mu^2$ with $\mu>0$. Then
+\[
+    y(x)=c_1\cosh(\mu x)+c_2\sinh(\mu x).
+\]
+The condition $y'(0)=\mu c_2=0$ gives $c_2=0$. Since $\cosh(\mu\pi)>0$, the condition $y(\pi)=c_1\cosh(\mu\pi)=0$ also gives $c_1=0$. Thus there are no negative eigenvalues.
+
+If $\lambda=0$, then $y(x)=c_1+c_2x$. The conditions $y'(0)=0$ and $y(\pi)=0$ successively give $c_2=0$ and $c_1=0$. Thus $0$ is not an eigenvalue.
+
+If $\lambda>0$, write $\lambda=\mu^2$ with $\mu>0$. Then
+\[
+    y(x)=c_1\cos(\mu x)+c_2\sin(\mu x).
+\]
+The condition $y'(0)=\mu c_2=0$ gives $c_2=0$, while $y(\pi)=0$ requires $c_1\cos(\mu\pi)=0$. A nontrivial solution exists precisely when
+\[
+    \cos(\mu\pi)=0, \qquad \mu\pi=\frac{(2n-1)\pi}{2}, \qquad n=1, 2, \dots.
+\]
+Therefore the eigenvalues and corresponding eigenfunctions are
+\[
+    \boxed{\lambda_n=\left(\frac{2n-1}{2}\right)^2, \qquad
+    \phi_n(x)=\cos\left(\frac{2n-1}{2}x\right)}, \qquad n=1, 2, \dots.
+\]
+For each $n$, any nonzero constant multiple of $\phi_n$ is also an eigenfunction.
+\end{solution}
+
+% Boyce Section 10.1, Problem 15.
+\begin{problem}{10.1.15}
+Find the eigenvalues and eigenfunctions of the boundary value problem
+\[
+    y''+\lambda y=0, \qquad y(0)=0, \qquad y'(\pi)=0.
+\]
+Assume that all eigenvalues are real.
+\end{problem}
+
+\begin{solution}
+As in Problem 10.1.14, consider the three possible signs of $\lambda$.
+
+If $\lambda<0$, set $\lambda=-\mu^2$ with $\mu>0$. The general solution is
+\[
+    y(x)=c_1\cosh(\mu x)+c_2\sinh(\mu x).
+\]
+The first boundary condition gives $c_1=0$. The second gives $y'(\pi)=\mu c_2\cosh(\mu\pi)=0$, so $c_2=0$. There are no negative eigenvalues.
+
+If $\lambda=0$, then $y(x)=c_1+c_2x$. The boundary conditions give $c_1=0$ and $c_2=0$. Thus $0$ is not an eigenvalue.
+
+If $\lambda>0$, set $\lambda=\mu^2$ with $\mu>0$. The general solution is
+\[
+    y(x)=c_1\cos(\mu x)+c_2\sin(\mu x).
+\]
+From $y(0)=0$, we obtain $c_1=0$. The remaining condition is $y'(\pi)=\mu c_2\cos(\mu\pi)=0$. For a nontrivial solution, $c_2\ne0$, so
+\[
+    \cos(\mu\pi)=0, \qquad \mu=\frac{2n-1}{2}, \qquad n=1, 2, \dots.
+\]
+The eigenvalues and corresponding eigenfunctions are therefore
+\[
+    \boxed{\lambda_n=\left(\frac{2n-1}{2}\right)^2, \qquad
+    \phi_n(x)=\sin\left(\frac{2n-1}{2}x\right)}, \qquad n=1, 2, \dots.
+\]
+Indeed, $\phi_n(0)=0$ and $\phi_n'(\pi)=0$. Any nonzero constant multiple of $\phi_n$ is an eigenfunction for $\lambda_n$.
+\end{solution}
+
+% Boyce Section 10.2, Problem 13; both subparts (a), (b).
+\begin{problem}{10.2.13}
+Consider the periodic function defined by
+\[
+    f(x)=-x, \qquad -L\leq x<L, \qquad f(x+2L)=f(x),
+\]
+where $L>0$.
+\begin{problemsubparts}
+    \item Sketch the graph of $f$ over three periods.
+    \item Find the Fourier series for $f$.
+\end{problemsubparts}
+\end{problem}
+
+\begin{solution}
+\noindent\textup{(a)} On $[-L, L)$, the graph is a line segment of slope $-1$. Repeating it with period $2L$ gives the sawtooth graph on $[-3L, 3L]$ shown below. At each odd multiple of $L$, the left-hand limit is $-L$ and the function value is $L$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.88\textwidth,
+    height=0.34\textwidth,
+    axis lines=middle,
+    xmin=-3.35, xmax=3.45,
+    ymin=-1.35, ymax=1.45,
+    xlabel={$x$}, ylabel={$f(x)$},
+    xtick={-3,-2,-1,1,2,3},
+    xticklabels={$-3L$,$-2L$,$-L$,$L$,$2L$,$3L$},
+    ytick={-1,1},
+    yticklabels={$-L$,$L$},
+    tick label style={font=\small},
+    label style={font=\small},
+    clip=false
+]
+    % Coordinates are scaled by L on both axes.
+    \addplot[black,thick] coordinates {(-3,1) (-1,-1)};
+    \addplot[black,thick] coordinates {(-1,1) (1,-1)};
+    \addplot[black,thick] coordinates {(1,1) (3,-1)};
+    \addplot[only marks,mark=*,mark size=2pt,black,
+        mark options={solid,fill=white,draw=black}] coordinates {(-1,-1) (1,-1) (3,-1)};
+    \addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {(-3,1) (-1,1) (1,1) (3,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\noindent\textup{(b)} The Fourier series of a $2L$-periodic function has the form
+\[
+    f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}
+    \left(a_n\cos\frac{n\pi x}{L}+b_n\sin\frac{n\pi x}{L}\right).
+\]
+Here $\sim$ denotes Fourier expansion, not pointwise equality. Since $f(x)=-x$ is odd on $(-L, L)$ and the values at the endpoints do not affect the integrals, the constant and cosine coefficients vanish:
+\[
+    a_0=\frac{1}{L}\int_{-L}^{L}(-x)\,\dd x=0, \qquad
+    a_n=\frac{1}{L}\int_{-L}^{L}(-x)\cos\frac{n\pi x}{L}\,\dd x=0.
+\]
+For $n\geq1$, the integrand in the sine coefficient is even. Integration by parts gives
+\[
+    \begin{aligned}
+        b_n&=\frac{1}{L}\int_{-L}^{L}(-x)\sin\frac{n\pi x}{L}\,\dd x\\
+           &=-\frac{2}{L}\int_0^L x\sin\frac{n\pi x}{L}\,\dd x\\
+           &=-\frac{2}{L}\left(-\frac{Lx}{n\pi}\cos\frac{n\pi x}{L}
+              +\frac{L^2}{n^2\pi^2}\sin\frac{n\pi x}{L}\right)\bigg|_0^L\\
+           &=\frac{2L}{n\pi}(-1)^n.
+    \end{aligned}
+\]
+Hence the Fourier series is
+\[
+    \boxed{f(x)\sim\frac{2L}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^n}{n}\sin\frac{n\pi x}{L}}.
+\]
+At the jump points $x=(2k+1)L$, $k\in\Z$, every sine term vanishes, so the series has value $0$, whereas $f(x)=L$.
+\end{solution}
+
+\end{document}
