@@ -1,0 +1,659 @@
+\documentclass[11pt,oneside]{article}
+\pdfminorversion=7
+\usepackage{QuizStyle}
+\hypersetup{
+    pdftitle={20261201 Quiz for MATH230 Probability \& Statistics},
+    pdfauthor={Jungwoo Kim},
+    pdfsubject={Quiz for MATH230 Probability \& Statistics},
+    pdfcreator={LaTeX}
+}
+\begin{document}
+\quiztitle{20261201 Quiz}
+
+\begin{exercise}{9.81}
+Suppose that $X_1,\ldots,X_n$ are independent Bernoulli trials with success probability $p$. The probability of $r$ successes is $\binom nr p^r(1-p)^{n-r}$. Find the maximum likelihood estimator of $p$.
+\end{exercise}
+
+\begin{solution}
+Let $R=\sum_{i=1}^nX_i$ and let $r$ be its observed value. The likelihood and its logarithm, for $0<p<1$, are
+\[
+\begin{aligned}
+L(p;r)&=\binom nr p^r(1-p)^{n-r},\\
+\ell(p;r)&=\ln\binom nr+r\ln p+(n-r)\ln(1-p).
+\end{aligned}
+\]
+For $0<r<n$,
+\[
+\frac{\partial\ell}{\partial p}=\frac rp-\frac{n-r}{1-p}=0
+\quad\Longrightarrow\quad \hat p=\frac rn.
+\]
+Since $\partial^2\ell/\partial p^2=-r/p^2-(n-r)/(1-p)^2<0$, this is the unique maximum. If $r=0$ or $r=n$, the likelihood is maximized at $p=0$ or $p=1$, respectively. Thus, on $[0,1]$, the maximum likelihood estimator is
+\[
+\boxed{\hat P=\frac Rn=\frac1n\sum_{i=1}^n X_i=\bar X}.
+\]
+\end{solution}
+
+\begin{exercise}{9.82}
+Let $X_1,\ldots,X_n$ be a random sample from the lognormal distribution with density
+\[
+f(x;\mu,\sigma^2)=\frac{1}{x\sigma\sqrt{2\pi}}
+\exp\left(-\frac{(\ln x-\mu)^2}{2\sigma^2}\right),
+\qquad x>0,
+\]
+and zero elsewhere, where $\mu\in\R$ and $\sigma^2>0$.
+\begin{exercisesubparts}
+\item Write out the likelihood function.
+\item Develop the maximum likelihood estimators of $\mu$ and $\sigma^2$.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item For observed data $\mathbf{x}=(x_1,\ldots,x_n)$ with $x_i>0$,
+\[
+L(\mu,\sigma^2;\mathbf{x})=
+\frac{(2\pi\sigma^2)^{-n/2}}{\prod_{i=1}^n x_i}
+\exp\left(-\frac{\sum_{i=1}^n(\ln x_i-\mu)^2}{2\sigma^2}\right).
+\]
+\item Put $y_i=\ln x_i$. Then
+\[
+\ell(\mu,\sigma^2;\mathbf{x})=-\frac n2\ln(2\pi\sigma^2)
+-\sum_{i=1}^n y_i-\frac{1}{2\sigma^2}\sum_{i=1}^n(y_i-\mu)^2.
+\]
+Setting the partial derivatives to zero gives
+\[
+\begin{aligned}
+\frac{\partial\ell}{\partial\mu}&=\frac{\sum_{i=1}^n(y_i-\mu)}{\sigma^2}=0,\\
+\frac{\partial\ell}{\partial(\sigma^2)}&=-\frac n{2\sigma^2}
++\frac{\sum_{i=1}^n(y_i-\mu)^2}{2\sigma^4}=0.
+\end{aligned}
+\]
+Hence $\hat\mu=\bar y$ and $\hat\sigma^2=\frac1n\sum_{i=1}^n(y_i-\bar y)^2$. For each fixed variance, $\ell$ is maximized at $\mu=\bar y$. At this value of $\mu$, its derivative with respect to the variance changes from positive to negative at $\hat\sigma^2$, provided the sample is nonconstant. Thus, putting $Y_i=\ln X_i$, the maximum likelihood estimators of $\mu$ and $\sigma^2$, respectively, are
+\[
+\boxed{\bar Y=\frac1n\sum_{i=1}^n\ln X_i},\qquad
+\boxed{\frac1n\sum_{i=1}^n(Y_i-\bar Y)^2}.
+\]
+If all observations coincide, the likelihood is unbounded as $\sigma^2\downarrow0$ at $\mu=\bar y$, so no MLE exists with positive variance.
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{9.83}
+Consider a random sample $X_1,\ldots,X_n$ from the gamma distribution with known shape parameter $\alpha=5$ and unknown scale parameter $\theta>0$. Find the maximum likelihood estimator of $\theta$.
+\end{exercise}
+
+\begin{solution}
+For the shape--scale parametrization,
+\[
+f(x;\alpha,\theta)=\frac{x^{\alpha-1}e^{-x/\theta}}{\Gamma(\alpha)\theta^\alpha},\qquad x>0.
+\]
+For $\alpha=5$ and positive observations, the likelihood is
+\[
+L(\theta;\mathbf{x})=\frac{\prod_{i=1}^n x_i^4}{\Gamma(5)^n\theta^{5n}}
+\exp\left(-\frac{\sum_{i=1}^n x_i}{\theta}\right).
+\]
+Differentiating the log-likelihood,
+\[
+\frac{\partial\ell}{\partial\theta}=-\frac{5n}{\theta}+\frac{\sum_{i=1}^n x_i}{\theta^2}
+=\frac{\sum_{i=1}^n x_i-5n\theta}{\theta^2}.
+\]
+The derivative changes from positive to negative at $\hat\theta=\bar x/5$. Therefore the maximum likelihood estimator is
+\[
+\boxed{\hat\Theta=\frac{\bar X}{5}}.
+\]
+\end{solution}
+
+\begin{exercise}{9.84}
+Consider a random sample $X_1,\ldots,X_n$ from a population with parameter $\theta\in\R$ and density
+\[
+f(x;\theta)=\frac12 e^{-|x-\theta|},\qquad x\in\R.
+\]
+\begin{exercisesubparts}
+\item Write out the likelihood function.
+\item Write out the equation that, when solved, gives the maximum likelihood estimator of $\theta$.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item Independence gives
+\[
+\boxed{L(\theta;\mathbf{x})=2^{-n}\exp\left(-\sum_{i=1}^n|x_i-\theta|\right)}.
+\]
+\item Maximizing $\ell=-n\ln2-\sum_{i=1}^n|x_i-\theta|$ is equivalent to minimizing $g(\theta)=\sum_{i=1}^n|x_i-\theta|$. Away from the observations,
+\[
+g'(\theta)=\#\{i:x_i<\theta\}-\#\{i:x_i>\theta\}.
+\]
+At a differentiable interior minimum the equation is $g'(\theta)=0$. At a data value, the correct condition is $g'_-(\theta)\le0\le g'_+(\theta)$. Equivalently,
+\[
+\#\{i:x_i<\theta\}\le\frac n2,\qquad
+\#\{i:x_i>\theta\}\le\frac n2.
+\]
+Indeed $g$ is convex, so these slope conditions are sufficient as well as necessary. In terms of order statistics, the set of MLEs is
+\[
+\boxed{\begin{cases}
+\{x_{(m+1)}\},&n=2m+1,\\
+[x_{(m)},x_{(m+1)}],&n=2m.
+\end{cases}}
+\]
+The sample median is therefore a maximum likelihood estimator (for even $n$, one may take the mean of the two central order statistics). Replace observed order statistics by random order statistics to obtain the corresponding estimator.
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{9.86}
+Consider independent observations from a gamma distribution with unknown shape $\alpha>0$ and scale $\theta>0$, whose density is
+\[
+f(x;\alpha,\theta)=\frac{x^{\alpha-1}e^{-x/\theta}}{\Gamma(\alpha)\theta^\alpha},\qquad x>0,
+\]
+and zero elsewhere.
+\begin{exercisesubparts}
+\item Write out the likelihood function for $\mathbf{x}=(x_1,\ldots,x_n)$.
+\item Write out a set of equations that, when solved, gives the maximum likelihood estimators of $\alpha$ and $\theta$.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item For positive observations,
+\[
+\boxed{L(\alpha,\theta;\mathbf{x})=
+\frac{\prod_{i=1}^n x_i^{\alpha-1}}{\Gamma(\alpha)^n\theta^{n\alpha}}
+\exp\left(-\frac{\sum_{i=1}^n x_i}{\theta}\right)}.
+\]
+\item The log-likelihood is
+\[
+\begin{aligned}
+\ell(\alpha,\theta;\mathbf{x})
+={}&(\alpha-1)\sum_{i=1}^n\ln x_i-n\ln\Gamma(\alpha)\\
+&-n\alpha\ln\theta-\frac{\sum_{i=1}^n x_i}{\theta}.
+\end{aligned}
+\]
+Setting its partial derivatives to zero, the likelihood equations for the estimates are
+\[
+\boxed{\begin{aligned}
+\frac1n\sum_{i=1}^n\ln x_i-\frac{\Gamma'(\hat\alpha)}{\Gamma(\hat\alpha)}-\ln\hat\theta&=0,\\
+\hat\alpha\hat\theta&=\bar x.
+\end{aligned}}
+\]
+Eliminating $\hat\theta$ gives
+\[
+\ln\hat\alpha-\frac{\Gamma'(\hat\alpha)}{\Gamma(\hat\alpha)}
+=\ln\bar x-\frac1n\sum_{i=1}^n\ln x_i,
+\qquad \hat\theta=\frac{\bar x}{\hat\alpha}.
+\]
+For a nonconstant positive sample these determine the interior estimates; the corresponding estimators are obtained by replacing $x_i$ by $X_i$. In general the shape equation is solved numerically. A constant sample is a degenerate case with no finite maximum in the stated parameter space.
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{9.87}
+The observations $9.6,13.5,5.4,7.9,4.8,5.1,-1.2,6.8$ come from a population with density
+\[
+f(x;\theta)=\frac{1}{\sqrt{2\pi}\theta}
+\exp\left(-\frac{x^2}{2\theta^2}\right),\qquad x\in\R,
+\]
+where $\theta>0$. Obtain the maximum likelihood estimator of $\theta$ and its value for these data.
+\end{exercise}
+
+\begin{solution}
+For a random sample of size $n$ from $\Normal(0,\theta^2)$,
+\[
+\ell(\theta;\mathbf{x})=-\frac n2\ln(2\pi)-n\ln\theta
+-\frac{\sum_{i=1}^n x_i^2}{2\theta^2}.
+\]
+Therefore
+\[
+\frac{\partial\ell}{\partial\theta}=-\frac n\theta+\frac{\sum_{i=1}^n x_i^2}{\theta^3}
+=\frac{\sum_{i=1}^n x_i^2-n\theta^2}{\theta^3}.
+\]
+For $\sum_{i=1}^n x_i^2>0$ this changes sign from positive to negative at the unique positive root. Thus
+\[
+\boxed{\hat\Theta=\sqrt{\frac1n\sum_{i=1}^n X_i^2}}.
+\]
+For the given sample, $n=8$ and $\sum_{i=1}^8x_i^2=462.71$, so
+\[
+\hat\theta=\sqrt{\frac{462.71}{8}}\approx\boxed{7.6052}.
+\]
+\end{solution}
+
+\begin{exercise}{9.88}
+Consider one observation $X\sim\NegBin(k,p)$, the number of trials through the $k$th success, with known positive integer $k$. Find the maximum likelihood estimator of $p$.
+\end{exercise}
+
+\begin{solution}
+For an observed count $x\ge k$ the likelihood is
+\[
+L(p;x)=\binom{x-1}{k-1}p^k(1-p)^{x-k},\qquad 0<p\le1.
+\]
+If $x>k$, the log-likelihood derivative is
+\[
+\frac{\partial\ell}{\partial p}=\frac kp-\frac{x-k}{1-p}=0
+\quad\Longrightarrow\quad\hat p=\frac kx.
+\]
+The second derivative $-k/p^2-(x-k)/(1-p)^2$ is negative for $0<p<1$, giving the maximum. If $x=k$, the likelihood is $p^k$ and attains its maximum at $p=1$. In both cases the estimator is
+\[
+\boxed{\hat P=\frac kX}.
+\]
+\end{solution}
+
+\begin{exercise}{10.1}
+A health professional wishes to test the assumption that at least $10\%$ of the residents of a village are addicted to a particular type of country liquor. Explain how the professional could commit
+\begin{exercisesubparts}
+\item a Type I error;
+\item a Type II error.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+Let $p$ denote the proportion of residents addicted to the liquor. The assumption corresponds to $H_0:p\ge0.10$, with alternative $H_1:p<0.10$.
+\begin{exercisesubparts}
+\item A Type I error occurs if the professional concludes that $p<0.10$ when actually $p\ge0.10$.
+\item A Type II error occurs if the professional fails to reject the assumption $p\ge0.10$ when actually $p<0.10$.
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{10.2}
+The Department of Motor Vehicles is concerned about the effectiveness of an awareness program designed to get more drivers to strictly obey traffic rules while driving.
+\begin{exercisesubparts}
+\item What hypothesis is being tested if the researchers commit a Type I error by erroneously concluding that the awareness program is ineffective?
+\item What hypothesis is being tested if the researchers commit a Type II error by erroneously concluding that the awareness program is effective?
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item A Type I error is rejection of a true null hypothesis. If the erroneous conclusion is that the program is ineffective, the null hypothesis being rejected is $H_0$: the awareness program is effective.
+\item A Type II error is failure to reject a false null hypothesis. If the program is actually ineffective but the researchers fail to reject its effectiveness, the null hypothesis is again $H_0$: the awareness program is effective. In testing terminology, failure to reject this hypothesis does not establish effectiveness.
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{10.3}
+A loan firm is charged with discrimination in its policy on loan interest.
+\begin{exercisesubparts}
+\item What hypothesis is being tested if a jury commits a Type I error by finding the firm guilty?
+\item What hypothesis is being tested if a jury commits a Type II error by finding the firm guilty?
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item Finding the firm guilty is an erroneous rejection of a true null hypothesis. Hence $H_0$: the firm is not guilty.
+\item Finding the firm guilty is now an erroneous failure to reject a false null hypothesis. Hence $H_0$: the firm is guilty.
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{10.4}
+A fabric manufacturer believes that the proportion $p$ of orders for raw material arriving late is $0.6$. If a random sample of 10 orders shows that 3 or fewer arrived late, reject $H_0:p=0.6$ in favor of $H_1:p<0.6$. Use the binomial distribution.
+\begin{exercisesubparts}
+\item Find the probability of a Type I error when $p=0.6$.
+\item Find the probability of a Type II error for $p=0.3$, $0.4$, and $0.5$.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+Let $X$ count the late orders, so $X\sim\Bin(10,p)$. The rejection region is $X\le3$.
+\begin{exercisesubparts}
+\item Under $H_0$,
+\[
+\alpha=\Prob_{0.6}(X\le3)
+=\sum_{x=0}^3\binom{10}{x}(0.6)^x(0.4)^{10-x}
+\approx\boxed{0.0548}.
+\]
+\item Under each alternative, the probability of nonrejection is
+\[
+\beta(p)=\Prob_p(X\ge4)=1-\sum_{x=0}^3\binom{10}{x}p^x(1-p)^{10-x}.
+\]
+Substitution gives
+\[
+\boxed{\beta(0.3)\approx0.3504,\quad\beta(0.4)\approx0.6177,\quad\beta(0.5)\approx0.8281}.
+\]
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{10.5}
+Repeat Exercise 10.4 for a random sample of 50 raw-material orders. Test $H_0:p=0.6$ against $H_1:p<0.6$ with rejection region $X\le24$, where $X$ is the number of late orders. Use the normal approximation.
+\begin{exercisesubparts}
+\item Find the probability of a Type I error when $p=0.6$.
+\item Find the probability of a Type II error for $p=0.3$, $0.4$, and $0.5$.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+Here $X\sim\Bin(50,p)$. Its normal approximation has mean $50p$ and variance $50p(1-p)$. Applying the continuity correction,
+\begin{exercisesubparts}
+\item
+\[
+\alpha=\Prob_{0.6}(X\le24)\approx
+\Phi\left(\frac{24.5-30}{\sqrt{12}}\right)\approx\boxed{0.0562}.
+\]
+\item The nonrejection probability is
+\[
+\beta(p)=\Prob_p(X\ge25)\approx
+1-\Phi\left(\frac{24.5-50p}{\sqrt{50p(1-p)}}\right).
+\]
+Thus
+\[
+\begin{aligned}
+\beta(0.3)&\approx1-\Phi\left(\frac{24.5-15}{\sqrt{10.5}}\right)\approx\boxed{0.0017},\\
+\beta(0.4)&\approx1-\Phi\left(\frac{24.5-20}{\sqrt{12}}\right)\approx\boxed{0.0970},\\
+\beta(0.5)&\approx1-\Phi\left(\frac{24.5-25}{\sqrt{12.5}}\right)\approx\boxed{0.5562}.
+\end{aligned}
+\]
+The value $0.00968$ printed for $\beta(0.4)$ in Appendix B is inconsistent with the calculation; rounding the standardized value to $1.30$ gives $0.0968$.
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{10.6}
+The proportion of adults living in a small town who are college graduates is estimated to be $p=0.6$. A random sample of 15 adults is selected. Do not reject $H_0:p=0.6$ if the number $X$ of college graduates is between 6 and 12, inclusive; otherwise conclude that $p\ne0.6$.
+\begin{exercisesubparts}
+\item Evaluate $\alpha$ assuming that $p=0.6$. Use the binomial distribution.
+\item Evaluate $\beta$ for the alternatives $p=0.5$ and $p=0.7$.
+\item Is this a good test procedure?
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+The count satisfies $X\sim\Bin(15,p)$.
+\begin{exercisesubparts}
+\item The rejection region is $X\le5$ or $X\ge13$. Thus
+\[
+\begin{aligned}
+\alpha&=\Prob_{0.6}(X\le5)+\Prob_{0.6}(X\ge13)\\
+&=\left(\sum_{x=0}^5+\sum_{x=13}^{15}\right)\binom{15}{x}(0.6)^x(0.4)^{15-x}\\
+&\approx\boxed{0.0609}.
+\end{aligned}
+\]
+\item The probability of failing to reject is
+\[
+\beta(p)=\sum_{x=6}^{12}\binom{15}{x}p^x(1-p)^{15-x}.
+\]
+Therefore $\boxed{\beta(0.5)\approx0.8454}$ and $\boxed{\beta(0.7)\approx0.8695}$.
+\item Although the Type I error probability is about $6.1\%$, the Type II error probabilities at the specified alternatives are very large. The corresponding powers are only about $0.1546$ and $0.1305$. The test is poor at detecting these departures from $p=0.6$; a larger sample could improve its power at a comparable significance level.
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{10.8}
+In \textit{Relief from Arthritis}, John E. Croft claims that over $40\%$ of people suffering from osteoarthritis obtain measurable relief from an ingredient produced by a species of mussel found off New Zealand. Seven patients are given the extract. If at least 3 obtain relief, do not reject $H_0:p=0.4$; otherwise conclude that $p<0.4$.
+\begin{exercisesubparts}
+\item Evaluate $\alpha$, assuming that $p=0.4$.
+\item Evaluate $\beta$ for the alternative $p=0.3$.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+Let $X\sim\Bin(7,p)$ count patients obtaining relief. The rejection region is $X\le2$.
+\begin{exercisesubparts}
+\item
+\[
+\alpha=\Prob_{0.4}(X\le2)
+=\sum_{x=0}^2\binom7x(0.4)^x(0.6)^{7-x}
+=\boxed{0.419904}.
+\]
+\item
+\[
+\beta(0.3)=\Prob_{0.3}(X\ge3)
+=1-\sum_{x=0}^2\binom7x(0.3)^x(0.7)^{7-x}
+\approx\boxed{0.3529}.
+\]
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{10.9}
+A dry cleaning establishment claims that a new spot remover removes more than $70\%$ of the spots to which it is applied. The remover is used on 12 randomly chosen spots. If fewer than 11 spots are removed, do not reject $H_0:p=0.7$; otherwise conclude that $p>0.7$.
+\begin{exercisesubparts}
+\item Evaluate $\alpha$, assuming that $p=0.7$.
+\item Evaluate $\beta$ for the alternative $p=0.9$.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+Let $X\sim\Bin(12,p)$ count the removed spots. The rejection region is $X\ge11$.
+\begin{exercisesubparts}
+\item
+\[
+\begin{aligned}
+\alpha&=\Prob_{0.7}(X\ge11)\\
+&=12(0.7)^{11}(0.3)+(0.7)^{12}\approx\boxed{0.0850}.
+\end{aligned}
+\]
+\item
+\[
+\begin{aligned}
+\beta(0.9)&=\Prob_{0.9}(X\le10)\\
+&=1-12(0.9)^{11}(0.1)-(0.9)^{12}\approx\boxed{0.3410}.
+\end{aligned}
+\]
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{10.13}
+A random sample of 400 voters in a city is asked whether they favor an additional $4\%$ gasoline sales tax to raise revenue for street repairs. In Exercise 10.12, the decision rule for testing $H_0:p=0.6$ is to fail to reject $H_0$ if more than 220 but fewer than 260 voters favor the tax; the specified alternative is $p=0.48$. Suppose instead that we fail to reject $H_0$ if more than 214 but fewer than 266 voters favor the tax. Show that this new critical region decreases $\alpha$ at the expense of increasing $\beta$.
+\end{exercise}
+
+\begin{solution}
+Let $X\sim\Bin(400,p)$ be the number in favor. The original nonrejection region is $221\le X\le259$, while the new one is $215\le X\le265$. Since the new nonrejection region strictly contains the original, the rejection region shrinks. Thus the Type I error probability decreases and the Type II error probability increases at $p=0.48$.
+
+For the numerical comparison, the binomial probabilities are
+\[
+\begin{aligned}
+\alpha_{\mathrm{old}}&=\Prob_{0.6}(X\le220)+\Prob_{0.6}(X\ge260),\\
+\alpha_{\mathrm{new}}&=\Prob_{0.6}(X\le214)+\Prob_{0.6}(X\ge266),\\
+\beta_{\mathrm{old}}(0.48)&=\Prob_{0.48}(221\le X\le259),\\
+\beta_{\mathrm{new}}(0.48)&=\Prob_{0.48}(215\le X\le265).
+\end{aligned}
+\]
+Evaluating the binomial sums gives
+\[
+\begin{array}{lcc}
+\toprule
+&\text{Original rule}&\text{New rule}\\
+\midrule
+\alpha&0.04642&0.00917\\
+\beta(0.48)&0.00217&0.01219\\
+\bottomrule
+\end{array}
+\]
+Alternatively, using the normal approximation with continuity correction, the new values are
+\[
+\begin{aligned}
+\alpha_{\mathrm{new}}&\approx2\Phi\left(\frac{214.5-240}{\sqrt{96}}\right)\approx0.00925,\\
+\beta_{\mathrm{new}}(0.48)&\approx\Phi\left(\frac{265.5-192}{\sqrt{99.84}}\right)
+-\Phi\left(\frac{214.5-192}{\sqrt{99.84}}\right)\approx0.01217.
+\end{aligned}
+\]
+Both methods establish the claimed trade-off.
+\end{solution}
+
+\begin{exercise}{10.14}
+A logistics company transporting freight from station A to station B claims a mean transportation time of 7 hours with standard deviation 0.5 hours. To test $H_0:\mu=7$ against $H_1:\mu>7$, a random sample of 40 trucks is tested. The rejection region is $\bar X>7.25$.
+\begin{exercisesubparts}
+\item Find the probability of a Type I error when $H_0$ is true.
+\item Evaluate $\beta$ for $\mu=7.4$ and $\mu=7.35$ hours.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+By the central limit theorem, $\bar X$ is approximately normally distributed with mean $\mu$ and standard deviation $0.5/\sqrt{40}$.
+\begin{exercisesubparts}
+\item
+\[
+\alpha=\Prob_7(\bar X>7.25)\approx1-\Phi\left(\frac{7.25-7}{0.5/\sqrt{40}}\right)
+\approx\boxed{0.0008}.
+\]
+\item The nonrejection region is $\bar X\le7.25$. Hence
+\[
+\begin{aligned}
+\beta(7.4)&\approx\Phi\left(\frac{7.25-7.4}{0.5/\sqrt{40}}\right)\approx\boxed{0.0289},\\
+\beta(7.35)&\approx\Phi\left(\frac{7.25-7.35}{0.5/\sqrt{40}}\right)\approx\boxed{0.1030}.
+\end{aligned}
+\]
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{10.15}
+A soft-drink machine at a steak house dispenses amounts that are approximately normally distributed with mean 200 milliliters and standard deviation 15 milliliters. It is checked periodically using a random sample of 9 drinks. If $191<\bar X<209$, the machine is considered to operate satisfactorily; otherwise reject $H_0:\mu=200$ in favor of $H_1:\mu\ne200$.
+\begin{exercisesubparts}
+\item Find the probability of a Type I error when $\mu=200$ milliliters.
+\item Find the probability of a Type II error when $\mu=215$ milliliters.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+The sampling distribution is approximately $\Normal(\mu,25)$, since $15/\sqrt9=5$.
+\begin{exercisesubparts}
+\item Under $H_0$, symmetry gives
+\[
+\begin{aligned}
+\alpha&=\Prob_{200}(\bar X\le191)+\Prob_{200}(\bar X\ge209)\\
+&\approx2\Phi\left(\frac{191-200}{5}\right)=2\Phi(-1.8)\approx\boxed{0.0719}.
+\end{aligned}
+\]
+\item
+\[
+\begin{aligned}
+\beta(215)&=\Prob_{215}(191<\bar X<209)\\
+&\approx\Phi\left(\frac{209-215}{5}\right)-\Phi\left(\frac{191-215}{5}\right)\\
+&=\Phi(-1.2)-\Phi(-4.8)\approx\boxed{0.1151}.
+\end{aligned}
+\]
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{10.16}
+Repeat Exercise 10.15 for a random sample of 25 drinks from the soft-drink machine with approximately normal amounts and population standard deviation 15 milliliters and the same nonrejection region $191<\bar X<209$. Find $\alpha$ at $\mu=200$ and $\beta$ at $\mu=215$.
+\end{exercise}
+
+\begin{solution}
+Now the standard error is $15/\sqrt{25}=3$. Using the normal sampling distribution,
+\begin{exercisesubparts}
+\item
+\[
+\alpha=\Prob_{200}(\bar X\le191\text{ or }\bar X\ge209)
+\approx2\Phi(-3)\approx\boxed{0.0027}.
+\]
+\item
+\[
+\begin{aligned}
+\beta(215)&=\Prob_{215}(191<\bar X<209)\\
+&\approx\Phi\left(\frac{209-215}{3}\right)-\Phi\left(\frac{191-215}{3}\right)\\
+&=\Phi(-2)-\Phi(-8)\approx\boxed{0.0228}.
+\end{aligned}
+\]
+\end{exercisesubparts}
+Compared with Exercise 10.15, both error probabilities have decreased with the larger sample size and the same critical region.
+\end{solution}
+
+\begin{exercise}{10.17}
+A new curing process for a certain cement results in a mean compressive strength of 5000 kilograms per square centimeter with standard deviation 120 (in the same units). To test $H_0:\mu=5000$ against $H_1:\mu<5000$, a random sample of 50 pieces of cement is tested. The rejection region is $\bar X<4970$.
+\begin{exercisesubparts}
+\item Find the probability of a Type I error when $H_0$ is true.
+\item Evaluate $\beta$ for $\mu=4970$ and $\mu=4960$.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+By the central limit theorem, $\bar X$ is approximately normal with mean $\mu$ and standard deviation $120/\sqrt{50}$.
+\begin{exercisesubparts}
+\item
+\[
+\alpha=\Prob_{5000}(\bar X<4970)\approx
+\Phi\left(\frac{4970-5000}{120/\sqrt{50}}\right)\approx\boxed{0.0385}.
+\]
+\item Since failure to reject occurs when $\bar X\ge4970$,
+\[
+\begin{aligned}
+\beta(4970)&\approx1-\Phi(0)=\boxed{0.5},\\
+\beta(4960)&\approx1-\Phi\left(\frac{4970-4960}{120/\sqrt{50}}\right)\approx\boxed{0.2778}.
+\end{aligned}
+\]
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{10.18}
+The operating characteristic curve (OC curve) of a test criterion plots the probability of failing to reject $H_0$ against the true value of the population parameter. At the null value, this probability is $1-\alpha$.
+
+For the soft-drink machine in Exercise 10.15, the amounts are approximately normal with standard deviation 15 milliliters, the sample size is 9, and $H_0:\mu=200$ is not rejected when $191<\bar X<209$. Find the probabilities of failing to reject $H_0$ for $\mu=184,188,192,196,200,204,208,212,216$, and plot the OC curve.
+\end{exercise}
+
+\begin{solution}
+The sampling distribution of $\bar X$ is approximately $\Normal(\mu,25)$. The probability of nonrejection is therefore
+\[
+\boxed{C(\mu)=\Prob_\mu(191<\bar X<209)
+\approx\Phi\left(\frac{209-\mu}{5}\right)-\Phi\left(\frac{191-\mu}{5}\right)}.
+\]
+Evaluating at the nine specified values gives
+\[
+\begin{array}{c*{9}{r}}
+\toprule
+\mu&184&188&192&196&200&204&208&212&216\\
+\midrule
+C(\mu)&0.0808&0.2742&0.5789&0.8367&0.9281&0.8367&0.5789&0.2742&0.0808\\
+\bottomrule
+\end{array}
+\]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.91\linewidth,height=6.1cm,
+    xmin=182,xmax=218,ymin=0,ymax=1.04,
+    axis lines=left,axis line style={black},
+    xlabel={$\mu$ (mL)},ylabel={$C(\mu)$},
+    xtick={184,188,192,196,200,204,208,212,216},
+    ytick={0,0.2,0.4,0.6,0.8,1},
+    tick align=outside,tick label style={font=\small},
+    scaled ticks=false,clip=false,
+    ]
+\addplot[black,thick,no marks] coordinates {
+(182.00,0.03593029) (182.25,0.04005911) (182.50,0.04456540) (182.75,0.04947139) (183.00,0.05479919) (183.25,0.06057063) (183.50,0.06680703) (183.75,0.07352904) (184.00,0.08075637) (184.25,0.08850762)
+(184.50,0.09680001) (184.75,0.10564916) (185.00,0.11506888) (185.25,0.12507092) (185.50,0.13566476) (185.75,0.14685740) (186.00,0.15865314) (186.25,0.17105344) (186.50,0.18405673) (186.75,0.19765825)
+(187.00,0.21184999) (187.25,0.22662055) (187.50,0.24195511) (187.75,0.25783542) (188.00,0.27423977) (188.25,0.29114306) (188.50,0.30851688) (188.75,0.32632961) (189.00,0.34454659) (189.25,0.36313027)
+(189.50,0.38204048) (189.75,0.40123462) (190.00,0.42066794) (190.25,0.44029389) (190.50,0.46006436) (190.75,0.47993007) (191.00,0.49984089) (191.25,0.51974619) (191.50,0.53959521) (191.75,0.55933740)
+(192.00,0.57892278) (192.25,0.59830227) (192.50,0.61742800) (192.75,0.63625363) (193.00,0.65473460) (193.25,0.67282843) (193.50,0.69049486) (193.75,0.70769611) (194.00,0.72439698) (194.25,0.74056502)
+(194.50,0.75617053) (194.75,0.77118669) (195.00,0.78558947) (195.25,0.79935769) (195.50,0.81247290) (195.75,0.82491929) (196.00,0.83668356) (196.25,0.84775480) (196.50,0.85812427) (196.75,0.86778525)
+(197.00,0.87673279) (197.25,0.88496352) (197.50,0.89247541) (197.75,0.89926754) (198.00,0.90533989) (198.25,0.91069313) (198.50,0.91532838) (198.75,0.91924703) (199.00,0.92245058) (199.25,0.92494047)
+(199.50,0.92671798) (199.75,0.92778407) (200.00,0.92813936) (200.25,0.92778407) (200.50,0.92671798) (200.75,0.92494047) (201.00,0.92245058) (201.25,0.91924703) (201.50,0.91532838) (201.75,0.91069313)
+(202.00,0.90533989) (202.25,0.89926754) (202.50,0.89247541) (202.75,0.88496352) (203.00,0.87673279) (203.25,0.86778525) (203.50,0.85812427) (203.75,0.84775480) (204.00,0.83668356) (204.25,0.82491929)
+(204.50,0.81247290) (204.75,0.79935769) (205.00,0.78558947) (205.25,0.77118669) (205.50,0.75617053) (205.75,0.74056502) (206.00,0.72439698) (206.25,0.70769611) (206.50,0.69049486) (206.75,0.67282843)
+(207.00,0.65473460) (207.25,0.63625363) (207.50,0.61742800) (207.75,0.59830227) (208.00,0.57892278) (208.25,0.55933740) (208.50,0.53959521) (208.75,0.51974619) (209.00,0.49984089)
+(209.25,0.47993007) (209.50,0.46006436) (209.75,0.44029389) (210.00,0.42066794) (210.25,0.40123462) (210.50,0.38204048) (210.75,0.36313027) (211.00,0.34454659) (211.25,0.32632961)
+(211.50,0.30851688) (211.75,0.29114306) (212.00,0.27423977) (212.25,0.25783542) (212.50,0.24195511) (212.75,0.22662055) (213.00,0.21184999) (213.25,0.19765825) (213.50,0.18405673)
+(213.75,0.17105344) (214.00,0.15865314) (214.25,0.14685740) (214.50,0.13566476) (214.75,0.12507092) (215.00,0.11506888) (215.25,0.10564916) (215.50,0.09680001) (215.75,0.08850762)
+(216.00,0.08075637) (216.25,0.07352904) (216.50,0.06680703) (216.75,0.06057063) (217.00,0.05479919) (217.25,0.04947139) (217.50,0.04456540) (217.75,0.04005911) (218.00,0.03593029)
+};
+\addplot[black,only marks,mark=*,mark size=1.7pt] coordinates {(184,0.08075637) (188,0.27423977) (192,0.57892278) (196,0.83668356) (200,0.92813936) (204,0.83668356) (208,0.57892278) (212,0.27423977) (216,0.08075637)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The curve is symmetric about $\mu=200$, where $C(200)\approx0.9281=1-\alpha$ (up to rounding). As the true mean moves farther from 200, the probability of failing to reject decreases and the power increases.
+\end{solution}
+
+\begin{exercise}{10.97}
+State the null and alternative hypotheses for testing each claim, and determine generally where the critical region is located.
+\begin{exercisesubparts}
+\item The mean snowfall at Lake George in February is 21.8 centimeters.
+\item No more than $20\%$ of the faculty at the local university contributed to the annual giving fund.
+\item On average, children in suburban St. Louis attend schools within 6.2 kilometers of their homes.
+\item At least $70\%$ of next year's new cars will be compact or subcompact.
+\item The proportion of voters favoring the incumbent in the upcoming election is 0.58.
+\item The average rib-eye steak at the Longhorn Steak House weighs at least 340 grams.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+Let $\mu$ and $p$ denote the population mean and proportion in the respective contexts. The direction of the alternative determines the location of the critical region.
+\[
+\begin{array}{clll}
+\toprule
+& H_0 & H_1 & \text{Critical region}\\
+\midrule
+\text{(a)}&\mu=21.8&\mu\ne21.8&\text{Both tails}\\
+\text{(b)}&p\le0.20&p>0.20&\text{Right tail}\\
+\text{(c)}&\mu\le6.2&\mu>6.2&\text{Right tail}\\
+\text{(d)}&p\ge0.70&p<0.70&\text{Left tail}\\
+\text{(e)}&p=0.58&p\ne0.58&\text{Both tails}\\
+\text{(f)}&\mu\ge340&\mu<340&\text{Left tail}\\
+\bottomrule
+\end{array}
+\]
+For the one-sided claims, the null includes the full range asserted by the claim; the boundary equality is used to calibrate the usual one-sided test as in the lecture. In (c), ``within'' means no farther than 6.2 kilometers on average.
+\end{solution}
+
+\end{document}

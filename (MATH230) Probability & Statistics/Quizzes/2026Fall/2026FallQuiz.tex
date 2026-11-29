@@ -814,4 +814,106 @@ Since $S^2=\sigma^2Q/(n-1)$, the variance formula for a constant multiple gives
 For fixed $\sigma^2>0$, this quantity decreases strictly as $n$ increases and converges to zero as $n\to\infty$.
 \end{solution}
 
+\begin{problem}{9.1}
+Two independent random samples are taken from normal populations with unknown means and variances. The sample sizes and sample standard deviations are
+\[
+n_1=7,\quad s_1=6,\qquad n_2=13,\quad s_2=2.
+\]
+Construct a $90\%$ confidence interval for $\sigma_1^2/\sigma_2^2$.
+
+The following approximate upper-tail critical values $f_{0.05}(\nu_1,\nu_2)$ are provided.
+\[
+\begin{array}{c@{\qquad}rrrr}
+\toprule
+\nu_2\backslash\nu_1&6&7&12&13\\
+\midrule
+6&4.28&4.21&4.00&3.98\\
+7&3.87&3.79&3.57&3.55\\
+12&3.00&2.91&2.69&2.66\\
+13&2.92&2.83&2.60&2.58\\
+\bottomrule
+\end{array}
+\]
+\end{problem}
+
+\begin{solution}
+Since the samples are independent and come from normal populations,
+\[
+F=\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F_{6,12}.
+\]
+For a $90\%$ confidence interval, $\alpha=0.10$. By the table and the reciprocal property of the $F$ distribution,
+\[
+f_{0.05}(6,12)\approx3,\qquad
+f_{0.95}(6,12)=\frac1{f_{0.05}(12,6)}\approx\frac14.
+\]
+Thus
+\[
+\Prob\left(f_{0.95}(6,12)\le
+\frac{S_1^2/S_2^2}{\sigma_1^2/\sigma_2^2}\le f_{0.05}(6,12)\right)=0.90.
+\]
+Solving the inequalities for the variance ratio yields the observed confidence interval
+\[
+\left[\frac{s_1^2/s_2^2}{f_{0.05}(6,12)},\,
+\frac{s_1^2/s_2^2}{f_{0.95}(6,12)}\right].
+\]
+Since $s_1^2/s_2^2=6^2/2^2=9$, the interval based on the supplied approximate critical values is
+\[
+\left[\frac93,\frac9{1/4}\right]=\boxed{[3,36]}.
+\]
+\end{solution}
+
+\begin{problem}{9.2}
+Let $X_1,\ldots,X_n$ be a random sample from a population with mean $\mu$ and variance $\sigma^2$, where $n\ge2$. Define
+\[
+S'^2=\frac1n\sum_{i=1}^n(X_i-\bar X)^2,\qquad
+S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2.
+\]
+\begin{problemsubparts}
+\item Show that
+\[
+\sum_{i=1}^n(X_i-\bar X)^2=\sum_{i=1}^n(X_i-\mu)^2-n(\bar X-\mu)^2.
+\]
+\item Show that $\Exp[S'^2]=\frac{n-1}{n}\sigma^2$.
+\item Show that $S^2$ is an unbiased estimator of $\sigma^2$.
+\end{problemsubparts}
+\end{problem}
+
+\begin{solution}
+\begin{problemsubparts}
+\item Since $X_i-\bar X=(X_i-\mu)-(\bar X-\mu)$,
+\[
+\begin{aligned}
+\sum_{i=1}^n(X_i-\bar X)^2
+&=\sum_{i=1}^n(X_i-\mu)^2
+-2(\bar X-\mu)\sum_{i=1}^n(X_i-\mu)\\
+&\qquad+n(\bar X-\mu)^2\\
+&=\sum_{i=1}^n(X_i-\mu)^2-n(\bar X-\mu)^2,
+\end{aligned}
+\]
+where the last equality follows from $\sum_{i=1}^n(X_i-\mu)=n(\bar X-\mu)$.
+\item Dividing the identity in (a) by $n$ gives
+\[
+S'^2=\frac1n\sum_{i=1}^n(X_i-\mu)^2-(\bar X-\mu)^2.
+\]
+Since the observations are independent with common mean and variance,
+\[
+\Exp[\bar X]=\mu,\qquad \Var(\bar X)=\frac{\sigma^2}{n}.
+\]
+Taking expectations, we obtain
+\[
+\begin{aligned}
+\Exp[S'^2]&=\frac1n\sum_{i=1}^n\Exp[(X_i-\mu)^2]-\Exp[(\bar X-\mu)^2]\\
+&=\frac1n\cdot n\sigma^2-\frac{\sigma^2}{n}
+=\boxed{\frac{n-1}{n}\sigma^2}.
+\end{aligned}
+\]
+\item From the definitions, $S^2=\frac n{n-1}S'^2$. Therefore
+\[
+\Exp[S^2]=\frac n{n-1}\Exp[S'^2]=\frac n{n-1}\cdot\frac{n-1}{n}\sigma^2
+=\boxed{\sigma^2}.
+\]
+Hence $S^2$ is an unbiased estimator of $\sigma^2$.
+\end{problemsubparts}
+\end{solution}
+
 \end{document}

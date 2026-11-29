@@ -1,0 +1,340 @@
+\documentclass[11pt,oneside]{article}
+
+\pdfminorversion=7
+\usepackage{QuizStyle}
+
+\hypersetup{
+    pdftitle={20261130 Quiz for MATH210 Applied Complex Variables},
+    pdfauthor={Jungwoo Kim},
+    pdfsubject={Quiz for MATH210 Applied Complex Variables},
+    pdfcreator={LaTeX}
+}
+
+% Shared styles for the mapping diagrams; all lengths within each plane
+% use the same scale on both coordinate axes.
+\tikzset{
+    map axis/.style={line width=0.45pt, -{Stealth[length=2mm, width=1.4mm]}},
+    map boundary/.style={line width=0.75pt, dash pattern=on 3pt off 2pt},
+    map region/.style={fill=black!12},
+    map tick/.style={line width=0.45pt},
+    map arrow/.style={line width=0.65pt, -{Stealth[length=2.6mm, width=1.8mm]}},
+    map label/.style={font=\small, inner sep=2pt}
+}
+
+\begin{document}
+
+\quiztitle{20261130 Quiz}
+
+\begin{exercise}{94.1}
+Let $C$ denote the unit circle $|z|=1$, described in the positive sense. Use the theorem in Sec.~93 to determine the value of $\Delta_C\arg f(z)$ when
+\begin{exercisesubparts}
+    \item $f(z)=z^2$
+    \item $\displaystyle f(z)=\frac1{z^2}$
+    \item $\displaystyle f(z)=\frac{(2z-1)^7}{z^3}$
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+In each case, $f$ is meromorphic inside $C$ and analytic and nonzero on $C$. By the argument principle (Sec.~93),
+\[
+    \Delta_C\arg f(z)=2\pi(Z-P),
+\]
+where $Z$ and $P$ are the numbers of zeros and poles of $f$ inside $C$, counting multiplicities.
+\begin{exercisesubparts}
+    \item The only zero is $z=0$, of order $2$, and there are no poles. Thus $Z=2$ and $P=0$, so
+    \[
+        \boxed{\Delta_C\arg f(z)=2\pi(2-0)=4\pi.}
+    \]
+    \item There are no zeros, and $z=0$ is a pole of order $2$. Thus $Z=0$ and $P=2$, so
+    \[
+        \boxed{\Delta_C\arg f(z)=2\pi(0-2)=-4\pi.}
+    \]
+    \item The zero $z=1/2$ has order $7$, and the pole $z=0$ has order $3$. Both lie inside $C$. Hence
+    \[
+        \boxed{\Delta_C\arg f(z)=2\pi(7-3)=8\pi.}
+    \]
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{94.6}
+Determine the number of zeros, counting multiplicities, of the polynomial
+\begin{exercisesubparts}
+    \item $z^6-5z^4+z^3-2z$
+    \item $2z^4-2z^3+2z^2-2z+9$
+    \item $z^7-4z^3+z-1$
+\end{exercisesubparts}
+inside the circle $|z|=1$.
+\end{exercise}
+
+\begin{solution}
+Write each polynomial as $f+g$, where $f$ and $g$ are entire. By Rouch\'e's theorem (Sec.~94), if $|f(z)|>|g(z)|$ on $|z|=1$, then $f$ and $f+g$ have the same number of zeros, counting multiplicities, inside the circle.
+\begin{exercisesubparts}
+    \item Let
+    \[
+        f(z)=-5z^4,\qquad g(z)=z^6+z^3-2z.
+    \]
+    On $|z|=1$,
+    \[
+        |g(z)|\leq |z|^6+|z|^3+2|z|=4<5=|f(z)|.
+    \]
+    Since $f$ has a zero of order $4$ at the origin, the given polynomial has $\boxed{4}$ zeros inside the circle, counting multiplicities.
+    \item Let
+    \[
+        f(z)=9,\qquad g(z)=2z^4-2z^3+2z^2-2z.
+    \]
+    On $|z|=1$,
+    \[
+        |g(z)|\leq 2|z|^4+2|z|^3+2|z|^2+2|z|=8<9=|f(z)|.
+    \]
+    Since $f$ has no zeros, the given polynomial has $\boxed{0}$ zeros inside the circle.
+    \item Let
+    \[
+        f(z)=-4z^3,\qquad g(z)=z^7+z-1.
+    \]
+    On $|z|=1$,
+    \[
+        |g(z)|\leq |z|^7+|z|+1=3<4=|f(z)|.
+    \]
+    Since $f$ has a zero of order $3$ at the origin, the given polynomial has $\boxed{3}$ zeros inside the circle, counting multiplicities.
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{95.1}
+Use residues to find the inverse Laplace transform $f(t)$ corresponding to the given function $F(s)$. Do this in a formal way, without full justification:
+\[
+    F(s)=\frac{2s^3}{s^4-4}.
+\]
+\end{exercise}
+
+\begin{solution}
+Factoring the denominator,
+\[
+    s^4-4=(s^2-2)(s^2+2),
+\]
+we obtain four simple poles $s_1, \dots,s_4$, namely $\pm\sqrt2$ and $\pm\sqrt2\,i$. By the formal inverse Laplace transform formula (6), Sec.~95,
+\[
+    f(t)=\sum_{k=1}^4\Res(e^{st}F(s); s_k)\qquad(t>0).
+\]
+Since $(s^4-4)'=4s^3$ is nonzero at each pole, the simple-pole formula of Theorem~2 in Sec.~83 gives
+\[
+    \Res(e^{st}F(s); s_k)
+    =\frac{2s_k^3e^{s_kt}}{4s_k^3}=\frac12e^{s_kt}.
+\]
+Summing the four residues,
+\begin{align*}
+    f(t)&=\frac12\left(e^{\sqrt2\,t}+e^{-\sqrt2\,t}
+                     +e^{i\sqrt2\,t}+e^{-i\sqrt2\,t}\right)\\
+        &=\boxed{\cosh(\sqrt2\,t)+\cos(\sqrt2\,t).}
+\end{align*}
+\end{solution}
+
+\begin{exercise}{96.1}
+State why the transformation $w=iz$ is a rotation in the $z$ plane through the angle $\pi/2$. Then find the image of the infinite strip $0<x<1$.
+\end{exercise}
+
+\begin{solution}
+Since $i=e^{i\pi/2}$, multiplication by $i$ preserves the modulus and increases the argument of every nonzero $z$ by $\pi/2$ modulo $2\pi$. Hence $w=iz$ is a counterclockwise rotation about the origin through $\pi/2$.
+
+Writing $z=x+iy$ and $w=u+iv$, we obtain
+\[
+    u+iv=i(x+iy)=-y+ix,
+    \qquad u=-y,\quad v=x.
+\]
+The inverse relations are $x=v$ and $y=-u$. Therefore
+\[
+    0<x<1\quad\Longleftrightarrow\quad 0<v<1,
+\]
+and $u$ is unrestricted. The image is the infinite strip $\boxed{0<v<1}$.
+
+The diagram shows the original strip $D$ and its image under $T(z)=iz$. The shaded strips extend indefinitely; dashed boundaries are excluded.
+\begin{center}
+\begin{tikzpicture}[x=1.35cm, y=1.35cm, every node/.style={map label}]
+    % z-plane: the strip is clipped only by the viewing window.
+    \path[map region] (0,-1.05) rectangle (1,1.60);
+    \draw[map axis] (-1.05,0)--(2.25,0) node[right] {$x$};
+    \draw[map boundary,-{Stealth[length=2mm, width=1.4mm]}]
+        (0,-1.05)--(0,1.78) node[above] {$y$};
+    \draw[map boundary] (1,-1.05)--(1,1.60);
+    \draw[map tick] (1,-0.065)--(1,0.065);
+    \node[below left] at (0,0) {$O$};
+    \node[below right] at (1,0) {$1$};
+    \node at (0.5,0.65) {$D$};
+    \node at (0.55,-1.35) {$z$-plane};
+    % Transformation arrow is outside both coordinate planes.
+    \draw[map arrow] (2.65,0.60)--(3.65,0.60)
+        node[midway,above=3pt] {$w=iz$};
+    % w-plane: the horizontal strip has both boundaries excluded.
+    \begin{scope}[shift={(5.25,0)}]
+        \path[map region] (-1.25,0) rectangle (1.80,1);
+        \draw[map boundary,-{Stealth[length=2mm, width=1.4mm]}]
+            (-1.25,0)--(2.00,0) node[right] {$u$};
+        \draw[map axis] (0,-1.05)--(0,1.78) node[above] {$v$};
+        \draw[map boundary] (-1.25,1)--(1.80,1);
+        \draw[map tick] (-0.065,1)--(0.065,1);
+        \node[below left] at (0,0) {$O$};
+        \node[above left] at (0,1) {$1$};
+        \node at (0.92,0.5) {$T(D)$};
+        \node at (0.25,-1.35) {$w$-plane};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{solution}
+
+\begin{exercise}{96.6}
+Give a geometric description of the transformation $w=A(z+B)$, where $A$ and $B$ are complex constants and $A\ne0$.
+\end{exercise}
+
+\begin{solution}
+Write $A=\rho e^{i\alpha}$, where $\rho=|A|>0$ and $\alpha$ is a value of $\arg A$. The transformation is the composition
+\[
+    z\mapsto z+B\mapsto \rho(z+B)\mapsto \rho e^{i\alpha}(z+B)=w.
+\]
+Thus it consists of a translation by $B$, followed by a dilation about the origin with scale factor $|A|$, and a rotation about the origin through $\alpha$ (counterclockwise for a positive angle). The dilation and rotation may be performed in either order.
+\end{solution}
+
+\begin{exercise}{98.2}
+Show that when $c_1<0$, the image of the half plane $x<c_1$ under the transformation $w=1/z$ is the interior of a circle. What is the image when $c_1=0$?
+\end{exercise}
+
+\begin{solution}
+Let $z=x+iy$ and $w=u+iv$. Since $z=1/w$ for $w\ne0$, the inverse relations (Sec.~98) are
+\[
+    z=\frac{u-iv}{u^2+v^2},\qquad
+    x=\frac{u}{u^2+v^2},\qquad y=-\frac{v}{u^2+v^2}.
+\]
+If $c_1<0$, then
+\begin{align*}
+    x<c_1
+    &\Longleftrightarrow u<c_1(u^2+v^2)\\
+    &\Longleftrightarrow u^2+v^2-\frac{u}{c_1}<0\\
+    &\Longleftrightarrow
+    \boxed{\left(u-\frac1{2c_1}\right)^2+v^2<\left(\frac1{2c_1}\right)^2.}
+\end{align*}
+Division by $c_1<0$ reverses the inequality in the second step. The image is the open disk $D_{-1/(2c_1)}(1/(2c_1))$, centered at $1/(2c_1)$ with radius $-1/(2c_1)$. The origin lies on its boundary and is therefore excluded.
+
+If $c_1=0$, the same inverse relation gives
+\[
+    x<0\quad\Longleftrightarrow\quad u<0.
+\]
+Thus the image is the left half plane $\boxed{u<0}$. Both equivalences are reversible for every point in the stated image.
+\end{solution}
+
+\begin{exercise}{98.9}
+Find the image of the semi-infinite strip $x>0$, $0<y<1$ when $w=i/z$. Sketch the strip and its image.
+\end{exercise}
+
+\begin{solution}
+Let $z=x+iy$ and $w=u+iv$. For $w\ne0$,
+\[
+    z=\frac{i}{w}=\frac{v+iu}{u^2+v^2},\qquad
+    x=\frac{v}{u^2+v^2},\qquad y=\frac{u}{u^2+v^2}.
+\]
+The conditions on the strip are equivalent to
+\begin{align*}
+    x>0&\Longleftrightarrow v>0,\\
+    y>0&\Longleftrightarrow u>0,\\
+    y<1&\Longleftrightarrow u<u^2+v^2\\
+        &\Longleftrightarrow \left(u-\frac12\right)^2+v^2>\frac14.
+\end{align*}
+Consequently, the image is
+\[
+    \boxed{\left(u-\frac12\right)^2+v^2>\frac14,\qquad u>0,\quad v>0.}
+\]
+Conversely, every point satisfying these inequalities has a preimage by the inverse relations. The image is the part of the first quadrant exterior to the circle of center $1/2$ and radius $1/2$.
+
+For the boundary portions, substitution into $w=i/z$ gives
+\[
+\begin{aligned}
+    y=0,\ x>0&\longmapsto u=0,\ v>0,\\
+    x=0,\ 0<y<1&\longmapsto v=0,\ u>1,\\
+    y=1,\ x>0&\longmapsto
+        \left(u-\frac12\right)^2+v^2=\frac14,\ v>0.
+\end{aligned}
+\]
+The last boundary is the open upper semicircle from $0$ to $1$. Below, $D$ is the original strip and $T(z)=i/z$. Shading extends beyond the viewing windows; dashed boundaries are excluded.
+\begin{center}
+\begin{tikzpicture}[x=1.65cm, y=1.65cm, every node/.style={map label}]
+    % z-plane: shade only 0<y<1, x>0; no artificial right edge.
+    \path[map region] (0,0) rectangle (2.55,1);
+    \draw[map axis] (-0.55,0)--(2.78,0) node[right] {$x$};
+    \draw[map axis] (0,-0.48)--(0,2.03) node[above] {$y$};
+    % Mask the coordinate axes where they coincide with excluded boundaries.
+    \draw[white,line width=1.15pt] (0,0)--(2.55,0);
+    \draw[white,line width=1.15pt] (0,0)--(0,1);
+    \draw[map boundary] (0,0)--(2.55,0);
+    \draw[map boundary] (0,0)--(0,1);
+    \draw[map boundary] (0,1)--(2.55,1);
+    \draw[map tick] (-0.05,1)--(0.05,1);
+    \node[left=3pt] at (0,1) {$1$};
+    \node[below left] at (0,0) {$O$};
+    \node at (1.25,0.50) {$D$};
+    \node at (1.0,-0.78) {$z$-plane};
+    \draw[map arrow] (3.05,1.10)--(3.90,1.10)
+        node[midway,above=3pt] {$\displaystyle w=\frac{i}{z}$};
+    % w-plane: the semicircular exclusion has exact center and radius.
+    \begin{scope}[shift={(4.75,0)}]
+        \path[map region] (0,0)
+            arc[start angle=180,end angle=0,radius=0.5]
+            -- (2.10,0)--(2.10,1.80)--(0,1.80)--cycle;
+        \draw[map axis] (-0.42,0)--(2.30,0) node[right] {$u$};
+        \draw[map axis] (0,-0.48)--(0,2.03) node[above] {$v$};
+        \draw[white,line width=1.15pt] (0,0)--(0,1.80);
+        \draw[white,line width=1.15pt] (1,0)--(2.10,0);
+        \draw[map boundary] (0,0)--(0,1.80);
+        \draw[map boundary] (1,0)--(2.10,0);
+        \draw[map boundary] (0.5,0) ++(180:0.5)
+            arc[start angle=180,end angle=0,radius=0.5];
+        \draw[map tick] (0.5,-0.045)--(0.5,0.045);
+        \draw[map tick] (1,-0.045)--(1,0.045);
+        \node[below left] at (0,0) {$O$};
+        \node[below=3pt] at (0.5,0) {$\tfrac12$};
+        \node[below=3pt] at (1,0) {$1$};
+        \node at (1.28,1.12) {$T(D)$};
+        \node at (0.9,-0.78) {$w$-plane};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{solution}
+
+\begin{exercise}{100.3}
+Find the bilinear transformation that maps the points $z_1=\infty$, $z_2=i$, $z_3=0$ onto the points $w_1=0$, $w_2=i$, $w_3=\infty$.
+\end{exercise}
+
+\begin{solution}
+The implicit form (1), Sec.~100, is
+\[
+    \frac{(w-w_1)(w_2-w_3)}{(w-w_3)(w_2-w_1)}
+    =\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}.
+\]
+Since $z_1=\infty$ and $w_3=\infty$, the factors involving these two points cancel in the corresponding limits, as described in Sec.~100. Thus
+\[
+    \frac{w-w_1}{w_2-w_1}=\frac{z_2-z_3}{z-z_3}
+    \quad\Longrightarrow\quad \frac wi=\frac iz.
+\]
+Hence the required transformation is
+\[
+    \boxed{w=-\frac1z.}
+\]
+On the extended complex plane $\widehat{\C}$, this transformation maps $\infty\mapsto0$, $i\mapsto i$, and $0\mapsto\infty$, as required.
+\end{solution}
+
+\begin{exercise}{100.6}
+A fixed point of a transformation $w=f(z)$ is a point $z_0$ such that $f(z_0)=z_0$. Show that every linear fractional transformation, with the exception of the identity transformation $w=z$, has at most two fixed points in the extended plane.
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+    T(z)=\frac{az+b}{cz+d},\qquad ad-bc\ne0,
+\]
+be a nonidentity linear fractional transformation of $\widehat{\C}$. A finite fixed point satisfies $cz+d\ne0$ and
+\[
+    \frac{az+b}{cz+d}=z
+    \quad\Longleftrightarrow\quad cz^2+(d-a)z-b=0.
+\]
+If $c\ne0$, the quadratic equation has at most two roots, and $T(\infty)=a/c\ne\infty$. Thus there are at most two fixed points.
+
+If $c=0$, then $ad\ne0$ and $T(\infty)=\infty$. The finite fixed points satisfy $(d-a)z-b=0$. Since $T$ is not the identity, $d-a$ and $b$ cannot both be zero. Hence there is at most one finite fixed point, and at most two fixed points including $\infty$.
+\end{solution}
+
+\end{document}
