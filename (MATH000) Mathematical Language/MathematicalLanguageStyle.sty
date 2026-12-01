@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{MathematicalLanguageStyle}[2026/11/25 MATH000 document style]
+\ProvidesPackage{MathematicalLanguageStyle}[2026/12/02 MATH000 document style]
 
 % Mathematical Language style and canonical notation
 % (MATH000) Mathematical Language - Notation and Conventions
@@ -297,18 +297,21 @@
 }
 
 % Contents
-\setlength{\cftbeforepartskip}{0.52em}
-\setlength{\cftbeforesecskip}{0.11em}
+\setlength{\cftbeforepartskip}{0.85em}
+\setlength{\cftbeforesecskip}{0.24em}
 \renewcommand{\cftpartfont}{\normalsize\bfseries}
 \renewcommand{\cftpartpagefont}{\normalsize}
-\renewcommand{\cftsecfont}{\small}
-\renewcommand{\cftsecpagefont}{\small}
+\renewcommand{\cftsecfont}{\normalsize}
+\renewcommand{\cftsecpagefont}{\normalsize}
 \setlength{\cftsecnumwidth}{2.0em}
 
 % Lightweight Parts
 \newcounter{mathpart}
 \newcommand{\mathpart}[1]{%
   \Needspace{6\baselineskip}%
+  \ifdim\pagetotal<\baselineskip
+    \thispagestyle{mathlanguageopening}%
+  \fi
   \refstepcounter{mathpart}%
   \addcontentsline{toc}{part}{Part \Roman{mathpart}. #1}%
   \vspace{1.15em}%

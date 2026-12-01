@@ -1,0 +1,130 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{PastProblemsStyle}[2026/12/02 CSAT past-problems style]
+
+% Visual language follows KUMC and IMO Past Problems.
+\RequirePackage[a4paper,margin=1in]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{microtype}
+\RequirePackage{etoolbox}
+\RequirePackage{needspace}
+\RequirePackage{fancyhdr}
+
+% Mathematics.
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{mathtools}
+\DeclareSymbolFont{mlarcs}{OMX}{yhex}{m}{n}
+\DeclareMathAccent{\arc}{\mathord}{mlarcs}{"F3}
+\RequirePackage{dsfont}
+
+% Lists and figures.
+\RequirePackage{enumitem}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+% Institution color and PDF support.
+\RequirePackage{xcolor}
+\RequirePackage[hidelinks]{hyperref}
+\definecolor{POSTECHRed}{RGB}{166,25,85}
+\newcommand{\institutiontext}[2]{%
+    \texorpdfstring{\textcolor{#1}{#2}}{#2}%
+}
+\DeclareRobustCommand{\POSTECH}{\institutiontext{POSTECHRed}{POSTECH}}
+\DeclareRobustCommand{\PohangUniversityOfScienceAndTechnology}{%
+    \institutiontext{POSTECHRed}{Pohang University of Science and Technology}%
+}
+
+% Canonical notation from (MATH000) Mathematical Language.
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Nzero}{\mathbb{N}_0}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\Normal}{\mathcal{N}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\lcmop}{lcm}
+\DeclareMathOperator{\lengthop}{length}
+
+% Enumeration labels follow their mathematical roles.
+\newlist{problemitems}{itemize}{1}
+\setlist[problemitems]{
+    label=\textbullet,leftmargin=2.5em,labelsep=0.6em,
+    itemsep=0.15em,topsep=0.4em,parsep=0pt,partopsep=0pt
+}
+\newlist{problemchoices}{enumerate}{1}
+\setlist[problemchoices]{
+    label=(\arabic*),leftmargin=2.5em,labelsep=0.6em,
+    itemsep=0.15em,topsep=0.4em,parsep=0pt,partopsep=0pt,align=left
+}
+\newlist{problemsubparts}{enumerate}{1}
+\setlist[problemsubparts]{
+    label=(\alph*),leftmargin=2.5em,labelsep=0.6em,
+    itemsep=0.15em,topsep=0.4em,parsep=0pt,partopsep=0pt,align=left
+}
+\newlist{problemclauses}{enumerate}{1}
+\setlist[problemclauses]{
+    label=(\roman*),leftmargin=2.5em,labelsep=0.6em,
+    itemsep=0.15em,topsep=0.4em,parsep=0pt,partopsep=0pt,align=left
+}
+
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
+
+% Identifiers use academic year, exam month, optional type, and problem number.
+% A/B: Ga/Na or A/B; C/G/P: Calculus/Geometry/Probability and Statistics.
+% Omit the optional type for common problems.
+\makeatletter
+\newcommand{\problemheading}[4]{%
+    \par\Needspace{4\baselineskip}\vspace{6pt}\noindent
+    \phantomsection
+    \ifstrempty{#1}{%
+        \def\@currentlabel{#2.#3.#4}%
+        \label{csat:#2:#3:#4}%
+        \textbf{Problem #2.#3.#4.}%
+    }{%
+        \def\@currentlabel{#2.#3.#1.#4}%
+        \label{csat:#2:#3:#1:#4}%
+        \textbf{Problem #2.#3.#1.#4.}%
+    }%
+    \hspace{0.5em}\ignorespaces
+}
+\makeatother
+\newenvironment{problem}[4][]
+    {\problemheading{#1}{#2}{#3}{#4}}
+    {\par\vspace{6pt}}
+
+% Year bookmarks without printed headings.
+\newcommand{\examyear}[1]{%
+    \phantomsection
+    \pdfbookmark[1]{#1}{csat-year-#1}%
+    \par\addvspace{8pt}%
+}
+
+% Running design follows KUMC Past Problems.
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{College Scholastic Ability Test}}
+\fancyhead[R]{\small\textit{Past Problems}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyhead[L]{\small\textit{College Scholastic Ability Test}}
+    \fancyhead[R]{\small\textit{Past Problems}}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0pt}%
+}
+\raggedbottom
