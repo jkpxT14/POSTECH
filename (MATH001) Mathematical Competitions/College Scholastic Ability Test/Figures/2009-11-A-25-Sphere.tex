@@ -1,0 +1,30 @@
+\begin{center}
+\begin{tikzpicture}[scale=0.76,line cap=round,line join=round,>=Stealth]
+    \pgfmathsetmacro{\viewtilt}{0.35}
+    \pgfmathsetmacro{\viewnorm}{sqrt(1+\viewtilt^2)}
+    \pgfmathsetmacro{\phase}{atan(2*\viewtilt/sqrt(3))}
+    % Depth on C is proportional to 1/2 + sqrt(3)*a*cos(t) + 3/2*sin(t).
+    \pgfmathsetmacro{\cutangle}{asin(0.5/sqrt(3*\viewtilt^2+2.25))}
+    \pgfmathsetmacro{\startangle}{-\phase-\cutangle}
+    \pgfmathsetmacro{\endangle}{180-\phase+\cutangle}
+    \pgfmathdeclarefunction{projx}{1}{%
+        \pgfmathparse{(sqrt(3)*cos(#1)-\viewtilt/2-1.5*\viewtilt*sin(#1))/\viewnorm}%
+    }
+    \pgfmathdeclarefunction{projy}{1}{\pgfmathparse{sqrt(3)/2*(sin(#1)-1)}}
+    \coordinate (A) at ({projx(0)},{projy(0)});
+    \coordinate (P) at ({projx(90)},{projy(90)});
+    \coordinate (Q) at ({projx(270)},{projy(270)});
+    \coordinate (R) at ({-\viewtilt/\viewnorm},{sqrt(3)});
+    \draw[semithick] (0,0) circle[radius=2];
+    \draw[densely dashed,thin,domain=\endangle:\startangle+360,samples=100,smooth,variable=\t]
+        plot ({projx(\t)},{projy(\t)});
+    \draw[semithick,domain=\startangle:\endangle,samples=100,smooth,variable=\t]
+        plot ({projx(\t)},{projy(\t)});
+    \draw[densely dashed,thin] (A)--(P)--(Q)--(A)--(R)--(Q) (P)--(R);
+    \foreach \point/\position in {A/right,P/left,Q/below,R/above}{
+        \fill (\point) circle[radius=1pt] node[\position] {$\point$};
+    }
+    \draw[thin,<-] ({projx(150)},{projy(150)}) -- ++(-0.75,0.15) node[left] {$C$};
+    \node[above right] at (1.25,1.35) {$S$};
+\end{tikzpicture}
+\end{center}

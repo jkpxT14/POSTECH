@@ -1,0 +1,20 @@
+\begin{center}
+\begin{tikzpicture}[scale=0.84,line cap=round,line join=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (-1.8,-0.45);
+    \coordinate (C) at (-1.35,-2.25);
+    \coordinate (E) at (1.35,-0.30);
+    \coordinate (D) at (1.05,-1.65);
+    \draw[semithick] (A)--(B)--(C)--(D)--(E)--cycle;
+    \foreach \v/\u/\w in {B/A/C,E/A/D}{
+        \draw[thin] ($ (\v)!0.18cm!(\u) $) --
+            ($ (\v)!0.18cm!(\u) + (\v)!0.18cm!(\w) - (\v) $) --
+            ($ (\v)!0.18cm!(\w) $);
+    }
+    \node[above] at (A) {$A$};
+    \node[left] at (B) {$B$};
+    \node[below left] at (C) {$C$};
+    \node[below right] at (D) {$D$};
+    \node[right] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
