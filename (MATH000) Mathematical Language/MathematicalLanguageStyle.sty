@@ -254,67 +254,33 @@
 
 % Table columns and spacing
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\setlength{\LTpre}{0.5em}
-\setlength{\LTpost}{0.62em}
-\setlength{\LTleft}{0pt}
-\setlength{\LTright}{0pt}
-
-\newenvironment{notationtable}{%
-  \par\vspace{0.05em}%
-  \small
+\newcommand{\ml@table}[3]{%
+  \par\small
   \renewcommand{\arraystretch}{1.18}%
-  \begin{longtable}{@{}L{0.31\textwidth}L{\dimexpr\textwidth-0.31\textwidth-2\tabcolsep\relax}@{}}%
+  \setlength{\LTpre}{0.5em}%
+  \setlength{\LTpost}{0.5em}%
+  \setlength{\LTleft}{0pt}%
+  \setlength{\LTright}{0pt}%
+  \begin{longtable}{@{}L{#1\textwidth}L{\dimexpr\textwidth-#1\textwidth-2\tabcolsep\relax}@{}}%
   \toprule
-  Notation & Meaning \\
+  #2 & #3 \\
   \midrule
   \endfirsthead
   \toprule
-  Notation & Meaning \\
+  #2 & #3 \\
   \midrule
   \endhead
   \bottomrule
   \endlastfoot
-}{%
-  \end{longtable}%
 }
 
-\newenvironment{ruletable}{%
-  \par\vspace{0.05em}%
-  \small
-  \renewcommand{\arraystretch}{1.18}%
-  \begin{longtable}{@{}L{0.24\textwidth}L{\dimexpr\textwidth-0.24\textwidth-2\tabcolsep\relax}@{}}%
-  \toprule
-  Item & Convention \\
-  \midrule
-  \endfirsthead
-  \toprule
-  Item & Convention \\
-  \midrule
-  \endhead
-  \bottomrule
-  \endlastfoot
-}{%
-  \end{longtable}%
-}
+\newenvironment{notationtable}{\ml@table{0.31}{Notation}{Meaning}}{\end{longtable}}
+\newenvironment{ruletable}{\ml@table{0.24}{Item}{Convention}}{\end{longtable}}
+\newenvironment{phrasetable}{\ml@table{0.36}{Phrase}{Use}}{\end{longtable}}
 
-\newenvironment{phrasetable}{%
-  \par\vspace{0.05em}%
-  \small
-  \renewcommand{\arraystretch}{1.18}%
-  \begin{longtable}{@{}L{0.36\textwidth}L{\dimexpr\textwidth-0.36\textwidth-2\tabcolsep\relax}@{}}%
-  \toprule
-  Phrase & Use \\
-  \midrule
-  \endfirsthead
-  \toprule
-  Phrase & Use \\
-  \midrule
-  \endhead
-  \bottomrule
-  \endlastfoot
-}{%
-  \end{longtable}%
-}
+% Additional clearance at closely spaced rows with tall mathematics.
+% Unlike a row-depth override, this adds actual space between rows.
+\newcommand{\mlmathgap}{\addlinespace[0.25em]}
 
 % Contents
 \setlength{\cftbeforepartskip}{0.85em}
@@ -360,7 +326,7 @@
 }
 \newcommand{\mlsubheading}[1]{%
   \par\Needspace{6\baselineskip}\addvspace{0.4em}%
-  \noindent\textit{#1}\par\nobreak
+  \noindent\textit{#1}\par\nobreak\smallskip
 }
 
 % Subsections are reserved for future use.

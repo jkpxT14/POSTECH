@@ -1,46 +1,24 @@
 \begin{center}
-\begin{tikzpicture}[x=0.43cm,y=0.43cm,line cap=round,line join=round,>=Stealth]
-    % Orthographic view: azimuth -8 degrees, elevation 12 degrees.
-    % Screen basis is orthonormal; the apparent sphere has radius 5.
-    \pgfmathsetmacro{\xx}{sin(8)}
-    \pgfmathsetmacro{\xy}{-sin(12)*cos(8)}
-    \pgfmathsetmacro{\yx}{cos(8)}
-    \pgfmathsetmacro{\yy}{sin(12)*sin(8)}
-    \pgfmathsetmacro{\zy}{cos(12)}
-    \pgfmathsetmacro{\cx}{2*\xx+sqrt(5)*\yx}
-    \pgfmathsetmacro{\cy}{2*\xy+sqrt(5)*\yy+5*\zy}
-    % The great circle lies in the span of (2,sqrt(5),0)/3 and (0,0,1).
-    \pgfmathsetmacro{\ux}{\cx/3}
-    \pgfmathsetmacro{\uy}{(\cy-5*\zy)/3}
-    \pgfmathsetmacro{\turn}{atan(sin(12)/(cos(12)*(2*cos(8)-sqrt(5)*sin(8))/3))}
-    \pgfmathsetmacro{\frontstart}{\turn-90}
-    \pgfmathsetmacro{\frontend}{\turn+90}
-    \pgfmathsetmacro{\backend}{\turn+270}
+\begin{tikzpicture}[x=0.39cm,y=0.39cm,line cap=round,line join=round,>=Stealth]
+    % Orthographic view: azimuth 8 degrees, elevation 7 degrees.
+    % Great circle lies in the plane spanned by (2,sqrt(5),0) and (0,0,1).
+    % Hidden portions follow the projected silhouette and depth test.
+    \coordinate (S) at (1.935961,4.683438);
     \coordinate (O) at (0,0);
-    \coordinate (P) at (0,\zy);
-    \coordinate (S) at (\cx,\cy);
-    % The axis intervals behind the sphere are obtained by intersecting
-    % their orthographic projections with the circular silhouette.
-    \pgfmathsetmacro{\ydot}{\yx*\cx+\yy*\cy}
-    \pgfmathsetmacro{\ynorm}{\yx*\yx+\yy*\yy}
-    \pgfmathsetmacro{\ydisc}{sqrt(\ydot*\ydot-\ynorm*(\cx*\cx+\cy*\cy-25))}
-    \pgfmathsetmacro{\yin}{(\ydot-\ydisc)/\ynorm}
-    \pgfmathsetmacro{\yout}{(\ydot+\ydisc)/\ynorm}
-    \pgfmathsetmacro{\zin}{(\cy-sqrt(25-\cx*\cx))/\zy}
-    \pgfmathsetmacro{\zout}{(\cy+sqrt(25-\cx*\cx))/\zy}
-    \draw[thin,->] (O) -- ({4*\xx},{4*\xy}) node[below right] {$x$};
-    \draw[thin] (O) -- ({\yin*\yx},{\yin*\yy});
-    \draw[thin,densely dashed] ({\yin*\yx},{\yin*\yy}) -- ({\yout*\yx},{\yout*\yy});
-    \draw[thin,->] ({\yout*\yx},{\yout*\yy}) -- ({9*\yx},{9*\yy}) node[right] {$y$};
-    \draw[thin] (O) -- (0,{\zin*\zy});
-    \draw[thin,densely dashed] (0,{\zin*\zy}) -- (0,{\zout*\zy});
-    \draw[thin,->] (0,{\zout*\zy}) -- (0,{11*\zy}) node[above] {$z$};
+    \coordinate (P) at (0.000000,0.992546);
+    \draw[thin,->] (0.000000,0.000000) -- (-1.252558,-1.086150) node[below left] {$x$};
+    \draw[thin] (0.000000,0.000000) -- (0.194047,-0.003324);
+    \draw[thin,densely dashed] (0.194047,-0.003324) -- (3.516353,-0.060227);
+    \draw[thin,->] (3.516353,-0.060227) -- (8.912413,-0.152648) node[right] {$y$};
+    \draw[thin] (0.000000,0.000000) -- (0.000000,0.073443);
+    \draw[thin,densely dashed] (0.000000,0.073443) -- (0.000000,9.293434);
+    \draw[thin,->] (0.000000,9.293434) -- (0.000000,11.414281) node[above] {$z$};
     \draw[semithick] (S) circle[radius=5];
-    \draw[thin,densely dashed,domain=\frontend:\backend,samples=81,smooth,variable=\t]
-        plot ({\cx+5*\ux*cos(\t)},{\cy+5*(\uy*cos(\t)+\zy*sin(\t))});
-    \draw[semithick,domain=\frontstart:\frontend,samples=81,smooth,variable=\t]
-        plot ({\cx+5*\ux*cos(\t)},{\cy+5*(\uy*cos(\t)+\zy*sin(\t))});
-    \fill (O) circle[radius=1pt] node[below left] {$O$};
+    \draw[thin,densely dashed,domain=99.13112:279.13112,samples=81,smooth,variable=\t]
+        plot ({1.935961+(3.226601)*cos(\t)+(0.000000)*sin(\t)},{4.683438+(-0.465487)*cos(\t)+(4.962731)*sin(\t)});
+    \draw[semithick,domain=-80.86888:99.13112,samples=81,smooth,variable=\t]
+        plot ({1.935961+(3.226601)*cos(\t)+(0.000000)*sin(\t)},{4.683438+(-0.465487)*cos(\t)+(4.962731)*sin(\t)});
+    \fill (O) circle[radius=1pt] node[below] {$O$};
     \fill (P) circle[radius=1pt] node[left] {$P$};
 \end{tikzpicture}
 \end{center}

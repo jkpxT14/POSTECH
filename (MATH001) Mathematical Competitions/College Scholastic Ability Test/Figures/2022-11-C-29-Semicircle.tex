@@ -1,0 +1,33 @@
+\begin{center}
+\begin{tikzpicture}[scale=2.65,line cap=round,line join=round]
+    \pgfmathsetmacro{\ang}{21}
+    \pgfmathsetmacro{\cotA}{1/tan(\ang)}
+    \pgfmathsetmacro{\cotB}{1/tan(2*\ang)}
+    \pgfmathsetmacro{\rheight}{2/(\cotA+\cotB)}
+    \pgfmathsetmacro{\uheight}{2/(\cotA+\cotB+2/sqrt(3))}
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (2,0);
+    \coordinate (P) at ({2*cos(\ang)^2},{sin(2*\ang)});
+    \coordinate (Q) at ({2*sin(2*\ang)^2},{sin(4*\ang)});
+    \coordinate (R) at ({\rheight*\cotA},\rheight);
+    \coordinate (U) at ({\uheight*\cotA},\uheight);
+    \coordinate (T) at ({2-\uheight*\cotB},\uheight);
+    \coordinate (S) at ({\uheight*\cotA+\uheight/sqrt(3)},0);
+    \fill[black!10] (A) arc[start angle=180,end angle={180-4*\ang},radius=1] -- (R)--cycle;
+    \fill[black!10] (S)--(T)--(U)--cycle;
+    \draw[semithick] (A) arc[start angle=180,end angle=0,radius=1];
+    \draw[semithick] (A)--(B) (A)--(P) (B)--(Q) (S)--(T)--(U)--cycle;
+    \draw[thin] (0.27,0) arc[start angle=0,end angle=\ang,radius=0.27];
+    \draw[thin] (1.76,0) arc[start angle=180,end angle={180-2*\ang},radius=0.24];
+    \node at ({0.39*cos(\ang/2)},{0.39*sin(\ang/2)}) {$\theta$};
+    \node at ({2-0.37*cos(\ang)},{0.37*sin(\ang)}) {$2\theta$};
+    \node[below left] at (A) {$A$};
+    \node[below right] at (B) {$B$};
+    \node[above right] at (P) {$P$};
+    \node[above left] at (Q) {$Q$};
+    \node[above right] at (R) {$R$};
+    \node[below] at (S) {$S$};
+    \node[below right] at (T) {$T$};
+    \node[above left] at (U) {$U$};
+\end{tikzpicture}
+\end{center}

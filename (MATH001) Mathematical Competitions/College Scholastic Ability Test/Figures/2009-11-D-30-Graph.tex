@@ -1,0 +1,15 @@
+\begin{center}
+\begin{tikzpicture}[scale=1.2,line cap=round,line join=round]
+    \coordinate (A) at (90:1.35);
+    \coordinate (B) at (210:1.35);
+    \coordinate (C) at (330:1.35);
+    \coordinate (D) at (0,0);
+    \coordinate (E) at ($(A)!0.5!(D)$);
+    \coordinate (F) at ($(B)!0.5!(D)$);
+    \coordinate (G) at ($(C)!0.5!(D)$);
+    \draw[semithick] (A)--(B)--(C)--cycle (A)--(E)--(D)--(F)--(B) (D)--(G)--(C);
+    \foreach \v/\pos in {A/above,B/below left,C/below right,D/below,E/right,F/below,G/below}{
+        \fill (\v) circle[radius=1.25pt] node[\pos] {$\v$};
+    }
+\end{tikzpicture}
+\end{center}
