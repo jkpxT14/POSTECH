@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{MathematicalLanguageStyle}[2026/12/02 MATH000 document style]
+\ProvidesPackage{MathematicalLanguageStyle}[2026/12/06 MATH000 document style]
 
 % Mathematical Language style and canonical notation
 % (MATH000) Mathematical Language - Notation and Conventions
@@ -256,12 +256,14 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \setlength{\LTpre}{0.5em}
 \setlength{\LTpost}{0.62em}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
 
 \newenvironment{notationtable}{%
   \par\vspace{0.05em}%
   \small
-  \renewcommand{\arraystretch}{1.20}%
-  \begin{longtable}{@{}L{0.31\textwidth}L{0.61\textwidth}@{}}%
+  \renewcommand{\arraystretch}{1.18}%
+  \begin{longtable}{@{}L{0.31\textwidth}L{\dimexpr\textwidth-0.31\textwidth-2\tabcolsep\relax}@{}}%
   \toprule
   Notation & Meaning \\
   \midrule
@@ -280,7 +282,7 @@
   \par\vspace{0.05em}%
   \small
   \renewcommand{\arraystretch}{1.18}%
-  \begin{longtable}{@{}L{0.24\textwidth}L{0.68\textwidth}@{}}%
+  \begin{longtable}{@{}L{0.24\textwidth}L{\dimexpr\textwidth-0.24\textwidth-2\tabcolsep\relax}@{}}%
   \toprule
   Item & Convention \\
   \midrule
@@ -299,7 +301,7 @@
   \par\vspace{0.05em}%
   \small
   \renewcommand{\arraystretch}{1.18}%
-  \begin{longtable}{@{}L{0.36\textwidth}L{0.56\textwidth}@{}}%
+  \begin{longtable}{@{}L{0.36\textwidth}L{\dimexpr\textwidth-0.36\textwidth-2\tabcolsep\relax}@{}}%
   \toprule
   Phrase & Use \\
   \midrule
@@ -326,14 +328,14 @@
 % Lightweight Parts
 \newcounter{mathpart}
 \newcommand{\mathpart}[1]{%
-  \Needspace{6\baselineskip}%
+  \Needspace{14\baselineskip}%
   \ifdim\pagetotal<\baselineskip
     \thispagestyle{mathlanguageopening}%
   \fi
   \refstepcounter{mathpart}%
   \addcontentsline{toc}{part}{Part \Roman{mathpart}. #1}%
   \vspace{1.15em}%
-  {\noindent\large\bfseries Part \Roman{mathpart}. #1\par}%
+  {\noindent\Large\bfseries Part \Roman{mathpart}. #1\par}%
   \vspace{0.68em}%
 }
 
@@ -345,11 +347,21 @@
   {}
 \titlespacing*{\section}{0pt}{1.40em}{0.62em}
 \pretocmd{\section}{%
-  \Needspace{7\baselineskip}%
+  \Needspace{8\baselineskip}%
   \ifdim\pagetotal<\baselineskip
     \thispagestyle{mathlanguageopening}%
   \fi
 }{}{}
+
+% Unnumbered local headings in the writing-convention section.
+\newcommand{\mlheading}[1]{%
+  \par\Needspace{6\baselineskip}\addvspace{0.75em}%
+  \noindent\textbf{#1}\par\nobreak\smallskip
+}
+\newcommand{\mlsubheading}[1]{%
+  \par\Needspace{6\baselineskip}\addvspace{0.4em}%
+  \noindent\textit{#1}\par\nobreak
+}
 
 % Subsections are reserved for future use.
 \titleformat{\subsection}

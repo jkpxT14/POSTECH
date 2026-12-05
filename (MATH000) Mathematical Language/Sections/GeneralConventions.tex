@@ -8,12 +8,12 @@ Use standard symbol forms, sizes, and placements, including the adopted arrow fo
 \begin{ruletable}
 Symbol Distinctions & Letter case, mathematical letterform, glyph shape, and accents distinguish symbols; use them according to their mathematical roles. Examples include $A$, $a$, $\mathbf{A}$, $\mathbf{a}$, $\mathrm{A}$, $\mathcal{A}$, $\mathscr{A}$, $\mathbb{A}$, $\epsilon$, $\varepsilon$, $\phi$, and $\varphi$. \\
 Variables and Labels & Use mathematical italic for scalar variables, parameters, and indices, and upright Roman type for descriptive labels and abbreviations. Respect established mathematical letterforms. \\
-Subscripts & Use informative subscripts. Omit optional subscripts when the relevant information is clear from context or irrelevant and no ambiguity arises. \\
+Subscripts & Use informative subscripts. List the subscripted form before its unsubscripted counterpart. Omit optional subscripts when the relevant information is clear from context or irrelevant and no ambiguity arises. \\
 Number Systems & Blackboard-bold letters, such as $\N, \Z, \Q, \R, \C$. \\
 Fields & Arbitrary fields are typically denoted by italic uppercase letters such as $F, K, L$. Established blackboard-bold notation, such as $\mathbb{F}$ and $\mathbb{F}_q$, is also used where appropriate. \\
 Sets & Sets are typically denoted by uppercase letters and their generic elements by lowercase letters, unless established conventions dictate otherwise. \\
 Families and Collections & Families and collections are typically denoted by calligraphic letters, such as $\mathcal{F}$. Script letters such as $\mathscr{A}$ are distinct. \\
-Vectors and Matrices & Use bold letters for coordinate vectors (usually lowercase) and matrices (usually uppercase), including Greek. Use italic for abstract vectors; arrows are an alternative for coordinate or geometric vectors. Coordinate vectors are columns by default; comma-separated tuples specify components, not orientation. Respect established field-specific notation. \\
+Vectors and Matrices & Prefer bold letters for coordinate and geometric vectors (usually lowercase) and matrices (usually uppercase), including Greek letters. Use italic for abstract vectors. Arrow notation is a standard alternative, particularly in geometry, physics, and handwriting. Coordinate vectors are columns by default; comma-separated tuples specify components, not orientation. Respect established field-specific notation. \\
 Matrix Delimiters & Prefer parentheses for arrays of matrix entries; square brackets are a standard alternative. \\
 Named Operators & Upright Roman type, e.g. $\det$, $\ker$, $\im$, $\rk$, and $\tr$. Prefer parentheses when interchangeable; follow established operator notation, omitting delimiters where conventional and clear. \\
 Arguments and Parameters & Distinguish variables, fixed parameters, and other arguments by their roles. Keep their symbols, order, and placement consistent across related notation. \\
@@ -27,11 +27,11 @@ LaTeX Source Spacing & Leave one source-space after punctuation commas and semic
 \begin{notationtable}
 $(a_1, \dots, a_n)$ & Ordered tuple \\
 $(x, y), \ (x, y, z)$ & Cartesian coordinates in two and three dimensions, respectively \\
-$(r, \theta)$ & Polar coordinates; $r$ is the distance from the origin, and $\theta$ is measured counterclockwise from the positive $x$-axis \\
-$(r, \theta, z)$ & Cylindrical coordinates, with $(r, \theta)$ in the $xy$-plane \\
-$(\rho, \theta, \phi)$ & Spherical coordinates; $\rho$ is the distance from the origin, $\theta$ the azimuthal angle measured counterclockwise from the positive $x$-axis in the $xy$-plane, and $\phi$ the polar angle measured from the positive $z$-axis \\
-$(a_n), \ \{a_n\}$ & Sequence \\
-$(a_i)_{i\in I}, \ \{a_i\}_{i\in I}$ & Indexed family over $I$ \\
+$(r, \theta)$ & Polar coordinates; $r\geq0$ is the radial distance (signed radii may be used in polar equations), and $\theta$ is measured counterclockwise from the positive $x$-axis \\
+$(r, \theta, z)$ & Cylindrical coordinates; $(r, \theta)$ are the polar coordinates of the projection onto the $xy$-plane, and $z$ is the Cartesian height \\
+$(\rho, \theta, \phi)$ & Spherical coordinates; $\rho\geq0$ is the distance from the origin, $\theta$ the azimuthal angle as in polar coordinates, and $0\leq\phi\leq\pi$ the polar angle from the positive $z$-axis \\
+$(a_n), \ \{a_n\}$ & Sequence; braces denote a sequence only when the indexing is understood \\
+$(a_i)_{i\in I}, \ \{a_i\}_{i\in I}$ & Indexed family over $I$; the indexing, including repeated values, is retained \\
 $(a, b)$ & Open interval \\
 $[a, b]$ & Closed interval \\
 $[a, b)$ & Left-closed, right-open interval \\
@@ -47,13 +47,22 @@ $a=b$ & Equality \\
 $a\ne b$ & Non-equality \\
 $a<b, \ a>b$ & Strict inequalities \\*
 $a\leq b, \ a\geq b$ & Non-strict inequalities \\
-$a\coloneqq b$ & $a$ is defined to be $b$. \\
+$a\coloneqq b$ & $a$ is defined to be $b$. An ordinary equality suffices when the defining context is clear. \\
 $a\equiv b$ & Identity, equivalence, or congruence, according to context \\
 $A\cong B$ & Isomorphism or congruence, according to context \\
 $a\approx b$ & Approximation \\
 $f\colon X\to Y$ & Function or map from $X$ to $Y$ \\
 $x\mapsto f(x)$ & Elementwise rule of a map \\
 $f\colon X\to Y, \ x\mapsto f(x)$ & Function with domain, codomain, and mapping rule \\
+% Personal convention: Prefer parenthesized conditions in piecewise definitions.
+$\begin{aligned}[t]
+  &f(x)=\begin{cases}x^2 & (x<0)\\ 2x & (x\geq0)\end{cases}\\[0.35em]
+  &f(x)=\begin{cases}x^2, & x<0\\ 2x, & x\geq0\end{cases}\\[0.35em]
+  &f(x)=\begin{cases}x^2, & \text{if }x<0\\ 2x, & \text{if }x\geq0\end{cases}
+\end{aligned}$ & Piecewise-defined function; prefer parenthesized conditions. The cases must cover the domain, and their values must agree on any overlap. \\[0.25em]
+$\begin{cases}x+y=3\\ x-y=1\end{cases}$ & System of equations; the conditions hold simultaneously \\*[0.25em]
+$\begin{cases}x+y\leq3\\ x\geq0\\ y\geq0\end{cases}$ & System of inequalities \\[0.25em]
+$(f(x))^n$ & $n$th power of the function value $f(x)$ \\
 $g\circ f$ & Composition: first $f$, then $g$ \\
 $f^{\circ n}$ & $n$-fold composition of a self-map $f$ \\
 $f|_A, \ f\restriction_A$ & Restriction of $f$ to $A$ \\

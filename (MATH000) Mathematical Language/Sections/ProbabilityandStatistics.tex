@@ -21,11 +21,11 @@ $F_X(x), \ F(x)$ & Cumulative distribution function (cdf) of $X$: $F_X(x)=\Prob(
 $p_{X, Y}(x, y), \ p(x, y)$ & Joint probability mass function (pmf) of $(X, Y)$ \\*
 $f_{X, Y}(x, y), \ f(x, y)$ & Joint probability density function (pdf) of the absolutely continuous random vector $(X, Y)$ \\*
 $F_{X, Y}(x, y), \ F(x, y)$ & Joint cumulative distribution function (cdf) of $(X, Y)$ \\
-$p_{X\mid Y}(x\mid y), \ p(x\mid y)$ & Conditional probability mass function (pmf) of $X$ given $Y=y$ \\*
-$f_{X\mid Y}(x\mid y), \ f(x\mid y)$ & Conditional probability density function (pdf) of $X$ given $Y=y$ \\*
+$p_{X\mid Y}(x\mid y), \ p(x\mid y)$ & Conditional probability mass function of $X$ given $Y=y$, for $\Prob(Y=y)>0$ in the discrete case \\*
+$f_{X\mid Y}(x\mid y), \ f(x\mid y)$ & Conditional probability density function of $X$ given $Y=y$; the density-ratio formula requires $f_Y(y)>0$ \\*
 $F_{X\mid Y}(x\mid y), \ F(x\mid y)$ & Conditional cumulative distribution function (cdf) of $X$ given $Y=y$ \\
 $F^{-1}(p)$ & Quantile function (generalized inverse of the cdf $F$): $\inf\{x\in\R\mid F(x)\geq p\}$ for $0<p<1$ \\
-$\mathcal{L}(X)$ & Distribution (law) of the random variable $X$ \\
+$\mathcal{L}(X), \ \Prob_X$ & Distribution (law) of the random variable $X$, the pushforward measure $\Prob\circ X^{-1}$ \\
 $X\overset{\mathrm{d}}{=}Y$ & Equality in distribution of the random variables $X$ and $Y$ \\
 $X\sim\Bern(p)$ & Bernoulli distribution with success probability $p$ \\
 $X\sim\Bin(n, p)$ & Binomial distribution \\
@@ -64,12 +64,12 @@ $\Var(X\mid Y)$ & Conditional variance of $X$ given $Y$ \\
 $\sigma_X, \ \sigma$ & Population standard deviation of $X$: $\sigma_X=\sqrt{\Var(X)}$ \\
 $\Cov(X, Y)$ & Covariance of $X$ and $Y$ \\
 $\boldsymbol{\Sigma}=\Cov(\mathbf{X})$ & Covariance matrix of a real random column vector $\mathbf{X}$, with $(i, j)$-entry $\Cov(X_i, X_j)$ \\
-$\Corr(X, Y), \ \rho_{X, Y}, \ \rho$ & Pearson correlation coefficient of $X$ and $Y$ \\
+$\Corr(X, Y), \ \rho_{X, Y}, \ \rho$ & Pearson correlation coefficient of $X$ and $Y$, for finite positive variances \\
 $R$ & Sample correlation coefficient as a statistic \\*
 $r$ & Observed sample correlation coefficient \\
 $\varphi_X(t), \ \varphi(t)$ & Characteristic function of $X$: $\varphi_X(t)=\Exp(e^{itX})$ \\
 $M_X(t), \ M(t)$ & Moment-generating function (mgf) of $X$: $M_X(t)=\Exp(e^{tX})$ where this expectation is finite \\*
-$G_X(t), \ G(t)$ & Probability generating function (pgf) of a nonnegative integer-valued $X$: $G_X(t)=\Exp(t^X)$ for $0<t\leq1$ \\
+$G_X(t), \ G(t)$ & Probability generating function (pgf) of a nonnegative integer-valued $X$: $\displaystyle G_X(t)=\sum_{k=0}^{\infty}\Prob(X=k)t^k$ for $0\leq t\leq1$, with $G_X(t)=\Exp(t^X)$ for $t>0$ in this interval \\
 $X_1, \dots, X_n\overset{\mathrm{i.i.d.}}{\sim}F$ & Independent and identically distributed random variables with common distribution function $F$ \\
 $X_1, \dots, X_n$ & Random sample \\*
 $x_1, \dots, x_n$ & Observed sample \\
@@ -77,10 +77,10 @@ $T$ & Statistic \\*
 $t$ & Observed value of the statistic $T$ \\
 $X_{(k)}$ & $k$th order statistic \\*
 $x_{(k)}$ & $k$th ordered observation \\
-$\displaystyle\bar{X}=\frac{1}{n}\sum_{i=1}^n X_i$ & Sample mean as a statistic of a random sample $X_1, \dots, X_n$ \\[0.10em]
-$\displaystyle\bar{x}=\frac{1}{n}\sum_{i=1}^n x_i$ & Observed sample mean for data $x_1, \dots, x_n$ \\[0.10em]
-$\displaystyle S^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar{X})^2$ & Sample variance as a statistic, for $n\geq2$ \\*[0.10em]
-$\displaystyle s^2=\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar{x})^2$ & Observed sample variance, for $n\geq2$ \\[0.10em]
+$\displaystyle\bar{X}=\frac{1}{n}\sum_{i=1}^n X_i$ & Sample mean as a statistic of a random sample $X_1, \dots, X_n$ \\[0.15em]
+$\displaystyle\bar{x}=\frac{1}{n}\sum_{i=1}^n x_i$ & Observed sample mean for data $x_1, \dots, x_n$ \\[0.15em]
+$\displaystyle S^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar{X})^2$ & Sample variance as a statistic, for $n\geq2$ \\*[0.15em]
+$\displaystyle s^2=\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar{x})^2$ & Observed sample variance, for $n\geq2$ \\[0.15em]
 $S=\sqrt{S^2}$ & Sample standard deviation as a statistic \\*
 $s=\sqrt{s^2}$ & Observed sample standard deviation \\
 $S_{\mathrm{p}}^2$ & Pooled sample variance as a statistic \\*
