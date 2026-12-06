@@ -539,4 +539,223 @@ Then
 Thus the proposed equalities hold in $\boxed{\textup{(a) and (c)}}$.
 \end{solution}
 
+\begin{problem}{7.20}
+Find a potential function for each of the following conservative vector fields.
+\begin{problemsubparts}
+    \item $\mathbf F(x, y, z)=(x, 0, 0)$.
+    \item $\mathbf F(x, y, z)=(0, z, y)$.
+    \item The constant vector field $\mathbf F(x, y, z)=(a, b, c)$.
+    \item $\mathbf F+\mathbf G$, where $\mathbf F$ and $\mathbf G$ are
+          conservative vector fields on a common domain.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+By Definition~7.6, a continuously differentiable function $g$ is a
+potential function for $\mathbf F$ if $\nabla g=\mathbf F$ throughout the
+domain of $\mathbf F$.
+\begin{problemsubparts}
+    \item Take $\displaystyle g(x, y, z)=\boxed{\frac{x^2}{2}}$. Then
+    \[
+        \nabla g(x, y, z)=(x, 0, 0)=\mathbf F(x, y, z).
+    \]
+    \item Take $g(x, y, z)=\boxed{yz}$. Then
+    \[
+        \nabla g(x, y, z)=(0, z, y)=\mathbf F(x, y, z).
+    \]
+    \item Take $g(x, y, z)=\boxed{ax+by+cz}$. Since $a$, $b$, and $c$
+    are constants,
+    \[
+        \nabla g(x, y, z)=(a, b, c)=\mathbf F(x, y, z).
+    \]
+    \item Since $\mathbf F$ and $\mathbf G$ are conservative, there exist
+    continuously differentiable functions $f$ and $g$ on the common domain
+    such that $\nabla f=\mathbf F$ and $\nabla g=\mathbf G$. By linearity,
+    \[
+        \nabla(f+g)=\nabla f+\nabla g=\mathbf F+\mathbf G.
+    \]
+    Thus $f+g$ is a potential function for $\mathbf F+\mathbf G$.
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{7.21}
+Consider the vector fields
+\[
+    \mathbf G(x, y)=\frac{1}{x^2+y^2}\begin{pmatrix}x\\y\end{pmatrix},
+    \qquad
+    \mathbf F(x, y)=\frac{1}{x^2+y^2}\begin{pmatrix}-y\\x\end{pmatrix}.
+\]
+\begin{problemsubparts}
+    \item Find a potential function $g$ for $\mathbf G$ and specify its domain.
+    \item Find $\nabla\arctan(y/x)$. Explain why $\arctan(y/x)$ is not a
+          potential function for $\mathbf F$ on its entire domain.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+    \item Integrating $g_x=x/(x^2+y^2)$ with respect to $x$ suggests
+    \[
+        g(x, y)=\frac12\ln(x^2+y^2).
+    \]
+    Let $D=\R^2\setminus\{\mathbf 0\}$. For every $(x, y)\in D$, we have
+    \[
+        \nabla g(x, y)
+        =\frac{1}{x^2+y^2}\begin{pmatrix}x\\y\end{pmatrix}
+        =\mathbf G(x, y).
+    \]
+    The function is continuously differentiable on $D$, since
+    $x^2+y^2>0$ there. Hence a potential function is
+    \[
+        \boxed{g(x, y)=\frac12\ln(x^2+y^2)}
+        \qquad ((x, y)\in D).
+    \]
+    \item For $x\ne0$, let $h(x, y)=\arctan(y/x)$. The chain rule gives
+    \[
+    \begin{aligned}
+        h_x(x, y)&=\frac{1}{1+(y/x)^2}\left(-\frac{y}{x^2}\right)
+                   =-\frac{y}{x^2+y^2},\\
+        h_y(x, y)&=\frac{1}{1+(y/x)^2}\frac1x
+                   =\frac{x}{x^2+y^2}.
+    \end{aligned}
+    \]
+    Therefore
+    \[
+        \nabla h(x, y)=\mathbf F(x, y)\qquad (x\ne0).
+    \]
+    However, $h$ is undefined on the entire $y$-axis, whereas $\mathbf F$
+    is defined there except at the origin. Thus $h$ is not a potential
+    function for $\mathbf F$ on $D$.
+    In fact, by Problem~7.6, the circulation of $\mathbf F$ around the
+    counterclockwise unit circle is $2\pi\ne0$. By Theorem~7.1,
+    $\mathbf F$ is not conservative on $D$.
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{7.22}
+Find potential functions for the vector fields in the following integrals,
+thereby showing that they are conservative. Use the Fundamental Theorem of
+Line Integrals to evaluate each integral along any smooth curve $C$ from
+$(0, 0, 0)$ to $(a, b, c)$.
+\begin{problemsubparts}
+    \item $\displaystyle\int_C z^2\,\dd z$.
+    \item $\displaystyle\int_C\nabla(xy)\cdot\dd\mathbf r$.
+    \item $\displaystyle\int_C z\,\dd x+y\,\dd y+x\,\dd z$.
+\end{problemsubparts}
+\end{problem}
+\Needspace{9\baselineskip}
+\begin{solution}
+Each of the following potential functions is continuously differentiable on
+$\R^3$. Thus, by Theorem~7.2 (Fundamental Theorem of Line Integrals),
+\[
+    \int_C\nabla g\cdot\dd\mathbf r=g(a, b, c)-g(0, 0, 0).
+\]
+\begin{problemsubparts}
+    \item Let $g(x, y, z)=z^3/3$. Then $\nabla g(x, y, z)=(0, 0, z^2)$,
+    so
+    \[
+        \int_C z^2\,\dd z
+        =g(a, b, c)-g(0, 0, 0)=\boxed{\frac{c^3}{3}}.
+    \]
+    \item The integrand is already expressed in terms of the gradient
+    of $g(x, y, z)=xy$. Hence
+    \[
+        \int_C\nabla(xy)\cdot\dd\mathbf r
+        =g(a, b, c)-g(0, 0, 0)=\boxed{ab}.
+    \]
+    \item Let $g(x, y, z)=xz+y^2/2$. Then
+    $\nabla g(x, y, z)=(z, y, x)$, so
+    \[
+    \begin{aligned}
+        \int_C z\,\dd x+y\,\dd y+x\,\dd z
+        &=g(a, b, c)-g(0, 0, 0)\\
+        &=\boxed{ac+\frac{b^2}{2}}.
+    \end{aligned}
+    \]
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{7.24}
+\begin{problemsubparts}
+    \item Use the identity
+    \[
+        \frac{2}{(x^2+y^2)^2}\begin{pmatrix}x\\y\end{pmatrix}
+        =\nabla\left(-\frac{1}{x^2+y^2}\right)
+    \]
+    to evaluate
+    \[
+        \int_C\frac{x}{(x^2+y^2)^2}\,\dd x
+               +\frac{y}{(x^2+y^2)^2}\,\dd y,
+    \]
+    where $C$ is any smooth curve from $(1, 2)$ to $(2, 2)$ that does
+    not pass through the origin.
+    \item Why must $C$ avoid the origin?
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+    \item By the given identity,
+    \[
+        g(x, y)=-\frac{1}{2(x^2+y^2)}
+    \]
+    is a potential function for the vector field in the integrand.
+    Since $g$ is continuously differentiable on
+    $\R^2\setminus\{\mathbf 0\}$ and $C$ lies in this domain,
+    Theorem~7.2 gives
+    \[
+    \begin{aligned}
+        \int_C\nabla g\cdot\dd\mathbf r
+        &=g(2, 2)-g(1, 2)\\
+        &=-\frac{1}{16}+\frac{1}{10}=\boxed{\frac{3}{80}}.
+    \end{aligned}
+    \]
+    \item The vector field and its potential function are undefined at
+    the origin. If $C$ passes through the origin, the line integral is
+    not defined in the usual sense, and Theorem~7.2 does not apply.
+\end{problemsubparts}
+\end{solution}
+
+\Needspace{12\baselineskip}
+\begin{problem}{7.25}
+\begin{problemsubparts}
+    \item For $\mathbf x=(x_1, x_2, x_3)$, use the identity
+    \[
+        \nabla(\|\mathbf x\|^{-1})=-\|\mathbf x\|^{-3}\mathbf x
+        \qquad (\mathbf x\ne\mathbf 0)
+    \]
+    to evaluate
+    \[
+        \int_C\frac{-x_1\,\dd x_1-x_2\,\dd x_2-x_3\,\dd x_3}
+        {(x_1^2+x_2^2+x_3^2)^{3/2}},
+    \]
+    where $C$ is any smooth curve from $(1, 1, 2)$ to $(2, 2, 1)$ that
+    does not pass through the origin.
+    \item Why must $C$ avoid the origin?
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+    \item By the given identity, the vector field in the integrand is
+    the gradient of
+    \[
+        g(\mathbf x)=\frac{1}{\|\mathbf x\|}
+        =\frac{1}{\sqrt{x_1^2+x_2^2+x_3^2}}.
+    \]
+    The function $g$ is continuously differentiable on
+    $\R^3\setminus\{\mathbf 0\}$, which contains $C$.
+    By Theorem~7.2,
+    \[
+    \begin{aligned}
+        \int_C\nabla g\cdot\dd\mathbf r
+        &=g(2, 2, 1)-g(1, 1, 2)\\
+        &=\frac{1}{\sqrt{2^2+2^2+1^2}}
+          -\frac{1}{\sqrt{1^2+1^2+2^2}}\\
+        &=\boxed{\frac13-\frac{1}{\sqrt6}}.
+    \end{aligned}
+    \]
+    \item At the origin, $\|\mathbf x\|=0$, so neither the vector field
+    nor $g$ is defined. Therefore the line integral is not defined in
+    the usual sense along a curve through the origin, and Theorem~7.2
+    cannot be applied.
+\end{problemsubparts}
+\end{solution}
+
 \end{document}

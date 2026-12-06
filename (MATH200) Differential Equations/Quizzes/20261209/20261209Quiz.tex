@@ -1,0 +1,477 @@
+\documentclass[11pt,oneside]{article}
+
+\pdfminorversion=7
+\usepackage{QuizStyle}
+
+\hypersetup{
+    pdftitle={20261209 Quiz for MATH200 Differential Equations},
+    pdfauthor={Jungwoo Kim},
+    pdfsubject={Quiz for MATH200 Differential Equations},
+    pdfcreator={LaTeX}
+}
+
+\begin{document}
+
+\quiztitle{20261209 Quiz}
+
+% Boyce Section 10.3, Problem 1(a), presented as a standalone problem.
+\begin{problem}{10.3.1}
+Find the Fourier series of the periodic function defined by
+\[
+    f(x)=\begin{cases}
+        -2 & (-1\leq x<0),\\
+        2 & (0\leq x<1),
+    \end{cases}
+    \qquad f(x+2)=f(x).
+\]
+\end{problem}
+
+\begin{solution}
+The period is $2L=2$, so $L=1$. Since $f$ is odd except at the jump points, which do not affect the integrals, $a_0=0$ and $a_n=0$ for every $n\geq1$. Also, $f(x)\sin(n\pi x)$ is even away from those points. Hence
+\[
+    \begin{aligned}
+        b_n&=\int_{-1}^{1}f(x)\sin(n\pi x)\,\dd x\\
+           &=4\int_0^1\sin(n\pi x)\,\dd x
+            =\frac{4(1-(-1)^n)}{n\pi}.
+    \end{aligned}
+\]
+Thus $b_n=0$ for even $n$ and $b_n=8/(n\pi)$ for odd $n$. Reindexing the nonzero terms gives
+\[
+    \boxed{f(x)\sim\frac{8}{\pi}\sum_{n=1}^{\infty}
+        \frac{\sin((2n-1)\pi x)}{2n-1}}.
+\]
+By the Fourier Convergence Theorem, the series converges to $f(x)$ at every noninteger $x$ and to $0$ at every integer, where the two one-sided limits are $-2$ and $2$.
+\end{solution}
+
+% Boyce Section 10.4, Problem 27; selected subparts (a), (b).
+\begin{problem}{10.4.27}
+Let $f(x)=3-x$ for $0<x<3$.
+\begin{problemsubparts}
+    \item Sketch the even extension $g$ and the odd extension $h$ of $f$, both of period $6$, over three periods.
+    \item Find the Fourier cosine and sine series of $f$.
+\end{problemsubparts}
+\end{problem}
+
+\begin{solution}
+\noindent\textup{(a)} On $(-3, 3)$, the even extension is $g(x)=3-|x|$. Choose the continuous values at $0$ and $\pm3$ and repeat with period $6$. For the odd extension, reflection through the origin gives
+\[
+    h(x)=\begin{cases}
+        -3-x & (-3<x<0),\\
+        0 & (x=0),\\
+        3-x & (0<x<3).
+    \end{cases}
+\]
+Set $h(\pm3)=0$ and extend periodically. The values at the multiples of $6$ are zero, as required by oddness and periodicity. The resulting graphs are shown below.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.88\textwidth, height=0.27\textwidth,
+    axis lines=middle, xmin=-9.7, xmax=9.9, ymin=-0.55, ymax=3.8,
+    xlabel={$x$}, ylabel={$g(x)$},
+    xtick={-9,-6,-3,3,6,9}, ytick={3},
+    tick label style={font=\small}, label style={font=\small},
+    clip=false
+]
+    \addplot[black,thick] coordinates {(-9,0) (-6,3) (-3,0) (0,3) (3,0) (6,3) (9,0)};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.88\textwidth, height=0.32\textwidth,
+    axis lines=middle, xmin=-9.7, xmax=9.9, ymin=-3.8, ymax=3.9,
+    xlabel={$x$}, ylabel={$h(x)$},
+    xtick={-9,-6,-3,3,6,9}, ytick={-3,3},
+    tick label style={font=\small}, label style={font=\small},
+    clip=false
+]
+    \addplot[black,thick] coordinates {(-9,0) (-6,-3)};
+    \addplot[black,thick] coordinates {(-6,3) (-3,0) (0,-3)};
+    \addplot[black,thick] coordinates {(0,3) (3,0) (6,-3)};
+    \addplot[black,thick] coordinates {(6,3) (9,0)};
+    \addplot[only marks,mark=*,mark size=2pt,black,
+        mark options={solid,fill=white,draw=black}]
+        coordinates {(-6,-3) (-6,3) (0,-3) (0,3) (6,-3) (6,3)};
+    \addplot[only marks,mark=*,mark size=1.8pt,black]
+        coordinates {(-6,0) (0,0) (6,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\noindent\textup{(b)} For the even extension, all sine coefficients vanish. The constant coefficient is
+\[
+    a_0=\frac{2}{3}\int_0^3(3-x)\,\dd x=3.
+\]
+For $n\geq1$, put $k_n=n\pi/3$. Integrating by parts gives
+\[
+    \begin{aligned}
+        a_n&=\frac{2}{3}\int_0^3(3-x)\cos(k_nx)\,\dd x\\
+           &=\frac{2}{3}\left[\frac{(3-x)\sin(k_nx)}{k_n}
+               -\frac{\cos(k_nx)}{k_n^2}\right]_0^3\\
+           &=\frac{6(1-(-1)^n)}{n^2\pi^2}.
+    \end{aligned}
+\]
+Only the odd cosine modes remain. The Fourier cosine series is therefore
+\[
+    \boxed{f(x)\sim\frac32+\frac{12}{\pi^2}
+        \sum_{n=1}^{\infty}\frac{1}{(2n-1)^2}\cos\frac{(2n-1)\pi x}{3}}.
+\]
+For the odd extension, $a_0=a_n=0$. Integration by parts yields
+\[
+    \begin{aligned}
+        b_n&=\frac{2}{3}\int_0^3(3-x)\sin(k_nx)\,\dd x\\
+           &=\frac{2}{3}\left[-\frac{(3-x)\cos(k_nx)}{k_n}
+               -\frac{\sin(k_nx)}{k_n^2}\right]_0^3
+            =\frac{6}{n\pi}.
+    \end{aligned}
+\]
+Thus the Fourier sine series is
+\[
+    \boxed{f(x)\sim\frac{6}{\pi}\sum_{n=1}^{\infty}
+        \frac{1}{n}\sin\frac{n\pi x}{3}}.
+\]
+Both series converge to $3-x$ for $0<x<3$. The cosine series represents the continuous even extension everywhere, while the sine series converges to the odd extension, including the value $0$ at its jumps.
+\end{solution}
+
+% Boyce Section 10.4, Problem 38, including the common assumptions for Problems 38--40.
+\begin{problem}{10.4.38}
+Let $f$ be defined on $[0, L]$, where $L>0$, and suppose that $f$ and $f'$ are piecewise continuous. Extend $f$ to $(L, 2L]$ in any manner consistent with the hypotheses of the Fourier Convergence Theorem (Theorem 10.3.1). Extend the resulting function as an odd function to $(-2L, 0)$ and periodically with period $4L$ elsewhere. Show that the extended function has a Fourier sine series of the form
+\[
+    \sum_{n=1}^{\infty}b_n\sin\frac{n\pi x}{2L},
+    \qquad b_n=\frac{1}{L}\int_0^{2L}f(x)\sin\frac{n\pi x}{2L}\,\dd x,
+\]
+and explain its convergence to the original function on $(0, L)$ in the sense of Theorem 10.3.1.
+\end{problem}
+
+\begin{solution}
+Denote the periodic extension by $F$. At the endpoints of the period and at zero, take the odd periodic values (zero); isolated endpoint changes do not affect the coefficients. Since the period is $4L$, the half-period is $2L$. Its Fourier series has the form
+\[
+    F(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}
+        \left(a_n\cos\frac{n\pi x}{2L}+b_n\sin\frac{n\pi x}{2L}\right).
+\]
+The constant and cosine coefficients vanish because $F$ is odd and the cosines are even. For the sine coefficients, the product of two odd functions is even, so
+\[
+    \begin{aligned}
+        b_n&=\frac{1}{2L}\int_{-2L}^{2L}F(x)\sin\frac{n\pi x}{2L}\,\dd x\\
+           &=\frac{1}{L}\int_0^{2L}f(x)\sin\frac{n\pi x}{2L}\,\dd x,
+    \end{aligned}
+\]
+where $f$ in the last integral denotes its extension to $[0, 2L]$. Therefore
+\[
+    \boxed{F(x)\sim\sum_{n=1}^{\infty}b_n\sin\frac{n\pi x}{2L}}.
+\]
+The hypotheses of Theorem 10.3.1 are satisfied by construction. At every continuity point $x\in(0,L)$, the series converges to $F(x)=f(x)$. At any interior discontinuity it converges to $(f(x^-)+f(x^+))/2$. Thus it represents the original function on $(0,L)$ in the sense of the Fourier Convergence Theorem.
+\end{solution}
+
+% Boyce Section 10.4, Problem 39, including the common assumptions for Problems 38--40.
+\begin{problem}{10.4.39}
+Let $f$ be defined on $[0, L]$, where $L>0$, with $f$ and $f'$ piecewise continuous. Extend it to $(L, 2L)$ by reflection about $x=L$, so that $f(2L-x)=f(x)$ for $0<x<L$. Then extend it as an odd function to $(-2L, 0)$ and periodically with period $4L$. Show that the resulting Fourier sine series involves only the functions $\sin((2n-1)\pi x/(2L))$ and has coefficients
+\[
+    b_n=\frac{2}{L}\int_0^L f(x)\sin\frac{(2n-1)\pi x}{2L}\,\dd x,
+    \qquad n\geq1.
+\]
+Explain its convergence on $(0, L]$ in the sense of Theorem 10.3.1.
+\end{problem}
+
+\begin{solution}
+By the construction in Problem 10.4.38, the extended function $F$ has a sine series of period $4L$. To distinguish the coefficients before and after reindexing, write
+\[
+    F(x)\sim\sum_{m=1}^{\infty}B_m\sin\frac{m\pi x}{2L},
+    \qquad B_m=\frac1L\int_0^{2L}F(x)\sin\frac{m\pi x}{2L}\,\dd x.
+\]
+Split the integral at $L$. In the second integral substitute $s=2L-x$ and use $F(2L-s)=f(s)$ for $0<s<L$. Since
+\[
+    \sin\left(m\pi-\frac{m\pi s}{2L}\right)
+        =(-1)^{m+1}\sin\frac{m\pi s}{2L},
+\]
+we obtain
+\[
+    \begin{aligned}
+        B_m&=\frac1L\int_0^L f(x)\sin\frac{m\pi x}{2L}\,\dd x
+            +\frac{(-1)^{m+1}}{L}\int_0^L f(s)\sin\frac{m\pi s}{2L}\,\dd s\\
+           &=\frac{1+(-1)^{m+1}}{L}\int_0^L f(x)\sin\frac{m\pi x}{2L}\,\dd x.
+    \end{aligned}
+\]
+The factor $1+(-1)^{m+1}$ equals $0$ for even $m$ and $2$ for odd $m$. Put $m=2n-1$ and $b_n=B_{2n-1}$. Hence
+\[
+    \boxed{F(x)\sim\sum_{n=1}^{\infty}b_n\sin\frac{(2n-1)\pi x}{2L}},
+    \qquad
+    \boxed{b_n=\frac{2}{L}\int_0^L f(x)\sin\frac{(2n-1)\pi x}{2L}\,\dd x}.
+\]
+The Fourier Convergence Theorem gives convergence to $f(x)$ at continuity points in $(0,L)$ and to the mean of the one-sided limits at interior jumps. At $L$, the reflection makes $F(L^+)=f(L^-)$, so the series converges to $f(L^-)$, which equals $f(L)$ if $f$ is left-continuous there. This is why the odd sine modes suffice on the original interval.
+\end{solution}
+
+% Boyce Section 10.5, Problem 18; all three materials, using Table 10.5.1.
+\begin{problem}{10.5.18}
+A metallic rod of length $20$ cm is initially at a uniform temperature of $50^\circ\mathrm{C}$. At $t=0$, both ends are immersed in an ice bath and subsequently maintained at $0^\circ\mathrm{C}$; no heat escapes through the lateral surface. Find the temperature at any point in the rod at any later time. Determine the temperature at the center after $30$ s if the rod is made of
+\begin{problemsubparts}
+    \item silver,
+    \item aluminum,
+    \item cast iron.
+\end{problemsubparts}
+Use the thermal diffusivities from Table 10.5.1: $1.6563$, $0.8418$, and $0.12$ $\mathrm{cm}^2/\mathrm{s}$, respectively.
+\end{problem}
+
+\begin{solution}
+Let $u(x,t)$ denote the temperature, with $x$ measured in centimeters and $t$ in seconds. The heat conduction problem is
+\[
+    \begin{aligned}
+        u_t&=\alpha^2u_{xx} &&(0<x<20,\ t>0),\\
+        u(0,t)&=u(20,t)=0 &&(t>0),\\
+        u(x,0)&=50 &&(0<x<20).
+    \end{aligned}
+\]
+The ends change temperature instantaneously, so the initial condition is imposed in the interior. Seeking separated solutions $u(x,t)=X(x)T(t)$ gives
+\[
+    X''+\lambda X=0,\quad X(0)=X(20)=0,
+    \qquad T'+\alpha^2\lambda T=0.
+\]
+The usual zero-temperature endpoint eigenvalue problem (Section 10.5) has eigenvalues $(n\pi/20)^2$ and eigenfunctions $\sin(n\pi x/20)$ for $n\geq1$. Solving the time equation and superposing these modes gives
+\[
+    u(x,t)=\sum_{n=1}^{\infty}b_n e^{-\alpha^2n^2\pi^2t/400}\sin\frac{n\pi x}{20}.
+\]
+At $t=0$, the coefficients are those of the Fourier sine series of the constant $50$ on $(0,20)$:
+\[
+    b_n=\frac{2}{20}\int_0^{20}50\sin\frac{n\pi x}{20}\,\dd x
+        =\frac{100(1-(-1)^n)}{n\pi}.
+\]
+The even terms vanish, and the temperature distribution is
+\[
+    \boxed{u(x,t)=\frac{200}{\pi}\sum_{n=1}^{\infty}
+        \frac{e^{-\alpha^2(2n-1)^2\pi^2t/400}}{2n-1}
+        \sin\frac{(2n-1)\pi x}{20}}.
+\]
+At the center $x=10$, we have $\sin((2n-1)\pi/2)=(-1)^{n-1}$. Thus
+\[
+    u(10,30)=\frac{200}{\pi}\sum_{n=1}^{\infty}
+        \frac{(-1)^{n-1}}{2n-1}
+        e^{-3\alpha^2(2n-1)^2\pi^2/40}.
+\]
+The absolute values of the terms decrease to zero, so the error after truncation is bounded by the magnitude of the first omitted term. Using the given thermal diffusivities and summing the first ten terms gives the following values, rounded to three decimal places.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+    \toprule
+    & Material & $\alpha^2\ (\mathrm{cm}^2/\mathrm{s})$ & $u(10,30)\ ({}^\circ\mathrm{C})$\\
+    \midrule
+    (a) & Silver & 1.6563 & 18.682\\
+    (b) & Aluminum & 0.8418 & 34.062\\
+    (c) & Cast iron & 0.12 & 49.981\\
+    \bottomrule
+\end{tabular}
+\end{center}
+The larger the thermal diffusivity, the faster the cooling: silver has cooled the most, whereas the center of the cast-iron rod is still nearly at its initial temperature.
+\end{solution}
+
+% Boyce Section 10.6, Problem 10(a), presented as a standalone problem.
+\begin{problem}{10.6.10}
+An aluminum rod of length $20$ cm is initially at a uniform temperature of $25^\circ\mathrm{C}$. At $t=0$, the end $x=0$ is cooled to $0^\circ\mathrm{C}$ and the end $x=20$ is heated to $60^\circ\mathrm{C}$. Both ends are then maintained at these temperatures. Find the temperature distribution at any later time. Use $\alpha^2=0.8418$ $\mathrm{cm}^2/\mathrm{s}$ (Table 10.5.1).
+\end{problem}
+
+\begin{solution}
+The heat equation is $u_t=0.8418u_{xx}$ for $0<x<20$, $t>0$, with
+\[
+    u(0,t)=0,\qquad u(20,t)=60,\qquad u(x,0)=25\quad(0<x<20).
+\]
+Because the boundary conditions are nonhomogeneous, write $u(x,t)=v(x)+w(x,t)$, where $v$ is the steady-state temperature. It satisfies
+\[
+    v''=0,\qquad v(0)=0,\qquad v(20)=60,
+\]
+so $v(x)=3x$. Subtracting $v$ from $u$ leaves a transient problem with homogeneous boundary conditions:
+\[
+    \begin{aligned}
+        w_t&=0.8418w_{xx} &&(0<x<20,\ t>0),\\
+        w(0,t)&=w(20,t)=0 &&(t>0),\\
+        w(x,0)&=25-3x &&(0<x<20).
+    \end{aligned}
+\]
+As in the homogeneous endpoint problem, the spatial eigenfunctions are $\sin(n\pi x/20)$. Hence
+\[
+    w(x,t)=\sum_{n=1}^{\infty}b_n e^{-0.8418n^2\pi^2t/400}\sin\frac{n\pi x}{20}.
+\]
+Set $k_n=n\pi/20$. The coefficients of the initial transient temperature are
+\[
+    \begin{aligned}
+        b_n&=\frac{1}{10}\int_0^{20}(25-3x)\sin(k_nx)\,\dd x\\
+           &=\frac{1}{10}\left[-\frac{(25-3x)\cos(k_nx)}{k_n}
+                    -\frac{3\sin(k_nx)}{k_n^2}\right]_0^{20}\\
+           &=\frac{50+70(-1)^n}{n\pi}.
+    \end{aligned}
+\]
+Adding the steady-state temperature gives
+\[
+    \boxed{u(x,t)=3x+\sum_{n=1}^{\infty}\frac{50+70(-1)^n}{n\pi}
+        e^{-0.8418n^2\pi^2t/400}\sin\frac{n\pi x}{20}}.
+\]
+At the endpoints the sine terms vanish, leaving the prescribed boundary temperatures. In the interior, the initial sine series represents $25-3x$, so the initial temperature is recovered. As $t\to\infty$, the transient terms decay and $u(x,t)\to3x$.
+\end{solution}
+
+% Boyce Section 10.6, Problem 13(a), presented as a standalone problem.
+\begin{problem}{10.6.13}
+Consider a rod of length $30$ cm, with thermal diffusivity $\alpha^2=1$, insulated at both ends. Its initial temperature is $20^\circ\mathrm{C}$ on $5<x<10$ and zero elsewhere. Find the temperature $u(x,t)$.
+\end{problem}
+
+\begin{solution}
+Insulation means that there is no heat flux through the ends, so the boundary conditions involve $u_x$ rather than $u$. The problem is
+\[
+    u_t=u_{xx}\quad(0<x<30,\ t>0),\qquad
+    u_x(0,t)=u_x(30,t)=0\quad(t>0),
+\]
+with initial temperature
+\[
+    f(x)=\begin{cases}
+        20 & (5<x<10),\\
+        0 & (0\leq x\leq5\text{ or }10\leq x\leq30).
+    \end{cases}
+\]
+Separation of variables $u(x,t)=X(x)T(t)$ gives
+\[
+    X''+\lambda X=0,\qquad X'(0)=X'(30)=0,
+    \qquad T'+\lambda T=0.
+\]
+For $\lambda=-\mu^2<0$ with $\mu>0$, the general solution is $X=A\cosh(\mu x)+B\sinh(\mu x)$. The condition at zero gives $B=0$, and that at $30$ gives $A\mu\sinh(30\mu)=0$, so $A=0$. Thus there are no negative eigenvalues.
+
+For $\lambda=0$, $X=A+Bx$, and the endpoint conditions give $B=0$. Hence $\lambda_0=0$ has the constant eigenfunction $\phi_0(x)=1$. The corresponding time factor is constant.
+
+For $\lambda=\mu^2>0$, $X=A\cos(\mu x)+B\sin(\mu x)$. The conditions give $B=0$ and $A\sin(30\mu)=0$. A nontrivial solution therefore requires $30\mu=n\pi$, with $n\geq1$. The remaining eigenvalues and eigenfunctions are
+\[
+    \lambda_n=\left(\frac{n\pi}{30}\right)^2,\qquad
+    \phi_n(x)=\cos\frac{n\pi x}{30}.
+\]
+The temperature thus has a cosine expansion, including the constant mode:
+\[
+    u(x,t)=\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n e^{-n^2\pi^2t/900}\cos\frac{n\pi x}{30}.
+\]
+Matching the initial temperature gives
+\[
+    \begin{aligned}
+        a_0&=\frac{2}{30}\int_5^{10}20\,\dd x=\frac{20}{3},\\
+        a_n&=\frac{2}{30}\int_5^{10}20\cos\frac{n\pi x}{30}\,\dd x
+           =\frac{40}{n\pi}\left(\sin\frac{n\pi}{3}-\sin\frac{n\pi}{6}\right).
+    \end{aligned}
+\]
+Therefore
+\[
+    \boxed{\begin{aligned}
+        u(x,t)=\frac{10}{3}+\sum_{n=1}^{\infty}
+        &\frac{40}{n\pi}\left(\sin\frac{n\pi}{3}-\sin\frac{n\pi}{6}\right)\\[-0.15em]
+        &\cdot e^{-n^2\pi^2t/900}\cos\frac{n\pi x}{30}.
+    \end{aligned}}
+\]
+For $t>0$ the series satisfies the heat equation and the insulated boundary conditions. As $t\to0^+$, it recovers the initial distribution at its continuity points and tends to $10$ at $x=5,10$, the mean of the two one-sided temperatures. The constant mode $10/3$ is the mean initial temperature and is preserved because no heat escapes through the ends.
+\end{solution}
+
+% Boyce Section 10.6, Problem 15; both subparts (a), (b).
+\begin{problem}{10.6.15}
+A uniform rod of length $L$ has initial temperature $f(x)$ for $0\leq x\leq L$. Its end $x=0$ is maintained at $0^\circ\mathrm{C}$, and its end $x=L$ is insulated.
+\begin{problemsubparts}
+    \item Show that the fundamental solutions of the heat equation $u_t=\alpha^2u_{xx}$ and the boundary conditions are
+    \[
+        u_n(x,t)=e^{-\alpha^2(2n-1)^2\pi^2t/(4L^2)}\sin\frac{(2n-1)\pi x}{2L},
+        \qquad n\geq1.
+    \]
+    \item Find a formal series expansion $u(x,t)=\sum_{n=1}^{\infty}c_nu_n(x,t)$ satisfying the initial condition $u(x,0)=f(x)$, using a Fourier series containing only the odd sine modes.
+\end{problemsubparts}
+\end{problem}
+
+\begin{solution}
+\noindent\textup{(a)} The boundary conditions are $u(0,t)=0$ and $u_x(L,t)=0$. For a nontrivial separated solution $u(x,t)=X(x)T(t)$, substitution into the heat equation gives
+\[
+    \frac{X''}{X}=\frac{T'}{\alpha^2T}=-\lambda,
+\]
+where the ratios are taken where the denominators are nonzero. The resulting equations and spatial boundary conditions are
+\[
+    X''+\lambda X=0,\qquad X(0)=0,\qquad X'(L)=0,
+    \qquad T'+\alpha^2\lambda T=0.
+\]
+Consider the three cases for the real separation constant $\lambda$.
+
+If $\lambda=-\mu^2<0$ with $\mu>0$, then $X=A\cosh(\mu x)+B\sinh(\mu x)$. Since $X(0)=0$, we have $A=0$. The second condition gives $B\mu\cosh(\mu L)=0$. As $\cosh(\mu L)>0$, we also have $B=0$.
+
+If $\lambda=0$, then $X=A+Bx$. The conditions $X(0)=0$ and $X'(L)=0$ yield $A=B=0$. Thus neither of these cases produces a nontrivial solution.
+
+If $\lambda=\mu^2>0$ with $\mu>0$, then
+\[
+    X(x)=A\cos(\mu x)+B\sin(\mu x).
+\]
+The first boundary condition gives $A=0$, and the second gives $B\mu\cos(\mu L)=0$. For a nontrivial solution, $B\ne0$, so
+\[
+    \cos(\mu L)=0\iff\mu L=\frac{(2n-1)\pi}{2},\qquad n\geq1.
+\]
+The eigenvalues and corresponding eigenfunctions are therefore
+\[
+    \lambda_n=\left(\frac{(2n-1)\pi}{2L}\right)^2,\qquad
+    \phi_n(x)=\sin\frac{(2n-1)\pi x}{2L}.
+\]
+Solving $T'+\alpha^2\lambda_n T=0$ gives the time factor $e^{-\alpha^2\lambda_n t}$, up to a multiplicative constant. Hence the fundamental solutions are
+\[
+    \boxed{u_n(x,t)=e^{-\alpha^2(2n-1)^2\pi^2t/(4L^2)}\sin\frac{(2n-1)\pi x}{2L}},
+    \qquad n\geq1.
+\]
+
+\noindent\textup{(b)} By linearity, a formal solution satisfying the homogeneous boundary conditions is
+\[
+    u(x,t)=\sum_{n=1}^{\infty}c_ne^{-\alpha^2\lambda_n t}\phi_n(x).
+\]
+At $t=0$, we need a sine expansion of $f$ in the odd modes $\phi_n$. Problem 10.4.39 supplies precisely this expansion: reflect $f$ about $L$, extend it oddly about zero, and repeat with period $4L$. The resulting coefficients are
+\[
+    \boxed{c_n=\frac{2}{L}\int_0^L f(x)\sin\frac{(2n-1)\pi x}{2L}\,\dd x},
+    \qquad n\geq1.
+\]
+Consequently, the required formal solution is
+\[
+    \boxed{u(x,t)=\sum_{n=1}^{\infty}c_n e^{-\alpha^2(2n-1)^2\pi^2t/(4L^2)}
+        \sin\frac{(2n-1)\pi x}{2L}}.
+\]
+Under the Fourier Convergence Theorem's hypotheses on $f$, the initial series converges to $f(x)$ at its interior continuity points and to the mean of its one-sided limits at jumps. At $L$ it converges to $f(L^-)$; at $0$ the boundary condition imposes zero. Thus any incompatible endpoint data are interpreted through the interior initial condition, as in the preceding heat conduction problems.
+\end{solution}
+
+% Boyce Section 10.6, Problem 17(a), with the data from Problems 15 and 16 made explicit.
+\begin{problem}{10.6.17}
+Consider a rod of length $30$, with thermal diffusivity $\alpha^2=1$ and initial temperature $60-2x$ for $0<x<30$. The end $x=0$ is maintained at temperature $50$, and the end $x=30$ is insulated. Find the temperature $u(x,t)$.
+\end{problem}
+
+\begin{solution}
+The problem is
+\[
+    \begin{aligned}
+        u_t&=u_{xx} &&(0<x<30,\ t>0),\\
+        u(0,t)&=50,\qquad u_x(30,t)=0 &&(t>0),\\
+        u(x,0)&=60-2x &&(0<x<30).
+    \end{aligned}
+\]
+Write $u(x,t)=v(x)+w(x,t)$, where the steady-state temperature satisfies
+\[
+    v''=0,\qquad v(0)=50,\qquad v'(30)=0.
+\]
+The insulated endpoint forces the slope to be zero. Hence $v(x)=50$, and the transient temperature satisfies
+\[
+    \begin{aligned}
+        w_t&=w_{xx} &&(0<x<30,\ t>0),\\
+        w(0,t)&=0,\qquad w_x(30,t)=0 &&(t>0),\\
+        w(x,0)&=10-2x &&(0<x<30).
+    \end{aligned}
+\]
+This is the mixed boundary value problem of Problem 10.6.15 with $L=30$ and $\alpha^2=1$. Put $k_n=(2n-1)\pi/60$. Then
+\[
+    w(x,t)=\sum_{n=1}^{\infty}c_n e^{-k_n^2t}\sin(k_nx),
+    \qquad c_n=\frac{1}{15}\int_0^{30}(10-2x)\sin(k_nx)\,\dd x.
+\]
+Integrating by parts and using $\cos(30k_n)=0$ and $\sin(30k_n)=(-1)^{n-1}$, we find
+\[
+    \begin{aligned}
+        c_n&=\frac1{15}\left[-\frac{(10-2x)\cos(k_nx)}{k_n}
+                       -\frac{2\sin(k_nx)}{k_n^2}\right]_0^{30}\\
+           &=\frac{2}{3k_n}-\frac{2(-1)^{n-1}}{15k_n^2}.
+    \end{aligned}
+\]
+Adding the steady-state temperature gives
+\[
+    \boxed{u(x,t)=50+\sum_{n=1}^{\infty}
+        \left(\frac{2}{3k_n}-\frac{2(-1)^{n-1}}{15k_n^2}\right)e^{-k_n^2t}\sin(k_nx)},
+    \qquad k_n=\frac{(2n-1)\pi}{60}.
+\]
+The sine factors and their derivatives vanish at $x=0$ and $x=30$, respectively, giving the required boundary conditions. At $t=0$ the initial sine series recovers $60-2x$ in the interior after adding $50$. As $t\to\infty$, the transient terms decay and $u(x,t)\to50$.
+\end{solution}
+
+\end{document}

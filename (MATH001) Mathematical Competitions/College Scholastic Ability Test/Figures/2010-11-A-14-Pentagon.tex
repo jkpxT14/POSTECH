@@ -1,20 +1,21 @@
-\begin{center}
-\begin{tikzpicture}[scale=0.84,line cap=round,line join=round]
+\par\vspace{3pt}{\centering
+\begin{tikzpicture}[csat figure,scale=1.06]
+    % Shape follows the official exam image. The equal-length right-angle
+    % pairs are constructed by exact quarter-turns about B and E.
     \coordinate (A) at (0,0);
-    \coordinate (B) at (-1.8,-0.45);
-    \coordinate (C) at (-1.35,-2.25);
-    \coordinate (E) at (1.35,-0.30);
-    \coordinate (D) at (1.05,-1.65);
-    \draw[semithick] (A)--(B)--(C)--(D)--(E)--cycle;
+    \coordinate (B) at (-1.80,-0.75);
+    \coordinate (E) at (1.20,-0.75);
+    \coordinate (C) at ($(B)!1!-90:(A)$);
+    \coordinate (D) at ($(E)!1!90:(A)$);
+    \draw[csat outline] (A)--(B)--(C)--(D)--(E)--cycle;
     \foreach \v/\u/\w in {B/A/C,E/A/D}{
-        \draw[thin] ($ (\v)!0.18cm!(\u) $) --
-            ($ (\v)!0.18cm!(\u) + (\v)!0.18cm!(\w) - (\v) $) --
-            ($ (\v)!0.18cm!(\w) $);
+        \draw[csat detail] ($(\v)!0.17cm!(\u)$)--
+          ($ (\v)!0.17cm!(\u)+(\v)!0.17cm!(\w)-(\v) $)--($(\v)!0.17cm!(\w)$);
     }
     \node[above] at (A) {$A$};
     \node[left] at (B) {$B$};
-    \node[below left] at (C) {$C$};
+    \node[below] at (C) {$C$};
     \node[below right] at (D) {$D$};
     \node[right] at (E) {$E$};
 \end{tikzpicture}
-\end{center}
+\par}\vspace{3pt}

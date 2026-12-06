@@ -1,24 +1,23 @@
-\begin{center}
-\begin{tikzpicture}[x=0.39cm,y=0.39cm,line cap=round,line join=round,>=Stealth]
-    % Orthographic view: azimuth 8 degrees, elevation 7 degrees.
-    % Great circle lies in the plane spanned by (2,sqrt(5),0) and (0,0,1).
-    % Hidden portions follow the projected silhouette and depth test.
-    \coordinate (S) at (1.935961,4.683438);
-    \coordinate (O) at (0,0);
-    \coordinate (P) at (0.000000,0.992546);
-    \draw[thin,->] (0.000000,0.000000) -- (-1.252558,-1.086150) node[below left] {$x$};
-    \draw[thin] (0.000000,0.000000) -- (0.194047,-0.003324);
-    \draw[thin,densely dashed] (0.194047,-0.003324) -- (3.516353,-0.060227);
-    \draw[thin,->] (3.516353,-0.060227) -- (8.912413,-0.152648) node[right] {$y$};
-    \draw[thin] (0.000000,0.000000) -- (0.000000,0.073443);
-    \draw[thin,densely dashed] (0.000000,0.073443) -- (0.000000,9.293434);
-    \draw[thin,->] (0.000000,9.293434) -- (0.000000,11.414281) node[above] {$z$};
-    \draw[semithick] (S) circle[radius=5];
-    \draw[thin,densely dashed,domain=99.13112:279.13112,samples=81,smooth,variable=\t]
-        plot ({1.935961+(3.226601)*cos(\t)+(0.000000)*sin(\t)},{4.683438+(-0.465487)*cos(\t)+(4.962731)*sin(\t)});
-    \draw[semithick,domain=-80.86888:99.13112,samples=81,smooth,variable=\t]
-        plot ({1.935961+(3.226601)*cos(\t)+(0.000000)*sin(\t)},{4.683438+(-0.465487)*cos(\t)+(4.962731)*sin(\t)});
-    \fill (O) circle[radius=1pt] node[below] {$O$};
-    \fill (P) circle[radius=1pt] node[left] {$P$};
+\par\vspace{3pt}{\centering
+\begin{tikzpicture}[csat figure,x=0.49cm,y=0.49cm]
+    % Orthographic view: azimuth 8 degrees, elevation 6 degrees.
+    % The great circle lies in the plane through O, P and C.
+    % Hidden axis portions are determined by the projected sphere and depth.
+    \draw[csat detail,->] (-0.000000,-0.000000)--(-1.530904,-1.138623) node[below left] {$x$};
+    \draw[csat detail] (0.000000,-0.000000)--(0.338766,-0.004977);
+    \draw[csat hidden] (0.338766,-0.004977)--(3.393287,-0.049849);
+    \draw[csat detail,->] (3.393287,-0.049849)--(8.912413,-0.130928) node[right] {$y$};
+    \draw[csat detail] (0.000000,0.000000)--(0.000000,0.123062);
+    \draw[csat hidden] (0.000000,0.123062)--(0.000000,9.343053);
+    \draw[csat detail,->] (0.000000,9.343053)--(0.000000,12.133167) node[above] {$z$};
+    \draw[csat outline] (1.935961,4.733058) circle[radius=5];
+    \draw[csat hidden,domain=97.833957:277.833957,samples=90,smooth,variable=\t]
+        plot ({1.935961+(3.226601)*cos(\t)+(0.000000)*sin(\t)},{4.733058+(-0.399253)*cos(\t)+(4.972609)*sin(\t)});
+    \draw[csat outline,domain=-82.166043:97.833957,samples=90,smooth,variable=\t]
+        plot ({1.935961+(3.226601)*cos(\t)+(0.000000)*sin(\t)},{4.733058+(-0.399253)*cos(\t)+(4.972609)*sin(\t)});
+    \coordinate (O) at (0.000000,0.000000);
+    \coordinate (P) at (0.000000,0.994522);
+    \fill (O) circle[radius=1.15pt] node[left=3pt] {$O$};
+    \fill (P) circle[radius=1.15pt] node[left] {$P$};
 \end{tikzpicture}
-\end{center}
+\par}\vspace{3pt}

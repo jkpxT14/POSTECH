@@ -1,22 +1,21 @@
-\begin{center}
-\begin{tikzpicture}[scale=0.92,line cap=round,line join=round,>=Stealth]
-    % Circle: C+(sqrt(3),0,0) cos(t)+(0,3/2,sqrt(3)/2) sin(t).
-    % A=C+w, P=C+e, Q=C-e, R=P-2C; orthographic projection.
-    % Camera direction proportional to (0.45,0.89,-0.10); visibility from depth.
-    \coordinate (A) at (0.902440,0.178073);
-    \coordinate (P) at (-1.320094,-0.739212);
-    \coordinate (Q) at (1.771314,-0.895160);
-    \coordinate (R) at (-1.771314,0.895160);
-    \draw[semithick] (0,0) circle[radius=2];
-    \draw[thin,densely dashed,domain=169.19632:306.84743,samples=81,smooth,variable=\t]
-        plot ({0.225610+(-1.545704)*cos(\t)+(0.676830)*sin(\t)},{-0.817186+(0.077974)*cos(\t)+(0.995259)*sin(\t)});
-    \draw[semithick,domain=-53.15257:169.19632,samples=81,smooth,variable=\t]
-        plot ({0.225610+(-1.545704)*cos(\t)+(0.676830)*sin(\t)},{-0.817186+(0.077974)*cos(\t)+(0.995259)*sin(\t)});
-    \draw[thin,densely dashed] (A)--(P)--(Q)--(A)--(R)--(Q) (P)--(R);
-    \foreach \point/\position in {A/above,P/below left,Q/right,R/above left}{
-        \fill (\point) circle[radius=1pt] node[\position] {$\point$};
+\par\vspace{3pt}{\centering
+\begin{tikzpicture}[csat figure,scale=1.06]
+    % Orthographic view: azimuth 63 degrees, elevation -9 degrees.
+    % Circle: C + e cos(t) + f sin(t); visibility from the sphere normal.
+    \coordinate (A) at (0.907981,0.278768);
+    \coordinate (P) at (-1.316273,-0.662661);
+    \coordinate (Q) at (1.770264,-0.908681);
+    \coordinate (R) at (-1.770264,0.908681);
+    \draw[csat outline] (0,0) circle[radius=2];
+    \draw[csat hidden,domain=170.721340:302.778013,samples=90,smooth,variable=\t]
+        plot ({0.226995+(-1.543269)*cos(\t)+(0.680986)*sin(\t)},{-0.785671+(0.123010)*cos(\t)+(1.064439)*sin(\t)});
+    \draw[csat outline,domain=-57.221987:170.721340,samples=90,smooth,variable=\t]
+        plot ({0.226995+(-1.543269)*cos(\t)+(0.680986)*sin(\t)},{-0.785671+(0.123010)*cos(\t)+(1.064439)*sin(\t)});
+    \draw[csat hidden] (A)--(P)--(Q)--(A)--(R)--(Q) (P)--(R);
+    \foreach \p/\pos in {A/above,P/below left,Q/right,R/above left}{
+        \fill (\p) circle[radius=1.15pt] node[\pos] {$\p$};
     }
-    \node[above right] at (1.25,1.35) {$S$};
-    \draw[thin,<-] (0.974630,-1.516658) -- ++(0.65,-0.48) node[right] {$C$};
+    \node[above right] at (1.40,1.40) {$S$};
+    \draw[csat detail,<-] (-0.113374,-1.852123)--(0.506626,-2.182123) node[right] {$C$};
 \end{tikzpicture}
-\end{center}
+\par}\vspace{3pt}
