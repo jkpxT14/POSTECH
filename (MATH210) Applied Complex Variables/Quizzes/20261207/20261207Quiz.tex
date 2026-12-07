@@ -1,0 +1,553 @@
+\documentclass[11pt,oneside]{article}
+
+\pdfminorversion=7
+\usepackage{QuizStyle}
+\usetikzlibrary{decorations.markings}
+
+\hypersetup{
+    pdftitle={20261207 Quiz for MATH210 Applied Complex Variables},
+    pdfauthor={Jungwoo Kim},
+    pdfsubject={Quiz for MATH210 Applied Complex Variables},
+    pdfcreator={LaTeX}
+}
+
+% Isotropic scales within each plane; all curves are parametrized analytically.
+\tikzset{
+    map axis/.style={line width=0.4pt, -{Stealth[length=1.9mm, width=1.3mm]}},
+    map edge/.style={line width=0.7pt},
+    map cut/.style={line width=0.8pt, dash pattern=on 2.6pt off 1.8pt},
+    map shade/.style={fill=black!12},
+    map path/.style={line width=0.5pt, postaction={decorate},
+        decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=1.8mm, width=1.2mm]}}}},
+    map arrow/.style={line width=0.5pt, -{Stealth[length=2mm, width=1.4mm]}},
+    map point/.style={circle, fill=black, inner sep=0pt, minimum size=2.4pt},
+    map label/.style={font=\small, inner sep=2pt}
+}
+\newcommand{\mapdot}[3][]{\node[map point] at (#2) {};\node[map label,#1] at (#2) {$#3$};}
+\newcommand{\mapcaption}[1]{\par\smallskip{\small\centering #1\par}}
+
+\begin{document}
+\quiztitle{20261207 Quiz}
+
+\begin{exercise}{102.3}
+\begin{exercisesubparts}
+    \item By finding the inverse of the transformation
+    \[
+        w=\frac{i-z}{i+z}
+    \]
+    and appealing to Fig.~13, Appendix 2, whose verification was completed in Exercise 1, show that the transformation
+    \[
+        w=i\frac{1-z}{1+z}
+    \]
+    maps the disk $|z|\leq1$ onto the half plane $\ImPart w\geq0$.
+    \item Show that the linear fractional transformation
+    \[
+        w=\frac{z-2}{z}
+    \]
+    can be written
+    \[
+        Z=z-1,\qquad W=i\frac{1-Z}{1+Z},\qquad w=iW.
+    \]
+    Then, with the aid of the result in part (a), verify that it maps the disk $|z-1|\leq1$ onto the left half plane $\RePart w\leq0$.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+The closed half planes here are understood in the extended plane, with $\infty$ on their boundary.
+\begin{exercisesubparts}
+    \item Let $T(z)=(i-z)/(i+z)$. Solving $w=T(z)$ for $z$, we obtain
+    \[
+        w(i+z)=i-z
+        \quad\Longleftrightarrow\quad
+        z=i\frac{1-w}{1+w}.
+    \]
+    By Example 1, Sec.~102 (Fig.~13, Appendix 2), $T$ maps the upper half plane onto $|w|<1$ and its extended boundary onto $|w|=1$. Since $T$ is a bijection of $\widehat{\C}$, its inverse
+    \[
+        T^{-1}(z)=i\frac{1-z}{1+z}
+    \]
+    maps $|z|\leq1$ onto the closed upper half plane, with $T^{-1}(-1)=\infty$.
+
+    \item Substituting $Z=z-1$ gives
+    \[
+        W=i\frac{2-z}{z},\qquad iW=\frac{z-2}{z}.
+    \]
+    The three mappings act successively as follows:
+    \[
+        |z-1|\leq1
+        \xrightarrow{\ Z=z-1\ } |Z|\leq1
+        \xrightarrow{\ \text{(a)}\ } \ImPart W\geq0
+        \xrightarrow{\ w=iW\ } \RePart w\leq0.
+    \]
+    The last mapping is a counterclockwise rotation through $\pi/2$, since $\RePart(iW)=-\ImPart W$. All three mappings are bijective on the indicated extended regions, including $z=0\mapsto w=\infty$.
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{102.4}
+Transformation (1), Sec.~102, maps the point $z=\infty$ onto the point $w=e^{i\alpha}$, which lies on the boundary of the disk $|w|\leq1$. Show that if $0<\alpha<2\pi$ and the points $z=0$ and $z=1$ are to be mapped onto the points $w=1$ and $w=e^{i\alpha/2}$, respectively, the transformation can be written
+\[
+    w=e^{i\alpha}\left(\frac{z+e^{-i\alpha/2}}{z+e^{i\alpha/2}}\right).
+\]
+\end{exercise}
+
+\begin{solution}
+By Sec.~102, the transformation has the form
+\[
+    w=e^{i\alpha}\frac{z-z_0}{z-\overline{z_0}}
+    \qquad (\ImPart z_0>0).
+\]
+Set $q=e^{i\alpha/2}$, so $q\ne1$. The conditions at $0$ and $1$ yield
+\[
+    q^2z_0=\overline{z_0},\qquad
+    q^2(1-z_0)=q(1-\overline{z_0}).
+\]
+Substituting the first relation into the second gives
+\[
+    q-1=qz_0-q^2z_0=q(1-q)z_0,
+    \qquad z_0=-q^{-1}=-e^{-i\alpha/2}.
+\]
+Since $0<\alpha/2<\pi$, we have $\ImPart z_0=\sin(\alpha/2)>0$. Thus
+\[
+    \boxed{w=e^{i\alpha}\frac{z+e^{-i\alpha/2}}{z+e^{i\alpha/2}}}.
+\]
+\end{solution}
+
+\begin{exercise}{102.7}
+The equation $w=\log(z-1)$ can be written
+\[
+    Z=z-1,\qquad w=\log Z.
+\]
+Find a branch of $\log Z$ such that the cut $z$ plane consisting of all points except those on the segment $x\geq1$ of the real axis is mapped by $w=\log(z-1)$ onto the strip $0<v<2\pi$ in the $w$ plane.
+\end{exercise}
+
+\begin{solution}
+The translation $Z=z-1$ maps the cut $z$ plane onto $\C\setminus[0, \infty)$. Write $Z=Re^{i\theta}$ with $R>0$ and $0<\theta<2\pi$. Choose the branch
+\[
+    \boxed{w=\ln R+i\theta\qquad (R>0,\ 0<\theta<2\pi)}.
+\]
+Since $u=\ln R$ and $v=\theta$, the image lies in $0<v<2\pi$. Conversely, each point $u+iv$ of this strip determines exactly one pair $R=e^u$, $\theta=v$, hence exactly one point $z=1+e^{u+iv}$ in the cut plane. This proves the required mapping is onto and one to one.
+\end{solution}
+
+\begin{exercise}{106.5}
+Show that the transformation $w=\sin z$ maps the top half ($y>0$) of the vertical line $x=c_1$ ($-\pi/2<c_1<0$) in a one to one manner onto the top half ($v>0$) of the left-hand branch of hyperbola (3), Sec.~104, as indicated in Fig.~128 of that section.
+\end{exercise}
+
+\begin{solution}
+Writing $z=c_1+iy$ and $w=u+iv$, we have
+\[
+    u=\sin c_1\cosh y,\qquad v=\cos c_1\sinh y.
+\]
+Using $\cosh^2 y-\sinh^2 y=1$, we obtain
+\[
+    \frac{u^2}{\sin^2 c_1}-\frac{v^2}{\cos^2 c_1}=1.
+\]
+Because $\sin c_1<0$, $\cos c_1>0$ and $y>0$, the image satisfies $u<0$ and $v>0$. Furthermore, $v=\cos c_1\sinh y$ increases strictly from $0$ to $\infty$ as $y$ increases from $0$ to $\infty$. For every $v>0$, the negative value of $u$ on this hyperbola is uniquely determined:
+\[
+    u=\sin c_1\sqrt{1+\frac{v^2}{\cos^2 c_1}}.
+\]
+Hence the image is exactly the upper half of the left-hand branch, traced upward from the excluded vertex $\sin c_1$, with each point attained once.
+\end{solution}
+
+\begin{exercise}{106.6}
+Show that under the transformation $w=\sin z$, a line $x=c_1$ ($\pi/2<c_1<\pi$) is mapped onto the right-hand branch of hyperbola (3), Sec.~104. Note that the mapping is one to one and that the upper and lower halves of the line are mapped onto the lower and upper halves, respectively, of the branch.
+\end{exercise}
+
+\begin{solution}
+As in Exercise 106.5, the image satisfies
+\[
+    u=\sin c_1\cosh y,\qquad v=\cos c_1\sinh y,
+    \qquad \frac{u^2}{\sin^2 c_1}-\frac{v^2}{\cos^2 c_1}=1.
+\]
+Here $\sin c_1>0$ and $\cos c_1<0$. Thus $u>0$, and as $y$ increases from $-\infty$ to $\infty$, $v$ decreases strictly from $\infty$ to $-\infty$. For each $v\in\R$, the right-hand branch has exactly one point with that ordinate, namely
+\[
+    u=\sin c_1\sqrt{1+\frac{v^2}{\cos^2 c_1}}.
+\]
+Consequently the entire right-hand branch is traced once, downward. In particular,
+\[
+    y>0\Longleftrightarrow v<0,\qquad
+    y<0\Longleftrightarrow v>0,
+\]
+with $y=0$ corresponding to the vertex $w=\sin c_1$.
+\end{solution}
+
+\begin{exercise}{106.8}
+\begin{exercisesubparts}
+    \item Show that under the transformation $w=\sin z$, the images of the line segments forming the boundary of the rectangular region $0\leq x\leq\pi/2$, $0\leq y\leq1$ are the line segments and the arc $D'E'$ shown in Fig.~132. The arc $D'E'$ is a quarter of the ellipse
+    \[
+        \frac{u^2}{\cosh^2 1}+\frac{v^2}{\sinh^2 1}=1.
+    \]
+    \item Complete the mapping indicated in Fig.~132 by using images of horizontal line segments to prove that the transformation $w=\sin z$ establishes a one to one correspondence between the interior points of the regions $ABDE$ and $A'B'D'E'$.
+\end{exercisesubparts}
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1.65cm,map label/.append style={font=\small}]
+    \def\pih{1.5707963268}
+    \def\h{0.66}
+    \pgfmathsetmacro{\ct}{cosh(1)}
+    \pgfmathsetmacro{\st}{sinh(1)}
+    \pgfmathsetmacro{\ch}{cosh(\h)}
+    \pgfmathsetmacro{\sh}{sinh(\h)}
+    \begin{scope}
+        \draw[map axis] (-.35,0)--(1.99,0) node[right] {$x$};
+        \draw[map axis] (0,-.27)--(0,1.37) node[above] {$y$};
+        \draw[map edge] (0,0) rectangle (\pih,1);
+        \draw[map path] (0,\h)--(\pih,\h);
+        \mapdot[below left]{0,0}{A}
+        \mapdot[below left]{\pih,0}{B}
+        \mapdot[right]{\pih,\h}{C}
+        \mapdot[above right]{\pih,1}{D}
+        \mapdot[above right]{0,1}{E}
+        \mapdot[left]{0,\h}{F}
+        \node[map label,left] at (0,1) {$1$};
+        \node[map label,below right,xshift=2pt,yshift=-2pt] at (\pih,0) {$\pi/2$};
+    \end{scope}
+    \draw[map arrow] (2.13,.66)--(2.95,.66) node[midway,above,map label] {$w=\sin z$};
+    \begin{scope}[shift={(3.50,0)}]
+        \draw[map axis] (-.3,0)--(1.98,0) node[right] {$u$};
+        \draw[map axis] (0,-.27)--(0,1.5) node[above] {$v$};
+        \draw[map edge] (0,\st)--(0,0)--(\ct,0);
+        \draw[map edge] (\ct,0) arc[start angle=0,end angle=90,x radius=\ct,y radius=\st];
+        \draw[map path] (0,\sh) arc[start angle=90,end angle=0,x radius=\ch,y radius=\sh];
+        \mapdot[below left]{0,0}{A'}
+        \mapdot[below left]{1,0}{B'}
+        \mapdot[below]{\ch,0}{C'}
+        \mapdot[below right]{\ct,0}{D'}
+        \mapdot[left]{0,\st}{E'}
+        \mapdot[left]{0,\sh}{F'}
+        \node[map label,above] at (1,0) {$1$};
+    \end{scope}
+\end{tikzpicture}
+\mapcaption{Fig.~132. $w=\sin z$.}
+\end{center}
+\end{exercise}
+
+\begin{solution}
+Throughout, $u=\sin x\cosh y$ and $v=\cos x\sinh y$.
+\begin{exercisesubparts}
+    \item The images of the four sides are obtained by fixing one coordinate:
+    \[
+    \begin{array}{c|c|l}
+        \text{Side}&\text{Condition}&\text{Image}\\ \hline
+        AB & y=0 & v=0,\quad 0\leq u\leq1\\
+        BD & x=\pi/2 & v=0,\quad 1\leq u\leq\cosh 1\\
+        DE & y=1 & u=\cosh 1\sin x,\quad v=\sinh 1\cos x\\
+        EA & x=0 & u=0,\quad 0\leq v\leq\sinh 1
+    \end{array}
+    \]
+    On $DE$, eliminating $x$ gives
+    \[
+        \frac{u^2}{\cosh^2 1}+\frac{v^2}{\sinh^2 1}=1
+        \qquad (u, v\geq0).
+    \]
+    As $x$ increases from $0$ to $\pi/2$, $u$ increases and $v$ decreases, so the quarter ellipse is traced from $E'$ to $D'$. The vertices have the images
+    \[
+        0\mapsto0,\quad \frac\pi2\mapsto1,\quad
+        \frac\pi2+i\mapsto\cosh 1,\quad i\mapsto i\sinh 1.
+    \]
+    \item Fix $y=c$ with $0<c<1$. The horizontal open segment $0<x<\pi/2$ maps one to one onto the open quarter ellipse
+    \[
+        \frac{u^2}{\cosh^2 c}+\frac{v^2}{\sinh^2 c}=1,
+        \qquad u, v>0,
+    \]
+    since $u=\cosh c\sin x$ increases strictly while $v=\sinh c\cos x$ decreases strictly. For fixed $u, v>0$, the function
+    \[
+        H(c)=\frac{u^2}{\cosh^2 c}+\frac{v^2}{\sinh^2 c}
+    \]
+    is continuous and strictly decreasing for $c>0$, with $H(c)\to\infty$ as $c\to0^+$. If $H(1)<1$, there is exactly one $c\in(0, 1)$ such that $H(c)=1$. Conversely, any point of such a quarter ellipse satisfies $H(1)<1$. Therefore the arcs fill the interior of the quarter ellipse in (a) exactly once, proving the required one to one correspondence.
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{106.9}
+Verify that the interior of a rectangular region $-\pi\leq x\leq\pi$, $a\leq y\leq b$ lying above the $x$ axis is mapped by $w=\sin z$ onto the interior of an elliptical ring which has a cut along the segment $-\sinh b\leq v\leq-\sinh a$ of the negative imaginary axis, as indicated in Fig.~133. Note that while the mapping of the interior of the rectangular region is one to one, the mapping of its boundary is not.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+    % Representative parameters 0<a<b, used only to illustrate the general region.
+    \def\ya{0.62}\def\yb{1.25}\def\pii{3.1415926536}
+    \pgfmathsetmacro{\ca}{cosh(\ya)}\pgfmathsetmacro{\sa}{sinh(\ya)}
+    \pgfmathsetmacro{\cb}{cosh(\yb)}\pgfmathsetmacro{\sb}{sinh(\yb)}
+    \begin{scope}[scale=.72]
+        \path[map shade] (-\pii,\ya) rectangle (\pii,\yb);
+        \draw[map axis] (-3.65,0)--(3.70,0) node[right] {$x$};
+        \draw[map axis] (0,-.45)--(0,1.88) node[above] {$y$};
+        \draw[map edge] (-\pii,\ya) rectangle (\pii,\yb);
+        \mapdot[below left]{-\pii,\ya}{A}
+        \mapdot[below right]{0,\ya}{B}
+        \mapdot[below right]{\pii,\ya}{C}
+        \mapdot[above right]{\pii,\yb}{D}
+        \mapdot[above right]{0,\yb}{E}
+        \mapdot[above left]{-\pii,\yb}{F}
+        \foreach \x/\lab in {-3.1415926536/-\pi,3.1415926536/\pi}{
+            \draw (\x,-.06)--(\x,.06) node[below=3pt,map label] {$\lab$};}
+        \node[map label,above left] at (0,\ya) {$a$};
+        \node[map label,above left] at (0,\yb) {$b$};
+    \end{scope}
+    \draw[map arrow] (2.85,.45)--(3.65,.45) node[midway,above,map label] {$w=\sin z$};
+    \begin{scope}[shift={(5.9,.15)},scale=.98]
+        \path[map shade,even odd rule] (0,0) ellipse[x radius=\cb,y radius=\sb]
+             (0,0) ellipse[x radius=\ca,y radius=\sa];
+        \draw[map axis] (-2.23,0)--(2.23,0) node[right] {$u$};
+        \draw[map axis] (0,-1.95)--(0,1.95) node[above] {$v$};
+        \draw[map edge] (0,0) ellipse[x radius=\cb,y radius=\sb];
+        \draw[map edge] (0,0) ellipse[x radius=\ca,y radius=\sa];
+        % A visible slit (white underlay), without changing its exact location.
+        \draw[white,line width=2.5pt] (0,-\sa)--(0,-\sb);
+        \draw[map cut] (0,-\sa)--(0,-\sb);
+        \mapdot[above right]{0,\sb}{E'}
+        \mapdot[above right]{0,\sa}{B'}
+        \mapdot[below left]{0,-\sa}{A'=C'}
+        \mapdot[below right]{0,-\sb}{F'=D'}
+    \end{scope}
+\end{tikzpicture}
+\mapcaption{Fig.~133. $w=\sin z$; the shaded interiors exclude their boundaries and the dashed cut.}
+\end{center}
+\end{exercise}
+
+\begin{solution}
+For each $y=c$ ($a<c<b$), the image of the horizontal line segment $-\pi<x<\pi$ is parametrized by
+\[
+    u=\cosh c\sin x,\qquad v=\sinh c\cos x.
+\]
+Thus it lies on the ellipse
+\[
+    E_c\colon \frac{u^2}{\cosh^2 c}+\frac{v^2}{\sinh^2 c}=1.
+\]
+As $x$ increases from $-\pi$ to $\pi$, the point traces the ellipse clockwise exactly once, except for $(0, -\sinh c)$. Indeed, the pair $(\sin x,\cos x)$ uniquely determines $x$ on $(-\pi, \pi)$.
+
+For $0<a<b$, these ellipses are strictly nested, since both semiaxes increase with $c$. More precisely, for a point $(u, v)\ne(0, 0)$ strictly between $E_a$ and $E_b$, the continuous function
+\[
+    H(c)=\frac{u^2}{\cosh^2 c}+\frac{v^2}{\sinh^2 c}
+\]
+is strictly decreasing and satisfies $H(a)>1>H(b)$. Hence $H(c)=1$ for exactly one $c\in(a, b)$. All points of that ellipse except $(0, -\sinh c)$ are attained once. Varying $c$ gives exactly the interior of the elliptical ring with the specified cut removed.
+
+The bottom and top sides map onto $E_a$ and $E_b$, respectively, while both vertical sides $x=\pm\pi$ map to the same segment:
+\[
+    \sin(\pm\pi+iy)=-i\sinh y\qquad(a\leq y\leq b).
+\]
+In particular, the boundary mapping is not one to one, with $A'=C'$ and $F'=D'$, whereas the interior mapping is one to one.
+\end{solution}
+
+\begin{exercise}{106.11}
+\begin{exercisesubparts}
+    \item Verify that the equation $w=\sin z$ can be written
+    \[
+        Z=i\left(z+\frac\pi2\right),\qquad W=\cosh Z,\qquad w=-W.
+    \]
+    \item Use the result in part (a) here and the one in Exercise 10 to show that the transformation $w=\sin z$ maps the semi-infinite strip $-\pi/2\leq x\leq\pi/2$, $y\geq0$ onto the half plane $v\geq0$, as shown in Fig.~9, Appendix 2.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+    \item Using $\cosh(i\zeta)=\cos\zeta$, we obtain
+    \[
+        W=\cosh\left(i\left(z+\frac\pi2\right)\right)
+        =\cos\left(z+\frac\pi2\right)=-\sin z.
+    \]
+    Hence $w=-W=\sin z$.
+    \item Write $Z=X+iY$ and $W=U+iV$. The first transformation gives
+    \[
+        X=-y,\qquad Y=x+\frac\pi2.
+    \]
+    It maps the given strip one to one onto $X\leq0$, $0\leq Y\leq\pi$. By Exercise 106.10, $W=\cosh Z$ maps this strip onto $V\leq0$. Finally, $w=-W$ maps $V\leq0$ onto $v\geq0$. The composition therefore has the required image.
+\end{exercisesubparts}
+\end{solution}
+
+\begin{exercise}{108.2}
+Use the result in Exercise 1 to show that the transformation $w=z^2$ is a one to one mapping of a horizontal strip $a\leq y\leq b$ above the $x$ axis onto the closed region between the two parabolas
+\[
+    v^2=4a^2(u+a^2),\qquad v^2=4b^2(u+b^2).
+\]
+\end{exercise}
+
+\begin{solution}
+Here $0<a<b$. From $w=z^2$, we have
+\[
+    u=x^2-y^2,\qquad v=2xy.
+\]
+By Exercise 108.1, the line $y=c$ ($a\leq c\leq b$) is mapped onto the parabola
+\[
+    u=\frac{v^2}{4c^2}-c^2.
+\]
+Indeed $v=2cx$ ranges strictly increasingly over $\R$ as $x$ ranges over $\R$, so each parabola is traced exactly once. For fixed $v\in\R$, the function
+\[
+    H(c)=\frac{v^2}{4c^2}-c^2
+\]
+is continuous and strictly decreasing on $[a, b]$, since
+\[
+    H'(c)=-\frac{v^2}{2c^3}-2c<0.
+\]
+Thus $u=H(c)$ has a unique solution $c\in[a, b]$ precisely when
+\[
+    \boxed{\frac{v^2}{4b^2}-b^2\leq u\leq\frac{v^2}{4a^2}-a^2}.
+\]
+For that $c$, the original point is uniquely determined by $y=c$ and $x=v/(2c)$. This is exactly the closed region between the two stated parabolas.
+\end{solution}
+
+\begin{exercise}{108.5}
+Write the transformation $w=F_0(\sin z)$ as
+\[
+    Z=\sin z,\qquad w=F_0(Z)\qquad (|Z|>0,\ -\pi<\Arg Z<\pi).
+\]
+With the understanding that $F_0(0)=0$, show that $w=F_0(\sin z)$ maps the vertical semi-infinite strip $0\leq x\leq\pi/2$, $y\geq0$ onto the octant in the $w$ plane that is shown on the far right in Fig.~138.
+\begin{suggestion}
+See the last sentence in Sec.~104.
+\end{suggestion}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+    % The upper / outer edges of the shading are display truncations, not boundaries.
+    \def\pih{1.5707963268}\def\h{1.48}
+    \begin{scope}[scale=.86]
+        \path[map shade] (0,0) rectangle (\pih,\h);
+        \draw[map axis] (-.38,0)--(2.0,0) node[right] {$x$};
+        \draw[map axis] (0,-.32)--(0,1.90) node[above] {$y$};
+        \draw[map edge] (0,\h)--(0,0)--(\pih,0)--(\pih,\h);
+        \mapdot[below left]{0,0}{C}
+        \mapdot[below left]{\pih,0}{B}
+        \node[map label,right] at (\pih,\h) {$A$};
+        \node[map label,left] at (0,\h) {$D$};
+        \node[map label,below right,xshift=2pt,yshift=-2pt] at (\pih,0) {$\pi/2$};
+    \end{scope}
+    \draw[map arrow] (1.98,.78)--(2.87,.78) node[midway,above,map label] {$Z=\sin z$};
+    \begin{scope}[shift={(3.56,0)},scale=.86]
+        \path[map shade] (0,0) rectangle (1.85,\h);
+        \draw[map axis] (-.35,0)--(2.22,0) node[right] {$X$};
+        \draw[map axis] (0,-.32)--(0,1.90) node[above] {$Y$};
+        \draw[map edge] (0,\h)--(0,0)--(1.85,0);
+        \mapdot[below left]{0,0}{C'}
+        \mapdot[below]{1,0}{B'}
+        \node[map label,above] at (1,0) {$1$};
+        \node[map label,below] at (1.85,0) {$A'$};
+        \node[map label,left] at (0,\h) {$D'$};
+    \end{scope}
+    \draw[map arrow] (5.78,.78)--(6.66,.78) node[midway,above,map label] {$w=F_0(Z)$};
+    \begin{scope}[shift={(7.23,0)},scale=.94]
+        \path[map shade] (0,0)--(1.80,0) arc[start angle=0,end angle=45,radius=1.80]--cycle;
+        \draw[map axis] (-.34,0)--(2.17,0) node[right] {$u$};
+        \draw[map axis] (0,-.32)--(0,1.90) node[above] {$v$};
+        \draw[map edge] (1.80,0)--(0,0)--(45:1.80);
+        \mapdot[below left]{0,0}{C''}
+        \mapdot[below]{1,0}{B''}
+        \node[map label,above] at (1,0) {$1$};
+        \node[map label,below] at (1.80,0) {$A''$};
+        \node[map label,above left] at (45:1.80) {$D''$};
+    \end{scope}
+\end{tikzpicture}
+\mapcaption{Fig.~138. $w=F_0(\sin z)$; the unbounded regions are shown in finite windows.}
+\end{center}
+\end{exercise}
+
+\begin{solution}
+By Sec.~104 (Fig.~10, Appendix 2), $Z=\sin z$ maps the given closed strip onto the first quadrant $X\geq0$, $Y\geq0$. Its boundary portions correspond as follows:
+\[
+\begin{aligned}
+    x=0,\ y\geq0 &\mapsto Z=i\sinh y,\\
+    y=0,\ 0\leq x\leq\pi/2 &\mapsto Z=\sin x\in[0, 1],\\
+    x=\pi/2,\ y\geq0 &\mapsto Z=\cosh y\in[1, \infty).
+\end{aligned}
+\]
+Write a nonzero point of the quadrant as $Z=Re^{i\theta}$ with $R>0$ and $0\leq\theta\leq\pi/2$. By the definition of the principal square root in Sec.~108,
+\[
+    w=F_0(Z)=\sqrt{R}\,e^{i\theta/2}.
+\]
+Hence $0\leq\Arg w\leq\pi/4$, and every nonzero point in this sector is attained by taking $Z=w^2$. Including $F_0(0)=0$, the image is exactly
+\[
+    \boxed{u\geq0,\quad 0\leq v\leq u}.
+\]
+The positive real axis stays on itself and the positive imaginary axis maps onto the ray $v=u$, with $0\mapsto0$ and $1\mapsto1$, as indicated in Fig.~138.
+\end{solution}
+
+\begin{exercise}{108.6}
+Use Fig.~9, Appendix 2, to show that if $w=(\sin z)^{1/4}$ and the principal branch of the fractional power is taken, then the semi-infinite strip $-\pi/2<x<\pi/2$, $y>0$ is mapped onto the part of the first quadrant lying between the line $v=u$ and the $u$ axis. Label corresponding parts of the boundaries.
+\end{exercise}
+
+\begin{solution}
+Write the transformation as $Z=\sin z$, $w=F_0(Z)$, where $F_0$ now denotes the principal fourth root in Sec.~108. By Fig.~9, Appendix 2, the open strip maps one to one onto $Y>0$. Writing $Z=Re^{i\theta}$ with $R>0$ and $0<\theta<\pi$, we obtain
+\[
+    w=R^{1/4}e^{i\theta/4},\qquad
+    0<\Arg w<\frac\pi4.
+\]
+Conversely, each point in this sector is the principal fourth root of $Z=w^4$ in the upper half plane. Thus the image is
+\[
+    \boxed{0<v<u}.
+\]
+To label the boundary, use $A,B,C,D,E$ as in Fig.~9. The real boundary of the upper half plane is approached from above. Positive $Z$ gives the positive $u$ axis and negative $Z$ gives the ray $v=u$ in the limit $\theta\to\pi^-$. More explicitly,
+\[
+\begin{array}{c|c|l}
+    \text{Portion}&Z=\sin z&\text{Limiting image in the }w\text{ plane}\\ \hline
+    DC & [-1, 0] & w=re^{i\pi/4},\quad 0\leq r\leq1\\
+    ED & (-\infty, -1] & w=re^{i\pi/4},\quad r\geq1\\
+    CB & [0, 1] & w=r,\quad 0\leq r\leq1\\
+    BA & [1, \infty) & w=r,\quad r\geq1
+\end{array}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+    \def\pih{1.5707963268}\def\h{1.43}
+    \begin{scope}[scale=.83]
+        \path[map shade] (-\pih,0) rectangle (\pih,\h);
+        \draw[map axis] (-2.05,0)--(2.05,0) node[right] {$x$};
+        \draw[map axis] (0,-.34)--(0,1.84) node[above] {$y$};
+        \draw[map cut] (-\pih,\h)--(-\pih,0)--(\pih,0)--(\pih,\h);
+        \node[map label,above left] at (-\pih,0) {$D$};
+        \node[map label,above right] at (\pih,0) {$B$};
+        \node[map label,below right] at (0,0) {$C$};
+        \node[map label,below] at (-\pih,0) {$-\pi/2$};
+        \node[map label,below] at (\pih,0) {$\pi/2$};
+        \node[map label,left] at (-\pih,\h) {$E$};
+        \node[map label,right] at (\pih,\h) {$A$};
+    \end{scope}
+    \draw[map arrow] (2.13,.67)--(3.53,.67) node[midway,above,map label] {$w=(\sin z)^{1/4}$};
+    \begin{scope}[shift={(4.23,0)},scale=1.30]
+        \path[map shade] (0,0)--(1.80,0) arc[start angle=0,end angle=45,radius=1.80]--cycle;
+        \draw[map axis] (-.30,0)--(2.04,0) node[right] {$u$};
+        \draw[map axis] (0,-.30)--(0,1.53) node[above] {$v$};
+        \draw[map cut] (1.80,0)--(0,0)--(45:1.80);
+        \node[map label,below left] at (0,0) {$C'$};
+        \draw[line width=.45pt] (1,-.04)--(1,.04);
+        \node[map label,below] at (1,0) {$B'$};
+        \node[map label,above] at (1,0) {$1$};
+        \draw[line width=.45pt] ({sqrt(.5)-.035},{sqrt(.5)+.035})--({sqrt(.5)+.035},{sqrt(.5)-.035});
+        \node[map label,above left] at ({sqrt(.5)},{sqrt(.5)}) {$D'$};
+        \node[map label,below right] at ({sqrt(.5)},{sqrt(.5)}) {$e^{i\pi/4}$};
+        \node[map label,below] at (1.8,0) {$A'$};
+        \node[map label,above left] at (45:1.80) {$E'$};
+        \node[map label,above right] at (45:1.80) {$v=u$};
+    \end{scope}
+\end{tikzpicture}
+\mapcaption{Corresponding boundary portions for Exercise 108.6 (dashed: excluded).}
+\end{center}
+The dashed boundaries are not part of either open region.
+\end{solution}
+
+\begin{exercise}{108.7}
+According to Example 2, Sec.~102, the linear fractional transformation
+\[
+    Z=\frac{z-1}{z+1}
+\]
+maps the $x$ axis onto the $X$ axis and the half planes $y>0$ and $y<0$ onto the half planes $Y>0$ and $Y<0$, respectively. Show that, in particular, it maps the segment $-1\leq x\leq1$ of the $x$ axis onto the segment $X\leq0$ of the $X$ axis. Then show that when the principal branch of the square root is used, the composite function
+\[
+    w=Z^{1/2}=\left(\frac{z-1}{z+1}\right)^{1/2}
+\]
+maps the $z$ plane, except for the segment $-1\leq x\leq1$ of the $x$ axis, onto the right half plane $u>0$.
+\end{exercise}
+
+\begin{solution}
+For $-1<x\leq1$, we have
+\[
+    Z=X=\frac{x-1}{x+1}\leq0,\qquad
+    \frac{\dd X}{\dd x}=\frac{2}{(x+1)^2}>0.
+\]
+Since $X\to-\infty$ as $x\to-1^+$ and $X=0$ at $x=1$, the interval $(-1, 1]$ maps onto $(-\infty, 0]$. In the extended plane, $z=-1$ maps to $Z=\infty$.
+
+The linear fractional transformation is bijective on $\widehat{\C}$, and $z=\infty$ maps to $Z=1$. Consequently,
+\[
+    \widehat{\C}\setminus[-1, 1]\ \longrightarrow\ \C\setminus(-\infty, 0]
+\]
+is a bijection. The principal square root maps this cut $Z$ plane one to one onto $u>0$: if $Z=Re^{i\theta}$, $R>0$, $-\pi<\theta<\pi$, then
+\[
+    w=\sqrt R\,e^{i\theta/2},\qquad -\frac\pi2<\Arg w<\frac\pi2.
+\]
+The inverse is $Z=w^2$. Therefore the composition maps the \emph{extended} plane minus $[-1, 1]$ onto the right half plane, with $z=\infty\mapsto w=1$.
+
+If the phrase ``$z$ plane'' in the exercise is restricted to finite points, the precise image is $\{w\in\C\mid \RePart w>0,\ w\ne1\}$, since $Z=1$ has no finite preimage. The stated full half plane uses the extended-plane convention of Sec.~102.
+\end{solution}
+
+\end{document}
