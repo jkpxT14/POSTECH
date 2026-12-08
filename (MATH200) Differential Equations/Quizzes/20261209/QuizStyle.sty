@@ -81,13 +81,15 @@
     }
     {\par\vspace{6pt}}
 
-% Ordinary solutions follow the current MATH000 convention and end with \square.
+% Ordinary solutions follow MATH000: place the ending on the final line
+% when possible, with amsthm handling the available horizontal space.
+\renewcommand{\qedsymbol}{\ensuremath{\square}}
 \newenvironment{solution}
     {%
         \par\Needspace{3\baselineskip}\vspace{6pt}\noindent
-        \textit{Solution.}\hspace{0.5em}\ignorespaces
+        \pushQED{\qed}\textit{Solution.}\hspace{0.5em}\ignorespaces
     }
-    {\par\nobreak\noindent\hfill$\square$\par\vspace{6pt}}
+    {\popQED\par\vspace{6pt}}
 
 \newlist{problemchoices}{enumerate}{1}
 \setlist[problemchoices]{

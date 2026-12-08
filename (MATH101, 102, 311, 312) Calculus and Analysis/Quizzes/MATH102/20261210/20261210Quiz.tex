@@ -17,12 +17,12 @@
 \quiztitle{20261210 Quiz}
 
 \begin{problem}{7.1}
-Let $C$ be a line segment in the $xy$-plane with endpoints $\mathbf A$ and
-$\mathbf B$. Consider two parametrizations of $C$:
+Let $C$ be a line segment in the $xy$-plane with distinct endpoints $A$ and $B$,
+whose position vectors are $\mathbf a$ and $\mathbf b$, respectively. Consider two parametrizations of $C$:
 \[
 \begin{aligned}
-    \mathbf r_1(t)&=\mathbf A+t(\mathbf B-\mathbf A), & 0\le t\le1,\\
-    \mathbf r_2(u)&=\mathbf B+\frac12u(\mathbf A-\mathbf B), & 0\le u\le2.
+    \mathbf r_1(t)&=\mathbf a+t(\mathbf b-\mathbf a), & 0\le t\le1,\\
+    \mathbf r_2(u)&=\mathbf b+\frac12u(\mathbf a-\mathbf b), & 0\le u\le2.
 \end{aligned}
 \]
 Calculate the following using both parametrizations.
@@ -33,13 +33,11 @@ Calculate the following using both parametrizations.
 \end{problemsubparts}
 \end{problem}
 \begin{solution}
-Write $\mathbf A=(a_1, a_2)^{\mathrm T}$, $\mathbf B=(b_1, b_2)^{\mathrm T}$,
-and let $L=\|\mathbf B-\mathbf A\|$. The two parametrizations have speeds
-\[
-    \|\mathbf r_1'(t)\|=L,\qquad
-    \|\mathbf r_2'(u)\|=\frac L2.
-\]
-Recall that for a parametrization $\mathbf r$ on $[\alpha, \beta]$,
+Write $\mathbf a=(a_1, a_2)$, $\mathbf b=(b_1, b_2)$,
+and let $L=\|\mathbf b-\mathbf a\|>0$. Since $\mathbf r_1'(t)=\mathbf b-\mathbf a$
+and $\mathbf r_2'(u)=\dfrac12(\mathbf a-\mathbf b)$, their speeds are $L$ and
+$\dfrac L2$, respectively. The scalar line integral for a parametrization
+$\mathbf r$ on $[\alpha, \beta]$ is
 \[
     \int_C f\,\dd s=\int_\alpha^\beta f(\mathbf r(t))\|\mathbf r'(t)\|\,\dd t.
 \]
@@ -49,7 +47,7 @@ Recall that for a parametrization $\mathbf r$ on $[\alpha, \beta]$,
         \int_0^1 L\,\dd t=L,\qquad
         \int_0^2\frac L2\,\dd u=L.
     \]
-    Hence $\displaystyle\int_C\dd s=\boxed{\|\mathbf B-\mathbf A\|}$.
+    Hence $\displaystyle\int_C\dd s=\boxed{\|\mathbf b-\mathbf a\|}$.
     \item The $y$-coordinates of the two parametrizations are
     \[
         y_1(t)=a_2+t(b_2-a_2),\qquad
@@ -73,11 +71,13 @@ Recall that for a parametrization $\mathbf r$ on $[\alpha, \beta]$,
         &=\boxed{\frac L2(a_2+b_2)}.
     \end{aligned}
     \]
-    \item Both parametrizations give the same length and the same integral
-    of $y$. Dividing by the length of the nondegenerate segment gives
+    \item The scalar line integral is independent of the direction of
+    traversal, as the calculations in (a) and (b) illustrate. Dividing
+    the integral of $y$ by the common length gives
     \[
         y_{\mathrm{avg}}=\frac{1}{L}\int_C y\,\dd s
         =\boxed{\frac{a_2+b_2}{2}}.
+        \qedhere
     \]
 \end{problemsubparts}
 \end{solution}
@@ -122,6 +122,7 @@ We read the vertices as $(0, 0)$, $(3, 2)$, and $(5, 1)$ from the figure.
         \int_{C_1\cup C_2}\dd s
         =\int_{C_1}\dd s+\int_{C_2}\dd s
         =\boxed{\sqrt{13}+\sqrt5}.
+        \qedhere
     \]
 \end{problemsubparts}
 \end{solution}
@@ -129,28 +130,29 @@ We read the vertices as $(0, 0)$, $(3, 2)$, and $(5, 1)$ from the figure.
 \begin{problem}{7.6}
 Let
 \[
-    \mathbf F(x, y)=\frac{1}{x^2+y^2}(-y, x)^{\mathrm T},
+    \mathbf F(x, y)=\frac{1}{x^2+y^2}(-y, x),
 \]
-and let $C_R$ be the circle of radius $R$ centered at the origin and traversed
+and let $C_R$ be the circle of radius $R>0$ centered at the origin and traversed
 counterclockwise. Use the parametrization
-$\mathbf r(t)=(R\cos t, R\sin t)^{\mathrm T}$, $0\le t\le2\pi$, to calculate
+$\mathbf r(t)=(R\cos t, R\sin t)$, $0\le t\le2\pi$, to calculate
 \[
     \oint_{C_R}\mathbf F\cdot\mathbf t\,\dd s,
 \]
 where $\mathbf t$ is the unit tangent vector in the direction of traversal.
 \end{problem}
 \begin{solution}
-Since $R>0$,
+The unit tangent is obtained by normalizing the velocity vector:
 \[
 \begin{aligned}
-    \mathbf r'(t)&=(-R\sin t, R\cos t)^{\mathrm T},\\
+    \mathbf r'(t)&=(-R\sin t, R\cos t),\\
     \|\mathbf r'(t)\|&=R,\\
-    \mathbf t(t)&=(-\sin t, \cos t)^{\mathrm T}.
+    \mathbf t(t)&=\frac{\mathbf r'(t)}{\|\mathbf r'(t)\|}
+                  =(-\sin t, \cos t).
 \end{aligned}
 \]
 On $C_R$, we have $x^2+y^2=R^2$. Thus
 \[
-    \mathbf F(\mathbf r(t))=\frac1R(-\sin t, \cos t)^{\mathrm T},
+    \mathbf F(\mathbf r(t))=\frac1R(-\sin t, \cos t),
     \qquad \dd s=R\,\dd t.
 \]
 The field points in the unit tangent direction, and its tangential component
@@ -162,13 +164,15 @@ is $1/R$. Therefore
     &=\int_0^{2\pi}1\,\dd t=\boxed{2\pi}.
 \end{aligned}
 \]
+The circulation is independent of $R$: the tangential component $1/R$
+is multiplied by the circumference $2\pi R$. \qedhere
 \end{solution}
 
 \begin{problem}{7.7}
 Let $C$ be the triangular curve with vertices $(0, 0)$, $(1, 0)$, and
 $(1, 1)$, traversed counterclockwise. Evaluate
 \[
-    \oint_C y^2\,\dd x+x\,\dd y.
+    \oint_C (y^2\,\dd x+x\,\dd y).
 \]
 \end{problem}
 \begin{solution}
@@ -176,57 +180,55 @@ Let $C_1$, $C_2$, and $C_3$ be the consecutive sides in the stated order,
 with the last side returning to $(0, 0)$. Parametrize each on $[0, 1]$:
 \[
 \begin{aligned}
-    \mathbf r_1(t)&=(t, 0)^{\mathrm T},\\
-    \mathbf r_2(t)&=(1, t)^{\mathrm T},\\
-    \mathbf r_3(t)&=(1-t, 1-t)^{\mathrm T}.
+    \mathbf r_1(t)&=(t, 0),\\
+    \mathbf r_2(t)&=(1, t),\\
+    \mathbf r_3(t)&=(1-t, 1-t).
 \end{aligned}
 \]
-Along each side, the integrand is $y(t)^2x'(t)+x(t)y'(t)$, integrated
-with respect to $t$. Hence
+On each side, substitute $x=x(t)$, $y=y(t)$, $\dd x=x'(t)\,\dd t$,
+and $\dd y=y'(t)\,\dd t$ in the integral. The orientation is accounted for
+by the signs of the derivatives. Hence
 \[
 \begin{aligned}
-    \int_{C_1}y^2\,\dd x+x\,\dd y
+    \int_{C_1}(y^2\,\dd x+x\,\dd y)
     &=\int_0^1(0\cdot1+t\cdot0)\,\dd t=0,\\
-    \int_{C_2}y^2\,\dd x+x\,\dd y
+    \int_{C_2}(y^2\,\dd x+x\,\dd y)
     &=\int_0^1(t^2\cdot0+1\cdot1)\,\dd t=1,\\
-    \int_{C_3}y^2\,\dd x+x\,\dd y
+    \int_{C_3}(y^2\,\dd x+x\,\dd y)
     &=-\int_0^1((1-t)^2+(1-t))\,\dd t\\
     &=-\frac13-\frac12=-\frac56.
 \end{aligned}
 \]
-By additivity over the three sides,
-\[
-    \oint_C y^2\,\dd x+x\,\dd y=0+1-\frac56=\boxed{\frac16}.
-\]
+Adding the three oriented integrals gives
+$\displaystyle\oint_C (y^2\,\dd x+x\,\dd y)=0+1-\frac56=\boxed{\frac16}$.
+\qedhere
 \end{solution}
 
 \begin{problem}{7.8}
-Let $\mathbf F=(p, q)^{\mathrm T}$ be a constant vector field, and let $C$ be a
+Let $\mathbf F=(p, q)$ be a constant vector field, and let $C$ be a
 line segment in the plane. Choose one of the two unit normal vectors
 $\mathbf n$ for $C$. Show that the flux of $\mathbf F$ across $C$ is
 \[
     \int_C\mathbf F\cdot\mathbf n\,\dd s
-    =\mathbf F\cdot\mathbf n\,\operatorname{Length}(C).
+    =(\mathbf F\cdot\mathbf n)\operatorname{Length}(C).
 \]
 \end{problem}
 \begin{solution}
 A line segment has a constant unit normal $\mathbf n$ in the chosen direction.
 Since $\mathbf F$ is also constant, $\mathbf F\cdot\mathbf n$ is constant
 along $C$ and can be taken outside the integral. Therefore
-\[
-\begin{aligned}
+\begin{align*}
     \int_C\mathbf F\cdot\mathbf n\,\dd s
     &=(\mathbf F\cdot\mathbf n)\int_C\dd s\\
-    &=(\mathbf F\cdot\mathbf n)\operatorname{Length}(C).
-\end{aligned}
-\]
+    &=(\mathbf F\cdot\mathbf n)\operatorname{Length}(C).\qedhere
+\end{align*}
 \end{solution}
 
 \begin{problem}{7.9}
-A smooth curve $C$ has unit tangent vectors $\mathbf t=(t_1, t_2)^{\mathrm T}$.
-Take the unit normal to $C$ to be $\mathbf n=(t_2, -t_1)^{\mathrm T}$ at each point.
-Let $\mathbf F=(f_1, f_2)^{\mathrm T}$ be a vector field, and define
-$\mathbf G=(f_2, -f_1)^{\mathrm T}$ at each point. Show that
+A smooth curve $C$ has unit tangent vectors $\mathbf t=(t_1, t_2)$.
+Take the unit normal to $C$ to be $\mathbf n=(t_2, -t_1)$ at each point.
+Let $\mathbf F=(f_1, f_2)$ be a vector field, and define
+$\mathbf G=(f_2, -f_1)$ at each point. Show that
 \[
     \int_C\mathbf F\cdot\mathbf t\,\dd s
     =\int_C\mathbf G\cdot\mathbf n\,\dd s.
@@ -247,6 +249,7 @@ Integrating this pointwise identity with respect to arc length gives
 \[
     \int_C\mathbf F\cdot\mathbf t\,\dd s
     =\int_C\mathbf G\cdot\mathbf n\,\dd s.
+    \qedhere
 \]
 \end{solution}
 
@@ -254,7 +257,7 @@ Integrating this pointwise identity with respect to arc length gives
 Let a smooth curve $C$ be the graph of $y=f(x)$ on $[a, b]$. Use the
 parametrization
 \[
-    \mathbf r(t)=(t, f(t))^{\mathrm T},\qquad a\le t\le b,
+    \mathbf r(t)=(t, f(t)),\qquad a\le t\le b,
 \]
 to show that the length of $C$ is given by
 \[
@@ -265,7 +268,7 @@ Verify that it gives the right answer for $y=3x$, $0\le x\le1$.
 \begin{solution}
 Differentiating the parametrization gives
 \[
-    \mathbf r'(t)=(1, f'(t))^{\mathrm T},\qquad
+    \mathbf r'(t)=(1, f'(t)),\qquad
     \|\mathbf r'(t)\|=\sqrt{1+(f'(t))^2}.
 \]
 By the definition of arc length,
@@ -278,33 +281,27 @@ For $f(t)=3t$, we have $f'(t)=3$. The formula gives
     \operatorname{Length}(C)=\int_0^1\sqrt{1+3^2}\,\dd t=\boxed{\sqrt{10}}.
 \]
 The curve is a line segment from $(0, 0)$ to $(1, 3)$, whose length is
-$\sqrt{(1-0)^2+(3-0)^2}=\sqrt{10}$ by the Pythagorean theorem.
+$\sqrt{(1-0)^2+(3-0)^2}=\sqrt{10}$ by the Pythagorean theorem. \qedhere
 \end{solution}
 
 \begin{problem}{7.12}
-Find the work done by $\mathbf F(x, y, z)=(y, -x, z)^{\mathrm T}$ in moving
+Find the work done by $\mathbf F(x, y, z)=(y, -x, z)$ in moving
 from $(1, 0, 2\pi)$ to $(1, 0, 0)$ along a straight segment $C$. Create two
 smooth parametrizations for $C$ and verify that you get the same total work
 with each one.
 \end{problem}
 \begin{solution}
-The work is the tangential line integral of $\mathbf F$. We may use either
-of the following parametrizations, both directed from $(1, 0, 2\pi)$ to
-$(1, 0, 0)$:
+Work is the tangential line integral $\displaystyle W=\int_C\mathbf F\cdot\dd\mathbf r$.
+Use either of the following parametrizations, both directed from
+$(1, 0, 2\pi)$ to $(1, 0, 0)$:
 \[
 \begin{aligned}
-    \mathbf r_1(t)&=(1, 0, 2\pi-t)^{\mathrm T}, &0\le t\le2\pi,\\
-    \mathbf r_2(u)&=(1, 0, 2\pi(1-u))^{\mathrm T}, &0\le u\le1.
+    \mathbf r_1(t)&=(1, 0, 2\pi-t), &0\le t\le2\pi,\\
+    \mathbf r_2(u)&=(1, 0, 2\pi(1-u)), &0\le u\le1.
 \end{aligned}
 \]
-For $\mathbf r_1$,
-\[
-\begin{aligned}
-    \mathbf r_1'(t)&=(0, 0, -1)^{\mathrm T},\\
-    \mathbf F(\mathbf r_1(t))&=(0, -1, 2\pi-t)^{\mathrm T}.
-\end{aligned}
-\]
-Thus the work is
+For $\mathbf r_1$, we have $\mathbf r_1'(t)=(0, 0, -1)$ and
+$\mathbf F(\mathbf r_1(t))=(0, -1, 2\pi-t)$. Thus
 \[
 \begin{aligned}
     W&=\int_C\mathbf F\cdot\dd\mathbf r\\
@@ -313,14 +310,8 @@ Thus the work is
       =\left[\frac{t^2}{2}-2\pi t\right]_0^{2\pi}=-2\pi^2.
 \end{aligned}
 \]
-For $\mathbf r_2$,
-\[
-\begin{aligned}
-    \mathbf r_2'(u)&=(0, 0, -2\pi)^{\mathrm T},\\
-    \mathbf F(\mathbf r_2(u))&=(0, -1, 2\pi(1-u))^{\mathrm T}.
-\end{aligned}
-\]
-The work is again
+For $\mathbf r_2$, we have $\mathbf r_2'(u)=(0, 0, -2\pi)$ and
+$\mathbf F(\mathbf r_2(u))=(0, -1, 2\pi(1-u))$. Thus
 \[
 \begin{aligned}
     W&=\int_0^1\mathbf F(\mathbf r_2(u))\cdot\mathbf r_2'(u)\,\dd u\\
@@ -328,12 +319,14 @@ The work is again
      &=-4\pi^2\left[u-\frac{u^2}{2}\right]_0^1=\boxed{-2\pi^2}.
 \end{aligned}
 \]
+Both parametrizations preserve the direction of traversal, so the work
+integrals agree. Reversing the direction would reverse the sign. \qedhere
 \end{solution}
 
 \begin{problem}{7.14}
 Let $C$ be the piecewise smooth closed curve shown in Figure 7.12 consisting
 of the graphs $C_1$ and $C_2$ of two functions $g_1$ and $g_2$, traversed
-clockwise. Let $\mathbf F(x, y)=(y, 0)^{\mathrm T}$. The work done by
+clockwise. Let $\mathbf F(x, y)=(y, 0)$. The work done by
 $\mathbf F$ is
 \[
 \begin{aligned}
@@ -375,13 +368,15 @@ $\mathbf F$ is
 \begin{solution}
 The upper graph $g_2$ is traversed from left to right and the lower graph
 $g_1$ from right to left, giving the clockwise orientation in the figure.
+For either graph, use $\mathbf t\,\dd s=\dd\mathbf r=\mathbf r'(t)\,\dd t$,
+where $\mathbf t$ denotes the unit tangent in the direction of traversal.
 \begin{problemsubparts}
     \item Parametrize $C_2$ by
     \[
-        \mathbf r_2(t)=(t, g_2(t))^{\mathrm T},\qquad a\le t\le b.
+        \mathbf r_2(t)=(t, g_2(t)),\qquad a\le t\le b.
     \]
-    Since $\mathbf r_2'(t)=(1, g_2'(t))^{\mathrm T}$ and
-    $\mathbf F(\mathbf r_2(t))=(g_2(t), 0)^{\mathrm T}$,
+    Since $\mathbf r_2'(t)=(1, g_2'(t))$ and
+    $\mathbf F(\mathbf r_2(t))=(g_2(t), 0)$,
     \[
     \begin{aligned}
         \int_{C_2}\mathbf F\cdot\mathbf t\,\dd s
@@ -392,10 +387,10 @@ $g_1$ from right to left, giving the clockwise orientation in the figure.
     \item To follow $C_1$ from right to left while the parameter increases,
     take
     \[
-        \mathbf r_1(t)=(a+b-t, g_1(a+b-t))^{\mathrm T},\quad a\le t\le b.
+        \mathbf r_1(t)=(a+b-t, g_1(a+b-t)),\quad a\le t\le b.
     \]
-    The derivative is $\mathbf r_1'(t)=(-1, -g_1'(a+b-t))^{\mathrm T}$,
-    and $\mathbf F(\mathbf r_1(t))=(g_1(a+b-t), 0)^{\mathrm T}$. Hence
+    The derivative is $\mathbf r_1'(t)=(-1, -g_1'(a+b-t))$,
+    and $\mathbf F(\mathbf r_1(t))=(g_1(a+b-t), 0)$. Hence
     \[
     \begin{aligned}
         \int_{C_1}\mathbf F\cdot\mathbf t\,\dd s
@@ -405,33 +400,32 @@ $g_1$ from right to left, giving the clockwise orientation in the figure.
     \end{aligned}
     \]
     where the last equality follows by substituting $x=a+b-t$.
-    \item Adding the two oriented integrals gives
+    \item Since $g_2\ge g_1$ on $[a, b]$, the area between the graphs is
+    obtained by adding the two oriented integrals:
     \[
-    \begin{aligned}
-        \oint_C y\,\dd x
-        &=\int_a^b g_2(x)\,\dd x-\int_a^b g_1(x)\,\dd x\\
-        &=\int_a^b(g_2(x)-g_1(x))\,\dd x.
-    \end{aligned}
+        \oint_C y\,\dd x=\int_a^b(g_2(x)-g_1(x))\,\dd x.
+        \qedhere
     \]
-    Since $g_2(x)\ge g_1(x)$ on $[a, b]$, the final integral is the area
-    between the graphs, as required.
 \end{problemsubparts}
 \end{solution}
 
 \begin{problem}{7.16}
 Find the circulation of the vector fields
 \begin{problemsubparts}
-    \item $\mathbf U(x, y)=(-3y, 2x)^{\mathrm T}$,
-    \item $\mathbf V(x, y)=-5\mathbf U(x, y)=(15y, -10x)^{\mathrm T}$,
+    \item $\mathbf U(x, y)=(-3y, 2x)$,
+    \item $\mathbf V(x, y)=-5\mathbf U(x, y)=(15y, -10x)$,
 \end{problemsubparts}
 counterclockwise around the circle $C$ of radius $R$, $x^2+y^2=R^2$.
 \end{problem}
 \begin{solution}
-Use $\mathbf r(t)=(R\cos t, R\sin t)^{\mathrm T}$, $0\le t\le2\pi$,
-so that $\mathbf r'(t)=(-R\sin t, R\cos t)^{\mathrm T}$.
+Use the counterclockwise parametrization $\mathbf r(t)=(R\cos t, R\sin t)$
+for $0\le t\le2\pi$, so that $\mathbf r'(t)=(-R\sin t, R\cos t)$.
+Circulation is the integral of the tangential component around the closed
+curve, equivalently $\displaystyle\oint_C\mathbf U\cdot\dd\mathbf r$
+for the field $\mathbf U$.
 \begin{problemsubparts}
     \item On the circle,
-    $\mathbf U(\mathbf r(t))=(-3R\sin t, 2R\cos t)^{\mathrm T}$, and hence
+    $\mathbf U(\mathbf r(t))=(-3R\sin t, 2R\cos t)$, and hence
     \[
         \mathbf U(\mathbf r(t))\cdot\mathbf r'(t)
         =R^2(3\sin^2t+2\cos^2t).
@@ -451,13 +445,14 @@ so that $\mathbf r'(t)=(-R\sin t, R\cos t)^{\mathrm T}$.
         \oint_C\mathbf V\cdot\dd\mathbf r
         =-5\oint_C\mathbf U\cdot\dd\mathbf r
         =\boxed{-25\pi R^2}.
+        \qedhere
     \]
 \end{problemsubparts}
 \end{solution}
 
 \begin{problem}{7.18}
 Let $\mathbf F(x, y)=\nabla\ln r$, where $r=\sqrt{x^2+y^2}$, and let $C$ be the
-circle $x^2+y^2=a^2$. Find the flux of $\mathbf F$ outward across $C$, and
+circle $x^2+y^2=a^2$ with $a>0$. Find the flux of $\mathbf F$ outward across $C$, and
 show that it is independent of the radius $a$.
 \end{problem}
 \begin{solution}
@@ -466,16 +461,16 @@ For $r>0$, the chain rule gives
 \begin{aligned}
     \mathbf F(x, y)
     &=\nabla\left(\frac12\ln(x^2+y^2)\right)\\
-    &=\frac{1}{x^2+y^2}(x, y)^{\mathrm T}.
+    &=\frac{1}{x^2+y^2}(x, y).
 \end{aligned}
 \]
 Parametrize the circle of radius $a>0$ by
-$\mathbf r(t)=(a\cos t, a\sin t)^{\mathrm T}$, $0\le t\le2\pi$.
+$\mathbf r(t)=(a\cos t, a\sin t)$, $0\le t\le2\pi$.
 The outward unit normal points radially away from the origin, so
 \[
 \begin{aligned}
-    \mathbf n(t)&=(\cos t, \sin t)^{\mathrm T},\\
-    \mathbf F(\mathbf r(t))&=\frac1a(\cos t, \sin t)^{\mathrm T},\\
+    \mathbf n(t)&=(\cos t, \sin t),\\
+    \mathbf F(\mathbf r(t))&=\frac1a(\cos t, \sin t),\\
     \dd s&=a\,\dd t.
 \end{aligned}
 \]
@@ -488,7 +483,7 @@ Consequently,
 \end{aligned}
 \]
 The factor $1/a$ from the field cancels the factor $a$ from the arc length
-element, so the flux is independent of the radius.
+element, so the flux is independent of the radius. \qedhere
 \end{solution}
 
 \begin{problem}{7.19}
@@ -498,15 +493,16 @@ right-hand sides?
 \begin{problemsubparts}
     \item $\displaystyle\int_C x\,\dd x\stackrel{?}{=}\left[\frac12x^2\right]_A^B$.
     \item $\displaystyle\int_C x\,\dd y\stackrel{?}{=}[xy]_A^B$.
-    \item $\displaystyle\int_C\dd x+5\,\dd y\stackrel{?}{=}[x+5y]_A^B$.
+    \item $\displaystyle\int_C(\dd x+5\,\dd y)\stackrel{?}{=}[x+5y]_A^B$.
 \end{problemsubparts}
 \end{problem}
 \begin{solution}
-Use the parametrization $\mathbf r(t)=(3t, 4t)^{\mathrm T}$ for $0\le t\le1$.
+Use the parametrization $\mathbf r(t)=(3t, 4t)$ for $0\le t\le1$.
 Then
 \[
     x=3t,\qquad y=4t,\qquad \dd x=3\,\dd t,\qquad \dd y=4\,\dd t.
 \]
+For a scalar function $g$, the notation $[g]_A^B$ means $g(B)-g(A)$.
 \begin{problemsubparts}
     \item Direct integration gives
     \[
@@ -525,10 +521,10 @@ Then
     \[
         [xy]_A^B=3\cdot4-0\cdot0=12.
     \]
-    They are not equal: $\dd(xy)=x\,\dd y+y\,\dd x$, not just $x\,\dd y$.
+    They are not equal.
     \item Direct integration gives
     \[
-        \int_C\dd x+5\,\dd y=\int_0^1(3+5\cdot4)\,\dd t=23.
+        \int_C(\dd x+5\,\dd y)=\int_0^1(3+5\cdot4)\,\dd t=23.
     \]
     Also,
     \[
@@ -537,6 +533,8 @@ Then
     The two expressions are equal.
 \end{problemsubparts}
 Thus the proposed equalities hold in $\boxed{\textup{(a) and (c)}}$.
+The integrands in (a) and (c) are total differentials, whereas
+$\dd(xy)=x\,\dd y+y\,\dd x$, not just $x\,\dd y$. \qedhere
 \end{solution}
 
 \begin{problem}{7.20}
@@ -552,20 +550,24 @@ Find a potential function for each of the following conservative vector fields.
 \begin{solution}
 By Definition~7.6, a continuously differentiable function $g$ is a
 potential function for $\mathbf F$ if $\nabla g=\mathbf F$ throughout the
-domain of $\mathbf F$.
+domain of $\mathbf F$. Thus we seek a scalar function whose partial
+derivatives are the given components. It is enough to find one such function.
 \begin{problemsubparts}
-    \item Take $\displaystyle g(x, y, z)=\boxed{\frac{x^2}{2}}$. Then
+    \item Integrating the first component $x$ with respect to $x$ gives
+    $\dfrac{x^2}{2}$; this function is independent of $y$ and $z$. Take
     \[
-        \nabla g(x, y, z)=(x, 0, 0)=\mathbf F(x, y, z).
+        g(x, y, z)=\frac{x^2}{2},\qquad
+        \nabla g(x, y, z)=(x, 0, 0).
     \]
-    \item Take $g(x, y, z)=\boxed{yz}$. Then
+    \item The conditions are $g_x=0$, $g_y=z$, and $g_z=y$.
+    The product $yz$ has precisely these partial derivatives, so take
     \[
-        \nabla g(x, y, z)=(0, z, y)=\mathbf F(x, y, z).
+        g(x, y, z)=yz,\qquad \nabla g(x, y, z)=(0, z, y).
     \]
-    \item Take $g(x, y, z)=\boxed{ax+by+cz}$. Since $a$, $b$, and $c$
-    are constants,
+    \item Since the partial derivatives must be the constants $a$, $b$,
+    and $c$, take the linear function
     \[
-        \nabla g(x, y, z)=(a, b, c)=\mathbf F(x, y, z).
+        g(x, y, z)=ax+by+cz,\qquad \nabla g(x, y, z)=(a, b, c).
     \]
     \item Since $\mathbf F$ and $\mathbf G$ are conservative, there exist
     continuously differentiable functions $f$ and $g$ on the common domain
@@ -573,42 +575,44 @@ domain of $\mathbf F$.
     \[
         \nabla(f+g)=\nabla f+\nabla g=\mathbf F+\mathbf G.
     \]
-    Thus $f+g$ is a potential function for $\mathbf F+\mathbf G$.
+    Thus $f+g$ is a potential function for $\mathbf F+\mathbf G$. \qedhere
 \end{problemsubparts}
 \end{solution}
 
 \begin{problem}{7.21}
 Consider the vector fields
 \[
-    \mathbf G(x, y)=\frac{1}{x^2+y^2}\begin{pmatrix}x\\y\end{pmatrix},
+    \mathbf G(x, y)=\frac{1}{x^2+y^2}(x, y),
     \qquad
-    \mathbf F(x, y)=\frac{1}{x^2+y^2}\begin{pmatrix}-y\\x\end{pmatrix}.
+    \mathbf F(x, y)=\frac{1}{x^2+y^2}(-y, x).
 \]
 \begin{problemsubparts}
     \item Find a potential function $g$ for $\mathbf G$ and specify its domain.
-    \item Find $\nabla\arctan(y/x)$. Explain why $\arctan(y/x)$ is not a
+    \item Find $\nabla\arctan\left(\dfrac{y}{x}\right)$. Explain why $\arctan\left(\dfrac{y}{x}\right)$ is not a
           potential function for $\mathbf F$ on its entire domain.
 \end{problemsubparts}
 \end{problem}
 \begin{solution}
 \begin{problemsubparts}
-    \item Integrating $g_x=x/(x^2+y^2)$ with respect to $x$ suggests
+    \item Both fields have domain $D=\R^2\setminus\{\mathbf 0\}$. To find
+    a potential for $\mathbf G$, notice that the numerator $(x, y)$ is
+    half the gradient of $x^2+y^2$. The chain rule suggests
     \[
         g(x, y)=\frac12\ln(x^2+y^2).
     \]
-    Let $D=\R^2\setminus\{\mathbf 0\}$. For every $(x, y)\in D$, we have
+    For every $(x, y)\in D$, we have
     \[
         \nabla g(x, y)
-        =\frac{1}{x^2+y^2}\begin{pmatrix}x\\y\end{pmatrix}
+        =\frac{1}{x^2+y^2}(x, y)
         =\mathbf G(x, y).
     \]
     The function is continuously differentiable on $D$, since
     $x^2+y^2>0$ there. Hence a potential function is
     \[
-        \boxed{g(x, y)=\frac12\ln(x^2+y^2)}
-        \qquad ((x, y)\in D).
+        \boxed{g(x, y)=\frac12\ln(x^2+y^2)}\;((x, y)\in D).
     \]
-    \item For $x\ne0$, let $h(x, y)=\arctan(y/x)$. The chain rule gives
+    \item For $x\ne0$, let $h(x, y)=\arctan\left(\dfrac{y}{x}\right)$.
+    The chain rule gives
     \[
     \begin{aligned}
         h_x(x, y)&=\frac{1}{1+(y/x)^2}\left(-\frac{y}{x^2}\right)
@@ -619,14 +623,16 @@ Consider the vector fields
     \]
     Therefore
     \[
-        \nabla h(x, y)=\mathbf F(x, y)\qquad (x\ne0).
+        \nabla h(x, y)=\frac{1}{x^2+y^2}(-y, x)
+        =\mathbf F(x, y)\;(x\ne0).
     \]
     However, $h$ is undefined on the entire $y$-axis, whereas $\mathbf F$
     is defined there except at the origin. Thus $h$ is not a potential
     function for $\mathbf F$ on $D$.
-    In fact, by Problem~7.6, the circulation of $\mathbf F$ around the
-    counterclockwise unit circle is $2\pi\ne0$. By Theorem~7.1,
-    $\mathbf F$ is not conservative on $D$.
+    This is not merely a defect of the chosen formula. By Problem~7.6,
+    the circulation of $\mathbf F$ around the counterclockwise unit circle
+    in $D$ is $2\pi\ne0$. Since $D$ is open and connected, Theorem~7.1
+    implies that $\mathbf F$ is not conservative on $D$. \qedhere
 \end{problemsubparts}
 \end{solution}
 
@@ -638,19 +644,22 @@ $(0, 0, 0)$ to $(a, b, c)$.
 \begin{problemsubparts}
     \item $\displaystyle\int_C z^2\,\dd z$.
     \item $\displaystyle\int_C\nabla(xy)\cdot\dd\mathbf r$.
-    \item $\displaystyle\int_C z\,\dd x+y\,\dd y+x\,\dd z$.
+    \item $\displaystyle\int_C(z\,\dd x+y\,\dd y+x\,\dd z)$.
 \end{problemsubparts}
 \end{problem}
-\Needspace{9\baselineskip}
 \begin{solution}
-Each of the following potential functions is continuously differentiable on
-$\R^3$. Thus, by Theorem~7.2 (Fundamental Theorem of Line Integrals),
+Write $\dd\mathbf r=(\dd x, \dd y, \dd z)$. For a potential function $g$
+that is continuously differentiable on $\R^3$, Theorem~7.2 (Fundamental
+Theorem of Line Integrals) gives
 \[
     \int_C\nabla g\cdot\dd\mathbf r=g(a, b, c)-g(0, 0, 0).
 \]
+All the potentials below are polynomials, hence continuously differentiable
+on $\R^3$.
 \begin{problemsubparts}
-    \item Let $g(x, y, z)=z^3/3$. Then $\nabla g(x, y, z)=(0, 0, z^2)$,
-    so
+    \item The vector field is $(0, 0, z^2)$. Integrating $z^2$ with respect
+    to $z$ gives $g(x, y, z)=\dfrac{z^3}{3}$. Its gradient is the given
+    field, so
     \[
         \int_C z^2\,\dd z
         =g(a, b, c)-g(0, 0, 0)=\boxed{\frac{c^3}{3}}.
@@ -661,15 +670,15 @@ $\R^3$. Thus, by Theorem~7.2 (Fundamental Theorem of Line Integrals),
         \int_C\nabla(xy)\cdot\dd\mathbf r
         =g(a, b, c)-g(0, 0, 0)=\boxed{ab}.
     \]
-    \item Let $g(x, y, z)=xz+y^2/2$. Then
-    $\nabla g(x, y, z)=(z, y, x)$, so
-    \[
-    \begin{aligned}
-        \int_C z\,\dd x+y\,\dd y+x\,\dd z
+    \item The first and third terms combine as $\dd(xz)=z\,\dd x+x\,\dd z$,
+    and $y\,\dd y=\dd(y^2/2)$. Thus the potential is
+    $g(x, y, z)=xz+\dfrac{y^2}{2}$, with
+    $\nabla g(x, y, z)=(z, y, x)$. Hence
+    \begin{align*}
+        \int_C(z\,\dd x+y\,\dd y+x\,\dd z)
         &=g(a, b, c)-g(0, 0, 0)\\
-        &=\boxed{ac+\frac{b^2}{2}}.
-    \end{aligned}
-    \]
+        &=\boxed{ac+\frac{b^2}{2}}.\qedhere
+    \end{align*}
 \end{problemsubparts}
 \end{solution}
 
@@ -677,13 +686,13 @@ $\R^3$. Thus, by Theorem~7.2 (Fundamental Theorem of Line Integrals),
 \begin{problemsubparts}
     \item Use the identity
     \[
-        \frac{2}{(x^2+y^2)^2}\begin{pmatrix}x\\y\end{pmatrix}
-        =\nabla\left(-\frac{1}{x^2+y^2}\right)
+        \frac{2}{(x^2+y^2)^2}(x, y)
+        =\nabla\left(-\frac{1}{x^2+y^2}\right)\;((x, y)\ne(0, 0))
     \]
     to evaluate
     \[
-        \int_C\frac{x}{(x^2+y^2)^2}\,\dd x
-               +\frac{y}{(x^2+y^2)^2}\,\dd y,
+        \int_C\left(\frac{x}{(x^2+y^2)^2}\,\dd x
+               +\frac{y}{(x^2+y^2)^2}\,\dd y\right),
     \]
     where $C$ is any smooth curve from $(1, 2)$ to $(2, 2)$ that does
     not pass through the origin.
@@ -702,24 +711,24 @@ $\R^3$. Thus, by Theorem~7.2 (Fundamental Theorem of Line Integrals),
     Theorem~7.2 gives
     \[
     \begin{aligned}
-        \int_C\nabla g\cdot\dd\mathbf r
+        \int_C\frac{x\,\dd x+y\,\dd y}{(x^2+y^2)^2}
+        &=\int_C\nabla g\cdot\dd\mathbf r\\
         &=g(2, 2)-g(1, 2)\\
         &=-\frac{1}{16}+\frac{1}{10}=\boxed{\frac{3}{80}}.
     \end{aligned}
     \]
     \item The vector field and its potential function are undefined at
     the origin. If $C$ passes through the origin, the line integral is
-    not defined in the usual sense, and Theorem~7.2 does not apply.
+    not defined in the usual sense, and Theorem~7.2 does not apply. \qedhere
 \end{problemsubparts}
 \end{solution}
 
-\Needspace{12\baselineskip}
 \begin{problem}{7.25}
 \begin{problemsubparts}
     \item For $\mathbf x=(x_1, x_2, x_3)$, use the identity
     \[
         \nabla(\|\mathbf x\|^{-1})=-\|\mathbf x\|^{-3}\mathbf x
-        \qquad (\mathbf x\ne\mathbf 0)
+        \;(\mathbf x\ne\mathbf 0)
     \]
     to evaluate
     \[
@@ -744,7 +753,9 @@ $\R^3$. Thus, by Theorem~7.2 (Fundamental Theorem of Line Integrals),
     By Theorem~7.2,
     \[
     \begin{aligned}
-        \int_C\nabla g\cdot\dd\mathbf r
+        \int_C\frac{-x_1\,\dd x_1-x_2\,\dd x_2-x_3\,\dd x_3}
+        {(x_1^2+x_2^2+x_3^2)^{3/2}}
+        &=\int_C\nabla g\cdot\dd\mathbf r\\
         &=g(2, 2, 1)-g(1, 1, 2)\\
         &=\frac{1}{\sqrt{2^2+2^2+1^2}}
           -\frac{1}{\sqrt{1^2+1^2+2^2}}\\
@@ -754,7 +765,7 @@ $\R^3$. Thus, by Theorem~7.2 (Fundamental Theorem of Line Integrals),
     \item At the origin, $\|\mathbf x\|=0$, so neither the vector field
     nor $g$ is defined. Therefore the line integral is not defined in
     the usual sense along a curve through the origin, and Theorem~7.2
-    cannot be applied.
+    cannot be applied. \qedhere
 \end{problemsubparts}
 \end{solution}
 

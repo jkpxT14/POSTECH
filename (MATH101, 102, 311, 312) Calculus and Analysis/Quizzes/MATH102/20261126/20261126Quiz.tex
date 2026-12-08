@@ -16,7 +16,8 @@
 
 \begin{notation}
 We use spherical coordinates $(\rho, \theta, \phi)$, where $\theta$ is the
-azimuthal angle and $\phi$ is the polar angle. The textbook uses the order
+azimuthal angle measured counterclockwise from the positive $x$-axis
+and $\phi$ is the polar angle from the positive $z$-axis. The textbook uses the order
 $(\rho, \phi, \theta)$.
 \end{notation}
 
@@ -71,17 +72,15 @@ Thus, by linearity,
     \]
     where $0\le\rho\le1$, $0\le\theta\le2\pi$, and $0\le\phi\le\pi$.
     The volume factor is the absolute value of the Jacobian determinant
-    (see Problem 6.62). Since $\operatorname{Vol}(D)=4\pi/3$,
-    \[
-    \begin{aligned}
+    (see Problem 6.62). Since $\operatorname{Vol}(D)=\dfrac{4\pi}{3}$,
+    \begin{align*}
         f_{\mathrm{avg}}
-        &=\frac{1}{3(4\pi/3)}
+        &=\frac{1}{4\pi}
           \int_0^\pi\int_0^{2\pi}\int_0^1
           \rho^4\sin\phi\,\dd\rho\,\dd\theta\,\dd\phi\\
         &=\frac{1}{4\pi}\cdot\frac15\cdot2\pi\cdot2
-         =\boxed{\frac15}.
-    \end{aligned}
-    \]
+         =\boxed{\frac15}.\qedhere
+    \end{align*}
 \end{problemsubparts}
 \end{solution}
 
@@ -115,8 +114,7 @@ for each of the following regions.
     the $z$-bounds are $x+y<z\le10$. The boundary $z=x+y$ has
     zero volume and does not affect the integral. Integrating successively
     and expanding the polynomial, we obtain
-    \[
-    \begin{aligned}
+    \begin{align*}
         \iiint_{D'} xz^2\,\dd V
         &=\int_1^2\int_3^5\int_{x+y}^{10}
           xz^2\,\dd z\,\dd y\,\dd x\\
@@ -128,9 +126,8 @@ for each of the following regions.
           -\frac{98}{3}x^2+\frac{1864}{3}x\right)\dd x\\
         &=\left[-\frac{2}{15}x^5-2x^4
           -\frac{98}{9}x^3+\frac{932}{3}x^2\right]_1^2\\
-        &=\boxed{\frac{36974}{45}}.
-    \end{aligned}
-    \]
+        &=\boxed{\frac{36974}{45}}.\qedhere
+    \end{align*}
 \end{problemsubparts}
 \end{solution}
 
@@ -153,13 +150,11 @@ Let $D$ be the cube where $x$, $y$, and $z$ each vary from $-2$ to $2$.
     \item The terms $8x$ and $2xz^2$ are odd in $x$, and
     $-4y^2z$ is odd in $z$. Their integrals vanish by symmetry.
     Since $\operatorname{Vol}(D)=4^3=64$,
-    \[
-    \begin{aligned}
+    \begin{align*}
         \iiint_D(8x+2xz^2-4y^2z+10)\,\dd V
         &=\iiint_D10\,\dd V\\
-        &=10\cdot64=\boxed{640}.
-    \end{aligned}
-    \]
+        &=10\cdot64=\boxed{640}.\qedhere
+    \end{align*}
 \end{problemsubparts}
 \end{solution}
 
@@ -189,22 +184,20 @@ Thus
     &=4\pi\int_0^R\rho^2e^{-\rho}\,\dd\rho.
 \end{aligned}
 \]
-Integration by parts gives
+Applying integration by parts twice, first with $u=\rho^2$ and then
+with $u=\rho$, gives
 \[
 \begin{aligned}
-    \int\rho^2e^{-\rho}\,\dd\rho
-    &=-\rho^2e^{-\rho}+2\int\rho e^{-\rho}\,\dd\rho\\
-    &=-\rho^2e^{-\rho}-2(\rho+1)e^{-\rho}+C\\
-    &=-(\rho^2+2\rho+2)e^{-\rho}+C.
+    \int_0^R\rho^2e^{-\rho}\,\dd\rho
+    &=[-\rho^2e^{-\rho}]_0^R+2\int_0^R\rho e^{-\rho}\,\dd\rho\\
+    &=[-\rho^2e^{-\rho}]_0^R+2[-(\rho+1)e^{-\rho}]_0^R\\
+    &=\left[-(\rho^2+2\rho+2)e^{-\rho}\right]_0^R.
 \end{aligned}
 \]
-Therefore
+Therefore the total energy is
 \[
-\begin{aligned}
-    E
-    &=4\pi\left[-(\rho^2+2\rho+2)e^{-\rho}\right]_0^R\\
-    &=\boxed{4\pi\left(2-(R^2+2R+2)e^{-R}\right)}.
-\end{aligned}
+    E=\boxed{4\pi\left(2-(R^2+2R+2)e^{-R}\right)}.
+    \qedhere
 \]
 \end{solution}
 
@@ -218,12 +211,12 @@ Verify that the Jacobian determinant of the spherical-coordinate mapping
         \rho\cos\phi
     \end{pmatrix}
 \]
-is $\det(D\mathbf F(\rho, \theta, \phi))=-\rho^2\sin\phi$.
+is $\det(\mathbf J_{\mathbf F}(\rho, \theta, \phi))=-\rho^2\sin\phi$.
 \end{problem}
 \begin{solution}
 Taking partial derivatives in the order $(\rho, \theta, \phi)$, we obtain
 \[
-    D\mathbf F(\rho, \theta, \phi)=
+    \mathbf J_{\mathbf F}(\rho, \theta, \phi)=
     \begin{pmatrix}
         \sin\phi\cos\theta & -\rho\sin\phi\sin\theta
             & \rho\cos\phi\cos\theta\\
@@ -235,15 +228,16 @@ Taking partial derivatives in the order $(\rho, \theta, \phi)$, we obtain
 Expanding along the second column, we obtain
 \[
 \begin{aligned}
-    \det(D\mathbf F(\rho, \theta, \phi))
-    &=-\rho^2\sin\phi(\sin^2\phi+\cos^2\phi)
-                       (\sin^2\theta+\cos^2\theta)\\
+    \det(\mathbf J_{\mathbf F})
+    &=-\rho^2\sin\phi\sin^2\theta(\sin^2\phi+\cos^2\phi)\\
+    &\quad-\rho^2\sin\phi\cos^2\theta(\sin^2\phi+\cos^2\phi)\\
+    &=-\rho^2\sin\phi(\sin^2\theta+\cos^2\theta)\\
     &=\boxed{-\rho^2\sin\phi}.
 \end{aligned}
 \]
 Interchanging the last two coordinates changes the sign of the determinant,
 which explains the positive sign in the textbook. The change of variables
-formula uses the absolute value, $\rho^2\sin\phi$ for $0\le\phi\le\pi$.
+formula uses the absolute value, $\rho^2\sin\phi$ for $0\le\phi\le\pi$. \qedhere
 \end{solution}
 
 \end{document}
