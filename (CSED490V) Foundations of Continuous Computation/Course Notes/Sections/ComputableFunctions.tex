@@ -1,4 +1,6 @@
+\Needspace{8\baselineskip}
 \section{Computable Functions}
+\thispagestyle{courseopening}
 
 \begin{definition}[Computable Function]
 Let $D\subseteq\R$. A function $f\colon D\to\R$ is
@@ -6,7 +8,7 @@ Let $D\subseteq\R$. A function $f\colon D\to\R$ is
 for every $x\in D$, every rational name
 $\alpha\colon\Nzero\to\Q$ satisfying
 \[
- |\alpha(i)-x|<2^{-i}\qquad(i\in\Nzero),
+ |\alpha(i)-x|<2^{-i}\;(i\in\Nzero),
 \]
 and every $n\in\Nzero$, the algorithm with access to $\alpha$ and
 input $n$ halts and returns $\A(\alpha, n)\in\Q$ with
@@ -42,6 +44,12 @@ Let $f\colon D\to E$ and $g\colon E\to\R^m$ be computable,
 where $D\subseteq\R^k$ and $E\subseteq\R^\ell$.
 Then $g\circ f$ is computable.
 \end{theorem}
+\begin{proof}
+Given a name $\alpha$ of $x$, answer each name query $i$ of the
+oracle for $g$ by running the oracle for $f$ with input $(\alpha, i)$.
+These answers form a valid name of $f(x)$, so the oracle for $g$
+terminates and meets its requested error bound.
+\end{proof}
 
 \begin{corollary}[Computable Function Operations]
 If $f, g\colon D\to\R$ are computable, then so are
@@ -56,9 +64,20 @@ Moreover, $f/g$ is computable on $\{x\in D\mid g(x)\ne0\}$.
 Every computable $f\colon D\to\R^m$, with $D\subseteq\R^k$,
 is continuous on $D$ in the relative topology.
 \end{theorem}
+\begin{proof}
+It suffices to consider one output coordinate. Fix $x\in D$ and
+$\eta>0$, choose $n$ with $2^{1-n}<\eta$, and run the oracle on
+a rational name of $x$ at precision $n$. Every queried rational
+approximation has strictly positive slack in its defining inequality.
+Since only finitely many queries are made, the same answers are valid
+for every $y\in D$ sufficiently close to $x$; extend them to a rational
+name of $y$. The identical computation returns a common rational $q$.
+Then $|f(y)-f(x)|<2^{1-n}<\eta$. Apply this coordinatewise for a
+vector-valued output.
+\end{proof}
 
 \begin{corollary}[Discontinuous Tests]
-The sign function $\operatorname{sgn}\colon\R\to\{-1, 0, 1\}$
+The sign function $\operatorname{sgn}\colon\R\to\{-1, 0, 1\}$ and the step function $x\mapsto\indicator{\{x>0\}}$
 and the predicates $x<y$ and $x=y$, interpreted as
 $\{0, 1\}$-valued functions on $\R^2$, are not computable
 on their full domains.
@@ -82,20 +101,26 @@ allow a set of admissible outputs at the discontinuity:
 \[
  x\longmapsto
  \begin{cases}
-  \{1\}, &x>0, \\
-  \{0\}, &x<0, \\
-  \{0, 1\}, &x=0.
- \end{cases}
+  \{1\} & (x>0)\\
+  \{0\} & (x<0)\\
+  \{0, 1\} & (x=0)
+ \end{cases}.
 \]
-This is a multivalued specification, not a discontinuous
-single-valued function made computable on its original domain.
+For an output approximation with tolerance $2^{-n}$, a multivalued
+oracle must consistently name some admissible value; such a continuous
+single-valued selection does not exist on the whole real line. In a
+weaker relation model where a finite algorithm is required to return an
+exact admissible bit, the same finite-query obstruction at zero applies.
+The example is thus a specification, not a computable single-valued
+function on the original domain. A relaxed specification with overlapping
+admissible outputs on an open neighborhood can be implemented.
 \end{example}
 
 \begin{theorem}[Computability of the Exponential Function]\label{thm:exp}
 The function $\exp\colon\R\to\R$ is computable.
 \end{theorem}
 \begin{proof}
-First let $x\in[-\tfrac12, \tfrac12]$ and let $\alpha$ be a
+First let $x\in[-\frac12, \frac12]$ and let $\alpha$ be a
 rational name. For prescribed $n\in\Nzero$, choose $m=d=n+3$ and put
 \[
  \widehat{x}=\alpha(m), \qquad
@@ -119,8 +144,8 @@ Consequently,
  |e^x-\widehat{y}|<4\cdot2^{-(n+3)}<2^{-n}.
 \]
 For an arbitrary $x\in\R$, query $\alpha(0)$ and choose
-$k\in\Nzero$ with $(|\alpha(0)|+1)/2^k\le\tfrac12$.
-Then $|x/2^k|<\tfrac12$, and a rational name of $x/2^k$ is
+$k\in\Nzero$ with $(|\alpha(0)|+1)/2^k\le\frac12$.
+Then $|x/2^k|<\frac12$, and a rational name of $x/2^k$ is
 obtained by scaling the oracle answers. Write
 $u=e^{x/2^k}\in(0, 2)$ and $N=2^k$. For any rational $v$ with
 $|u-v|<1$,
@@ -135,8 +160,8 @@ $v^N$ therefore approximates $e^x$ to arbitrary precision.
 The map
 \[
  (x, y)\longmapsto
- \begin{cases}1, &x<y, \\0, &x\ge y\end{cases}
- \qquad (x, y\in\R)
+ \begin{cases}1 & (x<y)\\0 & (x\ge y)\end{cases}
+ \;(x, y\in\R)
 \]
 is not computable.
 \end{theorem}
@@ -146,7 +171,7 @@ comparing the rational answer with $1/2$ would decide its Boolean
 output exactly. Consider the rational names
 \[
  \alpha(i)=0, \qquad \beta(i)=2^{-(i+1)}
- \qquad(i\in\Nzero),
+ \;(i\in\Nzero),
 \]
 both naming $0$. The decision algorithm returns $0$ after
 only finitely many oracle queries. Let $N$ be at least every
@@ -154,9 +179,9 @@ index queried from $\beta$, and define
 \[
  \beta'(i)=
  \begin{cases}
- 2^{-(i+1)}, &i\le N, \\
- 2^{-(N+1)}, &i>N.
- \end{cases}
+ 2^{-(i+1)} & (i\le N)\\
+ 2^{-(N+1)} & (i>N)
+ \end{cases}.
 \]
 It is a valid name for $y'=2^{-(N+1)}>0$, because
 $|\beta'(i)-y'|<2^{-i}$ for $i\le N$ and the error is zero
@@ -171,9 +196,16 @@ Strict comparison is computable on
  \{(x, y)\in\R^2\mid x\ne y\}.
 \]
 \end{theorem}
+\begin{proof}
+Query the names of $x, y$ at successive precisions $i$ until their
+open error intervals are disjoint. Their order then determines the
+strict comparison. Since $|x-y|>0$ and the radii tend to zero, the
+search terminates.
+\end{proof}
 
 \begin{remark}
-When $x\ne y$, sufficiently accurate rational approximations
+Computable analysis studies real analysis from the perspective of
+computability. When $x\ne y$, sufficiently accurate rational approximations
 must eventually certify their order. Without this a priori
 promise, neither equality nor strict comparison is decidable
 on all of $\R^2$: their indicator maps are discontinuous

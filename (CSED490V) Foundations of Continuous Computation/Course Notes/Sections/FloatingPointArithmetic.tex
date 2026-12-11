@@ -1,4 +1,12 @@
+\Needspace{8\baselineskip}
 \section{Floating-Point Arithmetic}
+\thispagestyle{courseopening}
+
+Computable reals support arbitrary precision, but their operations
+may be expensive. Floating-point arithmetic instead uses a fixed
+number of bits and is directly supported by hardware. A varying
+exponent gives a wide dynamic range, unlike fixed-point arithmetic.
+The price is rounding error and a finite representable range.
 
 \begin{definition}[Floating-Point Representation]
 Fix $E\ge2$ and $M\ge1$. A floating-point bit string has a sign
@@ -14,11 +22,11 @@ $\gamma_{E, M}\colon\{0, 1\}^{1+E+M}\to
 \[
  \gamma_{E, M}(s, e_1, \ldots, e_E, m_1, \ldots, m_M)=
  \begin{cases}
- (-1)^s2^{k-b_E}(1+t), &1\le k\le2^E-2, \\
- (-1)^s2^{1-b_E}t, &k=0, \\
- (-1)^s\infty, &k=2^E-1, \ t=0, \\
- \mathrm{NaN}, &k=2^E-1, \ t\ne0.
- \end{cases}
+ (-1)^s2^{k-b_E}(1+t) & (1\le k\le2^E-2)\\
+ (-1)^s2^{1-b_E}t & (k=0)\\
+ (-1)^s\infty & (k=2^E-1, \ t=0)\\
+ \mathrm{NaN} & (k=2^E-1, \ t\ne0)
+ \end{cases}.
 \]
 The first case gives \emph{normal} values; the second gives
 \emph{subnormal} values when $t\ne0$, and zero when $t=0$.
@@ -49,7 +57,7 @@ in actual IEEE arithmetic is not modeled by this value map.
 
 \begin{figure}[!htbp]
  \centering
- \includegraphics[width=0.98\linewidth]{Figures/FloatingPointSystemE3M2.pdf}
+ \resizebox{0.98\linewidth}{!}{\input{Figures/FloatingPointSystemE3M2.tex}}
  \caption{The nonnegative $(E, M)=(3, 2)$ format. Of the 32
  nonnegative bit-pattern encodings, 24 are normal, four represent
  zero or a subnormal value, one represents $+\infty$, and three
@@ -74,10 +82,10 @@ $\rnd_{E, M}\colon\R\to\overline{\mathbb F}_{E, M}$ is
 \[
  \rnd_{E, M}(x)=
  \begin{cases}
- -\infty, &x\le-K_{E, M}, \\
- \text{nearest value in }\mathbb F_{E, M}, &|x|<K_{E, M}, \\
- +\infty, &x\ge K_{E, M}.
- \end{cases}
+ -\infty & (x\le-K_{E, M})\\
+ \text{nearest value in }\mathbb F_{E, M} & (|x|<K_{E, M})\\
+ +\infty & (x\ge K_{E, M})
+ \end{cases}.
 \]
 The nearest-value choice is made by minimizing $|x-y|$ over
 $y\in\mathbb F_{E, M}$. At equal distances choose the value
@@ -92,6 +100,12 @@ For $x, y\in\R$,
 \]
 with the usual order on $\R\cup\{-\infty, +\infty\}$.
 \end{proposition}
+\begin{proof}
+Nearest rounding partitions the real line into ordered cells bounded
+by midpoints of consecutive finite values and the overflow thresholds.
+Each tie is assigned to one of its adjacent cells. Moving to the right
+cannot move to a cell with a smaller output value.
+\end{proof}
 Strict monotonicity fails: distinct real values can round to the
 same floating-point value.
 
@@ -102,7 +116,7 @@ For $a, b, c\in\mathbb F_{E, M}$, define
  a\oplus b&=\rnd_{E, M}(a+b), &
  a\ominus b&=\rnd_{E, M}(a-b), \\
  a\otimes b&=\rnd_{E, M}(ab), &
- a\odiv b&=\rnd_{E, M}(a/b)\quad(b\ne0).
+ a\odiv b&=\rnd_{E, M}(a/b)\;(b\ne0).
  \end{aligned}
 \]
 Secondary notations are $\odot$ for multiplication and
@@ -123,12 +137,12 @@ associative, and multiplication need not distribute over addition.
 For $(E, M)=(3, 2)$, ties-to-even gives
 \[
  \begin{aligned}
- (1\oplus\tfrac18)\oplus(-1)&=0
-   \ne\tfrac18=1\oplus(\tfrac18\oplus(-1)), \\
- 2\otimes(\tfrac34\otimes\tfrac18)&=\tfrac14
-   \ne\tfrac3{16}=(2\otimes\tfrac34)\otimes\tfrac18, \\
- 3\otimes(1\oplus\tfrac32)&=8
-   \ne7=(3\otimes1)\oplus(3\otimes\tfrac32).
+ (1\oplus\frac18)\oplus(-1)&=0
+   \ne\frac18=1\oplus(\frac18\oplus(-1)), \\
+ 2\otimes(\frac34\otimes\frac18)&=\frac14
+   \ne\frac3{16}=(2\otimes\frac34)\otimes\frac18, \\
+ 3\otimes(1\oplus\frac32)&=8
+   \ne7=(3\otimes1)\oplus(3\otimes\frac32).
  \end{aligned}
 \]
 Every $a\in\mathbb F_{E, M}$ has the unique additive inverse
@@ -137,9 +151,9 @@ $2^{e_{\min}-M}$, $a\oplus b=0$ holds exactly when $b=-a$.
 Multiplicative inverses need neither exist nor be unique;
 for the same $(3, 2)$ format,
 \[
- \tfrac32\otimes\tfrac58=1=\tfrac32\otimes\tfrac34,
+ \frac32\otimes\frac58=1=\frac32\otimes\frac34,
  \qquad
- \tfrac1{16}\otimes b\ne1\quad(b\in\mathbb F_{3, 2}).
+ \frac1{16}\otimes b\ne1\;(b\in\mathbb F_{3, 2}).
 \]
 Finally, rounded operations may overflow to $\pm\infty$,
 which are outside $\mathbb F_{E, M}$. Hence this is not a field.

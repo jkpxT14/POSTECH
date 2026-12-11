@@ -1,4 +1,6 @@
+\Needspace{8\baselineskip}
 \section{Floating-Point Errors}
+\thispagestyle{courseopening}
 
 Fix a format $(E, M)$ as in Section~3. Write
 $\mathbb F=\mathbb F_{E, M}$ and $\rnd=\rnd_{E, M}$,
@@ -20,13 +22,13 @@ is a nonzero representable value within that range.
 \end{definition}
 
 \begin{definition}[Absolute and Relative Errors]
-For $x\in\R$ and an approximation $\widehat{x}\in\mathbb F$,
+For $x\in\R$ and an approximation $\widehat{x}\in\R$,
 \[
  \begin{aligned}
- \operatorname{err}_{\mathrm{abs}}(x, \widehat{x})
+ \err_{\mathrm{abs}}(\widehat{x}, x)
   &\coloneqq|x-\widehat{x}|, \\
- \operatorname{err}_{\mathrm{rel}}(x, \widehat{x})
-  &\coloneqq\frac{|x-\widehat{x}|}{|x|}\qquad(x\ne0).
+ \err_{\mathrm{rel}}(\widehat{x}, x)
+  &\coloneqq\frac{|x-\widehat{x}|}{|x|}\;(x\ne0).
  \end{aligned}
 \]
 \end{definition}
@@ -37,41 +39,45 @@ $\ulp\colon\R\to\R_{>0}$, where
 \[
  \ulp(x)\coloneqq
  \begin{cases}
- 2^{e-M}, &2^e\le|x|<2^{e+1}, \quad e\in\mathbb Z, \ e\ge e_{\min}, \\
- 2^{e_{\min}-M}, &|x|<2^{e_{\min}}.
- \end{cases}
+ 2^{e-M} & (2^e\le|x|<2^{e+1}, \quad e\in\mathbb Z, \ e\ge e_{\min})\\
+ 2^{e_{\min}-M} & (|x|<2^{e_{\min}})
+ \end{cases}.
 \]
-For an approximation $\widehat{x}\in\mathbb F$, set
+For an approximation $\widehat{x}\in\R$, set
 \[
- \operatorname{err}_{\mathrm{ulp}}(x, \widehat{x})
+ \err_{\mathrm{ulp}}(\widehat{x}, x)
  \coloneqq\frac{|x-\widehat{x}|}{\ulp(x)}.
 \]
-It measures error in units of the local floating-point spacing.
+It measures error in units of the local floating-point spacing; for
+values in the same binade, it corresponds to distance measured in
+steps between neighboring floats. Absolute error can be large for
+large $|x|$, and relative error can be large near zero, even when
+rounding is nearest.
 The \emph{unit roundoff} is
 \[
- \varepsilon\coloneqq\tfrac12\ulp(1)=2^{-M-1}.
+ \varepsilon\coloneqq\frac12\ulp(1)=2^{-M-1}.
 \]
 \end{definition}
 
 \begin{proposition}[Relative and ULP Errors]
-For $x\ne0$ and $\widehat{x}\in\mathbb F$,
+For $x\ne0$ and $\widehat{x}\in\R$,
 \[
- \operatorname{err}_{\mathrm{ulp}}(x, \widehat{x})
- \le\frac{\operatorname{err}_{\mathrm{rel}}(x, \widehat{x})}
+ \err_{\mathrm{ulp}}(\widehat{x}, x)
+ \le\frac{\err_{\mathrm{rel}}(\widehat{x}, x)}
  {\varepsilon}.
 \]
 If $x$ is in the normal range, also
 \[
- \operatorname{err}_{\mathrm{ulp}}(x, \widehat{x})
- \ge\frac{\operatorname{err}_{\mathrm{rel}}(x, \widehat{x})}
+ \err_{\mathrm{ulp}}(\widehat{x}, x)
+ \ge\frac{\err_{\mathrm{rel}}(\widehat{x}, x)}
  {2\varepsilon}.
 \]
 \end{proposition}
 \begin{proof}
 By definition,
 \[
- \operatorname{err}_{\mathrm{ulp}}(x, \widehat{x})
- =\operatorname{err}_{\mathrm{rel}}(x, \widehat{x})
+ \err_{\mathrm{ulp}}(\widehat{x}, x)
+ =\err_{\mathrm{rel}}(\widehat{x}, x)
  \frac{|x|}{\ulp(x)}.
 \]
 For $2^e\le|x|<2^{e+1}$, $e\ge e_{\min}$,
@@ -85,20 +91,20 @@ both errors equal $1$, but $1/(2\varepsilon)=2^M>1$.
 \end{proof}
 
 \begin{proposition}[Rounding Error Bounds]
-For $x\in\R$ with $|x|\le\max\mathbb F$:
+For $x\in\R$ with $\rnd(x)$ finite:
 \begin{enumerate}[label=(\roman*)]
  \item If $x$ is in the normal range and $x\ne0$, then
  \[
- \operatorname{err}_{\mathrm{rel}}(x, \rnd(x))\le\varepsilon.
+ \err_{\mathrm{rel}}(\rnd(x), x)\le\varepsilon.
  \]
  \item If $x$ is in the subnormal range, then
  \[
- \operatorname{err}_{\mathrm{abs}}(x, \rnd(x))
+ \err_{\mathrm{abs}}(\rnd(x), x)
  \le2^{e_{\min}}\varepsilon.
  \]
  \item In either range,
  \[
- \operatorname{err}_{\mathrm{ulp}}(x, \rnd(x))\le\tfrac12.
+ \err_{\mathrm{ulp}}(\rnd(x), x)\le\frac12.
  \]
 \end{enumerate}
 \end{proposition}
@@ -112,6 +118,8 @@ the local spacing is $2^{e-M}$. Nearest rounding gives
 In the subnormal range the spacing is $2^{e_{\min}-M}$,
 so $|x-\rnd(x)|\le2^{e_{\min}-M-1}$.
 Both bounds come from rounding by at most half of $\ulp(x)$.
+If $\max\mathbb F<|x|<K_{E, M}$, rounding to the largest finite
+magnitude likewise incurs less than half a ULP, by the definition of $K_{E, M}$.
 \end{proof}
 
 \begin{theorem}[Error of Floating-Point Operations]
@@ -176,11 +184,11 @@ with no intermediate overflow. Then
 Consequently,
 \[
  \begin{aligned}
- \operatorname{err}_{\mathrm{rel}}
-  (abc, (a\otimes b)\otimes c)
+ \err_{\mathrm{rel}}
+  ((a\otimes b)\otimes c, abc)
  &\le2\varepsilon+\varepsilon^2, \\
- \operatorname{err}_{\mathrm{ulp}}
-  (abc, (a\otimes b)\otimes c)
+ \err_{\mathrm{ulp}}
+  ((a\otimes b)\otimes c, abc)
  &\le2+\varepsilon.
  \end{aligned}
 \]
@@ -202,12 +210,12 @@ Rounded addition has no additive subnormal error, so
 where $|\delta_1|, |\delta_2|\le\varepsilon$. Therefore
 \[
  \begin{aligned}
- \operatorname{err}_{\mathrm{rel}}
- &(a+b+c, (a\oplus b)\oplus c)\\
+ \err_{\mathrm{rel}}
+ &((a\oplus b)\oplus c, a+b+c)\\
  &\le\varepsilon\left(1+\frac{|a+b|}{|a+b+c|}\right)
  +\varepsilon^2\frac{|a+b|}{|a+b+c|}, \\
- \operatorname{err}_{\mathrm{ulp}}
- &(a+b+c, (a\oplus b)\oplus c)\\
+ \err_{\mathrm{ulp}}
+ &((a\oplus b)\oplus c, a+b+c)\\
  &\le1+\frac{|a+b|}{|a+b+c|}
  +\varepsilon\frac{|a+b|}{|a+b+c|}.
  \end{aligned}
@@ -242,7 +250,7 @@ whether the final subtraction incurs rounding.
 For $a, b\in\mathbb F$ with $a^2\ne b^2$, compare
 \[
  (a\otimes a)\ominus(b\otimes b),
- \qquad (a\ominus b)\otimes(a\oplus b).
+ \;(a\ominus b)\otimes(a\oplus b).
 \]
 Assume all exact intermediate results are normal and within the
 finite range. For some $|\delta_i|\le\varepsilon$, the direct
@@ -269,11 +277,11 @@ $|a|\approx|b|$; factoring avoids subtracting two rounded squares.
 \end{example}
 
 \begin{remark}[An ULP Bound]
-Suppose $\operatorname{err}_{\mathrm{ulp}}(r, r')\le1$
+Suppose $\err_{\mathrm{ulp}}(r', r)\le1$
 and $\rnd(r')$ is finite. Then
 \[
- \operatorname{err}_{\mathrm{ulp}}(r, \rnd(r'))
- \le\operatorname{err}_{\mathrm{ulp}}(r, r')+\tfrac12.
+ \err_{\mathrm{ulp}}(\rnd(r'), r)
+ \le\err_{\mathrm{ulp}}(r', r)+\frac12.
 \]
 If $\ulp(r')\le\ulp(r)$, apply the triangle inequality and the
 half-ULP rounding bound. Otherwise $r'$ lies just across a
@@ -309,15 +317,15 @@ when both roots are finite. For $b\ne0$ the exact identity
 suggests rescaling, although a real implementation must still
 protect the intermediate quotient. When $|4ac/b^2|\ll1$,
 \[
- \sqrt{1-t}=1-\tfrac12t-\tfrac18t^2+O(t^3)
+ \sqrt{1-t}=1-\frac12t-\frac18t^2+O(t^3)
 \]
 explains the cancellation and yields, for example,
 \[
  x_-\approx
  \begin{cases}
- -b/a+c/b, &b>0, \\
- -c/b, &b<0.
- \end{cases}
+ -b/a+c/b & (b>0)\\
+ -c/b & (b<0)
+ \end{cases}.
 \]
 These are asymptotic approximations, not exact identities.
 \end{example}
@@ -326,7 +334,7 @@ These are asymptotic approximations, not exact identities.
 For $a, b\in\mathbb F$, compare
 \[
  (a\oplus b)\odiv2,
- \qquad(a\odiv2)\oplus(b\odiv2).
+ \;(a\odiv2)\oplus(b\odiv2).
 \]
 If $|a+b|\le\max\mathbb F$, the first is correctly rounded:
 \[
@@ -338,8 +346,30 @@ But computing $a\oplus b$ may overflow even when the exact
 mean is representable. The second avoids this intermediate
 overflow. In particular, if $a/2, b/2\in\mathbb F$, both halves
 are exact and the second expression is correctly rounded.
-When halving incurs underflow rounding, its ULP error is at
-most $1$, rather than necessarily zero.
+When halving incurs underflow rounding, each half incurs at most
+$\Delta/2$ absolute error, where $\Delta=2^{e_{\min}-M}$.
+If both halves are inexact, they are subnormal (or zero); their sum
+lies on the $\Delta$ lattice and has magnitude at most $2^{e_{\min}+1}$,
+so it is exactly representable by Hauser's theorem (Section~5).
+If only one half is inexact, its perturbation is at most $\Delta/2$;
+nearest rounding and the half-ULP bound for the exact mean give at
+most one ULP of total error, including a possible binade crossing.
+Thus in all cases the second expression has at most one ULP of error.
+
+If $\max(|a|,|b|)\ge 2^{e_{\min}+M+3}$, the second expression is
+correctly rounded. If a half is inexact, the corresponding operand
+has magnitude below $2^{e_{\min}+1}$. The other half is exact and
+has magnitude at least $2^{e_{\min}+M+2}$; its distance to the nearest
+rounding midpoint on either side is at least $2^{e_{\min}}$.
+Both the small exact half and its rounded value have magnitude less
+than or equal to $2^{e_{\min}}$ (strictly less in the inexact case).
+Consequently both sums round to the larger half.
+
+For the first expression, a sum of magnitude at most $2^{e_{\min}+1}$
+is representable by Hauser's theorem. Otherwise rounding commutes
+with halving in the normal range: both adjacent candidates and their
+midpoint scale exactly by $1/2$, and the tie parity is unchanged.
+The correctly rounded mean lies between the inputs by monotonicity.
 \end{example}
 
 \begin{theorem}[Correctly Rounded Mean]
@@ -351,13 +381,22 @@ For $a, b\in\mathbb F$, define
 \[
  m(a, b)=
  \begin{cases}
- (a\oplus b)\odiv2, &|a|<C\text{ and }|b|<C, \\
- (a\odiv2)\oplus(b\odiv2), &\text{otherwise}.
- \end{cases}
+ (a\oplus b)\odiv2 & (|a|<C\text{ and }|b|<C)\\
+ (a\odiv2)\oplus(b\odiv2) & (\text{otherwise})
+ \end{cases}.
 \]
-Then, whenever the displayed floating-point operations are defined,
+Then
 \[
  m(a, b)=\rnd\!\left(\frac{a+b}{2}\right)
- \qquad(a, b\in\mathbb F).
+ \;(a, b\in\mathbb F).
 \]
 \end{theorem}
+\begin{proof}
+When both magnitudes are below $C\le2^{e_{\max}}$, their sum cannot
+exceed $\max\mathbb F$ in magnitude: the largest float strictly below
+$2^{e_{\max}}$ is $(1-2^{-M-1})2^{e_{\max}}$. Thus the first formula
+is correctly rounded by the preceding example. Otherwise the larger
+magnitude is at least $C\ge2^{e_{\min}+M+3}$, so the second formula
+is correctly rounded by the same example. Neither formula in its
+selected branch overflows.
+\end{proof}

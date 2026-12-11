@@ -1,0 +1,166 @@
+\Needspace{8\baselineskip}
+\section{Automatic Differentiation}
+\thispagestyle{courseopening}
+
+Let $G$ be a computation graph for $\mathbf F\colon\R^N\to\R^M$,
+and fix an input $\mathbf a\in\R^N$. Assume the primitives are
+differentiable at the evaluated operands and that arithmetic is exact.
+To compute the entry $\partial_i F_j(\mathbf a)$, one may propagate
+the effect of changing $x_i$ forward to the output, or propagate the
+sensitivity of $y_j$ backward to the input. Both approaches apply the
+chain rule while sharing intermediate values.
+
+\begin{definition}[Jacobian-Vector Product]
+For differentiable $\mathbf F$ at $\mathbf a$, define the linear map
+\[
+ \JVP(\mathbf F, \mathbf a)(\dot{\mathbf a})
+ =D\mathbf F(\mathbf a)\dot{\mathbf a}
+ \in\R^M\;(\dot{\mathbf a}\in\R^N).
+\]
+It maps a tangent of the input to a tangent of the output.
+\end{definition}
+
+\begin{algorithm}[Forward-Mode Automatic Differentiation]
+For a seed $\dot{\mathbf a}$, initialize $x_i=a_i$ and
+$\dot x_i=\dot a_i$. Visit the primitive nodes in topological order.
+If $v_k=f_k(v_{k_1}, \dots, v_{k_s})$, compute both its value and
+its tangent
+\[
+ \dot v_k=\sum_{t=1}^s\partial_t f_k(v_{k_1}, \dots, v_{k_s})\dot v_{k_t}.
+\]
+Constants have zero tangent. Return the tangents at the output nodes.
+Equivalently, apply $\JVP(f_k,(v_{k_1}, \dots, v_{k_s}))$ to the
+column of operand tangents at each node.
+\end{algorithm}
+
+\begin{theorem}[Correctness of Forward Mode]
+The output tangent is $D\mathbf F(\mathbf a)\dot{\mathbf a}$.
+In particular, the seed $\dot{\mathbf a}=\mathbf e_i$ gives column
+$i$ of the Jacobian.
+\end{theorem}
+\begin{proof}
+Consider the input curve $\mathbf x(t)=\mathbf a+t\dot{\mathbf a}$.
+Induct along the topological order. The input tangents equal
+$x_i'(0)$ and constants have derivative zero. The chain rule for
+$v_k(t)=f_k(v_{k_1}(t), \dots, v_{k_s}(t))$ gives precisely the
+recurrence above. Each computed tangent is thus $v_k'(0)$, and
+at the outputs this is the stated directional derivative.
+\end{proof}
+
+\begin{definition}[Vector-Jacobian Product]
+For differentiable $\mathbf F$ at $\mathbf a$, define the linear map
+\[
+ \VJP(\mathbf F, \mathbf a)(\overline{\mathbf b}^{\mathrm T})
+ =\overline{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a),
+ \quad\overline{\mathbf b}\in\R^M.
+\]
+The result is a row of length $N$. This is the pullback of an
+output covector to an input covector.
+\end{definition}
+
+\begin{algorithm}[Reverse-Mode Automatic Differentiation]
+First evaluate the graph at $\mathbf a$ and retain the primitive
+operands needed for their derivatives. Initialize all node adjoints to
+zero and add $\overline b_j$ to the adjoint of the node referred to by
+output $y_j$. Visit primitive nodes in reverse topological order.
+For $v_k=f_k(v_{k_1}, \dots, v_{k_s})$, perform
+\[
+ \overline v_{k_t}\gets\overline v_{k_t}
+ +\overline v_k\partial_t f_k(v_{k_1}, \dots, v_{k_s})
+ \;(t=1, \dots, s).
+\]
+If an operand occurs more than once, add each contribution separately.
+This is a VJP of the primitive followed by accumulation. Return the
+input adjoints as a row. A scalar-output instance is backpropagation.
+\end{algorithm}
+
+\begin{theorem}[Correctness of Reverse Mode]
+The returned row equals $\overline{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)$.
+The seed $\overline{\mathbf b}=\mathbf e_j$ gives row $j$ of the Jacobian.
+\end{theorem}
+\begin{proof}
+For any input direction, the first variation of the seeded scalar output
+is initially $\sum_j\overline b_j\dot y_j$. Expand this sum by replacing
+output references with their node tangents. Process the nodes in reverse
+topological order: whenever a term $\overline v_k\dot v_k$ appears,
+substitute the chain-rule identity from forward mode. The resulting
+coefficient of each operand tangent increases by exactly the specified
+adjoint update. All uses of $v_k$ have already been processed, so this
+eliminates it once and accounts for every path through it. After all
+primitive nodes have been eliminated, the original scalar variation is
+$\sum_i\overline x_i\dot a_i$. By forward-mode correctness it is also
+$\overline{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)\dot{\mathbf a}$.
+Equality for every seed $\dot{\mathbf a}$ proves the row identity.
+\end{proof}
+
+\begin{example}[Forward and Reverse Propagation]
+Let $v_1=x_1x_2$, $v_2=\exp(v_1)$, and $y=v_2+v_1$.
+Forward mode computes
+\[
+ \dot v_1=x_2\dot x_1+x_1\dot x_2, \quad
+ \dot v_2=v_2\dot v_1, \quad \dot y=\dot v_2+\dot v_1.
+\]
+Reverse mode with $\overline y=1$ adds $1$ to both
+$\overline v_2$ and $\overline v_1$, then adds $v_2\overline v_2$
+to $\overline v_1$. Finally it accumulates
+$\overline x_1=(1+v_2)x_2$ and $\overline x_2=(1+v_2)x_1$.
+Both give the same derivative, without duplicating $v_1$.
+\end{example}
+\begin{figure}[!htbp]
+ \centering\input{Figures/AutomaticDifferentiation.tex}
+ \caption{The same computation graph supports forward tangents and
+ reverse adjoints. In reverse mode contributions from both uses of
+ $v_1$ must be added.}
+\end{figure}
+
+\begin{theorem}[Time Complexity]
+Assume bounded arity and constant-cost evaluation and differentiation
+of each primitive, with explicit input and output coordinates.
+A full sweep of $G$ in either direction costs $\Theta(|G|)$.
+Computing the full Jacobian by repeated standard basis seeds costs
+$\Theta(N|G|)$ in forward mode and $\Theta(M|G|)$ in reverse mode,
+for $N, M\ge1$.
+\end{theorem}
+\begin{proof}
+One primal evaluation visits every primitive once. A forward sweep
+performs one local JVP per primitive, with constant work per operand,
+and initializes and reads the input/output coordinates. Its cost is
+proportional to $|G|$. A reverse sweep initializes adjoints, visits each
+primitive once and makes one accumulation for every operand occurrence;
+shared nodes are not recursively revisited. Each local VJP and each
+addition has constant cost, so the cost is again $\Theta(|G|)$ for the
+full traversal. The forward method takes $N$ seeds and the reverse
+method $M$ seeds (the primal pass may be reused). These counts include
+writing the Jacobian entries, since $|G|\ge\max(N, M)$.
+The bounds describe these full-sweep implementations, not lower bounds
+for all possible sparse-Jacobian algorithms.
+\end{proof}
+
+Forward mode can merge primal evaluation and tangent propagation,
+so a complete separate tape of old primal values is not needed;
+it stores live primal and tangent values until their last use. Reverse
+mode typically retains all intermediate values needed by the backward
+pass, with $O(|G|)$ storage, and also stores adjoints. The peak forward
+workspace depends on the graph and schedule and is not necessarily
+constant. In the lecture's comparison, memory refers to the additional
+saved primal tape, excluding the graph, live workspace, and the output
+Jacobian. Recomputing values can trade time for memory.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Method & Accuracy & Full Jacobian time & Saved primal tape\\\midrule
+Numerical & Approximate & $\Theta(N|G|)$ & None\\
+Symbolic & Exact & May grow superlinearly & None required\\
+Forward AD & Exact & $\Theta(N|G|)$ & None required\\
+Reverse AD & Exact & $\Theta(M|G|)$ & $O(|G|)$\\\bottomrule
+\end{tabular}
+\end{center}
+Here ``exact'' refers to exact arithmetic. Numerical differentiation is
+easy to implement and useful for checking derivative implementations.
+Forward AD is particularly favorable with few inputs; reverse AD with
+few outputs (e.g. scalar losses in machine learning). AD is an efficient
+way to compose linear approximations by applying the chain rule to the
+computation graph, and is implemented in modern differentiable
+programming frameworks.

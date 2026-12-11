@@ -1,4 +1,6 @@
+\Needspace{8\baselineskip}
 \section{Polynomial Approximation}
+\thispagestyle{courseopening}
 
 \noindent\textbf{Function evaluation.}
 We have studied computable real numbers and floating-point arithmetic.
@@ -39,7 +41,7 @@ For $f\in C([a, b])$ and $p\in P$, the \emph{uniform} and
  =\max_{x\in[a, b]}|f(x)-p(x)|,
  \qquad
  \|f-p\|_2
- =\left(\int_a^b|f(x)-p(x)|^2\,\dd x\right)^{1/2}.
+ =\left(\int_a^b|f(x)-p(x)|^2\, \dd x\right)^{1/2}.
 \]
 We focus on uniform approximation: find $p\in P$ that makes
 $\|f-p\|_\infty$ small, then evaluate $p$ on a computer.
@@ -60,7 +62,7 @@ The approximation problem raises three questions:
  \item \emph{Construction:} how can such a best polynomial be computed?
 \end{enumerate}
 The first question is answered here; the other two lead to
-minmax polynomials.
+minimax polynomials.
 
 \Needspace{12\baselineskip}
 \begin{theorem}[Weierstrass Approximation Theorem]
@@ -81,7 +83,7 @@ Now let $f\in C([0, 1])$. For $n\ge1$ and $x\in[0, 1]$,
 let $X_n$ satisfy $nX_n\sim\Bin(n, x)$.
 Then
 \[
- \Exp[X_n]=x,
+ \Exp(X_n)=x,
  \qquad \Var(X_n)=\frac{x(1-x)}n
  \le\frac1{4n}.
 \]
@@ -89,11 +91,14 @@ Consider the \emph{Bernstein polynomial}
 \[
  \begin{aligned}
  f_n(x)
- &\coloneqq\Exp[f(X_n)]\\
+ &\coloneqq\Exp(f(X_n))\\
  &=\sum_{k=0}^n\binom nk x^k(1-x)^{n-k}f(k/n).
  \end{aligned}
 \]
-Each $f_n$ is a polynomial of degree at most $n$.
+Each $f_n$ is a polynomial of degree at most $n$. Its value is a
+weighted average of $f(k/n)$, with weights concentrated near $x$
+as the variance of $X_n$ decreases. Bernstein polynomials are also
+closely related to B\'ezier curves in computer graphics.
 
 Since $f$ is uniformly continuous on $[0, 1]$, choose
 $\delta>0$ such that
@@ -105,7 +110,7 @@ we obtain, uniformly in $x$,
 \[
  \begin{aligned}
  |f_n(x)-f(x)|
- &\le\Exp[|f(X_n)-f(x)|]\\
+ &\le\Exp(|f(X_n)-f(x)|)\\
  &\le\frac\varepsilon2
     +2\|f\|_\infty\Prob(|X_n-x|\ge\delta)\\
  &\le\frac\varepsilon2

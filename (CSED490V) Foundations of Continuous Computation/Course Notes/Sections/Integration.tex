@@ -1,0 +1,100 @@
+\Needspace{8\baselineskip}
+\section{Integration}
+\thispagestyle{courseopening}
+
+Let $\Omega=[0, 1]^d$ and let $f\colon\Omega\to\R$ be continuously
+differentiable (with its derivative continuous up to the boundary).
+The problem is to approximate $I=\int_\Omega f(\mathbf x)\, \dd\mathbf x$.
+
+\begin{algorithm}[Quadrature Method]
+Partition $\Omega$ into $N=m^d$ congruent cubes $Q_i$ of side length
+$1/m$, and let $\boldsymbol\xi_i$ be the center of $Q_i$. Approximate
+\[
+ I\approx\sum_{i=1}^N f(\boldsymbol\xi_i)\operatorname{vol}(Q_i)
+   =\frac1N\sum_{i=1}^N f(\boldsymbol\xi_i).
+\]
+\end{algorithm}
+
+\begin{proposition}[Quadrature Error Bound]
+The midpoint quadrature approximation satisfies
+\[
+ \left|I-\frac1N\sum_{i=1}^N f(\boldsymbol\xi_i)\right|
+ \le\frac{\sqrt d}{2N^{1/d}}\max_{\mathbf x\in\Omega}\|\nabla f(\mathbf x)\|_2.
+\]
+\end{proposition}
+\begin{proof}
+For $\mathbf x\in Q_i$, the line segment from $\boldsymbol\xi_i$
+to $\mathbf x$ lies in $\Omega$ and
+$\|\mathbf x-\boldsymbol\xi_i\|_2\le\sqrt d/(2m)$.
+Apply the mean-value inequality along that segment:
+\[
+ |f(\mathbf x)-f(\boldsymbol\xi_i)|
+ \le\max_\Omega\|\nabla f\|_2\, \frac{\sqrt d}{2m}.
+\]
+Integrate on each $Q_i$ and sum. Since the total volume is $1$,
+this gives the asserted bound with $m=N^{1/d}$.
+\end{proof}
+For fixed $d$ and gradient bound, a sufficient number of cubes for
+absolute error less than $\eta>0$ is $O(\eta^{-d})$ as $\eta\to0$.
+The exponent grows with dimension, exhibiting the curse of dimensionality.
+This is a sufficient worst-case bound for this rule, not a lower bound
+for every quadrature method or every function.
+
+\begin{algorithm}[Monte Carlo Integration]
+Draw independent uniform random vectors $\mathbf X_1, \dots, \mathbf X_N$
+on $\Omega$, and approximate the integral by
+\[
+ I_N=\frac1N\sum_{i=1}^N f(\mathbf X_i).
+\]
+\end{algorithm}
+Uniform sampling can be performed by drawing $d$ independent
+$\Unif(0, 1)$ coordinates for each vector. Since $\Omega$ has unit
+volume, $\Exp(f(\mathbf X_i))=I$.
+
+\begin{theorem}[Monte Carlo Convergence and Error]
+If $f$ is square-integrable on $\Omega$, then $I_N\to I$ almost
+surely, and
+\[
+ \Exp(|I_N-I|^2)=\frac1N\Var(f(\mathbf X_1)),
+ \quad\Var(f(\mathbf X_1))=\int_\Omega |f(\mathbf x)-I|^2\, \dd\mathbf x.
+\]
+\end{theorem}
+\begin{proof}
+The variables $f(\mathbf X_i)$ are independent, identically
+distributed, and integrable (by square-integrability and unit volume).
+The strong law of large numbers yields almost sure convergence.
+Moreover $\Exp(I_N)=I$ and independence eliminates the cross terms
+in the variance of the sum. Thus
+\[
+ \Exp(|I_N-I|^2)=\Var(I_N)
+ =\frac1{N^2}\sum_{i=1}^N\Var(f(\mathbf X_i))
+ =\frac{\Var(f(\mathbf X_1))}{N}.
+\]
+\end{proof}
+In particular, for $\eta>0$, Chebyshev's inequality gives
+\[
+ \Prob(|I_N-I|\ge\eta)\le\frac{\Var(f(\mathbf X_1))}{N\eta^2}.
+\]
+For failure probability at most $\alpha\in(0, 1)$, it is sufficient
+to choose $N\ge\Var(f(\mathbf X_1))/(\alpha\eta^2)$, rounded up
+(and at least one). Thus for fixed variance and confidence the
+sufficient sample size is $O(\eta^{-2})$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Method & Error bound & Sufficient sample size\\\midrule
+Quadrature & $O(N^{-1/d})$ (deterministic) & $O(\eta^{-d})$\\
+Monte Carlo & $O(N^{-1/2})$ (root mean square) & $O(\eta^{-2})$\\\bottomrule
+\end{tabular}
+\end{center}
+The Monte Carlo rate has an exponent independent of dimension,
+although the variance and cost of generating a sample or evaluating
+$f$ may depend on $d$. For large $d$, this is a decisive advantage
+when those quantities are controlled.
+
+The course connects continuous objects to computation: computable
+reals and floating-point numbers underlie function evaluation;
+function evaluation supports differentiation and sampling, and sampling
+in turn enables Monte Carlo integration. Across these problems the
+central questions are correctness and efficiency.

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Latex,node distance=1.05cm,op/.style={draw,rounded corners=2pt,minimum width=1.5cm,minimum height=.64cm,font=\small},font=\small]
+\foreach \k/\lbl in {0/{Forward mode},1/{Reverse mode}}{
+\begin{scope}[yshift=-\k*3.15cm]
+\node[anchor=west] at (-.5,1.2) {\lbl};
+\node[op] (x1\k) at (0,.35) {$x_1$};
+\node[op] (x2\k) at (0,-.6) {$x_2$};
+\node[op] (v1\k) at (2.55,-.1) {$v_1=x_1x_2$};
+\node[op] (v2\k) at (5.2,-.1) {$v_2=e^{v_1}$};
+\node[op] (y\k) at (8,-.1) {$y=v_1+v_2$};
+\ifnum\k=0
+\foreach \a/\b in {x1/v1,x2/v1,v1/v2,v2/y}{\draw[->,blue!65!black,thick] (\a\k)--(\b\k);}
+\draw[->,blue!65!black,thick] (v1\k.north) to[bend left=22] (y\k.north);
+\node[below,font=\scriptsize] at (v1\k.south){$\dot v_1$};\node[below,font=\scriptsize] at (v2\k.south){$\dot v_2$};
+\else
+\foreach \a/\b in {x1/v1,x2/v1,v1/v2,v2/y}{\draw[<-,red!70!black,thick] (\a\k)--(\b\k);}
+\draw[<-,red!70!black,thick] (v1\k.north) to[bend left=22] (y\k.north);
+\node[below,font=\scriptsize] at (v1\k.south){$\overline v_1=1+v_2$};\node[below,font=\scriptsize] at (v2\k.south){$\overline v_2=1$};
+\fi
+\end{scope}}
+\end{tikzpicture}

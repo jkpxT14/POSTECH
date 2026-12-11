@@ -1,4 +1,6 @@
+\Needspace{8\baselineskip}
 \section{Error-Free Computations}
+\thispagestyle{courseopening}
 
 Fix $\mathbb F=\mathbb F_{E, M}$ and $\rnd=\rnd_{E, M}$.
 For $a\in\mathbb F\setminus\{0\}$, let
@@ -77,6 +79,12 @@ $e_a+e_b\in[e_{\min}, e_{\max}]$, then $a\otimes b=ab$.
 Similarly, if $e_a-e_b\in[e_{\min}, e_{\max}]$,
 then $a\odiv b=a/b$.
 \end{proposition}
+\begin{proof}
+In the integer-significand representation of $a$, multiplication
+or division by $b=\pm2^{e_b}$ only changes the sign and exponent.
+The stated exponent bounds ensure representability by the lemma,
+so rounding is exact.
+\end{proof}
 
 \begin{proposition}[Exact Products with Trailing Zeros]
 Let $a, b\in\mathbb F$ be nonzero normal values whose
@@ -112,7 +120,7 @@ Then $r\in\mathbb F$. If $e_a\ge e_b$, the algorithm
  b'&=s\ominus a, \\
  z&=b\ominus b'
  \end{aligned}
- \qquad(\fasttwosum)
+ \;(\fasttwosum)
 \]
 returns $(s, z)=(a\oplus b, r)$; in particular,
 $a+b=s+z$ exactly.
@@ -199,7 +207,7 @@ we have $|ab|<2^{e_a+e_b+2}$. The half-ULP bound gives
  |r|\le2^{e_a+e_b-M}, \qquad |k|\le2^M.
 \]
 Put $e=e_a+e_b-M$. The hypothesis ensures $e\ge e_{\min}$.
-Also $e\le e_{\max}$: for normal $a,b$, the finite-range
+Also $e\le e_{\max}$: for normal $a, b$, the finite-range
 condition forces $e_a+e_b\le e_{\max}$; if either input
 is subnormal, its assigned exponent is $e_{\min}\le0$.
 Consequently,
@@ -211,3 +219,8 @@ The integer-significand lemma gives $r\in\mathbb F$.
 A fused multiply-add rounds the exact quantity $ab-s=r$
 once, so $\fma(a, b, -s)=\rnd(r)=r$.
 \end{proof}
+The exponent bound in Boldo's theorem cannot in general be lowered
+by one. In format $(E, M)=(3, 2)$, take $a=5/8$ and $b=5/4$.
+Here $e_a+e_b=-1=e_{\min}+M-1$. Their exact product is $25/32$,
+which rounds to $3/4$, leaving residual $1/32$. The minimum positive
+float is $1/16$, so this residual is not representable.

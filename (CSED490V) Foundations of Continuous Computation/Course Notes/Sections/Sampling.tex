@@ -1,0 +1,238 @@
+\Needspace{8\baselineskip}
+\section{Sampling}
+\thispagestyle{courseopening}
+
+We now assume an ideal generator returning independent samples
+$U\sim\Unif(0, 1)$ (the real-RAM model of sampling). Actual computers
+approximate these samples as in Section~12. The aim is to generate
+random variables with a prescribed CDF or density.
+
+\begin{definition}[Generalized Inverse of a CDF]
+For a CDF $F\colon\R\to[0, 1]$, its generalized inverse (quantile
+function) is
+\[
+ F^{-1}(u)=\inf\{x\in\R\mid F(x)\ge u\}\;(0<u<1).
+\]
+It is finite because $F$ tends to $0$ and $1$ at the two infinities.
+For a continuous strictly increasing CDF with range $(0, 1)$, this
+is the usual inverse. It also applies to CDFs with jumps or flat parts.
+\end{definition}
+
+\begin{theorem}[Inversion Sampling]
+Let $U\sim\Unif(0, 1)$. Then $X=F^{-1}(U)$ has CDF $F$.
+\end{theorem}
+\begin{proof}
+For $u\in(0, 1)$, let $t=F^{-1}(u)$. By monotonicity of $F$,
+$F(t+1/k)\ge u$ for all $k\in\N$, so right-continuity implies
+$F(t)\ge u$. Thus
+\[
+ F^{-1}(u)\le x\iff u\le F(x).
+\]
+(The reverse implication follows directly from the infimum.) Therefore
+\[
+ \Prob(X\le x)=\Prob(U\le F(x))=F(x).
+\]
+\end{proof}
+
+\begin{example}[Exponential Sampling]
+For $\lambda>0$, the exponential distribution $\ExpDist(\lambda)$
+has density $f(x)=\lambda e^{-\lambda x}$ for $x\ge0$ and zero otherwise.
+Its CDF on $[0, \infty)$ is $F(x)=1-e^{-\lambda x}$. Solving
+$u=1-e^{-\lambda x}$ yields
+\[
+ X=-\frac{\log(1-U)}{\lambda}\sim\ExpDist(\lambda).
+\]
+Since $1-U$ is also uniform on $(0, 1)$, $-\log U/\lambda$ is an
+equivalent sampler. Endpoints of the uniform interval have probability
+zero in the ideal model, but must be handled in floating-point code.
+\end{example}
+
+\begin{example}[Bernoulli Sampling]
+For $p\in[0, 1]$ and $U\sim\Unif(0, 1)$, put
+\[
+ X=F^{-1}(U)=\begin{cases}
+ 0 & (U\le1-p)\\
+ 1 & (U>1-p).
+ \end{cases}
+\]
+Then $X\sim\Bern(p)$. More generally, a jump of $F$ at $x$ corresponds
+to an interval of quantile levels of length $F(x)-F(x^-)$ that are
+mapped to the single value $x$.
+\end{example}
+\begin{figure}[!htbp]
+ \centering\input{Figures/InversionSampling.tex}
+ \caption{A discrete CDF and its generalized inverse ($p=0.4$).
+ The quantile interval corresponding to each jump has the same length
+ as that jump. At $u=1-p$, the quantile is $0$.}
+\end{figure}
+
+\begin{example}[Poisson Sampling]
+For $\lambda>0$, the Poisson distribution has PMF and CDF
+\[
+ p(k)=e^{-\lambda}\frac{\lambda^k}{k!}\;(k\in\Nzero), \qquad
+ F(x)=\sum_{k=0}^{\lfloor x\rfloor}p(k)\;(x\ge0),
+\]
+with $F(x)=0$ for $x<0$. Although there is no simple closed formula
+for its quantile, the probabilities satisfy $p(0)=e^{-\lambda}$ and
+$p(k)=\lambda p(k-1)/k$ for $k\ge1$.
+\end{example}
+
+\begin{algorithm}[Poisson Inversion Sampling]
+Given $\lambda>0$, draw $U\sim\Unif(0, 1)$ and initialize
+$k=0$, $p=e^{-\lambda}$, $s=p$. While $U>s$, perform
+\[
+ k\gets k+1, \qquad p\gets\frac{\lambda p}{k}, \qquad s\gets s+p.
+\]
+Return $k$.
+\end{algorithm}
+In exact arithmetic, the loop invariant is $p=p(k)$ and $s=F(k)$.
+Since $F(k)\to1$ and $U<1$ almost surely, the loop terminates at the
+smallest $k$ with $F(k)\ge U$. This is exactly inversion sampling.
+In floating-point arithmetic, $p(0)$ may underflow or $s$ may stagnate
+below $1$ when adding small probabilities; then the loop may never
+terminate for some sampled $U$. Correctness in the ideal model does
+not imply termination or accuracy of its naive floating-point implementation.
+
+Inversion sampling is not always convenient. For example, the normal
+CDF involves an integral without an elementary antiderivative, and
+its quantile has no elementary closed form. One may approximate the
+CDF and quantile by polynomials, or use transformation or rejection
+sampling instead.
+
+\noindent\textbf{Transformation sampling.}
+In this section, $X\sim f$ means that the random variable $X$ has
+probability density $f$ (and similarly for a random vector).
+
+\begin{theorem}[Change of Variables for Densities]
+Let $\Omega\subseteq\R^n$ be open, let $\mathbf X\in\Omega$ almost
+surely have density $p$, and let $\mathbf T\colon\Omega\to\R^n$
+be injective and continuously differentiable with
+$\det D\mathbf T(\mathbf x)\ne0$ for every $\mathbf x\in\Omega$.
+Then $\mathbf Y=\mathbf T(\mathbf X)$ has density
+\[
+ q(\mathbf y)=p(\mathbf T^{-1}(\mathbf y))
+ \left|\det D\mathbf T^{-1}(\mathbf y)\right|
+ \;(\mathbf y\in\mathbf T(\Omega)),
+\]
+and zero outside $\mathbf T(\Omega)$.
+\end{theorem}
+\begin{proof}
+By the inverse function theorem and injectivity, $\mathbf T$ is a
+$C^1$ diffeomorphism onto its open image. For any Borel set
+$A\subseteq\mathbf T(\Omega)$, the change-of-variables formula yields
+\[
+ \begin{aligned}
+ \Prob(\mathbf Y\in A)
+ &=\Prob(\mathbf X\in\mathbf T^{-1}(A))\\
+ &=\int_{\mathbf T^{-1}(A)}p(\mathbf x)\, \dd\mathbf x\\
+ &=\int_A p(\mathbf T^{-1}(\mathbf y))
+         |\det D\mathbf T^{-1}(\mathbf y)|\, \dd\mathbf y.
+ \end{aligned}
+\]
+This is precisely the density assertion.
+\end{proof}
+
+\begin{example}[Inversion as a Transformation]
+Suppose $F$ is a continuously differentiable bijection from an open
+interval $I$ onto $(0, 1)$ with derivative $f>0$. Apply the theorem to
+$T=F^{-1}$ and the uniform density $1$ on $(0, 1)$. The transformed
+density on $I$ is $1\cdot |F'(x)|=f(x)$. The generalized inverse theorem
+above is stronger: it does not require differentiability or injectivity.
+\end{example}
+
+\begin{algorithm}[Box--Muller Method]
+Draw independent $U_1, U_2\sim\Unif(0, 1)$ and return
+\[
+ \begin{aligned}
+ X&=\sqrt{-2\log U_1}\cos(2\pi U_2), \\
+ Y&=\sqrt{-2\log U_1}\sin(2\pi U_2).
+ \end{aligned}
+\]
+Then $X, Y$ are independent standard normal random variables.
+\end{algorithm}
+\begin{proof}
+The transformation $\mathbf T$ maps $(0, 1)^2$ bijectively onto the
+plane with the nonnegative horizontal ray removed. This omitted set
+has two-dimensional measure zero. Put $r=\sqrt{-2\log u_1}$ and
+$\theta=2\pi u_2$. The polar-coordinate map has Jacobian determinant
+$r$, while $\dd r/\dd u_1=-1/(u_1r)$ and
+$\dd\theta/\dd u_2=2\pi$. Therefore
+\[
+ |\det D\mathbf T(u_1, u_2)|=\frac{2\pi}{u_1}.
+\]
+The input density is $1$. Since $u_1=e^{-(x^2+y^2)/2}$, the output
+joint density is
+\[
+ q(x, y)=\frac1{2\pi}e^{-(x^2+y^2)/2}
+       =\phi(x)\phi(y),
+\]
+where $\phi$ is the standard normal density. The factorization gives
+independence and both marginals are $\Normal(0, 1)$.
+\end{proof}
+
+\begin{algorithm}[Rejection Sampling]
+Let $f$ be the desired density and $g$ a proposal density that can be
+sampled. Choose a finite constant $c$ with
+$f(x)\le cg(x)$ for every $x$ (or almost everywhere). Necessarily
+$c\ge1$, since integration gives $1\le c$. Repeat:
+\begin{enumerate}[label=(\roman*)]
+ \item Draw independently $X\sim g$ and $U\sim\Unif(0, 1)$.
+ \item Set $Y=Uc g(X)$. If $Y\le f(X)$, accept and return $X$;
+ otherwise reject and repeat.
+\end{enumerate}
+The draws at each iteration are independent of all previous iterations.
+Points where $g(X)=0$ have probability zero and may be rejected.
+\end{algorithm}
+Geometrically, $(X, Y)$ has constant joint density $1/c$ on
+$A=\{(x, y):0\le y\le cg(x)\}$, a set of area $c$. The acceptance
+region is $B=\{(x, y):0\le y\le f(x)\}$, of area $1$.
+Thus acceptance restricts the sample to a uniform point in $B$,
+whose horizontal coordinate has density $f$. The best possible
+constant for a fixed proposal is $\operatorname{ess\, sup}_{g>0} f/g$,
+provided $f=0$ almost everywhere where $g=0$; a smaller valid $c$
+improves acceptance probability.
+
+\begin{theorem}[Correctness and Expected Cost of Rejection Sampling]
+The returned sample has density $f$. The number $N$ of trials through
+acceptance satisfies $N\sim\Geom(1/c)$ and $\Exp(N)=c$.
+\end{theorem}
+\begin{proof}
+Conditionally on $X=x$ with $g(x)>0$, the probability of acceptance
+is $f(x)/(cg(x))$. Hence the probability of acceptance in one trial is
+\[
+ \int_{g>0}g(x)\frac{f(x)}{cg(x)}\, \dd x=\frac1c.
+\]
+For a Borel set $S$, the probability of both acceptance and $X\in S$
+is $c^{-1}\int_S f(x)\, \dd x$. Summing over possible numbers of
+initial rejections, the returned value $Z$ satisfies
+\[
+ \Prob(Z\in S)=\sum_{k=0}^{\infty}(1-1/c)^k
+ \frac1c\int_S f(x)\, \dd x=\int_S f(x)\, \dd x.
+\]
+Independence gives $\Prob(N>k)=(1-1/c)^k$, so termination is almost
+sure and $\Exp(N)=\sum_{k=0}^{\infty}\Prob(N>k)=c$.
+\end{proof}
+
+\begin{example}[Normal Sampling with a Cauchy Proposal]
+Take the standard Cauchy proposal
+$g(x)=1/(\pi(1+x^2))$. Its CDF is $1/2+\arctan(x)/\pi$,
+so sample it by $X=\tan(\pi(U-1/2))$ for $U\sim\Unif(0, 1)$.
+For target $f(x)=\phi(x)$,
+\[
+ \frac{f(x)}{g(x)}=\sqrt{\frac\pi2}(1+x^2)e^{-x^2/2}.
+\]
+The derivative of $(1+x^2)e^{-x^2/2}$ equals
+$x(1-x^2)e^{-x^2/2}$. The ratio is maximal at $x=\pm1$
+(and tends to zero at infinity), giving
+\[
+ c=\sqrt{\frac{2\pi}{e}}\approx1.5203, \qquad
+ \frac1c\approx0.6577.
+\]
+Thus about $65.8\%$ of proposals are accepted in the ideal model.
+\end{example}
+\begin{figure}[!htbp]
+ \centering\input{Figures/RejectionSampling.tex}
+ \caption{Standard normal target density $f$, standard Cauchy proposal
+ $g$, and the envelope $cg$ for $c=\sqrt{2\pi/e}$. The shaded region
+ is the acceptance region; the envelope touches $f$ at $x=\pm1$.}
+\end{figure}

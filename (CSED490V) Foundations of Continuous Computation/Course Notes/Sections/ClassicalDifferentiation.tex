@@ -1,0 +1,240 @@
+\Needspace{8\baselineskip}
+\section{Classical Differentiation}
+\thispagestyle{courseopening}
+
+\begin{definition}[Differentiability]
+A function $f\colon\R\to\R$ is differentiable at $x$ if the finite
+limit
+\[
+ f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h
+\]
+exists. Equivalently, there exists $c\in\R$ such that
+$f(x+h)=f(x)+ch+o(|h|)$ as $h\to0$, in which case $c=f'(x)$.
+\end{definition}
+The equivalence follows by dividing the remainder by $h$ for $h\ne0$.
+The linear approximation is therefore the first-order local model of
+$f$. For example, $(x^n)'=nx^{n-1}$ for $n\in\N$ and
+$(\exp x)'=\exp x$. Differentiation of a composition uses the chain rule:
+if $f$ is differentiable at $x$ and $g$ at $f(x)$, then
+$(g\circ f)'(x)=g'(f(x))f'(x)$.
+
+\begin{definition}[Total Derivative]
+A function $\mathbf F\colon\R^N\to\R^M$ is differentiable at
+$\mathbf x$ if there is a matrix $\mathbf A\in\R^{M\times N}$ such that
+\[
+ \lim_{\mathbf h\to\mathbf0}
+ \frac{\|\mathbf F(\mathbf x+\mathbf h)-\mathbf F(\mathbf x)
+                 -\mathbf A\mathbf h\|_2}{\|\mathbf h\|_2}=0.
+\]
+The unique matrix $\mathbf A$ is the total derivative in the standard
+bases, or Jacobian matrix $D\mathbf F(\mathbf x)$.
+\end{definition}
+Taking $\mathbf h=t\mathbf e_i$ shows that the $i$th column is
+$\partial_i\mathbf F(\mathbf x)$ and proves uniqueness. In components,
+\[
+ D\mathbf F(\mathbf x)=
+ \begin{pmatrix}
+ \partial_1 F_1(\mathbf x)&\cdots&\partial_N F_1(\mathbf x)\\
+ \vdots&\ddots&\vdots\\
+ \partial_1 F_M(\mathbf x)&\cdots&\partial_N F_M(\mathbf x)
+ \end{pmatrix}.
+\]
+The existence of every partial derivative is not sufficient for total
+differentiability. For example, define $f(x, y)=xy/\sqrt{x^2+y^2}$ away
+from $(0, 0)$ and $f(0, 0)=0$. Both partial derivatives at the origin
+vanish, but $f(t, t)=|t|/\sqrt2$ is not $o(\|(t, t)\|_2)$.
+For the primitive functions $+(x_1, x_2)=x_1+x_2$,
+$\times(x_1, x_2)=x_1x_2$, and $\operatorname{proj}_i(\mathbf x)=x_i$,
+the derivative matrices are respectively
+$(1\;1)$, $(x_2\;x_1)$, and $\mathbf e_i^{\mathrm T}$.
+
+\begin{theorem}[Chain Rule]
+Let $\mathbf F\colon\R^N\to\R^M$ be differentiable at $\mathbf x$
+and $\mathbf G\colon\R^M\to\R^L$ differentiable at $\mathbf F(\mathbf x)$.
+Then $\mathbf G\circ\mathbf F$ is differentiable at $\mathbf x$, and
+\[
+ D(\mathbf G\circ\mathbf F)(\mathbf x)
+ =D\mathbf G(\mathbf F(\mathbf x))D\mathbf F(\mathbf x).
+\]
+\end{theorem}
+\begin{proof}
+Write $\mathbf k=\mathbf F(\mathbf x+\mathbf h)-\mathbf F(\mathbf x)$.
+Differentiability gives $\mathbf k=D\mathbf F(\mathbf x)\mathbf h
++o(\|\mathbf h\|_2)$, hence $\|\mathbf k\|_2=O(\|\mathbf h\|_2)$.
+The linear approximation of $\mathbf G$ at $\mathbf F(\mathbf x)$
+gives an increment $D\mathbf G(\mathbf F(\mathbf x))\mathbf k
++o(\|\mathbf k\|_2)$. Substitution yields the stated derivative,
+with remainder $o(\|\mathbf h\|_2)$.
+\end{proof}
+
+\noindent\textbf{Numerical differentiation.}
+The goal is to compute or approximate $D\mathbf F(\mathbf x)$.
+Numerical differentiation uses function evaluations alone (a black-box
+method); symbolic and automatic differentiation use the chain rule
+and require access to the computation of the function.
+
+\begin{definition}[Forward and Central Differences]
+For a scalar function $f$ and nonzero step $h$, the forward and central
+difference approximations to $f'(x)$ are respectively
+\[
+ \frac{f(x+h)-f(x)}h, \qquad
+ \frac{f(x+h)-f(x-h)}{2h}.
+\]
+\end{definition}
+
+\begin{proposition}[Truncation Errors]
+If $f$ is twice continuously differentiable near $x$, the forward
+difference has error $O(|h|)$ as $h\to0$. If $f$ is three times
+continuously differentiable there, the central difference has error
+$O(h^2)$.
+\end{proposition}
+\begin{proof}
+Taylor's theorem gives
+\[
+ f(x+h)=f(x)+f'(x)h+\frac12 f''(\xi)h^2
+\]
+for $\xi$ between $x$ and $x+h$. Division yields the first bound.
+Expanding $f(x+h)$ and $f(x-h)$ to second order around $x$,
+the constant and quadratic terms cancel on subtraction. The remainder
+is $O(|h|^3)$, since the third derivative is locally bounded; division
+by $2h$ proves the second bound.
+\end{proof}
+
+\begin{proposition}[Rounding Errors in Numerical Differentiation]
+Suppose $\widehat f$ approximates $f$ with at most $u$ ULPs of error
+at each evaluation, where $u$ is a fixed constant. Assume normal
+function values, no overflow or underflow, and exact evaluation of
+the arguments and the difference quotient arithmetic in the following
+estimate. Then both difference quotients using $\widehat f$ incur
+$O(\varepsilon/|h|)$ error relative to their exact-function counterparts.
+\end{proposition}
+\begin{proof}
+Write $\widehat f(t)=f(t)(1+\delta_t)$ with
+$|\delta_t|\le2u\varepsilon$ by the relative/ULP inequalities of
+Section~4. For the forward difference,
+\[
+ \left|\frac{\widehat f(x+h)-\widehat f(x)}h
+       -\frac{f(x+h)-f(x)}h\right|
+ \le\frac{2u\varepsilon(|f(x+h)|+|f(x)|)}{|h|}.
+\]
+The numerator factors are locally bounded. For the central difference,
+replace $x$ in the second term by $x-h$ and the denominator by $2h$.
+The same order follows. Additional argument and arithmetic rounding
+must be analyzed in an actual implementation.
+\end{proof}
+Consequently the two total-error models are
+\[
+ O(|h|)+O\left(\frac{\varepsilon}{|h|}\right), \qquad
+ O(h^2)+O\left(\frac{\varepsilon}{|h|}\right).
+\]
+A smaller $h$ reduces truncation error but magnifies function evaluation
+errors through cancellation. Balancing the two terms suggests steps of
+order $\varepsilon^{1/2}$ and $\varepsilon^{1/3}$, respectively, when
+the leading constants are positive and fixed.
+\begin{figure}[!htbp]
+ \centering\input{Figures/NumericalDifferentiationErrors.tex}
+ \caption{Illustrative error models for forward and central differences;
+ the curves use unit leading constants and $\varepsilon=10^{-12}$, not measured errors.}
+\end{figure}
+
+Higher-order formulas are possible. For example, combining the central
+differences at $h$ and $2h$ gives
+\[
+ \frac{-f(x+2h)+8f(x+h)-8f(x-h)+f(x-2h)}{12h}
+ =f'(x)+O(h^4)
+\]
+if $f$ has five continuous derivatives near $x$. Taylor expansion
+through degree four shows that the constant, second, third, and fourth
+terms cancel, while the coefficient of $f'(x)$ is $12h$.
+
+For $\mathbf F\colon\R^N\to\R^M$, compute the columns of its
+Jacobian using the standard basis $\mathbf e_i$. The forward formula
+$[\mathbf F(\mathbf x+h\mathbf e_i)-\mathbf F(\mathbf x)]/h$
+uses $N+1$ function evaluations in total, sharing the value at $\mathbf x$.
+The central formula uses $2N$. Both require a number of evaluations
+of order $N$.
+
+\noindent\textbf{Symbolic differentiation.}
+Unlike numerical differentiation, symbolic differentiation produces
+an expression for the derivative rather than estimating a difference
+quotient. It is exact under exact arithmetic.
+
+\begin{definition}[Symbolic Derivative]
+Let $\operatorname{Expr}$ be the expression language
+\[
+ e::=c\mid x_i\mid e+e\mid e\times e,
+ \quad c\in\R, \;1\le i\le N.
+\]
+Here the real-valued semantics $\llbracket e\rrbracket_{\mathrm r}$
+is defined on $\R^N$ by exact arithmetic, extending the real-valued
+interpretation of Section~6. For $1\le i\le N$, define the expression
+transformation $\deriv_i\colon\operatorname{Expr}\to\operatorname{Expr}$
+recursively:
+\[
+ \begin{aligned}
+ \deriv_i(c)&=0, \\
+ \deriv_i(x_j)&=\indicator{\{i=j\}}, \\
+ \deriv_i(e_1+e_2)&=\deriv_i(e_1)+\deriv_i(e_2), \\
+ \deriv_i(e_1\times e_2)&=\deriv_i(e_1)\times e_2+e_1\times\deriv_i(e_2).
+ \end{aligned}
+\]
+The indicator in the second rule is a constant expression (one or zero).
+\end{definition}
+
+\begin{theorem}[Correctness of Symbolic Differentiation]
+For every expression $e$, $1\le i\le N$, and $\mathbf a\in\R^N$,
+\[
+ \llbracket\deriv_i(e)\rrbracket_{\mathrm r}(\mathbf a)
+ =\partial_i\llbracket e\rrbracket_{\mathrm r}(\mathbf a).
+\]
+\end{theorem}
+\begin{proof}
+Induct on the syntax tree. Constants and coordinate projections have
+exactly the derivatives in the first two rules. For addition, apply the
+sum rule and the induction hypotheses to the two children. For
+multiplication, the product rule gives the two terms of the last rule,
+whose subexpression derivatives are correct by induction. All
+expressions in this grammar are differentiable everywhere.
+\end{proof}
+For a scalar expression, its total derivative is the row containing
+these $N$ partial derivatives. Apply the transformation to each output
+expression for a vector-valued function.
+
+\begin{example}[Expression Growth]
+Let $e=e_1\times(e_2\times(\cdots\times e_N))$, with each $e_i$
+a fixed-size expression in $x_1$. Write $e'_i=\deriv_1(e_i)$.
+The recursive product rule yields
+\[
+ e'=e'_1(e_2\cdots e_N)
+       +e_1\bigl(e'_2(e_3\cdots e_N)+\cdots\bigr).
+\]
+Without common-subexpression sharing, the suffix products of lengths
+$1, \dots, N-1$ are duplicated. The syntax tree and evaluation cost
+of this derivative can be $\Theta(N^2)$ although the original tree
+has size $\Theta(N)$. Hence symbolic differentiation is not in general
+a linear-cost transformation. The redundancy arises because identical
+subexpressions are evaluated repeatedly.
+\end{example}
+
+\begin{definition}[Computation Graph]
+A computation graph $G$ is a directed acyclic graph, equivalently a
+straight-line program, with input variables $x_1, \dots, x_N$, intermediate
+scalar variables $v_1, \dots, v_K$, and outputs $y_1, \dots, y_M$.
+In a topological order, each non-input node is a primitive operation
+applied to previously available variables (or a constant). Outputs may
+refer to input or intermediate nodes. Each intermediate value is
+computed once and reused by all consumers. The graph denotes a function
+$\mathbf F\colon\R^N\to\R^M$ on the domain where all its operations
+are defined. We use $|G|$ for its evaluation size, counting inputs,
+outputs, primitive nodes, and operand occurrences. With bounded arity,
+this is proportional to the number of nodes and output references.
+\end{definition}
+For the nested product, compute $v_i=e_i$ first, then the suffix
+products in reverse order, starting with $v_{N-1}v_N$. Shared suffixes
+can be reused rather than recomputed. A computation graph representation
+also enables the chain-rule algorithms in Section~11.
+\begin{figure}[!htbp]
+ \centering\input{Figures/ComputationGraph.tex}
+ \caption{A straight-line computation of a nested product of three
+ subexpressions. Each intermediate node is evaluated only once.}
+\end{figure}

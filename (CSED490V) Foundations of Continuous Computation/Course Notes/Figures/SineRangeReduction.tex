@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+\begin{axis}[width=.91\linewidth,height=4.4cm,axis lines=middle,xmin=0,xmax=10,ymin=-1.22,ymax=1.22,xtick={0,1.570796,3.141593,4.712389,6.283185,7.853982,9.424778},xticklabels={$0$,$\pi/2$,$\pi$,$3\pi/2$,$2\pi$,$5\pi/2$,$3\pi$},ytick={-1,1},tick label style={font=\scriptsize},xlabel={$x$},ylabel={$\sin x$}]
+\addplot[black,thick,domain=0:9.7,samples=150]{sin(deg(x))};
+\addplot[blue!65!black,very thick,domain=0:pi/2,samples=30]{sin(deg(x))};
+\addplot[only marks,mark=*] coordinates {(1,0.84147)(2.141593,0.84147)(8.424778,0.84147)};
+\draw[dashed,gray] (axis cs:1,.84147)--(axis cs:8.424778,.84147);
+\end{axis}
+\end{tikzpicture}
+\par\smallskip
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex]
+\draw[->] (0,0)--(11,0) node[right]{$r'$};
+\foreach \i in {0,...,5}{\draw (2*\i,.08)--(2*\i,-.08);\node[below,font=\scriptsize] at (2*\i,-.08){$\frac{\i\pi}{2N}$};}
+\draw[thick,blue!65!black] (4,0)--(4.7,0);
+\fill (4.7,0) circle (1.6pt);
+\draw[<->] (4,.45)--(4.7,.45) node[midway,above]{$r''$};
+\draw[dashed] (4,.1)--(4,.45) (4.7,.1)--(4.7,.45);
+\end{tikzpicture}

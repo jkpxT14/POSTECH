@@ -1,0 +1,337 @@
+\Needspace{8\baselineskip}
+\section{Minimax Polynomials}
+\thispagestyle{courseopening}
+
+Weierstrass's theorem shows that polynomials approximate every
+continuous function arbitrarily well if their degrees are
+unrestricted. We now fix the degree and seek the smallest
+possible uniform error.
+
+\begin{definition}[Minimax Polynomial]
+Let $f\in C([a, b])$ and $n\in\Nzero$. A polynomial
+$p_n^*\in P_n$ is called a \emph{minimax polynomial} of $f$
+of degree at most $n$ if
+\[
+ \|f-p_n^*\|_\infty
+ \le\|f-p\|_\infty\;(p\in P_n).
+\]
+Equivalently, $p_n^*$ minimizes
+$\max_{x\in[a, b]}|f(x)-p(x)|$ over $p\in P_n$.
+\end{definition}
+
+A minimum need not exist for an arbitrary optimization problem:
+$x^2$ has no minimizer on $\{x\in\R\mid|x|>1\}$.
+Nor must it be unique: on $\{x\in\R\mid|x|\ge1\}$,
+its two minimizers are $-1$ and $1$. Existence and uniqueness
+of minimax polynomials therefore require justification.
+
+\Needspace{11\baselineskip}
+\begin{example}[Degree-Zero Minimax Polynomial]
+Let $m=\min_{x\in[a, b]}f(x)$ and
+$M=\max_{x\in[a, b]}f(x)$. Since $f$ is continuous,
+these extrema are attained. For any constant $c$,
+\[
+ \|f-c\|_\infty=\max\{|M-c|, |m-c|\}
+ \ge\frac{M-m}{2}.
+\]
+The constant
+\[
+ c=\frac{M+m}{2}
+\]
+achieves equality, so it is a degree-zero minimax polynomial,
+with error $(M-m)/2$. It is unique: if the error is at most
+$(M-m)/2$, then necessarily
+\[
+ M-\frac{M-m}{2}\le c\le m+\frac{M-m}{2},
+\]
+forcing $c=(M+m)/2$.
+\end{example}
+
+\begin{theorem}[Existence of Minimax Polynomials]
+Let $a<b$, $f\in C([a, b])$, and $n\in\Nzero$. Then there
+exists a minimax polynomial $p_n^*\in P_n$ of $f$.
+\end{theorem}
+\begin{proof}
+The vector space $P_n$, equipped with $\|\cdot\|_\infty$,
+is finite-dimensional. Fix
+\[
+ C=2\|f\|_\infty+1>0,
+ \qquad
+ K=\{p\in P_n\mid\|p\|_\infty\le C\}.
+\]
+Since closed bounded subsets of a finite-dimensional normed
+space are compact, $K$ is compact. Moreover,
+$p\mapsto\|f-p\|_\infty$ is continuous because
+\[
+ \bigl|\|f-p\|_\infty-\|f-q\|_\infty\bigr|
+ \le\|p-q\|_\infty.
+\]
+By the Extreme Value Theorem, some $p_n^*\in K$ minimizes
+$\|f-p\|_\infty$ over $K$. Since $0\in K$,
+\[
+ \|f-p_n^*\|_\infty\le\|f\|_\infty.
+\]
+On the other hand, if $q\in P_n\setminus K$, then
+\[
+ \|f-q\|_\infty
+ \ge\|q\|_\infty-\|f\|_\infty
+ >C-\|f\|_\infty
+ >\|f-p_n^*\|_\infty.
+\]
+Thus no polynomial outside $K$ improves the minimum, and
+$p_n^*$ minimizes the error over all of $P_n$.
+\end{proof}
+
+The same compactness argument gives existence for approximation in
+any norm on $C([a,b])$, including $\|\cdot\|_p$ for $1\le p<\infty$.
+The restriction to $P_n$ is a finite-dimensional norm, and the
+reverse triangle inequality gives the same bounded search set.
+Uniqueness, however, depends on the norm and the approximation space.
+
+\begin{example}[Degree-One Minimax Polynomial]
+For $f(x)=x^2$ on $[0, 1]$, the line $p(x)=x-1/8$ is
+optimal: its error $x^2-x+1/8$ takes values $1/8,-1/8, 1/8$
+at $0, 1/2, 1$, respectively. Its uniform error is $1/8$.
+Starting from the secant $x$, translating down by $1/8$
+balances the positive and negative extrema. For a different initial
+slope, adjusting the slope as well as the intercept may be necessary.
+The theorem below establishes optimality.
+\end{example}
+\begin{figure}[!htbp]
+ \centering\input{Figures/MinimaxApproximation.tex}
+ \caption{Degree-zero and degree-one minimax approximation. The signed
+ errors at the marked points alternate between the two extreme values.}
+\end{figure}
+
+\begin{definition}[Alternating Set]
+For a nonempty compact set $X\subseteq[a, b]$, write
+$\|g\|_{\infty, X}=\max_{x\in X}|g(x)|$.
+An alternating set of size $m$ for $g$ on $X$ is a set
+$\{x_0<\cdots<x_{m-1}\}\subseteq X$ such that for some $E\in\R$,
+\[
+ g(x_i)=(-1)^i E\;(i=0, \dots, m-1), \quad |E|=\|g\|_{\infty, X}.
+\]
+When the norm is zero, any ordered set of distinct points satisfies
+this equality.
+\end{definition}
+
+\begin{theorem}[Alternation Theorem]
+Let $X\subseteq[a, b]$ be compact with at least $n+2$ points,
+$f\in C(X)$ and $p\in P_n$. Then $p$ minimizes
+$\|f-q\|_{\infty, X}$ over $q\in P_n$ if and only if there
+is an alternating set of size $n+2$ for $f-p$ on $X$.
+\end{theorem}
+\begin{proof}
+Write $r=f-p$ and $E_0=\|r\|_{\infty, X}$. The case $E_0=0$
+is immediate. If $r$ alternates at $n+2$ points and $q$ has
+strictly smaller error, then $q-p$ has the sign of $r$ at each
+of those points. The intermediate value theorem gives at least
+$n+1$ distinct roots of $q-p$, impossible for a nonzero member
+of $P_n$.
+
+Conversely, suppose there are not $n+2$ alternating extrema.
+The sets $A_+=\{x\in X:r(x)=E_0\}$ and
+$A_-=\{x\in X:r(x)=-E_0\}$ are disjoint compact sets. Their
+union, in increasing order, consists of at most $n+1$ successive
+sign blocks: otherwise selecting one extremum from each of the
+first $n+2$ blocks would give an alternating set. Opposite-sign
+blocks are separated by nonempty open gaps, since the two compact
+sets have positive distance. Choose a point in each separating gap.
+The product of the corresponding linear factors, with a suitable
+overall sign, is a polynomial $h\in P_n$ having the sign of $r$
+on all of $A_+\cup A_-$ (a constant suffices for one block).
+By compactness, $|h|$ has a positive minimum on the extremal set.
+On a relative neighborhood $U$ of that set, $r$ and $h$ still have
+matching signs, $|r|>E_0/2$, and $|h|$ is bounded below by a
+positive constant. For sufficiently small $t>0$, $r-th$ keeps
+the sign of $r$ on $U$ and has uniformly smaller magnitude there.
+On $X\setminus U$, $|r|$ is bounded strictly below $E_0$;
+choosing $t$ smaller if necessary preserves that strict bound.
+Thus $\|f-(p+th)\|_{\infty, X}<E_0$, so $p$ was not optimal.
+\end{proof}
+
+\begin{example}[Alternating Sets]
+An alternating set need not be unique and may have more than $n+2$
+points. For instance, $f(x)=\cos(3\pi x)$ on $[0, 1]$ has
+constant minimax polynomial $0$, with four alternating extrema.
+An alternating set of size $n+1$ alone is insufficient: for $n=0$,
+$f(x)=x$ on $[0, 1]$ and $p=0$ have an extremum at $1$, but
+$p=1/2$ has smaller uniform error. For general $n$, take
+$f(x)=\cos(n\arccos x)+2$ on $[-1, 1]$ and $p=2$ when $n\ge1$;
+there are $n+1$ alternating extrema, yet $f\in P_n$ and can be
+approximated exactly.
+\end{example}
+
+If $f$ is differentiable on $(a, b)$ and the endpoints $x_0, x_{n+1}$
+of an alternating set are given, the remaining $n$ points and
+$n+1$ coefficients of $p(x)=\sum_{j=0}^n c_jx^j$, together with
+$E$, are $2n+2$ unknowns. They satisfy the $2n+2$ equations
+\[
+ \begin{cases}
+ f(x_i)-p(x_i)=(-1)^i E & (i=0, \dots, n+1), \\
+ f'(x_i)-p'(x_i)=0 & (i=1, \dots, n).
+ \end{cases}
+\]
+A candidate must also satisfy the global bound $|f-p|\le|E|$.
+Closed forms are exceptional (for example, the minimax approximation
+of $x^{n+1}$ on $[-1, 1]$ is $x^{n+1}-2^{-n}T_{n+1}(x)$,
+where $T_j(\cos\theta)=\cos(j\theta)$ is the Chebyshev polynomial).
+Indeed, the error has $n+2$ alternating extrema and the leading
+coefficient cancels. The coefficient objective is generally
+nondifferentiable, and the above system is nonlinear; a computational
+method is needed.
+
+\begin{theorem}[Uniqueness of Minimax Polynomials]
+For $a<b$, $f\in C([a, b])$ and $n\in\Nzero$, the minimax polynomial
+$p_n^*$ is unique.
+\end{theorem}
+\begin{proof}
+Let $p, q\in P_n$ both attain the optimal error $E_0$. If $E_0=0$,
+they agree on $[a, b]$. Otherwise, by the triangle inequality,
+$(p+q)/2$ is also optimal. At its $n+2$ alternating extrema,
+\[
+ f(x_i)-\frac{p(x_i)+q(x_i)}2=(-1)^i E,
+ \quad |E|=E_0.
+\]
+Both $f(x_i)-p(x_i)$ and $f(x_i)-q(x_i)$ belong to $[-E_0, E_0]$.
+Their mean equals an endpoint of this interval, so they coincide.
+Hence $p-q$ has $n+2$ distinct roots and is identically zero.
+\end{proof}
+
+\begin{theorem}[Minimax Polynomials over Finite Sets]
+Let $X=\{x_0<\cdots<x_{n+1}\}\subseteq[a, b]$. There is a unique
+minimax polynomial of $f$ over $X$ in $P_n$. It is obtained by
+solving the linear system
+\[
+ \sum_{j=0}^n c_jx_i^j+(-1)^i E=f(x_i)
+ \;(i=0, \dots, n+1).
+\]
+\end{theorem}
+\begin{proof}
+The homogeneous system implies $p(x_i)=(-1)^{i+1}E$. If $E\ne0$,
+$p$ has $n+1$ distinct roots, a contradiction. If $E=0$, $p$
+vanishes at all $n+2$ points and is zero. Thus the square system is
+invertible. The solution has alternating error over $X$ and is optimal
+by the Alternation Theorem. Uniqueness follows by the same averaging
+argument as for the interval (or directly from the linear system).
+\end{proof}
+
+\begin{definition}[Minimum Uniform Approximation Error]
+For a nonempty compact $X\subseteq[a, b]$, set
+\[
+ \err_f^n(X)=\min_{p\in P_n}\|f-p\|_{\infty, X}.
+\]
+For $|X|\le n+1$ the minimum is zero by interpolation; for larger
+sets the norm is a norm on $P_n$ and the existence proof above applies.
+\end{definition}
+
+\begin{theorem}[Reduction to Finite Sets]
+For $X\subseteq[a, b]$ with $|X|=n+2$,
+\[
+ \err_f^n(X)\le\err_f^n([a, b]),
+\]
+and equality is attainable. If equality holds, the minimax polynomial
+over $X$ equals the minimax polynomial over $[a, b]$.
+\end{theorem}
+\begin{proof}
+Restrict the interval minimizer $p_n^*$ to $X$ to obtain the inequality.
+Choose an alternating set $X^*$ for $f-p_n^*$; then $p_n^*$ is
+optimal over $X^*$ by alternation, with the same error as on the
+interval. Finally, if equality holds for $X$, $p_n^*$ has error over
+$X$ at most $\err_f^n(X)$ and hence is its unique minimizer.
+\end{proof}
+
+\begin{algorithm}[Remez Exchange Algorithm (1934)]
+Let $f\in C([a, b])$, $n\in\Nzero$, and let $X$ initially consist
+of $n+2$ distinct ordered points (for example, equally spaced points).
+Repeat the following operations.
+\begin{enumerate}[label=(\roman*)]
+ \item Solve the finite-set system for $\widehat p\in P_n$ and $E$.
+ \item Compute $\|f-\widehat p\|_{\infty,[a, b]}$ and choose a point
+ $\eta$ attaining it. If this equals $|E|$, return $\widehat p$.
+ \item Insert $\eta$ into $X$ and remove one of the old points so that
+ the $n+2$ resulting signed residuals of $f-\widehat p$ alternate.
+ Replace $X$ with this new set.
+\end{enumerate}
+For a positive stopping tolerance, step (ii) may instead stop when
+$\|f-\widehat p\|_{\infty,[a, b]}-|E|$ is at most that tolerance.
+\end{algorithm}
+If $E\ne0$, an interior insertion replaces its neighbor with the same
+sign; an exterior insertion replaces the adjacent endpoint if its sign
+matches, and otherwise removes the opposite endpoint. The resulting
+set alternates and every residual magnitude is at least $|E|$.
+If $E=0$ but the full error is positive, replace any one old point
+with $\eta$: the new data cannot lie on a degree-$n$ polynomial,
+since agreement at the remaining $n+1$ points forces the old one.
+Thus the next finite-set error is positive.
+\begin{figure}[!htbp]
+ \centering\input{Figures/RemezExchange.tex}
+ \caption{An exchange step: the new largest residual replaces the adjacent
+ extremum of the same sign. The old residual is shown, before recomputation.}
+\end{figure}
+
+\begin{proposition}[Remez Error Bounds]
+For one nonterminal exchange from $X$ to $X'$, the finite-set error
+strictly increases. At any iteration,
+\[
+ 0\le\|f-\widehat p\|_{\infty,[a, b]}-\|f-p_n^*\|_{\infty,[a, b]}
+ \le\|f-\widehat p\|_{\infty,[a, b]}-\|f-\widehat p\|_{\infty, X}.
+\]
+\end{proposition}
+\begin{proof}
+For ordered points $z_0<\cdots<z_{n+1}$, put
+$w_i=1/\prod_{j\ne i}(z_i-z_j)$. Lagrange interpolation shows
+$\sum_i w_i p(z_i)=0$ for $p\in P_n$ by comparing the coefficient
+of degree $n+1$. The signs of $w_i$ alternate. Therefore the finite-set
+error is $|\sum_i w_i f(z_i)|/\sum_i|w_i|$.
+For $X'$, use $f-\widehat p$ instead of $f$ in this expression.
+Its alternating residuals have magnitude at least $|E|$, with one
+strictly larger; the weighted average is strictly larger. The zero-error
+case was handled above. The second assertion follows from
+$\|f-\widehat p\|_{\infty, X}=\err_f^n(X)\le\err_f^n([a, b])$
+and optimality of $p_n^*$.
+\end{proof}
+
+\begin{theorem}[Remez Convergence]
+For the exact exchange method, either the algorithm terminates with
+$p_n^*$, or the finite-set errors converge to $\err_f^n([a, b])$
+and the iterates converge uniformly to $p_n^*$.
+\end{theorem}
+\begin{majorproof}
+Assume infinitely many iterations. By the zero-error exchange rule,
+we may discard an initial iteration and assume the reference-set errors
+are all at least some $E_0>0$. They increase and are bounded by
+$\err_f^n([a, b])$, so they converge.
+
+The reference points stay uniformly separated. Otherwise a subsequence
+of the ordered reference tuples converges in $[a, b]^{n+2}$ to a tuple
+with at most $n+1$ distinct points. For each tuple define the weights
+$w_i$ as in the preceding proof and normalize them by $\sum_j|w_j|$.
+Passing to a further subsequence, the normalized weights converge to
+numbers $\lambda_i$. The limiting signed weighted sum annihilates
+all polynomials in $P_n$. At each distinct limit point, an interpolating
+polynomial of degree at most $n$ can isolate that point from the other
+limit points. Hence the sum of $\lambda_i$ at each group of equal limit
+points is zero. By continuity of $f$, the normalized weighted sum of
+$f$ tends to zero. Its absolute value is exactly the finite-set error,
+contradicting the lower bound $E_0$.
+
+The normalized absolute weights on every reference set therefore have
+a common positive lower bound $c$: if the separation is $\delta>0$
+and $L=b-a$, then each $|w_i|$ lies between $L^{-(n+1)}$ and
+$\delta^{-(n+1)}$. At the new reference set, the weighted-average
+formula in the preceding proof shows that the increase in finite-set
+error is at least $c$ times the old full-error gap
+$\|f-\widehat p\|_{\infty,[a, b]}-\|f-\widehat p\|_{\infty, X}$.
+Since the errors converge, their successive differences tend to zero,
+and therefore so does the gap. The error bound proves that the full
+errors converge to $\err_f^n([a, b])$.
+Finally the iterates are bounded in uniform norm because their full
+errors are bounded. Finite-dimensional compactness gives convergent
+subsequences. Every subsequential limit minimizes the uniform error
+by continuity and so equals $p_n^*$ by uniqueness. Thus the entire
+sequence converges uniformly to $p_n^*$.
+\end{majorproof}
+Computing a global maximizer of the residual is itself a numerical
+problem in implementations; the finite-error certificate remains useful
+when exact termination cannot be expected.

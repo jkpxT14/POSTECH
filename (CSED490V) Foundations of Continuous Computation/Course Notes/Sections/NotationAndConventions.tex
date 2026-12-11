@@ -1,30 +1,55 @@
 \section*{Notation and Conventions}
-\thispagestyle{coursenotationpage}
 \markboth{Notation and Conventions}{}
+\pagestyle{coursenotationpage}
+\thispagestyle{coursenotationpage}
 \addcontentsline{toc}{section}{Notation and Conventions}
 General notation and writing follow \textit{(MATH000) Mathematical Language}.
+The following notation is specific to this course, including conventions
+that differ from the general mathematical language.
+
 \begin{coursenotation}
-$\Rc$ & Computable real numbers\\
-$P_{\mathrm{root}}$ & Integer polynomials admitting an integer zero\\
-$\A$ & Oracle algorithm\\
-$\gamma_{E, M}$ & Floating-point representation map\\
-$\mathbb{F}_{E, M}$ & Finite floating-point values\\
-$\overline{\mathbb{F}}_{E, M}$ & Extended floating-point values\\
-$e_{\min}, \ e_{\max}$ & Minimum and maximum normal exponents\\
-$\max\mathbb{F}_{E, M}, \ F_{\max}$ & Largest finite floating-point value\\
-$K_{E, M}$ & Overflow threshold (rounding to infinity)\\
-$\rnd_{E, M}$ & Round to nearest, ties to even\\
-$\oplus, \ \ominus$ & Rounded addition and subtraction\\
-$\otimes, \ \odot$ & Rounded multiplication\\
-$\odiv, \ \oslash$ & Rounded division\\
-$\fma$ & Fused multiply-add (one rounding)\\
-$\operatorname{err}_{\mathrm{abs}}, \ \operatorname{err}_{\mathrm{rel}}$ & Absolute and relative errors\\
-$\ulp, \ \operatorname{err}_{\mathrm{ulp}}$ & Unit in the last place and ULP error\\
-$\varepsilon$ & Unit roundoff, $2^{-M-1}$\\
-$e_a$ & Exponent assigned to $a\in\mathbb{F}\setminus\{0\}$\\
-$\fasttwosum$ & Error-free summation algorithm\\
-$\sigma, \ \Sigma$ & Input valuation and admissible input set\\
-$\llbracket e\rrbracket, \ \llbracket e\rrbracket_{\mathrm r}$ & Floating-point and real-valued semantics\\
-$\operatorname{range}(e), \ \operatorname{err}(e)$ & Range enclosure and absolute-error bound over $\Sigma$\\
-$P_n, \ P$ & Real polynomials of degree at most $n$, and all real polynomials (Sections 7--8)
+$\Rc=\{x\in\R\mid x\text{ is computable}\}$ & Set of computable real numbers\\
+$P_{\mathrm{root}}$ & Set of multivariate integer-coefficient polynomials admitting an integer zero\\
+$\A(\alpha, n)$ & Oracle algorithm's rational output, given a name $\alpha$ and precision $n$\\
+$(E, M)$ & Floating-point format with $E$ exponent bits and $M$ fraction bits\\
+$\gamma_{E, M}$ & Floating-point representation map from bit strings to values\\
+$\overline{\mathbb F}_{E, M}, \ \overline{\mathbb F}$ & Extended floating-point values (including infinities and NaN)\\
+$\mathbb F_{E, M}, \ \mathbb F$ & Finite floating-point values\\
+$e_{\min}=2-2^{E-1}$ & Minimum normal exponent\\
+$e_{\max}=2^{E-1}-1$ & Maximum normal exponent\\
+$\max\mathbb F_{E, M}, \ F_{\max}$ & Largest finite value, $(2-2^{-M})2^{e_{\max}}$\\
+$K_{E, M}=(2-2^{-M-1})2^{e_{\max}}$ & Positive threshold for rounding to infinity\\
+$\rnd_{E, M}, \ \rnd$ & Round to nearest, ties to even, in the specified format\\
+$a\oplus b=\rnd(a+b)$ & Rounded addition\\
+$a\ominus b=\rnd(a-b)$ & Rounded subtraction\\
+$a\otimes b, \ a\odot b$ & Rounded multiplication, $\rnd(ab)$\\
+$a\odiv b, \ a\oslash b$ & Rounded division, $\rnd(a/b)$ ($b\ne0$)\\
+$\fma(a, b, c)=\rnd(ab+c)$ & Fused multiply-add (one rounding)\\
+$\varepsilon=2^{-M-1}$ & Unit roundoff in this course (the general notation is $u$)\\
+$\displaystyle\err_{\mathrm{ulp}}(\hat x, x)=\frac{|\hat x-x|}{\ulp(x)}$ & ULP error of approximation $\hat x$ relative to $x$\\
+$e_a$ & Exponent of a nonzero finite float $a$; $e_a=e_{\min}$ for subnormals\\
+$\fasttwosum(a, b)$ & Error-free summation returning two floats with real sum $a+b$, under its hypotheses\\
+$\sigma$ & Input valuation of an expression\\
+$\Sigma$ & Set of admissible input valuations\\
+$\llbracket e\rrbracket(\sigma)$ & Floating-point semantics of expression $e$ at $\sigma$\\
+$\llbracket e\rrbracket_{\mathrm r}(\sigma)$ & Real-valued semantics of expression $e$ at $\sigma$\\
+$\range(e)$ & Interval enclosing all floating-point outputs on $\Sigma$\\
+$\err(e)$ & Absolute-error upper bound on $\Sigma$ (not the error of a single pair of values)\\
+$P_n$ & Space of real polynomials of degree at most $n$, including zero (Sections 7--8)\\
+$P=\bigcup_{n=0}^{\infty}P_n$ & Space of all real polynomials (Sections 7--8)\\
+$p_n^*, \ p^*$ & Minimax polynomial of degree at most $n$ on the specified set\\
+$\displaystyle\|f\|_{\infty, X}=\max_{x\in X}|f(x)|$ & Uniform norm on a nonempty compact set $X$\\
+$\displaystyle\err_f^n(X)=\min_{p\in P_n}\|f-p\|_{\infty, X}$ & Minimum uniform approximation error over $X$\\
+$\deriv_i(e)$ & Symbolic derivative expression with respect to $x_i$\\
+$|G|$ & Evaluation size of a computation graph, counting nodes, operand and output references\\
+$\JVP(\mathbf F, \mathbf a)$ & Linear map $\dot{\mathbf a}\mapsto D\mathbf F(\mathbf a)\dot{\mathbf a}$\\
+$\VJP(\mathbf F, \mathbf a)$ & Linear map $\overline{\mathbf b}^{\mathrm T}\mapsto\overline{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)$\\
+$\dot v_k$ & Tangent of intermediate variable $v_k$ in forward-mode AD\\
+$\overline v_k$ & Adjoint of intermediate variable $v_k$ in reverse-mode AD\\
+$\randbit()$ & Independent uniform sample from $\{0, 1\}$\\
+$\randpower(n)$ & Uniform sample from $\{0, \dots, 2^n-1\}$\\
+$\randint(m)$ & Uniform sample from $\{0, \dots, m-1\}$ ($m\in\N$)\\
+$X\sim f$ & Random variable with density $f$ (Section 13)\\
 \end{coursenotation}
+\clearpage
+\pagestyle{coursenotes}

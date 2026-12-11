@@ -34,6 +34,8 @@ $\adj(\mathbf{A})$ & Adjugate of a square matrix $\mathbf{A}$ \\
 $M_{ij}$ & Minor of the $(i, j)$-entry of a square matrix: determinant of the submatrix obtained by deleting row $i$ and column $j$ \\
 $C_{ij}=(-1)^{i+j}M_{ij}$ & Cofactor of the $(i, j)$-entry \\
 $\mathbf{A}\otimes\mathbf{B}$ & Kronecker product of matrices $\mathbf{A}$ and $\mathbf{B}$ \\
+$\mathbf{A}\odot\mathbf{B}$ & Hadamard (entrywise) product of matrices of the same size \\
+$\mathbf{A}_{I, J}$ & Submatrix of $\mathbf{A}$ with row indices in $I$ and column indices in $J$, in their specified order \\
 $\Col(\mathbf{A}), \ \im\mathbf{A}$ & Column space of $\mathbf{A}$ \\
 $\Row(\mathbf{A})$ & Row space of $\mathbf{A}$ \\
 $\ker\mathbf{A}, \ \Null(\mathbf{A})$ & Null space of $\mathbf{A}$ \\
@@ -49,7 +51,10 @@ $\mathcal{L}(X, Y)$ & Space of bounded linear maps from normed spaces $X$ to $Y$
 $\mathcal{L}(X)$ & Space of bounded linear endomorphisms of $X$: $\mathcal{L}(X)=\mathcal{L}(X, X)$ \\
 $\dim V$ & Dimension of $V$ \\
 $\Span(v_1, \dots, v_k), \ \Span(S)$ & Span of the listed vectors or of a set $S$ of vectors \\
+$\overline{\Span(S)}$ & Closed linear span of $S$ in a topological vector space \\
+$U+V$ & Sum of vector subspaces of a common vector space \\
 $U\oplus V$ & Direct sum \\
+$\displaystyle\bigoplus_{i\in I}V_i$ & Direct sum of an indexed family of vector spaces \\
 $V\otimes_F W$ & Tensor product of vector spaces $V$ and $W$ over $F$ \\
 $V/U$ & Quotient vector space of $V$ by its vector subspace $U\subseteq V$; elements are cosets $v+U$ \\
 $\ker T$ & Kernel of a linear map $T$ \\
@@ -70,6 +75,9 @@ $\langle u, v\rangle, \ (u, v)$ & Inner product; over complex spaces, conjugate-
 $T^*$ & Adjoint of a bounded linear operator $T$ between Hilbert spaces \\
 $\mathbf{u}\cdot\mathbf{v}, \ \mathbf{u}^{\mathrm{T}}\mathbf{v}$ & Standard Euclidean inner product on $\R^n$ \\
 $\mathbf{u}^{\mathrm{H}}\mathbf{v}$ & Standard Hermitian inner product on $\C^n$ \\
+$\mathbf{x}^{\mathrm{T}}\mathbf{A}\mathbf{x}$ & Real quadratic form on coordinate vectors, with $\mathbf{A}$ symmetric \\
+$\mathbf{u}^{\mathrm{H}}\mathbf{A}\mathbf{v}$ & Sesquilinear form on coordinate vectors over $\C$; Hermitian if $\mathbf{A}$ is Hermitian \\
+$\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}$ & Hermitian quadratic form, for Hermitian $\mathbf{A}$ \\
 $\|v\|$ & Norm of $v$ \\
 $\|\mathbf{v}\|, \ |\mathbf{v}|$ & Euclidean magnitude of $\mathbf{v}$ \\*
 \mlmathgap
@@ -87,8 +95,8 @@ $U^\perp$ & Orthogonal complement of the subspace $U$ \\
 $\proj_U(x)$ & Orthogonal projection of $x$ onto $U$, when it exists; in a Hilbert space, it exists for every $x$ if $U$ is a closed subspace \\*
 $\proj_v(x)$ & Orthogonal projection of $x$ onto $\Span(v)$; for $v\ne0$, $\displaystyle\proj_v(x)=\frac{\langle v,x\rangle}{\|v\|^2}v$ \\
 $\mathbf{u}\times\mathbf{v}$ & Cross product in $\R^3$ \\
-$\mathbf{A}^{\mathrm{T}}=\mathbf{A}$ & Real symmetric matrix \\
-$\mathbf{A}^{\mathrm{T}}=-\mathbf{A}$ & Real skew-symmetric matrix \\
+$\mathbf{A}^{\mathrm{T}}=\mathbf{A}$ & Symmetric matrix \\
+$\mathbf{A}^{\mathrm{T}}=-\mathbf{A}$ & Skew-symmetric matrix \\
 $\mathbf{A}^{\mathrm{H}}=\mathbf{A}$ & Hermitian matrix \\
 $\mathbf{A}^{\mathrm{H}}=-\mathbf{A}$ & Skew-Hermitian matrix \\
 $\mathbf{Q}^{\mathrm{T}}\mathbf{Q}=\mathbf{I}$ & Orthogonal matrix $\mathbf{Q}$ (real square matrix) \\
@@ -103,6 +111,7 @@ $\lambda_i, \ \lambda$ & Eigenvalue of $\mathbf{A}$; omit the index when unneces
 $\mathbf{v}_i, \ \mathbf{v}$ & Eigenvector of $\mathbf{A}$; $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ with $\mathbf{v}\ne\mathbf{0}$ \\
 $E_\lambda(\mathbf{A}), \ V_\lambda(\mathbf{A})$ & Eigenspace of $\mathbf{A}$ associated with $\lambda$ \\
 $\mathbf{J}_k(\lambda)$ & Jordan block of size $k$ with eigenvalue $\lambda$ \\
+$\mathbf{A}=\mathbf{P}\mathbf{J}\mathbf{P}^{-1}$ & Jordan decomposition over a field in which the characteristic polynomial splits; $\mathbf{J}$ is in Jordan canonical form \\
 $\sigma(\mathbf{A}), \ \spec(\mathbf{A})$ & Spectrum of a square matrix $\mathbf{A}$ \\
 $\rho(\mathbf{A})$ & Spectral radius of $\mathbf{A}$ \\
 $\mathbf{A}\sim\mathbf{B}$ & Similar square matrices of the same size \\
@@ -123,5 +132,5 @@ $\mathbf{A}\succeq0$ & Positive semidefinite Hermitian matrix \\*
 $\mathbf{A}\prec0$ & Negative definite Hermitian matrix \\*
 $\mathbf{A}\preceq0$ & Negative semidefinite Hermitian matrix \\
 $\mathbf{A}\succeq\mathbf{B}$ & L\"owner order: $\mathbf{A}-\mathbf{B}\succeq0$, for Hermitian matrices of the same size \\*
-$\mathbf{A}=\mathbf{L}\mathbf{L}^{\mathrm{H}}$ & Cholesky factorization of a positive definite Hermitian matrix, with $\mathbf{L}$ lower triangular and positive diagonal entries \\*
+$\mathbf{A}=\mathbf{L}\mathbf{L}^{\mathrm{H}}$ & Cholesky factorization of a positive definite Hermitian matrix, with $\mathbf{L}$ lower triangular and positive diagonal entries \\
 \end{notationtable}

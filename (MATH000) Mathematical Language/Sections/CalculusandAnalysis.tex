@@ -1,3 +1,5 @@
+% Keep the opening paragraphs and the first entries with the section heading.
+\Needspace{11\baselineskip}
 \section{Calculus and Analysis}
 
 The differential $\dd$ is upright; $\varepsilon$ is the default small positive quantity in analysis.
@@ -18,6 +20,21 @@ $\inf A$ & Infimum of $A$ \\*
 $\sup A$ & Supremum of $A$ \\
 $\displaystyle\argmin_{x\in A}f(x)$ & Set of minimizers of $f$ over $A$ \\*
 $\displaystyle\argmax_{x\in A}f(x)$ & Set of maximizers of $f$ over $A$ \\
+$\displaystyle\min_{x\in A}f(x)$ & Minimum value of $f$ over $A$, when attained \\
+$\displaystyle\max_{x\in A}f(x)$ & Maximum value of $f$ over $A$, when attained \\
+$\mathbf{x}^*$ & Optimal point of an optimization problem \\
+$p^*$ & Optimal value of an optimization problem \\
+$\begin{aligned}[t]
+  \text{minimize}&\ f(\mathbf{x})\\
+  \text{subject to}&\ g_i(\mathbf{x})\leq0,\\
+  &\ h_j(\mathbf{x})=0
+\end{aligned}$ & Constrained minimization problem with objective $f$, inequality constraints indexed by $1\leq i\leq m$, and equality constraints indexed by $1\leq j\leq p$; the constraints define the feasible set \\
+$\mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu})$ & Lagrangian of a constrained minimization problem: $\displaystyle f(\mathbf{x})+\sum_i\lambda_i g_i(\mathbf{x})+\sum_j\nu_j h_j(\mathbf{x})$, with $\lambda_i\geq0$ in the dual problem \\
+$\boldsymbol{\lambda}$ & Lagrange multiplier vector for inequality constraints \\
+$\boldsymbol{\nu}$ & Lagrange multiplier vector for equality constraints \\
+$\partial f(\mathbf{x})$ & Convex subdifferential of $f$ at $\mathbf{x}$ \\
+$\operatorname{epi}f$ & Epigraph of $f$: $\{(x, t)\mid x\in\dom f,\ t\in\R,\ f(x)\leq t\}$ \\
+$f^*$ & Convex conjugate of $f$: $\displaystyle f^*(y)=\sup_{x\in\dom f}(\langle y, x\rangle-f(x))$, using the real dual pairing \\
 \mlmathgap
 $\overline{\R}=\R\cup\{-\infty, +\infty\}$ & Extended real line \\
 $\displaystyle\lim_{n\to\infty}x_n=x, \ x_n\to x$ & Convergence of a sequence \\
@@ -56,6 +73,7 @@ $\alpha!=\alpha_1!\cdots\alpha_n!$ & Factorial of a multi-index \\
 $\mathbf{x}^\alpha=x_1^{\alpha_1}\cdots x_n^{\alpha_n}$ & Multi-index monomial for $\mathbf{x}=(x_1, \dots, x_n)$ \\
 $D^\alpha f, \ \partial^\alpha f$ & Mixed partial derivative specified by the multi-index $\alpha$ \\
 $Df(a)$ & Total (Fr\'echet) derivative of $f$ at $a$, as a linear map; for $f\colon\R^n\to\R$, the matrix of $Df(\mathbf{a})$ in the standard bases is $\nabla f(\mathbf{a})^{\mathrm{T}}$ \\
+$D^k f(a)$ & $k$th Fr\'echet derivative of $f$ at $a$, a continuous $k$-linear map when it exists \\
 $\mathbf{J}_{\mathbf{F}}(\mathbf{a}), \ D\mathbf{F}(\mathbf{a})$ & Jacobian matrix of $\mathbf{F}\colon\R^n\to\R^m$ at $\mathbf{a}$; an $m\times n$ matrix with $(i, j)$-entry $\partial_j F_i(\mathbf{a})$. Here $D\mathbf{F}(\mathbf{a})$ is identified with its matrix in the standard bases. \\
 $\det(\mathbf{J}_{\mathbf{F}}(\mathbf{a})), \ \det(D\mathbf{F}(\mathbf{a}))$ & Jacobian determinant of $\mathbf{F}$ at $\mathbf{a}$, for a square Jacobian matrix \\
 $\Hess f$ & Hessian matrix of second partial derivatives of a scalar function $f$ \\
@@ -118,12 +136,14 @@ $-C$ & Contour $C$ with the opposite orientation \\
 $\gamma^{-1}$ & Reversed parametrized path $\gamma$ \\
 $\PV, \ \operatorname{P.V.}$ & Principal value (in particular, Cauchy principal value) \\
 $\displaystyle\sum_{k=1}^{n} a_k$ & Finite sum \\
+$\displaystyle\sum_{i\in I} a_i$ & Sum over the index set $I$, when defined \\
 \mlmathgap
 $\displaystyle\sum_{k=1}^{\infty} a_k$ & Infinite series \\
 \mlmathgap
 $\displaystyle s_n=\sum_{k=1}^{n}a_k$ & Partial sum of a series \\
 \mlmathgap
 $\displaystyle\prod_{k=1}^{n} a_k$ & Finite product \\
+$\displaystyle\prod_{i\in I} a_i$ & Product over the index set $I$, when defined \\
 \mlmathgap
 $\displaystyle\prod_{k=1}^{\infty}a_k$ & Infinite product \\
 \mlmathgap
@@ -176,9 +196,17 @@ $\psi(z)$ & Digamma function, $\psi(z)=\Gamma'(z)/\Gamma(z)$ \\
 $B(x, y)$ & Beta function \\
 $\gamma$ & Euler--Mascheroni constant \\
 $\zeta(s)$ & Riemann zeta function \\
+$(X, \mathcal{A})$ & Measurable space with underlying set $X$ and $\sigma$-algebra $\mathcal{A}$ \\
 $(X, \mathcal{A}, \mu)$ & Measure space $X$ with $\sigma$-algebra $\mathcal{A}$ and measure $\mu$ \\
 $\mathcal{B}(X)$ & Borel $\sigma$-algebra of a topological space $X$ \\
 $\mu(E)$ & Measure of a measurable set $E\in\mathcal{A}$ \\
+$\lambda, \ m$ & Lebesgue measure \\
+$f_*\mu, \ \mu\circ f^{-1}$ & Pushforward measure under a measurable map $f$: $(f_*\mu)(B)=\mu(f^{-1}(B))$ \\
+$\mu\otimes\nu$ & Product measure of $\mu$ and $\nu$; unique under the usual $\sigma$-finiteness assumptions \\
+$\mu|_A$ & Restriction of $\mu$ to a measurable subset $A$, with its induced $\sigma$-algebra \\
+$\nu\ll\mu$ & Absolute continuity of the measure $\nu$ with respect to $\mu$ \\
+$\nu\perp\mu$ & Mutual singularity of the measures $\nu$ and $\mu$ \\
+$\displaystyle\frac{\dd\nu}{\dd\mu}$ & Radon--Nikodym derivative of $\nu$ with respect to $\mu$, when it exists \\
 \mlmathgap
 $\displaystyle\int_E f\,\dd\mu$ & Integral of $f$ over $E$ with respect to the measure $\mu$ \\
 \mlmathgap
@@ -203,14 +231,17 @@ $\mathrm{BV}([a, b])$ & Functions of bounded variation on $[a, b]$ \\
 $\mathcal{R}([a, b])$ & Riemann-integrable functions on $[a, b]$ \\*
 $\mathcal{R}([a, b], \alpha)$ & Riemann--Stieltjes-integrable functions on $[a, b]$ with respect to $\alpha$ \\
 $\|f\|_\infty$ & Supremum norm of a bounded scalar-valued function $f$ \\
-$L^p(X, \mu), \ L^p(\Omega)$ & Lebesgue $L^p$ spaces on $(X, \mu)$ or $\Omega$, for $0<p<\infty$, modulo almost-everywhere equality \\*
-$L^\infty(X, \mu), \ L^\infty(\Omega)$ & Lebesgue $L^\infty$ spaces on $(X, \mu)$ or $\Omega$, consisting of essentially bounded measurable functions modulo almost-everywhere equality \\
+$L^p(X, \mu), \ L^p(\Omega)$ & Measurable functions on $(X, \mu)$ or $\Omega$ with integrable $|f|^p$ ($0<p<\infty$), modulo almost-everywhere equality \\*
+$L^\infty(X, \mu), \ L^\infty(\Omega)$ & Essentially bounded measurable functions on $(X, \mu)$ or $\Omega$, modulo almost-everywhere equality \\
 $\|f\|_{L^p(X, \mu)}, \ \|f\|_{L^p(\Omega)}, \ \|f\|_p$ & $L^p$-norm, for $1\leq p<\infty$, on $(X, \mu)$ or $\Omega$ \\
 $\|f\|_{L^\infty(X, \mu)}, \ \|f\|_{L^\infty(\Omega)}, \ \|f\|_\infty$ & Essential supremum norm on $(X, \mu)$ or $\Omega$ in the $L^\infty$ context \\
 $\ell^p$ & $p$-summable scalar sequences, for $0<p<\infty$; as for $L^p$, the usual functional is a quasi-norm rather than a norm for $0<p<1$ \\
 $\ell^\infty$ & Bounded scalar sequences \\
 $\|x\|_{\ell^p}, \ \|x\|_p$ & $\ell^p$-norm of the sequence $x$, for $1\leq p<\infty$ \\*
 $\|x\|_{\ell^\infty}, \ \|x\|_\infty$ & Infinity norm of a bounded scalar sequence $x$ \\
+$W^{k,p}(\Omega)$ & Sobolev space of functions in $L^p(\Omega)$ with weak derivatives through order $k$ in $L^p(\Omega)$ ($k\in\Nzero$, $1\leq p\leq\infty$) \\
+$H^k(\Omega)$ & $L^2$-based Sobolev space: $H^k(\Omega)=W^{k,2}(\Omega)$ for nonnegative integer $k$ \\
+$C^{k,\alpha}(\Omega)$ & H\"older space of $k$ times continuously differentiable functions whose order-$k$ derivatives are $\alpha$-H\"older continuous ($0<\alpha\leq1$); specify boundedness or local conventions when relevant \\
 $B_r(x)$ & Open ball $\{y\in X\mid d(x, y)<r\}$ in the metric space $(X, d)$, for $r>0$ \\*
 $\overline{B}_r(x)$ & Closed ball $\{y\in X\mid d(x, y)\leq r\}$, for $r>0$; not necessarily the closure of $B_r(x)$ \\*
 $S_r(x)$ & Metric sphere $\{y\in X\mid d(x, y)=r\}$, for $r>0$ \\
@@ -229,7 +260,8 @@ $\Arg z$ & Principal argument of $z\ne0$, with $-\pi<\Arg z\leq\pi$ \\
 $\log z, \ \ln z$ & General multivalued complex logarithm for $z\ne0$; $\displaystyle\log z=\{\ln|z|+i(\Arg z+2\pi k)\mid k\in\Z\}$ \\
 $\Log z, \ \Ln z$ & Principal complex logarithm for $z\ne0$; $\displaystyle\Log z=\ln|z|+i\Arg z$. On $\C\setminus(-\infty, 0]$, it is the analytic principal branch, with $-\pi<\Arg z<\pi$. \\
 $\mathcal{O}(U)$ & Holomorphic functions on an open set $U\subseteq\C$ \\
+$\mathcal{M}(U)$ & Meromorphic functions on an open subset $U\subseteq\C$ \\
 $\ord_a(f)$ & Order of a nonzero meromorphic function $f$ at $a$; positive for a zero and negative for a pole \\
 $\Res(f; a), \ \displaystyle\Res_{z=a}f(z)$ & Residue of $f$ at a finite point $a$ \\
-$\Res(f; \infty), \ \displaystyle\Res_{z=\infty}f(z)$ & Residue of $f$ at infinity \\*
+$\Res(f; \infty), \ \displaystyle\Res_{z=\infty}f(z)$ & Residue of $f$ at infinity \\
 \end{notationtable}

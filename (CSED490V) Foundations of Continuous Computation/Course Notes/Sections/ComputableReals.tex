@@ -1,10 +1,19 @@
-\section{Computable Reals}
+\section{Computable Reals}\thispagestyle{courseopening}
+
+Continuous computation concerns numbers, functions, and operations on
+functions (such as differentiation and integration). A Turing machine
+and the $\lambda$-calculus are equivalent models of computability.
+Since arbitrary reals cannot all have finite descriptions, we ask which
+reals admit algorithms for their rational approximations. One construction
+of $\R$ uses Cauchy sequences of rationals modulo the equivalence
+$(q_n)\sim(r_n)$ if $q_n-r_n\to0$. The computability definition below
+requires an effective rate of approximation.
 
 \begin{definition}[Borel Computability]
 A real number $r$ is \emph{Borel-computable} if there exists a computable
 sequence $(q_n)_{n\in\Nzero}\subseteq\Q$ such that
 \[
- |r-q_n|<2^{-n}\qquad(n\in\Nzero).
+ |r-q_n|<2^{-n}\;(n\in\Nzero).
 \]
 \end{definition}
 
@@ -59,7 +68,8 @@ of mesh $2^{-(n+1)}$. Search for $m$ and $k\in\Nzero$ such that
  (q_m-2^{-m}, \ q_m+2^{-m})
  \subset\left(\frac{k}{2^{n+1}}, \frac{k+1}{2^{n+1}}\right).
 \]
-The containment can be checked using rational arithmetic. The search
+For each $m$, compute $k=\lfloor 2^{n+1}q_m\rfloor$ and check the
+two strict endpoint inequalities using rational arithmetic. The search
 terminates because $r$ is not a cell boundary and the intervals shrink
 to $r$. Since $r$ lies in the returned interval,
 $k=\lfloor 2^{n+1}r\rfloor$; hence the $n$th binary digit is
@@ -73,8 +83,13 @@ This computes the binary expansion in the non-dyadic case.
 These definitions determine the same real numbers, not uniformly
 interconvertible representations. A computable binary expansion yields
 rational approximations effectively, whereas no single algorithm can
-convert every rational name into binary digits: it would have to
-resolve dyadic boundary cases. This does not contradict the existence
+convert every rational name into binary digits. For a name of $1/2$,
+a terminating computation of the first fractional digit queries only
+finitely many entries; use the constant name $q_i=1/2$. Each queried
+interval contains numbers on both sides of $1/2$. Choose a non-dyadic
+rational on the side requiring the opposite first digit and extend the
+queried answers to a name of that rational. The computation gives the
+same digit, a contradiction. This does not contradict the existence
 of some computable expansion for each Borel-computable real.
 \end{remark}
 
@@ -92,11 +107,36 @@ The set $\Rc$ is a subfield of $\R$. In particular,
  \qquad y\ne0\implies\frac{x}{y}\in\Rc.
 \]
 \end{proposition}
+\begin{proof}
+The rationals are computable. For names $q_n$ of $x$ and $r_n$ of
+$y$, addition and subtraction have error at most $2^{1-n}$. Obtain
+rational bounds on $|x|$ and $|y|$ from their first approximations;
+use $q_nr_n-xy=q_n(r_n-y)+y(q_n-x)$.
+This yields an effective precision for multiplication. If $y\ne0$,
+search its name until $|r_n|>2^{-n}$; then
+$|y|>|r_n|-2^{-n}>0$. For sufficiently accurate rational $r_m$,
+$|r_m|$ also has a positive rational lower bound. The identity
+$|1/r_m-1/y|=|y-r_m|/(|r_m||y|)$ now gives an effective precision
+for inversion. This proves field closure.
+\end{proof}
 
 \begin{proposition}[Real Closedness of Computable Reals]
 Every real root of a nonzero polynomial in $\Rc[X]$ is computable.
 Consequently, $\Rc$ is real closed (not algebraically closed).
 \end{proposition}
+\begin{proof}
+Let $r$ be a real root. A rational $r$ is already computable.
+Otherwise replace the polynomial by its square-free part over the
+field $\Rc$, which has $r$ as a simple root. Fix rational endpoints
+of an interval isolating $r$ on which the polynomial takes opposite
+signs. The polynomial can be approximated at each rational midpoint
+by field closure. Its value is nonzero at any midpoint of this
+isolating interval, since $r$ is irrational. Refine the approximation
+until the sign is known, then bisect the sign-changing interval.
+The lengths halve, yielding rational approximations at any prescribed
+precision. This is an existence proof for each fixed root, not a claim
+of a uniform root-isolation algorithm on arbitrary names.
+\end{proof}
 
 \begin{proposition}[Computability of $\pi$ and $e$]
 The real numbers $\pi$ and $e$ are computable.
@@ -113,6 +153,9 @@ For $m\in\Nzero$ let
 The alternating-series estimate gives
 $|\pi-p_m|\le4/(2m+3)$. Taking $m=2^{n+1}$ yields
 $|\pi-p_m|<2^{-n}$, and the finite rational sum is computable.
+Alternatively $\pi^2/6=\sum_{k=1}^{\infty}k^{-2}$ has an effective
+rational approximation (the tail after $m$ terms is at most $1/m$);
+field closure and real closedness again give $\pi\in\Rc$.
 The computability of $e=\exp(1)$ follows from the computability of
 $\exp\colon\R\to\R$ proved in Theorem~\ref{thm:exp}.
 \end{proof}
@@ -147,7 +190,7 @@ is a noncomputable real in $[0, 1]$.
 \begin{proof}
 Because $\phi$ is injective, each $2^{-\phi(p)}$ specifies a distinct
 binary position. Both $P_{\mathrm{root}}$ and its complement in $P$
-are infinite, so this expansion has infinitely many zeros and ones;
+are infinite (consider $X-j$ and the nonzero constant polynomials), so this expansion has infinitely many zeros and ones;
 $r$ is not dyadic and its binary expansion is unique.
 If $r$ were computable, its unique binary expansion would be
 computable by the equivalence theorem. Then

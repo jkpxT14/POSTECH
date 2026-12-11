@@ -1,0 +1,151 @@
+\Needspace{8\baselineskip}
+\section{Random Numbers}
+\thispagestyle{courseopening}
+
+The preceding computations were deterministic. Probability enters
+computation both as part of a problem (e.g. simulation, generative
+models, and Bayesian inference) and as an algorithmic tool (e.g.
+integration, linear algebra, and computational geometry). Randomness
+can simplify algorithms or improve efficiency; whether $\mathrm{P}$
+equals $\mathrm{BPP}$ remains an open problem. To use randomness, we
+need to generate samples from specified distributions.
+
+\begin{definition}[Random Bit Model]
+Assume a primitive $\randbit()$ which, at each invocation, returns
+$0$ or $1$ with probability $1/2$ each, independently of all other
+invocations.
+\end{definition}
+A pseudorandom number generator (PRNG) is a deterministic algorithm
+whose outputs, from an initial seed, are intended to behave like
+uniform random numbers. Desirable properties include statistical
+quality, a long period, and low computational cost. A simple example
+is the linear congruential generator (LCG)
+\[
+ x_{t+1}=(ax_t+b)\bmod m
+\]
+with integer parameters and a seed $x_0$. A PRNG is not itself a
+source of independent truly random bits; the random bit model is an
+idealization used to analyze sampling algorithms.
+
+\begin{algorithm}[Uniform Sampling from a Power-of-Two Range]
+For $n\in\Nzero$, $\randpower(n)$ generates $n$ independent bits
+$B_i=\randbit()$ and returns
+\[
+ (B_1\cdots B_n)_2=\sum_{i=1}^n B_i2^{n-i}.
+\]
+For $n=0$, return $0$.
+\end{algorithm}
+Each length-$n$ bit string has probability $2^{-n}$ and represents
+exactly one integer in $\{0, \dots, 2^n-1\}$. Thus the result is uniform
+on that set.
+
+\begin{algorithm}[Uniform Sampling from a Finite Integer Range]
+For $m\in\N$, choose $n=\lceil\log_2m\rceil$. The algorithm
+$\randint(m)$ repeats the following until it returns:
+\begin{enumerate}[label=(\roman*)]
+ \item Draw $X=\randpower(n)$ independently of previous trials.
+ \item If $X<m$, return $X$; otherwise repeat.
+\end{enumerate}
+\end{algorithm}
+Returning $\randpower(n)\bmod m$ instead would generally be biased:
+if $2^n=qm+r$ with $0<r<m$, the first $r$ residues occur $q+1$ times
+and the remaining residues $q$ times among the possible inputs.
+Rejection removes this bias.
+
+\begin{proposition}[Correctness of Uniform Integer Sampling]
+The algorithm $\randint(m)$ terminates almost surely. Its output is uniform on
+$\{0, \dots, m-1\}$.
+\end{proposition}
+\begin{proof}
+Write $p=1-m/2^n$ for the rejection probability. Since $0\le p<1$,
+the probability of rejecting the first $k$ trials is $p^k\to0$.
+For $j=0, \dots, m-1$, the event of returning $j$ after $k$ rejections
+has probability $p^k/2^n$. Summing disjoint events gives
+\[
+ \Prob(\randint(m)=j)=\sum_{k=0}^{\infty}\frac{p^k}{2^n}
+ =\frac{1}{2^n(1-p)}=\frac1m.
+\]
+With the chosen $n$, the mean number of trials is $2^n/m<2$
+(or exactly $1$ when $m$ is a power of two).
+\end{proof}
+
+An exact uniform real on $[0, 1]$ cannot generally be returned as a
+finite bit string: any distribution on countably many represented
+values has atoms, whereas the continuous uniform distribution does
+not. Arbitrarily fine approximations are possible. In the random bit
+model set
+\[
+ X_n=\frac{\randpower(n)}{2^n}.
+\]
+Then $X_n$ is uniform on the dyadic grid
+$\{0, 2^{-n}, \dots, 1-2^{-n}\}$. For $0\le x<1$,
+$\Prob(X_n\le x)=(\lfloor2^nx\rfloor+1)/2^n$, which differs from $x$
+by at most $2^{-n}$. At $x<0$ and $x\ge1$ its CDF agrees with that
+of the continuous uniform distribution. Thus $X_n\xrightarrow{\mathrm d}U$
+for $U\sim\Unif(0, 1)$. Equivalently, using a single infinite sequence
+of random bits, the partial sums converge to a uniform real with
+absolute error at most $2^{-n}$. This expresses the sense in which the
+uniform distribution is computably approximable.
+
+\begin{definition}[Cumulative Distribution Function]
+The cumulative distribution function (CDF) of a real random variable
+$X$ is the unique function $F_X\colon\R\to[0, 1]$ given by
+\[
+ F_X(x)=\Prob(X\le x).
+\]
+It is nondecreasing and right-continuous, with limits $0$ and $1$
+at $-\infty$ and $+\infty$, respectively.
+\end{definition}
+Right-continuity follows by continuity of probability from above
+applied to the events $\{X\le x+1/k\}$. The limits follow by
+continuity of probability for the increasing and decreasing events
+$\{X\le k\}$ and $\{X\le-k\}$.
+
+\begin{example}[Bernoulli and Normal CDFs]
+If $X\sim\Bern(p)$, $0\le p\le1$, then
+\[
+ F_X(x)=\begin{cases}
+ 0 & (x<0)\\
+ 1-p & (0\le x<1)\\
+ 1 & (x\ge1).
+ \end{cases}
+\]
+If $X\sim\Normal(0, 1)$, its CDF is
+$\Phi(x)=\int_{-\infty}^x(2\pi)^{-1/2}e^{-t^2/2}\, \dd t$.
+The Bernoulli CDF has jumps, while the normal CDF is continuous
+and strictly increasing.
+\end{example}
+\begin{figure}[!htbp]
+ \centering\input{Figures/CumulativeDistributionFunctions.tex}
+ \caption{CDFs of a Bernoulli random variable with $p=0.4$ and a
+ standard normal random variable. Open and closed endpoints indicate
+ the right-continuity of the discrete CDF.}
+\end{figure}
+
+\begin{definition}[Probability Mass Function]
+For a discrete random variable $X$ taking values in a countable set
+$S$, its probability mass function (PMF) is
+$p_X(x)=\Prob(X=x)$ for $x\in S$. It is uniquely determined and
+$\sum_{x\in S}p_X(x)=1$.
+\end{definition}
+
+\begin{definition}[Probability Density Function]
+An absolutely continuous random variable $X$ has a probability density
+function (PDF) $f_X\colon\R\to[0, \infty)$ such that for every Borel
+set $A\subseteq\R$,
+\[
+ \Prob(X\in A)=\int_A f_X(x)\, \dd x.
+\]
+In particular, $\int_\R f_X(x)\, \dd x=1$ and $\Prob(X=x)=0$
+for every $x$. Densities are unique up to equality almost everywhere,
+not necessarily pointwise. Absence of atoms alone does not guarantee
+existence of a density.
+\end{definition}
+
+\begin{example}[Poisson PMF and Normal PDF]
+For $X\sim\Poi(1)$, $p_X(k)=e^{-1}/k!$ ($k\in\Nzero$).
+For $Y\sim\Normal(0, 1)$,
+$f_Y(y)=(2\pi)^{-1/2}\exp(-y^2/2)$ ($y\in\R$).
+The first function assigns probabilities to individual outcomes;
+the second must be integrated over sets to obtain probabilities.
+\end{example}
