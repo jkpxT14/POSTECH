@@ -2,14 +2,14 @@
 
 \begin{notationtable}
 $\mathbf{x}, \ \vec{x}$ & Coordinate or geometric vector; represented as a column by default \\*
-$\mathbf{x}=(x_1, \dots, x_n)$ & Component notation for a coordinate vector, with no transpose required; use commas for tuples and no commas in row or column arrays \\
+$\mathbf{x}=(x_1, \dots, x_n)$ & Component notation for a coordinate column vector \\
 \mlmathgap
 $\begin{pmatrix}x_1 \\ \vdots \\ x_n\end{pmatrix}, \ \begin{pmatrix}x_1 & \cdots & x_n\end{pmatrix}^{\mathrm{T}}$ & Column vector \\*
 \mlmathgap
 $\begin{pmatrix}x_1 & \cdots & x_n\end{pmatrix}, \ \mathbf{x}^{\mathrm{T}}$ & Row vector; the transpose of the coordinate column vector $\mathbf{x}$ \\
 \mlmathgap
 $M_{m\times n}(F), \ F^{m\times n}$ & Space of $m\times n$ matrices over the field $F$ \\
-$M_n(F)$ & Space (and matrix algebra) of $n\times n$ matrices over $F$ \\
+$M_n(F)$ & Space of $n\times n$ matrices over $F$; an $F$-algebra \\
 $\mathbf{A}=(a_{ij}), \ \mathbf{A}=[a_{ij}]$ & Matrix with $(i, j)$-entry $a_{ij}$ \\
 $(\mathbf{A}\mid\mathbf{b})$ & Augmented matrix with coefficient matrix $\mathbf{A}$ and right-hand side $\mathbf{b}$ \\
 $\rref(\mathbf{A})$ & Reduced row echelon form of $\mathbf{A}$ \\
@@ -27,15 +27,15 @@ $\mathbf{e}_i$ & $i$th standard basis vector \\
 $\mathbf{i}, \mathbf{j}, \mathbf{k}$ & Standard basis vectors of $\R^3$, along the $x$-, $y$-, and $z$-axes, respectively \\
 $\ones_n, \ \ones$ & All-ones vector; $n$ specifies the dimension when needed \\
 $\diag(d_1, \dots, d_n)$ & Diagonal matrix with entries $d_1, \dots, d_n$ \\
-$\det\mathbf{A}, \ |\mathbf{A}|$ & Determinant of a square matrix \\
-$\rk\mathbf{A}, \ \operatorname{rank}\mathbf{A}$ & Rank of a matrix \\
-$\tr\mathbf{A}, \ \trace\mathbf{A}$ & Trace of a square matrix \\
-$\adj(\mathbf{A})$ & Adjugate of a square matrix \\
+$\det\mathbf{A}, \ |\mathbf{A}|$ & Determinant of a square matrix $\mathbf{A}$ \\
+$\rk\mathbf{A}, \ \operatorname{rank}\mathbf{A}$ & Rank of a matrix $\mathbf{A}$ \\
+$\tr\mathbf{A}, \ \trace\mathbf{A}$ & Trace of a square matrix $\mathbf{A}$ \\
+$\adj(\mathbf{A})$ & Adjugate of a square matrix $\mathbf{A}$ \\
 $M_{ij}$ & Minor of the $(i, j)$-entry of a square matrix: determinant of the submatrix obtained by deleting row $i$ and column $j$ \\
 $C_{ij}=(-1)^{i+j}M_{ij}$ & Cofactor of the $(i, j)$-entry \\
 $\mathbf{A}\otimes\mathbf{B}$ & Kronecker product of matrices $\mathbf{A}$ and $\mathbf{B}$ \\
-$\Col(\mathbf{A}), \ \im\mathbf{A}$ & Column space \\
-$\Row(\mathbf{A})$ & Row space \\
+$\Col(\mathbf{A}), \ \im\mathbf{A}$ & Column space of $\mathbf{A}$ \\
+$\Row(\mathbf{A})$ & Row space of $\mathbf{A}$ \\
 $\ker\mathbf{A}, \ \Null(\mathbf{A})$ & Null space of $\mathbf{A}$ \\
 $V$ & Vector space, usually over an understood field $F$ \\
 $v\in V$ & Vector in the abstract vector space $V$ \\*
@@ -45,7 +45,7 @@ $\End_F(V)$ & $F$-algebra of $F$-linear endomorphisms of $V$ \\*
 $\GL(V), \ \Aut_F(V)$ & Group of $F$-linear automorphisms of $V$ \\
 $\det T$ & Determinant of a linear endomorphism $T$ of a finite-dimensional vector space \\*
 $\tr T, \ \trace T$ & Trace of a linear endomorphism $T$ of a finite-dimensional vector space \\
-$\mathcal{L}(X, Y)$ & Space of bounded linear maps from the normed space $X$ to the normed space $Y$ \\*
+$\mathcal{L}(X, Y)$ & Space of bounded linear maps from normed spaces $X$ to $Y$ \\*
 $\mathcal{L}(X)$ & Space of bounded linear endomorphisms of $X$: $\mathcal{L}(X)=\mathcal{L}(X, X)$ \\
 $\dim V$ & Dimension of $V$ \\
 $\Span(v_1, \dots, v_k), \ \Span(S)$ & Span of the listed vectors or of a set $S$ of vectors \\
@@ -97,14 +97,14 @@ $\mathbf{A}\mathbf{A}^{\mathrm{H}}=\mathbf{A}^{\mathrm{H}}\mathbf{A}$ & Normal m
 $\mathbf{P}^2=\mathbf{P}$ & Projection matrix \\*
 $\mathbf{P}^2=\mathbf{P}=\mathbf{P}^{\mathrm{T}}$ & Orthogonal projection matrix over $\R$ \\*
 $\mathbf{P}^2=\mathbf{P}=\mathbf{P}^{\mathrm{H}}$ & Orthogonal projection matrix over $\C$ \\
-$\chi_{\mathbf{A}}(t), \ p_{\mathbf{A}}(t)$ & Characteristic polynomial of $\mathbf{A}$, with $\chi_{\mathbf{A}}(t)=\det(t\mathbf{I}-\mathbf{A})$ \\*
-$m_{\mathbf{A}}(t), \ \mu_{\mathbf{A}}(t)$ & Minimal polynomial of $\mathbf{A}$ \\
+$\chi_{\mathbf{A}}(t), \ p_{\mathbf{A}}(t)$ & Characteristic polynomial of a square matrix $\mathbf{A}$, with $\chi_{\mathbf{A}}(t)=\det(t\mathbf{I}-\mathbf{A})$ \\*
+$m_{\mathbf{A}}(t), \ \mu_{\mathbf{A}}(t)$ & Minimal polynomial of a square matrix $\mathbf{A}$ \\
 $\lambda_i, \ \lambda$ & Eigenvalue of $\mathbf{A}$; omit the index when unnecessary \\*
 $\mathbf{v}_i, \ \mathbf{v}$ & Eigenvector of $\mathbf{A}$; $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ with $\mathbf{v}\ne\mathbf{0}$ \\
 $E_\lambda(\mathbf{A}), \ V_\lambda(\mathbf{A})$ & Eigenspace of $\mathbf{A}$ associated with $\lambda$ \\
 $\mathbf{J}_k(\lambda)$ & Jordan block of size $k$ with eigenvalue $\lambda$ \\
-$\sigma(\mathbf{A}), \ \spec(\mathbf{A})$ & Spectrum of $\mathbf{A}$ \\
-$\rho(\mathbf{A})$ & Spectral radius \\
+$\sigma(\mathbf{A}), \ \spec(\mathbf{A})$ & Spectrum of a square matrix $\mathbf{A}$ \\
+$\rho(\mathbf{A})$ & Spectral radius of $\mathbf{A}$ \\
 $\mathbf{A}\sim\mathbf{B}$ & Similar square matrices of the same size \\
 $\mathbf{P}_\lambda$ & Spectral projection associated with the eigenvalue $\lambda$; not necessarily orthogonal \\
 $\mathbf{A}=\mathbf{P}\mathbf{D}\mathbf{P}^{-1}$ & Diagonalization of $\mathbf{A}$, with $\mathbf{D}$ diagonal and $\mathbf{P}$ invertible \\
@@ -116,7 +116,7 @@ $e^{\mathbf{A}}, \ \exp\mathbf{A}$ & Exponential of a square matrix \\
 $\mathbf{A}=\mathbf{L}\mathbf{U}$ & LU factorization, with $\mathbf{L}$ lower triangular and $\mathbf{U}$ upper triangular; with row pivoting, $\mathbf{P}\mathbf{A}=\mathbf{L}\mathbf{U}$, where $\mathbf{P}$ is a permutation matrix \\
 $\mathbf{A}=\mathbf{Q}\mathbf{R}$ & QR factorization; $\mathbf{Q}$ has orthonormal columns and $\mathbf{R}$ is upper triangular (upper trapezoidal in general) \\
 $\mathbf{A}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$ & Singular value decomposition (SVD) of $\mathbf{A}$; in the full form, $\mathbf{U}, \mathbf{V}$ are unitary and $\boldsymbol{\Sigma}$ is rectangular diagonal with nonnegative real entries \\
-$\sigma_i(\mathbf{A})$ & $i$th singular value of $\mathbf{A}$ \\
+$\sigma_i(\mathbf{A})$ & $i$th singular value of $\mathbf{A}$, usually indexed in nonincreasing order \\
 $\mathbf{A}^\dagger$ & Moore--Penrose pseudoinverse of $\mathbf{A}$ \\
 $\mathbf{A}\succ0$ & Positive definite Hermitian matrix \\*
 $\mathbf{A}\succeq0$ & Positive semidefinite Hermitian matrix \\*

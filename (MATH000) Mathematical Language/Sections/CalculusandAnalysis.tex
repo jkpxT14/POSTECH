@@ -29,9 +29,9 @@ $a_n\searrow L$ & Nonincreasing convergence to $L$: $a_n\geq a_{n+1}$ for all $n
 $\displaystyle\liminf_{n\to\infty}a_n$ & Limit inferior of the sequence $(a_n)$ \\*
 $\displaystyle\limsup_{n\to\infty}a_n$ & Limit superior of the sequence $(a_n)$ \\
 $f(x)\sim g(x)$ & Asymptotic equivalence: $f(x)/g(x)\to1$ in the stated limiting regime, with $g$ eventually nonzero \\
-$f_n\ptwto f, \ f_n\ptwlabelto f$ & Pointwise convergence of $f_n$ to $f$ \\*
+$f_n\ptwto f, \ f_n\ptwlabelto f$ & Pointwise convergence \\*
 $f_n\unifto f, \ f_n\uniflabelto f$ & Uniform convergence \\
-$f_n\aeto f$ & Convergence almost everywhere \\
+$f_n\aeto f$ & Almost-everywhere convergence \\
 $f_n\Lpto{p}f$ & Convergence in $L^p$ \\
 $x_n\rightharpoonup x$ & Weak convergence \\
 $x_n^*\overset{*}{\rightharpoonup}x^*$ & Weak-* convergence in a continuous dual space \\
@@ -47,10 +47,7 @@ $\displaystyle\frac{\dd^n y}{\dd x^n}$ & $n$th derivative of $y$ with respect to
 \mlmathgap
 $\displaystyle\frac{\partial f}{\partial x_i}, \ \partial_i f, \ f_{x_i}$ & Partial derivative with respect to $x_i$ \\
 \mlmathgap
-$\begin{aligned}[t]
-  &\frac{\partial^2 f}{\partial x_j\partial x_i}, \ \partial_j\partial_i f, \\
-  &\partial_{ji}f, \ f_{x_i x_j}
-\end{aligned}$ & Mixed partial derivative, first with respect to $x_i$ and then $x_j$; the adopted function-subscript order is left to right; operator composition acts from right to left, while function subscripts record differentiation order \\
+$\displaystyle\frac{\partial^2 f}{\partial x_j\partial x_i}, \ \partial_j\partial_i f, \ \partial_{ji}f, \ f_{x_i x_j}$ & Mixed partial derivative, first with respect to $x_i$ and then $x_j$; operator composition acts from right to left, and function subscripts record differentiation order from left to right \\
 $D_{\mathbf{v}}f(\mathbf{a}), \ \partial_{\mathbf{v}}f(\mathbf{a})$ & Directional derivative of $f$ at $\mathbf{a}$ along $\mathbf{v}$: $\displaystyle\lim_{t\to0}\frac{f(\mathbf{a}+t\mathbf{v})-f(\mathbf{a})}{t}$; $\mathbf{v}$ need not be a unit vector \\
 $\displaystyle\dd f=\sum_{i=1}^n\frac{\partial f}{\partial x_i}\,\dd x_i$ & Total differential of a scalar function of $n$ variables \\
 $\alpha=(\alpha_1, \dots, \alpha_n)\in\Nzero^n$ & Multi-index \\
@@ -82,8 +79,8 @@ $\displaystyle\int_{-\infty}^{\infty}f(x)\,\dd x$ & Improper integral over the w
 \mlmathgap
 $\displaystyle\int_a^b f\,\dd\alpha$ & Riemann--Stieltjes integral of $f$ over $[a, b]$ with respect to $\alpha$ \\
 \mlmathgap
-$\dd A$ & Area element in the plane \\
-$\dd V$ & Volume element in space \\
+$\dd A$ & Area element \\
+$\dd V$ & Volume element \\
 $\displaystyle\iint_D f\,\dd A$ & Double integral over the plane region $D$ \\
 \mlmathgap
 $\displaystyle\iiint_\Omega f\,\dd V$ & Triple integral over the solid region $\Omega$ \\
@@ -94,27 +91,21 @@ $\dd A=\dd x\,\dd y$ & Area element in Cartesian coordinates \\*
 $\dd A=r\,\dd r\,\dd\theta$ & Area element in polar coordinates \\
 $\dd V=\dd x\,\dd y\,\dd z$ & Volume element in Cartesian coordinates \\*
 $\dd V=r\,\dd r\,\dd\theta\,\dd z$ & Volume element in cylindrical coordinates \\*
-$\dd V=\rho^2\sin\phi\,\dd\rho\,\dd\theta\,\dd\phi$ & Volume element in spherical coordinates; the coordinate conventions are as in General Notation and Conventions. These elements do not prescribe the order of iterated integration. \\
-$\gamma(t), \ \mathbf{r}(t)$ & Parametrized curve; a bold letter such as $\mathbf{r}(t)$ emphasizes its coordinate-vector representation \\
+$\dd V=\rho^2\sin\phi\,\dd\rho\,\dd\theta\,\dd\phi$ & Volume element in spherical coordinates \\
+$\gamma(t), \ \mathbf{r}(t)$ & Parametrized curve \\
 $\dd s$ & Arc-length element: $\dd s=\|\mathbf{r}'(t)\|\,\dd t$ for increasing parameter $t$ \\
 $\dd\mathbf{r}$ & Vector line element along an oriented regular curve: $\dd\mathbf{r}=\mathbf{T}\,\dd s=\mathbf{r}'(t)\,\dd t$, with $\mathbf{T}$ the unit tangent in the direction of traversal \\
 $\displaystyle\int_C f\,\dd s$ & Scalar line integral along $C$ with respect to arc length \\
 \mlmathgap
-$\begin{aligned}[t]
-  &\int_C\mathbf{F}\cdot\dd\mathbf{r}, \\
-  &\int_C\mathbf{F}\cdot\mathbf{T}\,\dd s
-\end{aligned}$ & Tangential line integral of $\mathbf{F}$ along an oriented curve $C$, with unit tangent $\mathbf{T}$ in the direction of traversal \\
+$\displaystyle\int_C\mathbf{F}\cdot\dd\mathbf{r}, \ \int_C\mathbf{F}\cdot\mathbf{T}\,\dd s$ & Tangential line integral along an oriented curve $C$, with unit tangent $\mathbf{T}$ in the direction of traversal \\
 \mlmathgap
-$\displaystyle\int_C\mathbf{F}\cdot\mathbf{n}\,\dd s$ & Flux across a plane curve $C$, with a chosen unit normal $\mathbf{n}$ \\
+$\displaystyle\int_C\mathbf{F}\cdot\mathbf{n}\,\dd s$ & Flux integral across a plane curve $C$, with chosen unit normal $\mathbf{n}$ \\
 \mlmathgap
 $\dd S$ & Surface area element; for a regular surface parametrization $\mathbf{r}(u, v)$ in $\R^3$, $\dd S=\|\mathbf{r}_u\times\mathbf{r}_v\|\,\dd u\,\dd v$ \\
 $\dd\mathbf{S}=\mathbf{n}\,\dd S$ & Oriented vector surface element, with $\mathbf{n}$ the chosen unit normal \\
 $\displaystyle\iint_S f\,\dd S$ & Scalar surface integral over $S$ \\
 \mlmathgap
-$\begin{aligned}[t]
-  &\iint_S\mathbf{F}\cdot\mathbf{n}\,\dd S, \\
-  &\iint_S\mathbf{F}\cdot\dd\mathbf{S}
-\end{aligned}$ & Flux of $\mathbf{F}$ through an oriented surface $S$, with unit normal $\mathbf{n}$ consistent with its orientation \\
+$\displaystyle\iint_S\mathbf{F}\cdot\mathbf{n}\,\dd S, \ \iint_S\mathbf{F}\cdot\dd\mathbf{S}$ & Flux integral through an oriented surface $S$, with unit normal $\mathbf{n}$ specifying its orientation \\
 \mlmathgap
 $\displaystyle\oiint_S$ & Surface integral over a closed surface $S$ \\
 \mlmathgap
@@ -123,7 +114,7 @@ $\displaystyle\int_C f(z)\,\dd z$ & Complex line integral along $C$ \\
 $\displaystyle\oint_C$ & Integral along a closed curve $C$ \\
 \mlmathgap
 $\Ind(\gamma, z)$ & Winding number of the closed curve $\gamma$ about $z$, with $z$ off the curve \\
-$-C$ & The contour $C$ with the opposite orientation \\
+$-C$ & Contour $C$ with the opposite orientation \\
 $\gamma^{-1}$ & Reversed parametrized path $\gamma$ \\
 $\PV, \ \operatorname{P.V.}$ & Principal value (in particular, Cauchy principal value) \\
 $\displaystyle\sum_{k=1}^{n} a_k$ & Finite sum \\
@@ -198,7 +189,7 @@ $f=g\ \textnormal{a.e.}, \ f=g\ \mu\textnormal{-a.e.}$ & Equality almost everywh
 $\displaystyle\essinf_{x\in E} f(x)$ & Essential infimum of $f$ on $E$ \\*
 $\displaystyle\esssup_{x\in E} f(x)$ & Essential supremum of $f$ on $E$ \\
 \mlmathgap
-$C(\Omega), \ C^0(\Omega)$ & Space of continuous functions on $\Omega$ \\*
+$C(\Omega), \ C^0(\Omega)$ & Continuous functions on $\Omega$ \\*
 $C^k(\Omega)$ & $k$ times continuously differentiable functions on $\Omega$ \\*
 $C^\infty(\Omega)$ & Smooth functions on $\Omega$ \\
 $C^k(\Omega; \R^m)$ & $C^k$ maps from $\Omega$ into $\R^m$ \\
@@ -209,30 +200,30 @@ $C_c^k(\Omega)$ & $k$ times continuously differentiable functions on $\Omega$ wi
 $C_c^\infty(\Omega)$ & Smooth functions on $\Omega$ with compact support \\
 $V_a^b(f)$ & Total variation of $f$ on $[a, b]$ \\
 $\mathrm{BV}([a, b])$ & Functions of bounded variation on $[a, b]$ \\
-$\mathcal{R}([a, b])$ & Functions Riemann integrable on $[a, b]$ \\*
-$\mathcal{R}([a, b], \alpha)$ & Functions Riemann--Stieltjes integrable on $[a, b]$ with respect to $\alpha$ \\
+$\mathcal{R}([a, b])$ & Riemann-integrable functions on $[a, b]$ \\*
+$\mathcal{R}([a, b], \alpha)$ & Riemann--Stieltjes-integrable functions on $[a, b]$ with respect to $\alpha$ \\
 $\|f\|_\infty$ & Supremum norm of a bounded scalar-valued function $f$ \\
-$L^p(X, \mu), \ L^p(\Omega)$ & Lebesgue $L^p$ spaces, for $0<p<\infty$, on $\Omega$ or $(X, \mu)$, modulo almost-everywhere equality \\*
-$L^\infty(X, \mu), \ L^\infty(\Omega)$ & Lebesgue $L^\infty$ spaces of essentially bounded measurable functions, modulo almost-everywhere equality \\
-$\|f\|_{L^p(X, \mu)}, \ \|f\|_{L^p(\Omega)}, \ \|f\|_p$ & $L^p$-norm, for $1\leq p<\infty$, on $\Omega$ or $(X, \mu)$ \\
-$\|f\|_{L^\infty(X, \mu)}, \ \|f\|_{L^\infty(\Omega)}, \ \|f\|_\infty$ & Essential supremum norm on $\Omega$ or $(X, \mu)$ in the $L^\infty$ context \\
-$\ell^p$ & Space of $p$-summable scalar sequences, for $0<p<\infty$; as for $L^p$, the usual functional is a quasi-norm rather than a norm for $0<p<1$ \\
-$\ell^\infty$ & Space of bounded scalar sequences \\
+$L^p(X, \mu), \ L^p(\Omega)$ & Lebesgue $L^p$ spaces on $(X, \mu)$ or $\Omega$, for $0<p<\infty$, modulo almost-everywhere equality \\*
+$L^\infty(X, \mu), \ L^\infty(\Omega)$ & Lebesgue $L^\infty$ spaces on $(X, \mu)$ or $\Omega$, consisting of essentially bounded measurable functions modulo almost-everywhere equality \\
+$\|f\|_{L^p(X, \mu)}, \ \|f\|_{L^p(\Omega)}, \ \|f\|_p$ & $L^p$-norm, for $1\leq p<\infty$, on $(X, \mu)$ or $\Omega$ \\
+$\|f\|_{L^\infty(X, \mu)}, \ \|f\|_{L^\infty(\Omega)}, \ \|f\|_\infty$ & Essential supremum norm on $(X, \mu)$ or $\Omega$ in the $L^\infty$ context \\
+$\ell^p$ & $p$-summable scalar sequences, for $0<p<\infty$; as for $L^p$, the usual functional is a quasi-norm rather than a norm for $0<p<1$ \\
+$\ell^\infty$ & Bounded scalar sequences \\
 $\|x\|_{\ell^p}, \ \|x\|_p$ & $\ell^p$-norm of the sequence $x$, for $1\leq p<\infty$ \\*
 $\|x\|_{\ell^\infty}, \ \|x\|_\infty$ & Infinity norm of a bounded scalar sequence $x$ \\
 $B_r(x)$ & Open ball $\{y\in X\mid d(x, y)<r\}$ in the metric space $(X, d)$, for $r>0$ \\*
-$\overline{B}_r(x)$ & Closed ball $\{y\in X\mid d(x, y)\leq r\}$; not necessarily the closure of $B_r(x)$ \\*
-$S_r(x)$ & Metric sphere $\{y\in X\mid d(x, y)=r\}$ \\
+$\overline{B}_r(x)$ & Closed ball $\{y\in X\mid d(x, y)\leq r\}$, for $r>0$; not necessarily the closure of $B_r(x)$ \\*
+$S_r(x)$ & Metric sphere $\{y\in X\mid d(x, y)=r\}$, for $r>0$ \\
 $\widehat{\C}=\C\cup\{\infty\}$ & Extended complex plane, equivalently the Riemann sphere \\
 $i^2=-1$ & Imaginary unit \\
 $z=x+iy$ & Complex number with real part $x$ and imaginary part $y$ \\
 $\RePart z, \ \Re z$ & Real part of $z$ \\
 $\ImPart z, \ \Im z$ & Imaginary part of $z$ \\
 $\overline{z}$ & Complex conjugate \\
-$|z|$ & Complex modulus \\
-$D_r(z_0)$ & Open disk $\{z\in\C\mid |z-z_0|<r\}$ \\*
-$\overline{D}_r(z_0)$ & Closed disk $\{z\in\C\mid |z-z_0|\leq r\}$ \\*
-$C_r(z_0)$ & Circle $\{z\in\C\mid |z-z_0|=r\}$ \\
+$|z|$ & Modulus of a complex number \\
+$D_r(z_0)$ & Open disk $\{z\in\C\mid |z-z_0|<r\}$, for $r>0$ \\*
+$\overline{D}_r(z_0)$ & Closed disk $\{z\in\C\mid |z-z_0|\leq r\}$, for $r>0$ \\*
+$C_r(z_0)$ & Circle $\{z\in\C\mid |z-z_0|=r\}$, for $r>0$ \\
 $\arg z$ & Argument of a nonzero complex number $z$; its values differ by integer multiples of $2\pi$ \\
 $\Arg z$ & Principal argument of $z\ne0$, with $-\pi<\Arg z\leq\pi$ \\
 $\log z, \ \ln z$ & General multivalued complex logarithm for $z\ne0$; $\displaystyle\log z=\{\ln|z|+i(\Arg z+2\pi k)\mid k\in\Z\}$ \\

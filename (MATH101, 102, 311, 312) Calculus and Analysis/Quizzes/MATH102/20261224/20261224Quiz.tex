@@ -1,0 +1,376 @@
+\documentclass[11pt,oneside]{article}
+
+\pdfminorversion=7
+\usepackage{QuizStyle}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+
+\hypersetup{
+    pdftitle={20261224 Quiz for MATH102 Calculus II},
+    pdfauthor={Jungwoo Kim},
+    pdfsubject={Quiz for MATH102 Calculus II},
+    pdfcreator={LaTeX}
+}
+
+\begin{document}
+
+\quiztitle{20261224 Quiz}
+
+\begin{problem}{8.15}
+Let $\mathbf F(\mathbf x)=\mathbf x$. Use the Divergence Theorem to evaluate
+\[
+    \oiint_{\partial D}\mathbf F\cdot\mathbf n\,\dd S
+\]
+for each of the following regions in $\R^3$, where $\mathbf n$ is the outward unit normal.
+\begin{problemsubparts}
+    \item The unit ball $D=\{\mathbf x\in\R^3\mid\|\mathbf x\|\le1\}$.
+    \item The ball $D=\{\mathbf x\in\R^3\mid\|\mathbf x-\mathbf a\|\le r\}$, where $\mathbf a$ and $r>0$ are fixed.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+Writing $\mathbf x=(x, y, z)$, we have $\nabla\cdot\mathbf F=1+1+1=3$. The field is continuously differentiable on $\R^3$, and both balls are regular regions. Thus the Divergence Theorem in $\R^3$ (Theorem 8.3) gives
+\[
+    \oiint_{\partial D}\mathbf F\cdot\mathbf n\,\dd S
+    =\iiint_D\nabla\cdot\mathbf F\,\dd V=3\vol(D).
+\]
+\begin{problemsubparts}
+    \item The unit ball has volume $4\pi/3$, so the flux is $\boxed{4\pi}$.
+    \item The volume is $4\pi r^3/3$, regardless of the center $\mathbf a$. Hence the flux is $\boxed{4\pi r^3}$. The flux is independent of the center because the divergence is constant. \qedhere
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{8.16}
+Let $D$ be a regular region in $\R^3$ with outward unit normal $\mathbf n$ on $\partial D$, and let $\mathbf F$ be a $C^2$ vector field on $D$. Show that
+\[
+    \oiint_{\partial D}(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S=0.
+\]
+\end{problem}
+\begin{solution}
+Write $\mathbf F=(P, Q, R)$. Since $P$, $Q$, and $R$ are $C^2$, their mixed second partial derivatives commute. Expanding the divergence of the curl, we obtain
+\[
+\begin{aligned}
+    \nabla\cdot(\nabla\times\mathbf F)
+    &=(R_y-Q_z)_x+(P_z-R_x)_y+(Q_x-P_y)_z\\
+    &=R_{yx}-Q_{zx}+P_{zy}-R_{xy}+Q_{xz}-P_{yz}\\
+    &=0.
+\end{aligned}
+\]
+The cancellation shows that $\nabla\times\mathbf F$ is a divergence-free field. It is also $C^1$, so the Divergence Theorem applies:
+\[
+    \oiint_{\partial D}(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S
+    =\iiint_D\nabla\cdot(\nabla\times\mathbf F)\,\dd V=0.\qedhere
+\]
+\end{solution}
+
+\begin{problem}{8.17}
+Use the Divergence Theorem to evaluate the following integrals over the sphere $S$ given by $x^2+y^2+z^2=8^2$, with outward unit normal $\mathbf n$.
+\begin{problemsubparts}
+    \item $\displaystyle\oiint_S(x+2y, 3y+4z, 5z+6x)\cdot\mathbf n\,\dd S$.
+    \item $\displaystyle\oiint_S(1, 0, 0)\cdot\mathbf n\,\dd S$.
+    \item $\displaystyle\oiint_S(x, 0, 0)\cdot\mathbf n\,\dd S$.
+    \item $\displaystyle\oiint_S(x^2, 0, 0)\cdot\mathbf n\,\dd S$.
+    \item $\displaystyle\oiint_S(0, x^2, 0)\cdot\mathbf n\,\dd S$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+Let $D$ be the ball bounded by $S$. Its radius is $8$, and $\vol(D)=4\pi\cdot8^3/3=2048\pi/3$. All five fields are polynomial, hence $C^1$. By Theorem 8.3, each flux equals the integral of the corresponding divergence over $D$.
+\begin{problemsubparts}
+    \item For $\mathbf F=(x+2y, 3y+4z, 5z+6x)$, the divergence is $1+3+5=9$. The flux is $9\vol(D)=\boxed{6144\pi}$.
+    \item A constant field has zero divergence, so the flux is $\boxed{0}$.
+    \item For $\mathbf F=(x, 0, 0)$, the divergence is $1$. The flux is $\boxed{\dfrac{2048\pi}{3}}$.
+    \item For $\mathbf F=(x^2, 0, 0)$, the divergence is $2x$. The ball is invariant under reflection $x\mapsto-x$, whereas $2x$ changes sign. Thus $\displaystyle\iiint_D2x\,\dd V=\boxed{0}$.
+    \item For $\mathbf F=(0, x^2, 0)$, the divergence is $\partial_y(x^2)=0$. Hence the flux is $\boxed{0}$. Note that the derivative is with respect to $y$, since $x^2$ is the second component. \qedhere
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{8.29}
+Use Stokes' Theorem to evaluate $\displaystyle\oint_C\mathbf F\cdot\mathbf t\,\dd s$ in the following cases, where $\mathbf t$ is the unit tangent in the given direction.
+\begin{problemsubparts}
+    \item $\mathbf F(x, y, z)=(0, x, 0)$, and $C$ is the circle $x^2+y^2=1$ in the plane $z=0$, traversed counterclockwise as viewed from the positive $z$-axis.
+    \item $\mathbf F(x, y, z)=(y, 0, 0)$, and $C$ is the triangular path from $A=(a, 0, 0)$ to $B=(0, b, 0)$ to $(0, 0, c)$ and back to $A$, where $a, b, c>0$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+Stokes' Theorem (Theorem 8.4) allows us to replace the circulation along $C$ by the flux of the curl through an oriented surface $S$ with boundary $C$:
+\[
+    \oint_C\mathbf F\cdot\dd\mathbf r=\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S.
+\]
+The normal and the direction of $C$ must be compatible by the right-hand rule. The fields here are smooth everywhere, so we may choose the simplest spanning surfaces.
+\begin{problemsubparts}
+    \item Choose the unit disk in $z=0$, oriented by $\mathbf n=(0, 0, 1)$. This normal induces the stated counterclockwise direction. Since $\nabla\times\mathbf F=(0, 0, 1)$, the flux is
+    \[
+        \iint_S1\,\dd S=\area(S)=\boxed{\pi}.
+    \]
+    \item Denote the third vertex by $P=(0, 0, c)$. The triangle with vertices $A$, $B$, and $P$ is parametrized by
+    \[
+        \mathbf r(u, v)=(a(1-u-v), bu, cv),
+    \]
+    on $E=\{(u, v)\in\R^2\mid u\ge0,\ v\ge0,\ u+v\le1\}$. The counterclockwise boundary of $E$ maps to $A\to B\to P\to A$, so the oriented area factor is
+    \[
+        \mathbf r_u\times\mathbf r_v=(-a, b, 0)\times(-a, 0, c)=(bc, ac, ab).
+    \]
+    Since $\nabla\times\mathbf F=(0, 0, -1)$, Stokes' Theorem gives
+    \begin{align*}
+        \oint_C\mathbf F\cdot\dd\mathbf r
+        &=\iint_E(0, 0, -1)\cdot(bc, ac, ab)\,\dd u\,\dd v\\
+        &=-ab\int_0^1\int_0^{1-v}\dd u\,\dd v=\boxed{-\frac{ab}{2}}.\qedhere
+    \end{align*}
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{8.30}
+Verify Stokes' formula
+\[
+    \iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S
+    =\oint_{\partial S}\mathbf F\cdot\mathbf t\,\dd s
+\]
+by evaluating both integrals in each of the following cases, where $\mathbf F(x, y, z)=(-y, x, 1)$ and $\mathbf t$ is the unit tangent induced by the chosen unit normal.
+\begin{problemsubparts}
+    \item $S$ is the top face of the cube $[0, 1]^3$, with $\mathbf n$ pointing toward the positive $z$-axis.
+    \item $S$ consists of the other five faces of the cube, with inward normals.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+For both surfaces, $\nabla\times\mathbf F=(0, 0, 2)$. The boundary is the perimeter of the top face, with counterclockwise orientation when viewed from above. In (b) this is also the induced orientation: the inward normals on the five faces reverse their outward orientations, and the edges shared by two faces cancel. For example, on the face $y=0$ the inward normal is $(0, 1, 0)$ and the boundary edge at $z=1$ runs in the positive $x$-direction.
+
+We first evaluate the common boundary integral directly. The oriented edges run through $(0, 0, 1)$, $(1, 0, 1)$, $(1, 1, 1)$, $(0, 1, 1)$, and back to the starting point. On the boundary $\dd z=0$, so
+\[
+    \mathbf F\cdot\dd\mathbf r=-y\,\dd x+x\,\dd y.
+\]
+The four edge integrals in order are
+\[
+    \int_0^1 0\,\dd x=0,\quad \int_0^1 1\,\dd y=1,
+    \quad \int_1^0(-1)\,\dd x=1,\quad \int_1^0 0\,\dd y=0.
+\]
+Their sum is $2$. We now compute the surface integrals independently.
+\begin{problemsubparts}
+    \item On the top face, $\mathbf n=(0, 0, 1)$ and the area is $1$. Hence
+    \[
+        \iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S=2\cdot1=2.
+    \]
+    \item The normals on the four vertical faces are horizontal, so the curl has zero normal component there. The inward normal on the bottom face is $(0, 0, 1)$, giving flux $2\cdot1=2$. The total surface integral is therefore $2$.
+\end{problemsubparts}
+Both integrals equal $\boxed{2}$ in each case, verifying Stokes' formula. \qedhere
+\end{solution}
+
+\begin{problem}{8.31}
+Verify Stokes' formula by evaluating both sides of
+\[
+    \iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S
+    =\oint_{\partial S}\mathbf F\cdot\mathbf t\,\dd s
+\]
+for $\mathbf F(x, y, z)=(-y, x, 2)$ in the following cases, where $r>0$ is constant and the boundary orientation is induced by the normal.
+\begin{problemsubparts}
+    \item $S$ is the hemisphere $x^2+y^2+z^2=r^2$, $z\ge0$, oriented upward.
+    \item $S$ is the disk $x^2+y^2\le r^2$, $z=0$, oriented upward.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+We have $\nabla\times\mathbf F=(0, 0, 2)$. Both surfaces have the same counterclockwise boundary circle in $z=0$. Parametrize it by $\mathbf r(t)=(r\cos t, r\sin t, 0)$ ($0\le t\le2\pi$). Then
+\[
+\begin{aligned}
+    \mathbf F(\mathbf r(t))&=(-r\sin t, r\cos t, 2),\\
+    \mathbf r'(t)&=(-r\sin t, r\cos t, 0).
+\end{aligned}
+\]
+Thus the boundary integral in each case is
+\[
+    \oint_{\partial S}\mathbf F\cdot\dd\mathbf r
+    =\int_0^{2\pi}r^2\,\dd t=2\pi r^2.
+\]
+To evaluate the surface integral, consider each surface separately.
+\begin{problemsubparts}
+    \item Parametrize the hemisphere using azimuth $\theta$ and polar angle $\phi$:
+    \[
+        \mathbf r(\theta, \phi)=(r\sin\phi\cos\theta, r\sin\phi\sin\theta, r\cos\phi),
+    \]
+    where $0\le\theta\le2\pi$ and $0\le\phi\le\pi/2$. Its outward normal is also upward on the upper hemisphere. The outward oriented area factor, computed in the order $\phi, \theta$, is
+    \[
+        \mathbf r_\phi\times\mathbf r_\theta=r^2\sin\phi\,(\sin\phi\cos\theta, \sin\phi\sin\theta, \cos\phi).
+    \]
+    The pole and repeated seam do not affect the integral. Taking the dot product with the curl gives
+    \[
+    \begin{aligned}
+        \iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S
+        &=\int_0^{2\pi}\int_0^{\pi/2}2r^2\sin\phi\cos\phi\,\dd\phi\,\dd\theta\\
+        &=2\pi r^2[\sin^2\phi]_0^{\pi/2}=2\pi r^2.
+    \end{aligned}
+    \]
+    \item On the disk, $\mathbf n=(0, 0, 1)$ and the integrand is $2$. Hence the surface integral is $2\area(S)=2\pi r^2$.
+\end{problemsubparts}
+In both cases the two integrals equal $\boxed{2\pi r^2}$, as Stokes' formula asserts. \qedhere
+\end{solution}
+
+\begin{problem}{8.33}
+Suppose $S$ is an oriented sphere and $\mathbf F$ is a $C^1$ vector field on a neighborhood of $S$. Show that
+\[
+    \oiint_S(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S=0,
+\]
+where $\mathbf n$ is the chosen unit normal.
+\end{problem}
+\begin{solution}
+Divide the sphere into two hemispheres $S_1$ and $S_2$ along an equator $C$. Both hemispheres inherit the orientation of $S$, so their induced boundary orientations along $C$ are opposite. Choose the direction of $C$ to be the one induced by $S_1$. Applying Stokes' Theorem to each hemisphere gives
+\[
+\begin{aligned}
+    \oiint_S(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S
+    &=\iint_{S_1}(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S
+      +\iint_{S_2}(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S\\
+    &=\oint_C\mathbf F\cdot\dd\mathbf r-\oint_C\mathbf F\cdot\dd\mathbf r=0.
+\end{aligned}
+\]
+This cancellation expresses the fact that a sphere has no boundary. Unlike an argument using the Divergence Theorem on the whole ball, this proof requires no regularity of $\mathbf F$ in the interior of the sphere. \qedhere
+\end{solution}
+
+\begin{problem}{8.34}
+Let $S$ be the hemisphere $x\le0$ of the unit sphere centered at the origin, oriented by the outward unit normal $\mathbf n$. Evaluate
+\[
+    \iint_S\bigl(\nabla\times(x^3z, x^3y, y)\bigr)\cdot\mathbf n\,\dd S.
+\]
+\end{problem}
+\begin{solution}
+Let $\mathbf F(x, y, z)=(x^3z, x^3y, y)$. The hemisphere is bounded by the unit circle $C$ in the $yz$-plane. Its outward orientation induces a clockwise direction viewed from the positive $x$-axis (equivalently, counterclockwise viewed from the negative $x$-axis). This is the same boundary orientation as that of the disk in $x=0$ with normal $(-1, 0, 0)$.
+
+By Stokes' Theorem it suffices to evaluate the circulation along $C$. Take
+\[
+    \mathbf r(t)=(0, \cos t, -\sin t)\;(0\le t\le2\pi).
+\]
+On $C$, $\mathbf F(\mathbf r(t))=(0, 0, \cos t)$ and $\mathbf r'(t)=(0, -\sin t, -\cos t)$. Therefore
+\begin{align*}
+    \iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S
+    &=\oint_C\mathbf F\cdot\dd\mathbf r\\
+    &=-\int_0^{2\pi}\cos^2t\,\dd t=\boxed{-\pi}.\qedhere
+\end{align*}
+\end{solution}
+
+\begin{problem}{8.36}
+A vector field $\mathbf F$ is called a vector potential of a vector field $\mathbf G$ if $\mathbf G=\nabla\times\mathbf F$. Show that if $\mathbf F$ is a vector potential of $\mathbf G$, then the flux of $\mathbf G$ across an oriented surface $S$ depends only on the values of $\mathbf F$ on the oriented boundary of $S$. Thus the flux is independent of the spanning surface, provided Stokes' Theorem applies.
+\end{problem}
+\begin{solution}
+Assume $\mathbf F$ is $C^1$ on a region containing the surfaces under consideration. Substituting $\mathbf G=\nabla\times\mathbf F$ into the flux integral and applying Stokes' Theorem gives
+\[
+    \iint_S\mathbf G\cdot\mathbf n\,\dd S
+    =\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S
+    =\oint_{\partial S}\mathbf F\cdot\dd\mathbf r.
+\]
+The last integral uses only the values of $\mathbf F$ on the oriented curve $\partial S$. In particular, any two admissible oriented surfaces with the same oriented boundary have equal flux. The choice of boundary orientation is essential: reversing it reverses the sign of the flux. \qedhere
+\end{solution}
+
+\begin{problem}{8.37}
+Amp\`ere's original law relates the magnetic field $\mathbf B$ to the electric current density $\mathbf J$ by
+\[
+    \oint_{\partial S}\mathbf B\cdot\mathbf t\,\dd s
+    =\mu_0\iint_S\mathbf J\cdot\mathbf n\,\dd S
+\]
+for every admissible oriented surface $S$, where $\mu_0$ is a constant and the unit tangent and unit normal have compatible orientations.
+\begin{problemsubparts}
+    \item Use Stokes' Theorem to deduce $\nabla\times\mathbf B=\mu_0\mathbf J$.
+    \item Explain why this law is inconsistent with the charge conservation law
+    \[
+        \rho_t+\nabla\cdot\mathbf J=0
+    \]
+    in general, where $\rho$ is the electric charge density, which can depend on time.
+\end{problemsubparts}
+Maxwell's correction is to replace the original law by
+\[
+    \nabla\times\mathbf B=\mu_0(\mathbf J+\varepsilon_0\mathbf E_t),
+\]
+where $\varepsilon_0\mathbf E_t$ is the displacement current density. Figure 8.30 illustrates the two surfaces with a common boundary, one crossing the wire and the other extending into the gap between the plates of a capacitor.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05,font=\small]
+    \draw (0,0) ellipse (.27 and 1.03);
+    \draw (0,.99) .. controls (1.25,1.45) and (2.2,.8) .. (2.2,0) .. controls (2.2,-.8) and (1.25,-1.45) .. (0,-.99);
+    \node at (.0,.45) {$S_1$};\node at (1.22,.83) {$S_2$};
+    \draw[thick] (1.55,-.56)--(1.55,.56) (2.5,-.56)--(2.5,.56);
+    \draw (-.27,0)--(-1,0)--(-1,-1.5)--(3.35,-1.5)--(3.35,-.88);
+    \draw[thick] (3.05,-.88)--(3.65,-.88);
+    \draw[thick] (3.18,-.73)--(3.52,-.73);
+    \draw (3.35,-.73)--(3.35,0)--(2.5,0);
+    \draw[densely dashed] (.27,0)--(1.55,0);
+    \node[below] at (2.03,-.68) {capacitor};
+    \draw[->,thick] (-.88,0)--(-.4,0) node[midway,above] {$\mathbf J$};
+\end{tikzpicture}
+
+\small Figure 8.30 (right). Two spanning surfaces in a charging circuit.
+\end{center}
+\end{problem}
+\Needspace{6\baselineskip}
+\begin{solution}
+\begin{problemsubparts}
+    \item For continuously differentiable fields, Stokes' Theorem gives
+    \[
+        \iint_S(\nabla\times\mathbf B)\cdot\mathbf n\,\dd S
+        =\oint_{\partial S}\mathbf B\cdot\dd\mathbf r
+        =\mu_0\iint_S\mathbf J\cdot\mathbf n\,\dd S.
+    \]
+    Thus $\mathbf H=\nabla\times\mathbf B-\mu_0\mathbf J$ has zero flux through every such oriented surface. To see why this forces $\mathbf H=\mathbf0$, suppose $\mathbf H(\mathbf p)\ne\mathbf0$ at some point. Choose a sufficiently small plane disk centered at $\mathbf p$ with unit normal $\mathbf H(\mathbf p)/\|\mathbf H(\mathbf p)\|$. By continuity the normal component is positive throughout a sufficiently small disk, giving positive flux, a contradiction. Therefore
+    \[
+        \boxed{\nabla\times\mathbf B=\mu_0\mathbf J}.
+    \]
+    \item Assuming $\mathbf B$ has continuous second spatial derivatives, the divergence of its curl vanishes, as in Problem 8.16. Taking the divergence of the relation in (a) gives
+    \[
+        0=\nabla\cdot(\nabla\times\mathbf B)=\mu_0\nabla\cdot\mathbf J.
+    \]
+    Since the physical constant $\mu_0$ is nonzero, $\nabla\cdot\mathbf J=0$. Charge conservation then forces $\rho_t=0$. Thus the original law is compatible only with charge densities that are time independent, whereas charge conservation permits time-dependent densities. In particular, it cannot describe a charging capacitor in general. \qedhere
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{8.39}
+Use Stokes' formula to deduce
+\[
+    \frac{\dd}{\dd t}\iint_S\mathbf B\cdot\mathbf n\,\dd S
+    =-\oint_{\partial S}\mathbf E\cdot\mathbf t\,\dd s
+\]
+from Maxwell's law $\mathbf B_t=-\nabla\times\mathbf E$, for a fixed oriented surface $S$ with compatible unit normal and boundary tangent. See Figure 8.31.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.92,font=\small]
+    \path[fill=gray!15,draw,thick] (0,0) ellipse (2.1 and .68);
+    \foreach \x in {-1.5,-.75,.75,1.5}{
+        \draw[densely dashed] (\x,-.95)--(\x,0);
+        \draw[->,thick] (\x,0)--(\x,1.16);
+    }
+    \node[above] at (1.5,1.16) {$\mathbf B$};
+    \draw[->,thick] (0,0)--(0,.81) node[right] {$\mathbf n$};
+    \draw[->,thick] ({2.1*cos(256)},{.68*sin(256)}) arc[start angle=256,end angle=285,x radius=2.1cm,y radius=.68cm];
+    \node[below] at (1,-.73) {$\partial S$};
+    \node at (1.05,-.28) {$S$};
+\end{tikzpicture}
+
+\small Figure 8.31. Magnetic flux through an oriented surface and its boundary.
+\end{center}
+\end{problem}
+\begin{solution}
+Since the surface is fixed, its unit normal and area element do not depend on time. Under the usual continuous differentiability assumptions on the fields, differentiation under the integral sign gives
+\[
+\begin{aligned}
+    \frac{\dd}{\dd t}\iint_S\mathbf B\cdot\mathbf n\,\dd S
+    &=\iint_S\mathbf B_t\cdot\mathbf n\,\dd S\\
+    &=-\iint_S(\nabla\times\mathbf E)\cdot\mathbf n\,\dd S.
+\end{aligned}
+\]
+Applying Stokes' Theorem at each fixed time, we obtain
+\[
+    \frac{\dd}{\dd t}\iint_S\mathbf B\cdot\mathbf n\,\dd S
+    =-\oint_{\partial S}\mathbf E\cdot\mathbf t\,\dd s.
+\]
+This is the integral form of Faraday's law: the rate of change of magnetic flux is related, with the indicated sign, to the circulation of the electric field along the boundary. \qedhere
+\end{solution}
+
+\begin{problem}{8.40}
+Which of the following sets are simply connected?
+\begin{problemsubparts}
+    \item The set of all points in $\R^3$ not on the $x$-axis.
+    \item $\R^2\setminus\{(0, 0)\}$.
+    \item A solid torus in $\R^3$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+By Definition 8.2, a set is simply connected if it is connected and every simple closed curve in it can be contracted continuously to a point while remaining in the set. Each of the three sets is connected, but each has a loop that cannot be contracted in this way.
+\begin{problemsubparts}
+    \item Consider the circle $(0, \cos t, \sin t)$ ($0\le t\le2\pi$) in the $yz$-plane. It encircles the excluded $x$-axis. Projecting any hypothetical contraction to the $yz$-plane would contract the unit circle without passing through the origin, which is impossible as in (b).
+    \item On the punctured plane the field $\mathbf G(x, y)=(-y, x)/(x^2+y^2)$ has zero scalar curl, as in Problem 8.9, but its circulation around the unit circle is $2\pi$ (Problem 7.6). If the punctured plane were simply connected, that circle would bound a piecewise smooth surface in the set, by the property following Definition 8.2. Stokes' Theorem applied to $(G_1, G_2, 0)$ on the surface in the $xy$-plane would give circulation zero. This contradiction rules out simple connectedness.
+    \item A loop running once around the central hole of a solid torus cannot shrink to a point within the torus. For example, place the torus about the $z$-axis, with major radius $R$ greater than its tube radius $r>0$. Projection to the $xy$-plane avoids the origin, and the central circle $(R\cos t, R\sin t, 0)$ projects to a circle centered at the missing origin. A contraction in the torus would therefore contract this projected circle in the punctured plane, contradicting the obstruction in (b).
+\end{problemsubparts}
+Consequently, $\boxed{\text{none of (a), (b), and (c)}}$ is simply connected. \qedhere
+\end{solution}
+
+\end{document}

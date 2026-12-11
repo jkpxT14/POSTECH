@@ -1,0 +1,503 @@
+\documentclass[11pt,oneside]{article}
+
+\pdfminorversion=7
+\usepackage{QuizStyle}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+
+\hypersetup{
+    pdftitle={20261217 Quiz for MATH102 Calculus II},
+    pdfauthor={Jungwoo Kim},
+    pdfsubject={Quiz for MATH102 Calculus II},
+    pdfcreator={LaTeX}
+}
+
+\begin{document}
+
+\quiztitle{20261217 Quiz}
+
+\begin{problem}{7.33}
+Suppose $a^2+b^2+c^2=1$, and let $S$ be the part of the plane $ax+by+cz=d$ lying over a rectangle $D$ of positive area in the $xy$-plane. Show that
+\[
+    |c|\area(S)=\area(D).
+\]
+\end{problem}
+\begin{solution}
+Since $S$ lies over a rectangle of positive area, $c\ne0$; otherwise its projection would lie in a line. Express the plane as the graph of $z=f(x, y)=\dfrac{d-ax-by}{c}$. The surface area element for a graph is
+\[
+    \dd S=\sqrt{1+f_x^2+f_y^2}\,\dd x\,\dd y.
+\]
+Here $f_x=-a/c$ and $f_y=-b/c$, so the area factor is
+\[
+    \sqrt{1+\frac{a^2}{c^2}+\frac{b^2}{c^2}}
+    =\frac{\sqrt{a^2+b^2+c^2}}{|c|}=\frac1{|c|}.
+\]
+It is constant because the surface is planar. Integrating over the rectangle gives
+\[
+    \area(S)=\iint_D\frac1{|c|}\,\dd A=\frac{\area(D)}{|c|}.
+\]
+Multiplication by $|c|$ gives the desired identity. \qedhere
+\end{solution}
+
+\begin{problem}{7.34}
+A spherical cap of height $h$ on a sphere of radius $R$ has area $2\pi Rh$, a result due to Archimedes. Without evaluating any further surface integrals, show that every spherical zone of height $h$ has the same surface area (Figure 7.35).
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+    \def\R{1.65}
+    \foreach \lo/\hi in {-1.65/-1.25,-0.30/0.10,0.85/1.25}{
+        \pgfmathsetmacro{\lr}{sqrt(max(0,\R*\R-\lo*\lo))}
+        \pgfmathsetmacro{\hr}{sqrt(max(0,\R*\R-\hi*\hi))}
+        \pgfmathsetmacro{\la}{asin(\lo/\R)}
+        \pgfmathsetmacro{\ha}{asin(\hi/\R)}
+        \path[fill=gray!20]
+            plot[domain=180:360,samples=30] ({\lr*cos(\x)},{\lo+0.18*\lr*sin(\x)})
+            plot[domain=\la:\ha,samples=20] ({\R*cos(\x)},{\R*sin(\x)})
+            plot[domain=360:180,samples=30] ({\hr*cos(\x)},{\hi+0.18*\hr*sin(\x)})
+            plot[domain={180-\ha}:{180-\la},samples=20] ({\R*cos(\x)},{\R*sin(\x)}) --cycle;
+    }
+    \draw (0,0) circle (\R);
+    \foreach \z in {-1.25,-0.30,0.10,0.85,1.25}{
+        \pgfmathsetmacro{\rr}{sqrt(\R*\R-\z*\z)}
+        \pgfmathsetmacro{\er}{0.18*\rr}
+        \draw[densely dashed] (\rr,\z) arc[start angle=0,end angle=180,x radius=\rr cm,y radius=\er cm];
+        \draw (-\rr,\z) arc[start angle=180,end angle=360,x radius=\rr cm,y radius=\er cm];
+    }
+    \foreach \lo/\hi in {-1.65/-1.25,-0.30/0.10,0.85/1.25}{
+        \draw[gray] (1.7,\lo)--(2.3,\lo) (1.7,\hi)--(2.3,\hi);
+        \draw[<->] (2.15,\lo)--(2.15,\hi) node[midway,right] {$h$};
+    }
+\end{tikzpicture}
+
+\small Figure 7.35. Spherical zones of equal height.
+\end{center}
+\end{problem}
+\begin{solution}
+Measure heights downward from the top of the sphere. A zone between levels at depths $h_1$ and $h_2$, where $0\le h_1<h_2\le2R$, is the difference of two spherical caps. Its height is $h=h_2-h_1$. The area formula for caps therefore gives
+\[
+\begin{aligned}
+    \area(S)&=2\pi Rh_2-2\pi Rh_1\\
+    &=2\pi R(h_2-h_1)=\boxed{2\pi Rh}.
+\end{aligned}
+\]
+The same formula applies to a cap at either pole, including the case $h_1=0$. Thus the area depends on the height of the zone, not its position on the sphere. \qedhere
+\end{solution}
+
+\begin{problem}{7.35}
+Let $\mathbf r(u, v)=(\sqrt2\,uv, u^2, v^2)$, where $1\le u\le2$ and $1\le v\le2$.
+\begin{problemsubparts}
+    \item Calculate $\mathbf r_u$, $\mathbf r_v$, and $\mathbf r_u\times\mathbf r_v$.
+    \item Show that $\mathbf r$ parametrizes a surface $S$ in $\R^3$ and that $x^2=2yz$ at every point $(x, y, z)$ of $S$.
+    \item Find the area of $S$.
+    \item Evaluate $\displaystyle\iint_S y\,\dd S$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+    \item Differentiating each component with respect to one parameter at a time gives
+    \[
+        \boxed{\mathbf r_u=(\sqrt2\,v, 2u, 0),\quad \mathbf r_v=(\sqrt2\,u, 0, 2v)}.
+    \]
+    Taking the cross product, we obtain
+    \[
+        \boxed{\mathbf r_u\times\mathbf r_v=(4uv, -2\sqrt2\,v^2, -2\sqrt2\,u^2)}.
+    \]
+    \item The cross product has norm
+    \[
+    \begin{aligned}
+        \|\mathbf r_u\times\mathbf r_v\|
+        &=\sqrt{16u^2v^2+8v^4+8u^4}\\
+        &=2\sqrt2(u^2+v^2)>0.
+    \end{aligned}
+    \]
+    Thus the two partial derivative vectors are linearly independent everywhere on the parameter rectangle. Moreover, $u=\sqrt y$ and $v=\sqrt z$ are uniquely determined by a point of the image. Hence $\mathbf r$ is a regular parametrization of its surface. Substitution gives $x^2=(\sqrt2\,uv)^2=2u^2v^2=2yz$, as required.
+    \item The surface area element is $\dd S=2\sqrt2(u^2+v^2)\,\dd u\,\dd v$. Hence
+    \[
+    \begin{aligned}
+        \area(S)&=2\sqrt2\int_1^2\int_1^2(u^2+v^2)\,\dd u\,\dd v\\
+        &=2\sqrt2\left(\frac73+\frac73\right)=\boxed{\frac{28\sqrt2}{3}}.
+    \end{aligned}
+    \]
+    \item Since $y=u^2$ on $S$, multiply the area factor by $u^2$:
+    \begin{align*}
+        \iint_S y\,\dd S
+        &=2\sqrt2\int_1^2\int_1^2(u^4+u^2v^2)\,\dd u\,\dd v\\
+        &=2\sqrt2\left(\frac{31}{5}+\frac73\cdot\frac73\right)
+        =\boxed{\frac{1048\sqrt2}{45}}.\qedhere
+    \end{align*}
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{7.36}
+Let $S$ be the cylindrical surface $x^2+y^2=r^2$, $0\le z\le h$, where $r, h>0$.
+\begin{problemsubparts}
+    \item Verify that a parametrization of $S$ is
+    \[
+        \mathbf r(u, v)=(r\cos u, r\sin u, v),\quad 0\le u\le2\pi,\quad 0\le v\le h.
+    \]
+    \item Use this parametrization to show that $\area(S)=2\pi rh$.
+    \item Evaluate $\displaystyle\iint_S y\,\dd S$.
+    \item Evaluate $\displaystyle\iint_S y^2\,\dd S$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+    \item For every parameter pair, $x^2+y^2=r^2(\cos^2u+\sin^2u)=r^2$ and $z=v\in[0, h]$. Conversely every point of the cylindrical surface admits such a polar angle $u$ and height $v$. Thus the image is exactly $S$, with only the seam repeated at $u=0, 2\pi$.
+    \item The partial derivatives and their cross product are
+    \[
+    \begin{aligned}
+        \mathbf r_u&=(-r\sin u, r\cos u, 0),\\
+        \mathbf r_v&=(0, 0, 1),\\
+        \mathbf r_u\times\mathbf r_v&=(r\cos u, r\sin u, 0).
+    \end{aligned}
+    \]
+    Their cross product has norm $r>0$. Therefore $\dd S=r\,\dd u\,\dd v$ and
+    \[
+        \area(S)=\int_0^h\int_0^{2\pi}r\,\dd u\,\dd v=\boxed{2\pi rh}.
+    \]
+    \item Substituting $y=r\sin u$, we get
+    \[
+        \iint_S y\,\dd S=r^2h\int_0^{2\pi}\sin u\,\dd u=\boxed{0}.
+    \]
+    The positive and negative halves cancel by symmetry.
+    \item Since $\sin^2u=(1-\cos(2u))/2$,
+    \begin{align*}
+        \iint_S y^2\,\dd S&=r^3h\int_0^{2\pi}\sin^2u\,\dd u\\
+        &=\frac{r^3h}{2}\left[u-\frac{\sin(2u)}2\right]_0^{2\pi}
+        =\boxed{\pi r^3h}.\qedhere
+    \end{align*}
+\end{problemsubparts}
+\end{solution}
+
+\Needspace{16\baselineskip}
+\begin{problem}{7.41}
+Find the flux of the constant vector field $\mathbf F=(2, 3, 4)$ through each of the four oriented surfaces in Figure 7.36. The arrows indicate the chosen unit normals $\mathbf n$; only the shaded faces belong to the surfaces.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x={(-0.65cm,-0.65cm)},y={(1.05cm,0cm)},z={(0cm,1.05cm)},font=\small]
+    \tikzset{face/.style={fill=gray!20,draw=black,thin},normal/.style={->,thick},axes/.style={->,thin}}
+    \newcommand{\leftface}{\path[face] (0,0,0)--(1,0,0)--(1,0,1)--(0,0,1)--cycle;}
+    \newcommand{\rightface}{\path[face] (0,2,0)--(1,2,0)--(1,2,1)--(0,2,1)--cycle;}
+    \newcommand{\bottomface}{\path[face] (0,0,0)--(1,0,0)--(1,2,0)--(0,2,0)--cycle;}
+    \newcommand{\topface}{\path[face] (0,0,1)--(1,0,1)--(1,2,1)--(0,2,1)--cycle;}
+    \newcommand{\boxaxes}{\draw[axes] (0,0,0)--(1.65,0,0) node[below] {$x$};\draw[axes] (0,0,0)--(0,2.7,0) node[right] {$y$};\draw[axes] (0,0,0)--(0,0,1.48) node[above] {$z$};\node[below right] at (1,0,0) {$1$};\node[left] at (0,0,1) {$1$};}
+    \newcommand{\ynormalleft}{\draw[normal] (.5,0,.5)--(.5,-.65,.5) node[left] {$\mathbf n$};}
+    \newcommand{\ynormalright}{\draw[normal] (.5,2,.5)--(.5,2.65,.5) node[right] {$\mathbf n$};}
+    \newcommand{\znormalbottom}{\draw[normal] (.5,1,0)--(.5,1,-.65) node[below] {$\mathbf n$};}
+    \newcommand{\znormaltop}{\draw[normal] (.5,1,1)--(.5,1,1.65) node[above] {$\mathbf n$};}
+    \begin{scope}[shift={(-.4cm,0cm)}]
+        \leftface\boxaxes\ynormalleft
+        \node at (-.2,-.65,1.6) {(a)};
+    \end{scope}
+    \begin{scope}[shift={(4.5cm,0cm)}]
+        \bottomface\leftface\boxaxes\ynormalleft\znormalbottom
+        \node[above right] at (0,2,0) {$2$};\node at (-.2,-.65,1.6) {(b)};
+    \end{scope}
+    \begin{scope}[shift={(-.4cm,-3.5cm)}]
+        \draw[densely dashed,gray] (1,0,0)--(1,2,0)--(1,2,1) (1,0,0)--(1,0,1);
+        \rightface\topface\boxaxes\ynormalright\znormaltop
+        \node[below] at (0,2,0) {$2$};\node at (-.2,-.65,1.6) {(c)};
+    \end{scope}
+    \begin{scope}[shift={(4.5cm,-3.5cm)}]
+        \bottomface\leftface\rightface\topface\boxaxes\ynormalleft\ynormalright\znormaltop\znormalbottom
+        \node[below] at (0,2,0) {$2$};\node at (-.2,-.65,1.6) {(d)};
+    \end{scope}
+\end{tikzpicture}
+
+\small Figure 7.36. Oriented planar faces.
+\end{center}
+\end{problem}
+\begin{solution}
+On a planar face with a constant unit normal, $\mathbf F\cdot\mathbf n$ is constant, so its flux is $(\mathbf F\cdot\mathbf n)\area(S)$. Fluxes add when the surface consists of several faces. The dimensions in the figure give area $1$ for each face perpendicular to the $y$-axis and area $2$ for each face perpendicular to the $z$-axis.
+\begin{problemsubparts}
+    \item The normal is $(0, -1, 0)$, so the flux is $-3\cdot1=\boxed{-3}$.
+    \item The left face and bottom face have normals $(0, -1, 0)$ and $(0, 0, -1)$, respectively. The flux is $-3\cdot1-4\cdot2=\boxed{-11}$.
+    \item The right face and top face have normals $(0, 1, 0)$ and $(0, 0, 1)$, respectively. The flux is $3\cdot1+4\cdot2=\boxed{11}$.
+    \item All four faces from (b) and (c) occur, with the same normals. Opposite faces cancel, so the flux is $-11+11=\boxed{0}$. \qedhere
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{7.42}
+Find the flux of $\mathbf F(x, y, z)=(2y, 3z, 4x)$ through surface (a) in Figure 7.36.
+\end{problem}
+\begin{solution}
+The face is $y=0$, $0\le x\le1$, $0\le z\le1$, and its unit normal is $\mathbf n=(0, -1, 0)$. Unlike in Problem 7.41, the normal component is not constant: $\mathbf F(x, 0, z)\cdot\mathbf n=-3z$. Since the surface lies in the $xz$-plane, $\dd S=\dd x\,\dd z$. Hence
+\begin{align*}
+    \iint_S\mathbf F\cdot\mathbf n\,\dd S
+    &=\int_0^1\int_0^1-3z\,\dd x\,\dd z
+    =\boxed{-\frac32}.\qedhere
+\end{align*}
+\end{solution}
+
+\begin{problem}{7.43}
+Find the flux of $\mathbf F(x, y, z)=(2y, 3z, 4x)$ across the parallelogram determined by $\mathbf v=(1, 1, 1)$ and $\mathbf w=(0, 0, 2)$, oriented in the direction of $\mathbf v\times\mathbf w$.
+\end{problem}
+\begin{solution}
+Parametrize the parallelogram based at the origin by
+\[
+    \mathbf r(u, v)=u\mathbf v+v\mathbf w=(u, u, u+2v)
+    \;(0\le u\le1,\ 0\le v\le1).
+\]
+The oriented area factor is $\mathbf r_u\times\mathbf r_v=\mathbf v\times\mathbf w=(2, -2, 0)$, which has the specified direction. Thus $\mathbf n\,\dd S=(2, -2, 0)\,\dd u\,\dd v$. This incorporates both the normal direction and the area scale, so no extra normalization factor is needed. Substituting the parametrization into $\mathbf F$ gives
+\[
+    \mathbf F(\mathbf r(u, v))=(2u, 3u+6v, 4u).
+\]
+Consequently,
+\begin{align*}
+    \iint_S\mathbf F\cdot\mathbf n\,\dd S
+    &=\int_0^1\int_0^1(4u-6u-12v)\,\dd u\,\dd v\\
+    &=\int_0^1\int_0^1(-2u-12v)\,\dd u\,\dd v
+    =\boxed{-7}.\qedhere
+\end{align*}
+\end{solution}
+
+\begin{problem}{7.44}
+For the oriented surface $S$ in Figure 7.37, determine which of the following fluxes are positive, without evaluating the integrals.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x={(-0.8cm,-0.65cm)},y={(1.3cm,0cm)},z={(0cm,1.05cm)},font=\small]
+    \path[fill=gray!20,draw] (0,0,0)--(1,0,0)--(1,3,0)--(0,3,0)--cycle;
+    \path[fill=gray!20,draw] (0,0,0)--(1,0,0)--(1,0,2)--(0,0,2)--cycle;
+    \path[fill=gray!20,draw] (0,3,0)--(1,3,0)--(1,3,1.3)--(0,3,1.3)--cycle;
+    \draw[->] (0,0,0)--(1.65,0,0) node[below] {$x$};
+    \draw[->] (0,0,0)--(0,3.8,0) node[right] {$y$};
+    \draw[->] (0,0,0)--(0,0,2.5) node[above] {$z$};
+    \draw[->,thick] (.5,0,1)--(.5,-.6,1) node[left] {$\mathbf n$};
+    \draw[->,thick] (.5,3,.7)--(.5,3.6,.7) node[right] {$\mathbf n$};
+    \draw[->,thick] (.5,1.5,0)--(.5,1.5,-.7) node[below] {$\mathbf n$};
+\end{tikzpicture}
+
+\small Figure 7.37. The oriented surface.
+\end{center}
+\begin{problemsubparts}
+    \item $\displaystyle\iint_S(0, 1, 0)\cdot\mathbf n\,\dd S$.
+    \item $\displaystyle\iint_S(0, 3y, 0)\cdot\mathbf n\,\dd S$.
+    \item $\displaystyle\iint_S(1, 3y, 0)\cdot\mathbf n\,\dd S$.
+    \item $\displaystyle\iint_S(x^3, 0, 5)\cdot\mathbf n\,\dd S$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+The left and right faces have normals in the negative and positive $y$-directions, respectively, and the bottom face has normal in the negative $z$-direction. The left face is taller than the right face and has the same width. In particular, none of the normals has an $x$-component.
+\begin{problemsubparts}
+    \item The normal component is $-1$ on the left face, $1$ on the right face, and zero on the bottom. The larger left face gives a negative net flux.
+    \item The normal component is zero on the left face ($y=0$) and on the bottom face. It is positive on the right face ($y>0$). The net flux is positive.
+    \item The added $x$-component does not contribute because every normal has zero $x$-component. The flux is therefore the same positive value as in (b).
+    \item Both vertical faces contribute zero, and the normal component on the bottom is $-5$. The flux is negative.
+\end{problemsubparts}
+Thus the positive fluxes are $\boxed{\textup{(b) and (c)}}$. \qedhere
+\end{solution}
+
+\Needspace{12\baselineskip}
+\begin{problem}{7.49}
+Let $S$ be the sphere of radius $R>0$ centered at the origin, and consider the inverse-square vector field
+\[
+    \mathbf F(\mathbf x)=\frac{\mathbf x}{\|\mathbf x\|^3}\;(\mathbf x\ne\mathbf0).
+\]
+Show that the outward flux is $4\pi$, independent of $R$ (Figure 7.38).
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.85]
+    \draw (0,0) circle (1.5);
+    \draw[densely dashed] (1.5,0) arc[start angle=0,end angle=180,x radius=1.5cm,y radius=.35cm];
+    \draw (-1.5,0) arc[start angle=180,end angle=360,x radius=1.5cm,y radius=.35cm];
+    \fill (0,0) circle (1.5pt) node[below left] {$0$};
+    \draw[thin] (0,0)--(30:1.5) node[midway,above left] {$R$};
+    \foreach \a in {30,90,150,210,270,330}{\draw[->,thick] (\a:1.5)--(\a:2.12);}
+    \node[right] at (30:2.12) {$\mathbf F$};
+\end{tikzpicture}
+
+\small Figure 7.38. An outward radial field on a sphere.
+\end{center}
+\end{problem}
+\begin{solution}
+At every point of the sphere, $\|\mathbf x\|=R$ and the outward unit normal is $\mathbf n=\mathbf x/R$. Thus the field points in the normal direction and its normal component is
+\[
+    \mathbf F(\mathbf x)\cdot\mathbf n=\frac{\mathbf x\cdot\mathbf x}{R^4}=\frac1{R^2}.
+\]
+The area of the sphere is $4\pi R^2$, so
+\[
+    \oiint_S\mathbf F\cdot\mathbf n\,\dd S=\frac1{R^2}\area(S)=\boxed{4\pi}.
+\]
+The decrease of the normal component with $R$ is exactly compensated by the increase of the surface area. \qedhere
+\end{solution}
+
+\begin{problem}{8.2}
+Show that for a regular plane region $D$ with positively oriented boundary,
+\[
+    \oint_{\partial D}x\,\dd y=-\oint_{\partial D}y\,\dd x=\area(D).
+\]
+\end{problem}
+\begin{solution}
+Green's Theorem (Theorem 8.2) states that for a continuously differentiable plane vector field $(P, Q)$ on a regular region $D$,
+\[
+    \oint_{\partial D}(P\,\dd x+Q\,\dd y)=\iint_D(Q_x-P_y)\,\dd A,
+\]
+where the boundary is positively oriented (the region lies to the left of the direction of traversal). Taking $(P, Q)=(0, x)$ gives
+\[
+    \oint_{\partial D}x\,\dd y=\iint_D 1\,\dd A=\area(D).
+\]
+Taking $(P, Q)=(-y, 0)$ gives the same integrand $1$, and hence
+\[
+    -\oint_{\partial D}y\,\dd x=\iint_D1\,\dd A=\area(D).\qedhere
+\]
+\end{solution}
+
+\begin{problem}{8.3}
+Use the Divergence Theorem to evaluate the outward flux
+\[
+    \oint_C(x+6y^2, y+6x^2)\cdot\mathbf n\,\dd s,
+\]
+where
+\begin{problemsubparts}
+    \item $C$ is the unit circle $x^2+y^2=1$,
+    \item $C$ is the boundary of the rectangle $[a, b]\times[c, d]$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+Let $D$ be the region bounded by $C$ and $\mathbf F=(x+6y^2, y+6x^2)$. The field is continuously differentiable and
+\[
+    \nabla\cdot\mathbf F=\frac{\partial}{\partial x}(x+6y^2)+\frac{\partial}{\partial y}(y+6x^2)=2.
+\]
+By the plane Divergence Theorem (Theorem 8.1), the outward flux is $\displaystyle\iint_D2\,\dd A=2\area(D)$.
+\begin{problemsubparts}
+    \item The unit disk has area $\pi$, so the flux is $\boxed{2\pi}$.
+    \item The rectangle has area $(b-a)(d-c)$, so the flux is $\boxed{2(b-a)(d-c)}$. \qedhere
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{8.4}
+Use the Divergence Theorem to evaluate the following integrals, where $D$ is a regular plane region and $\mathbf n$ is the outward unit normal.
+\begin{problemsubparts}
+    \item $\displaystyle\oint_{\partial D}\nabla(x^2-y^2)\cdot\mathbf n\,\dd s$.
+    \item $\displaystyle\oint_{\partial D}\nabla f\cdot\mathbf n\,\dd s$, where $f$ is a $C^2$ function satisfying $f_{xx}+f_{yy}=0$ on $D$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+For a $C^2$ function $g$, the vector field $\nabla g$ is $C^1$. Its divergence is the Laplacian $\Delta g=g_{xx}+g_{yy}$. By Theorem 8.1,
+\[
+    \oint_{\partial D}\nabla g\cdot\mathbf n\,\dd s=\iint_D\Delta g\,\dd A.
+\]
+\begin{problemsubparts}
+    \item Taking $g=x^2-y^2$, we obtain $\Delta g=2-2=0$. The integral is $\boxed{0}$.
+    \item The given condition is precisely $\Delta f=0$. Thus the integral is again $\boxed{0}$. \qedhere
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{8.5}
+Let $D$ be the right half of the unit disk, $x^2+y^2\le1$, $x\ge0$, and let $\mathbf F(x, y)=(1+x^2y^2, 0)$. Verify the Divergence Theorem by evaluating both sides of
+\[
+    \oint_{\partial D}\mathbf F\cdot\mathbf n\,\dd s=\iint_D\nabla\cdot\mathbf F\,\dd A,
+\]
+where $\mathbf n$ is outward.
+\end{problem}
+\begin{solution}
+The boundary consists of the semicircle $C_1$ and the vertical diameter $C_2$. Parametrize $C_1$ by $(\cos t, \sin t)$ ($-\pi/2\le t\le\pi/2$). Its outward unit normal is $(\cos t, \sin t)$ and $\dd s=\dd t$. With the substitution $u=\sin t$,
+\[
+\begin{aligned}
+    \int_{C_1}\mathbf F\cdot\mathbf n\,\dd s
+    &=\int_{-\pi/2}^{\pi/2}(1+\cos^2t\sin^2t)\cos t\,\dd t\\
+    &=\int_{-1}^1(1+u^2-u^4)\,\dd u=2+\frac4{15}.
+\end{aligned}
+\]
+On $C_2$, $x=0$, $-1\le y\le1$, and the outward normal is $(-1, 0)$. Hence
+\[
+    \int_{C_2}\mathbf F\cdot\mathbf n\,\dd s=\int_{-1}^1(-1)\,\dd y=-2.
+\]
+The total outward flux is $4/15$. Independently, $\nabla\cdot\mathbf F=2xy^2$. The region has horizontal sections $0\le x\le\sqrt{1-y^2}$ for $-1\le y\le1$, so
+\[
+\begin{aligned}
+    \iint_D\nabla\cdot\mathbf F\,\dd A
+    &=\int_{-1}^1\int_0^{\sqrt{1-y^2}}2xy^2\,\dd x\,\dd y\\
+    &=\int_{-1}^1(y^2-y^4)\,\dd y=\frac4{15}.
+\end{aligned}
+\]
+Both sides equal $\boxed{4/15}$, verifying the theorem. \qedhere
+\end{solution}
+
+\begin{problem}{8.6}
+Let $\mathbf F(x, y)=(-y, x)$, and let $D$ be the quarter disk $x^2+y^2\le1$, $x\ge0$, $y\ge0$. Let $R$ be the region in Figure 8.11, with outward unit normals on both boundaries.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.6,font=\small]
+    \fill[gray!20] (0,0)--(1,0) arc[start angle=0,end angle=90,radius=1]--cycle;
+    \draw (1,0) arc[start angle=0,end angle=90,radius=1];
+    \draw[->] (-.18,0)--(1.32,0) node[right] {$x$};
+    \draw[->] (0,-.18)--(0,1.3) node[above] {$y$};
+    \node at (.33,.36) {$D$};\node[below] at (1,0) {$1$};\node[left] at (0,1) {$1$};
+    \begin{scope}[shift={(2.4,0)}]
+        \draw[->] (-.25,0)--(1.75,0) node[right] {$x$};
+        \draw[->] (0,-.2)--(0,1.3) node[above] {$y$};
+        \path[fill=gray!20,draw] (.25,.38) .. controls (.03,.72) and (.48,1.08) .. (.88,.9) .. controls (1.3,1.05) and (1.62,.71) .. (1.45,.42) .. controls (1.16,.16) and (.79,.52) .. (.55,.24) .. controls (.35,.14) and (.3,.24) .. (.25,.38)--cycle;
+        \node at (.86,.63) {$R$};
+    \end{scope}
+\end{tikzpicture}
+
+\small Figure 8.11. The regions $D$ and $R$.
+\end{center}
+\begin{problemsubparts}
+    \item Compute $\displaystyle\iint_D\nabla\cdot\mathbf F\,\dd A$ and $\displaystyle\oint_{\partial D}\mathbf F\cdot\mathbf n\,\dd s$ without using the Divergence Theorem.
+    \item Find the outward flux of $\mathbf F$ across $\partial R$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+    \item Since $\nabla\cdot\mathbf F=0+0=0$, the double integral is $\boxed{0}$. For the boundary integral, separate the two straight edges and the circular arc. On the horizontal edge the outward unit normal is $(0, -1)$; on the vertical edge it is $(-1, 0)$. Their fluxes are, respectively,
+    \[
+        \int_0^1(-x)\,\dd x=-\frac12,\qquad \int_0^1y\,\dd y=\frac12.
+    \]
+    On the arc, the unit normal is $(x, y)$, so $(-y, x)\cdot(x, y)=0$. Adding the three contributions gives
+    \[
+        \oint_{\partial D}\mathbf F\cdot\mathbf n\,\dd s=\boxed{0}.
+    \]
+    \item The region $R$ is regularly bounded, and $\mathbf F$ is $C^1$ on the whole plane. Theorem 8.1 applies even though the boundary is not given explicitly. Since the divergence vanishes everywhere,
+    \[
+        \oint_{\partial R}\mathbf F\cdot\mathbf n\,\dd s=\iint_R0\,\dd A=\boxed{0}.\qedhere
+    \]
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{8.9}
+Let $C$ be a circle in the plane that does not pass through the origin. Show that the counterclockwise circulation of
+\[
+    \mathbf F(x, y)=\frac1{x^2+y^2}(-y, x)
+\]
+around $C$ is either $0$ or $2\pi$.
+\end{problem}
+\begin{solution}
+Write $\mathbf F=(P, Q)$. Away from the origin,
+\[
+    Q_x=\frac{y^2-x^2}{(x^2+y^2)^2}=P_y,
+\]
+so the scalar curl $Q_x-P_y$ vanishes. Let $D$ be the disk enclosed by $C$.
+
+If the origin lies outside $D$, the field is continuously differentiable on $D$, so Green's Theorem gives circulation zero.
+
+If the origin lies in the interior of $D$, choose a small circle $C_\varepsilon$ centered at the origin and contained in the interior of $D$. Apply Green's Theorem to the regular region obtained by removing the open disk bounded by $C_\varepsilon$. Both circles are taken counterclockwise in the following expression; the inner boundary must be reversed for the positive orientation of the region. Hence
+\[
+    \oint_C\mathbf F\cdot\dd\mathbf r-\oint_{C_\varepsilon}\mathbf F\cdot\dd\mathbf r=0.
+\]
+On $C_\varepsilon$, use $\mathbf r(t)=(\varepsilon\cos t, \varepsilon\sin t)$ ($0\le t\le2\pi$). The dot product of $\mathbf F(\mathbf r(t))=\varepsilon^{-1}(-\sin t, \cos t)$ and $\mathbf r'(t)=\varepsilon(-\sin t, \cos t)$ is $1$. Therefore the circulation on the small circle, and hence on $C$, equals $2\pi$. Combining the cases gives
+\[
+    \boxed{\oint_C\mathbf F\cdot\dd\mathbf r=\begin{cases}
+        0 & (\text{origin outside }D),\\
+        2\pi & (\text{origin inside }D).
+    \end{cases}}\qedhere
+\]
+\end{solution}
+
+\begin{problem}{8.10}
+Let $\mathbf F$ be a $C^1$ vector field on an annulus $D$ in $\R^2$ whose inner boundary $C_2$ has radius $1$ and is oriented clockwise, and whose outer boundary $C_1$ has radius $3$ and is oriented counterclockwise. Suppose
+\[
+    \oint_{C_1}\mathbf F\cdot\mathbf t\,\dd s=11,\qquad
+    \oint_{C_2}\mathbf F\cdot\mathbf t\,\dd s=-9,
+\]
+where $\mathbf t$ is the unit tangent in the given direction. Find the average of the scalar curl of $\mathbf F$ on $D$.
+\end{problem}
+\begin{solution}
+The given directions are the positive boundary orientation of the annulus, including the clockwise inner boundary. Thus Green's Theorem gives
+\[
+    \iint_D\operatorname{curl}\mathbf F\,\dd A
+    =\oint_{C_1}\mathbf F\cdot\mathbf t\,\dd s+\oint_{C_2}\mathbf F\cdot\mathbf t\,\dd s=11-9=2.
+\]
+The area of the annulus is $\pi(3^2-1^2)=8\pi$. Dividing the integral by this area, the average is
+\[
+    \frac{1}{\area(D)}\iint_D\operatorname{curl}\mathbf F\,\dd A=\boxed{\frac1{4\pi}}.\qedhere
+\]
+\end{solution}
+
+\end{document}

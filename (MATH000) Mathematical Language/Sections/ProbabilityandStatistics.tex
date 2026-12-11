@@ -3,7 +3,7 @@
 Random variables and statistics are generally denoted by uppercase letters, and their realizations by the corresponding lowercase letters. Critical values indexed by $\alpha$ use upper-tail probability $\alpha$. Specify the parametrization of a distribution when it is not clear from context; the letter choices alone do not determine the parameter roles.
 
 \begin{notationtable}
-$(\Omega, \mathcal{F}, \Prob)$ & Probability space, with sample space $\Omega$, event $\sigma$-algebra $\mathcal{F}$, and probability measure $\Prob$ \\
+$(\Omega, \mathcal{F}, \Prob)$ & Probability space with sample space $\Omega$, event $\sigma$-algebra $\mathcal{F}$, and probability measure $\Prob$ \\
 $\omega\in\Omega$ & Outcome or sample point \\
 $A\in\mathcal{F}$ & Event \\
 $X\colon\Omega\to\R$ & Real-valued random variable on $\Omega$, measurable with respect to $\mathcal{F}$ and the Borel $\sigma$-algebra on $\R$ \\*
@@ -18,8 +18,8 @@ $X\indep Y\mid Z$ & $X$ and $Y$ are conditionally independent given $Z$. \\
 $p_X(x), \ p(x)$ & Probability mass function (pmf) of a discrete random variable $X$: $p_X(x)=\Prob(X=x)$ \\*
 $f_X(x), \ f(x)$ & Probability density function (pdf) of an absolutely continuous random variable $X$ \\*
 $F_X(x), \ F(x)$ & Cumulative distribution function (cdf) of $X$: $F_X(x)=\Prob(X\leq x)$ \\
-$p_{X, Y}(x, y), \ p(x, y)$ & Joint probability mass function (pmf) of $(X, Y)$ \\*
-$f_{X, Y}(x, y), \ f(x, y)$ & Joint probability density function (pdf) of the absolutely continuous random vector $(X, Y)$ \\*
+$p_{X, Y}(x, y), \ p(x, y)$ & Joint probability mass function (pmf) of a discrete random vector $(X, Y)$ \\*
+$f_{X, Y}(x, y), \ f(x, y)$ & Joint probability density function (pdf) of an absolutely continuous random vector $(X, Y)$ \\*
 $F_{X, Y}(x, y), \ F(x, y)$ & Joint cumulative distribution function (cdf) of $(X, Y)$ \\
 $p_{X\mid Y}(x\mid y), \ p(x\mid y)$ & Conditional probability mass function of $X$ given $Y=y$, for $\Prob(Y=y)>0$ in the discrete case \\*
 $f_{X\mid Y}(x\mid y), \ f(x\mid y)$ & Conditional probability density function of $X$ given $Y=y$; the density-ratio formula requires $f_Y(y)>0$ \\*
@@ -28,38 +28,34 @@ $F_X^{-1}(p), \ F^{-1}(p)$ & Quantile function (generalized inverse of the cdf $
 $\mathcal{L}(X), \ \Prob_X$ & Distribution (law) of the random variable $X$, the pushforward measure $\Prob\circ X^{-1}$ \\
 $X\overset{\mathrm{d}}{=}Y$ & Equality in distribution of the random variables $X$ and $Y$ \\
 $X\sim\Bern(p)$ & Bernoulli distribution with success probability $p\in[0, 1]$ \\
-$X\sim\Bin(n, p)$ & Binomial distribution with $n$ independent trials and success probability $p$ \\
-$\mathbf{X}\sim\Mult(n, \mathbf{p})$ & Multinomial distribution with $n$ trials and probability vector $\mathbf{p}$ \\
-$X\sim\Hypergeom(N, K, n)$ & Hypergeometric distribution: number of successes in $n$ draws without replacement from $N$ items, $K$ of which are successes \\
+$X\sim\Bin(n, p)$ & Binomial distribution with $n\in\Nzero$ independent trials and success probability $p\in[0, 1]$ \\
+$\mathbf{X}\sim\Mult(n, \mathbf{p})$ & Multinomial distribution with $n\in\Nzero$ independent trials and probability vector $\mathbf{p}$ \\
+$X\sim\Hypergeom(N, K, n)$ & Hypergeometric distribution: number of successes in $n$ draws without replacement from $N$ items, $K$ of which are successes ($0\leq K, n\leq N$) \\
 $X\sim\Geom(p)$ & Geometric distribution on $\N$, counting trials through the first success, with $0<p\leq1$ \\
 $X\sim\NegBin(r, p)$ & Negative binomial distribution, counting trials through the $r$th success, with $r\in\N$ and $0<p\leq1$ \\
-$X\sim\Poi(\lambda)$ & Poisson distribution with parameter $\lambda$ \\
+$X\sim\Poi(\lambda)$ & Poisson distribution with rate parameter $\lambda>0$ \\
 $X\sim\Unif(a, b)$ & Continuous uniform distribution on $[a, b]$, for $a<b$ \\
 $X\sim\Unif(A)$ & Discrete uniform distribution on a nonempty finite set $A$ \\
-$X\sim\ExpDist(\lambda)$ & Exponential distribution with rate $\lambda$ \\
-$X\sim\Gamma(\alpha, \beta)$ & Gamma distribution under the shape--rate convention, with shape $\alpha$ and rate $\beta$; $\Exp(X)=\alpha/\beta$ \\*
-$X\sim\Gamma(\alpha, \theta)$ & Gamma distribution under the shape--scale convention, with shape $\alpha$ and scale $\theta=1/\beta$; $\Exp(X)=\alpha\theta$ \\
-$X\sim\BetaDist(\alpha, \beta)$ & Beta distribution with shape parameters $\alpha$ and $\beta$ \\
+$X\sim\ExpDist(\lambda)$ & Exponential distribution with rate $\lambda>0$ \\
+$X\sim\Gamma(\alpha, \beta)$ & Gamma distribution under the shape--rate convention, with shape $\alpha>0$ and rate $\beta>0$; $\Exp(X)=\alpha/\beta$ \\*
+$X\sim\Gamma(\alpha, \theta)$ & Gamma distribution under the shape--scale convention, with shape $\alpha>0$ and scale $\theta=1/\beta>0$; $\Exp(X)=\alpha\theta$ \\
+$X\sim\BetaDist(\alpha, \beta)$ & Beta distribution with shape parameters $\alpha, \beta>0$ \\
 $X\sim\Normal(\mu, \sigma^2), \ X\sim N(\mu, \sigma^2)$ & Normal distribution with mean $\mu$ and variance $\sigma^2>0$ (nondegenerate case) \\*
 $\mathbf{X}\sim\Normal_n(\boldsymbol{\mu}, \boldsymbol{\Sigma}), \ \mathbf{X}\sim N_n(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ & Multivariate normal distribution with mean vector $\boldsymbol{\mu}$ and covariance matrix $\boldsymbol{\Sigma}\succeq0$; a full-dimensional density requires $\boldsymbol{\Sigma}\succ0$ \\
 $\phi(x)$ & Standard normal probability density function \\
 $\Phi(x)$ & Standard normal cumulative distribution function \\
 \mlmathgap
 $\displaystyle Z=\frac{X-\mu}{\sigma}$ & Standardized random variable, for mean $\mu$ and standard deviation $\sigma>0$ \\*
-$\displaystyle z=\frac{x-\mu}{\sigma}$ & Standardized observed value \\
+$\displaystyle z=\frac{x-\mu}{\sigma}$ & Standardized observed value, for mean $\mu$ and standard deviation $\sigma>0$ \\
 \mlmathgap
-$X\sim\chi^2_\nu$ & Chi-squared distribution with $\nu$ degrees of freedom \\
-$X\sim t_\nu$ & Student's $t$ distribution with $\nu$ degrees of freedom \\
-$X\sim F_{\nu_1, \nu_2}$ & $F$ distribution with numerator and denominator degrees of freedom $\nu_1, \nu_2$ \\
+$X\sim\chi^2_\nu$ & Chi-squared distribution with $\nu>0$ degrees of freedom \\
+$X\sim t_\nu$ & Student's $t$ distribution with $\nu>0$ degrees of freedom \\
+$X\sim F_{\nu_1, \nu_2}$ & $F$ distribution with numerator and denominator degrees of freedom $\nu_1, \nu_2>0$ \\
 $z_\alpha$ & Upper-tail critical value of the standard normal distribution: $z_\alpha=\Phi^{-1}(1-\alpha)$ \\
 $t_\alpha(\nu), \ t_{\alpha, \nu}$ & Upper-tail critical value of Student's $t$ distribution \\
 $\chi_\alpha^2(\nu), \ \chi_{\alpha, \nu}^2$ & Upper-tail critical value of the chi-squared distribution \\
-$\begin{aligned}[t]
-  &F_\alpha(\nu_1, \nu_2), \\
-  &F_{\alpha, \nu_1, \nu_2}, \\
-  &f_\alpha(\nu_1, \nu_2)
-\end{aligned}$ & Upper-tail critical value of the $F$ distribution, with numerator and denominator degrees of freedom $\nu_1$ and $\nu_2$, respectively \\
-$\Exp(X), \ \Exp[X], \ \mu_X, \ \mu$ & Expectation (mean) of the random variable $X$ \\
+$F_\alpha(\nu_1, \nu_2), \ F_{\alpha, \nu_1, \nu_2}, \ f_\alpha(\nu_1, \nu_2)$ & Upper-tail critical value of the $F$ distribution, with numerator and denominator degrees of freedom $\nu_1$ and $\nu_2$, respectively \\
+$\Exp(X), \ \Exp[X], \ \mu_X, \ \mu$ & Expectation (mean) of $X$ \\
 $\boldsymbol{\mu}=\Exp(\mathbf{X})$ & Mean vector of a random vector $\mathbf{X}$ \\
 $\Exp_\theta(X), \ \Exp_\theta[X]$ & Expectation of $X$ under $\Prob_\theta$ \\
 $\Exp(X\mid Y), \ \Exp[X\mid Y]$ & Conditional expectation of $X$ given $Y$ \\
@@ -84,9 +80,9 @@ $t$ & Observed value of the statistic $T$ \\
 $X_{(k)}$ & $k$th order statistic \\*
 $x_{(k)}$ & $k$th ordered observation \\
 \mlmathgap
-$\displaystyle\bar{X}=\frac{1}{n}\sum_{i=1}^n X_i$ & Sample mean as a statistic of a random sample $X_1, \dots, X_n$ \\
+$\displaystyle\bar{X}=\frac{1}{n}\sum_{i=1}^n X_i$ & Sample mean as a statistic \\
 \mlmathgap
-$\displaystyle\bar{x}=\frac{1}{n}\sum_{i=1}^n x_i$ & Observed sample mean for data $x_1, \dots, x_n$ \\
+$\displaystyle\bar{x}=\frac{1}{n}\sum_{i=1}^n x_i$ & Observed sample mean \\
 \mlmathgap
 $\displaystyle S^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar{X})^2$ & Sample variance as a statistic, for $n\geq2$ \\*
 \mlmathgap
