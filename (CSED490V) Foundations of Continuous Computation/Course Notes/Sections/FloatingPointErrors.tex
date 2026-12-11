@@ -1,6 +1,5 @@
-\Needspace{8\baselineskip}
+
 \section{Floating-Point Errors}
-\thispagestyle{courseopening}
 
 Fix a format $(E, M)$ as in Section~3. Write
 $\mathbb F=\mathbb F_{E, M}$ and $\rnd=\rnd_{E, M}$,
@@ -17,18 +16,18 @@ and in the \emph{subnormal range} if
 \[
  |x|<2^{e_{\min}}.
 \]
-The subnormal range includes $0$; a \emph{subnormal number}
+These are the ranges used in the lectures. The remaining inputs with $\max\mathbb F<|x|<K_{E, M}$ still round to finite values. The subnormal range includes $0$; a \emph{subnormal number}
 is a nonzero representable value within that range.
 \end{definition}
 
 \begin{definition}[Absolute and Relative Errors]
-For $x\in\R$ and an approximation $\widehat{x}\in\R$,
+For $x\in\R$ and an approximation $\hat{x}\in\R$,
 \[
  \begin{aligned}
- \err_{\mathrm{abs}}(\widehat{x}, x)
-  &\coloneqq|x-\widehat{x}|, \\
- \err_{\mathrm{rel}}(\widehat{x}, x)
-  &\coloneqq\frac{|x-\widehat{x}|}{|x|}\;(x\ne0).
+ \err_{\mathrm{abs}}(\hat{x}, x)
+  &\coloneqq|x-\hat{x}|, \\
+ \err_{\mathrm{rel}}(\hat{x}, x)
+  &\coloneqq\frac{|x-\hat{x}|}{|x|}\;(x\ne0).
  \end{aligned}
 \]
 \end{definition}
@@ -39,45 +38,49 @@ $\ulp\colon\R\to\R_{>0}$, where
 \[
  \ulp(x)\coloneqq
  \begin{cases}
- 2^{e-M} & (2^e\le|x|<2^{e+1}, \quad e\in\mathbb Z, \ e\ge e_{\min})\\
+ 2^{e-M} & (2^e\le|x|<2^{e+1}, \; e\in\mathbb Z, \ e\ge e_{\min})\\
  2^{e_{\min}-M} & (|x|<2^{e_{\min}})
  \end{cases}.
 \]
-For an approximation $\widehat{x}\in\R$, set
+For an approximation $\hat{x}\in\R$, set
 \[
- \err_{\mathrm{ulp}}(\widehat{x}, x)
- \coloneqq\frac{|x-\widehat{x}|}{\ulp(x)}.
+ \err_{\mathrm{ulp}}(\hat{x}, x)
+ \coloneqq\frac{|x-\hat{x}|}{\ulp(x)}.
 \]
 It measures error in units of the local floating-point spacing; for
 values in the same binade, it corresponds to distance measured in
 steps between neighboring floats. Absolute error can be large for
 large $|x|$, and relative error can be large near zero, even when
 rounding is nearest.
-The \emph{unit roundoff} is
+The \emph{unit roundoff} (called machine epsilon in the lectures) is
 \[
  \varepsilon\coloneqq\frac12\ulp(1)=2^{-M-1}.
 \]
 \end{definition}
+\begin{figure}[!htbp]
+ \centering\input{Figures/UnitInTheLastPlace.tex}
+ \caption{For $M=2$, the spacing doubles when the exponent increases by one.}
+\end{figure}
 
 \begin{proposition}[Relative and ULP Errors]
-For $x\ne0$ and $\widehat{x}\in\R$,
+For $x\ne0$ and $\hat{x}\in\R$,
 \[
- \err_{\mathrm{ulp}}(\widehat{x}, x)
- \le\frac{\err_{\mathrm{rel}}(\widehat{x}, x)}
+ \err_{\mathrm{ulp}}(\hat{x}, x)
+ \le\frac{\err_{\mathrm{rel}}(\hat{x}, x)}
  {\varepsilon}.
 \]
 If $x$ is in the normal range, also
 \[
- \err_{\mathrm{ulp}}(\widehat{x}, x)
- \ge\frac{\err_{\mathrm{rel}}(\widehat{x}, x)}
+ \err_{\mathrm{ulp}}(\hat{x}, x)
+ \ge\frac{\err_{\mathrm{rel}}(\hat{x}, x)}
  {2\varepsilon}.
 \]
 \end{proposition}
 \begin{proof}
 By definition,
 \[
- \err_{\mathrm{ulp}}(\widehat{x}, x)
- =\err_{\mathrm{rel}}(\widehat{x}, x)
+ \err_{\mathrm{ulp}}(\hat{x}, x)
+ =\err_{\mathrm{rel}}(\hat{x}, x)
  \frac{|x|}{\ulp(x)}.
 \]
 For $2^e\le|x|<2^{e+1}$, $e\ge e_{\min}$,
@@ -86,7 +89,7 @@ For $2^e\le|x|<2^{e+1}$, $e\ge e_{\min}$,
 \]
 In the subnormal range, the ratio is less than $2^M$.
 These bounds prove both assertions. The normal-range assumption
-is essential: for $x=2^{e_{\min}-M}$ and $\widehat{x}=0$,
+is essential: for $x=2^{e_{\min}-M}$ and $\hat{x}=0$,
 both errors equal $1$, but $1/(2\varepsilon)=2^M>1$.
 \end{proof}
 
@@ -102,7 +105,7 @@ For $x\in\R$ with $\rnd(x)$ finite:
  \err_{\mathrm{abs}}(\rnd(x), x)
  \le2^{e_{\min}}\varepsilon.
  \]
- \item In either range,
+ \item For every input that rounds to a finite value,
  \[
  \err_{\mathrm{ulp}}(\rnd(x), x)\le\frac12.
  \]
@@ -131,7 +134,7 @@ Then the following cases hold:
 \begin{enumerate}[label=(\roman*)]
  \item \emph{Normal range} ($*\in\{+, -, \times, \div\}$):
  \[
- a\circledast b=(a*b)(1+\delta), \qquad|\delta|\le\varepsilon.
+ a\circledast b=(a*b)(1+\delta), \;|\delta|\le\varepsilon.
  \]
  \item \emph{Subnormal range}, $*\in\{+, -\}$:
  \[
@@ -140,7 +143,7 @@ Then the following cases hold:
  \item \emph{Subnormal range}, $*\in\{\times, \div\}$:
  \[
  a\circledast b=a*b+\delta',
- \qquad|\delta'|\le2^{e_{\min}}\varepsilon.
+ \;|\delta'|\le2^{e_{\min}}\varepsilon.
  \]
 \end{enumerate}
 In particular, all cases admit
@@ -179,7 +182,7 @@ with no intermediate overflow. Then
 \[
  (a\otimes b)\otimes c
  =abc(1+\delta_1)(1+\delta_2),
- \qquad|\delta_1|, |\delta_2|\le\varepsilon.
+ \;|\delta_1|, |\delta_2|\le\varepsilon.
 \]
 Consequently,
 \[
@@ -225,7 +228,7 @@ $2^{M+1}\in\mathbb F$, put $a=1$, $b=2^{M+1}$, and
 $c=-2^{M+1}$. Ties-to-even gives
 \[
  (a\oplus b)\oplus c=0,
- \qquad a+b+c=1,
+ \; a+b+c=1,
 \]
 so the relative error is $1$ and the ULP error is $2^M$.
 \end{example}
@@ -235,11 +238,11 @@ When large, nearly equal quantities cancel, small errors inherited
 from intermediate calculations may dominate their difference.
 The preceding example loses the small term $a$ in its first addition.
 The effect can also expose pre-existing input errors: if
-$\widehat{x}, \widehat{y}\in\mathbb F$ approximate $x, y\in\R$,
+$\hat{x}, \hat{y}\in\mathbb F$ approximate $x, y\in\R$,
 then even when subtracting the represented operands is exact,
 \[
- |(\widehat{x}-\widehat{y})-(x-y)|
- \le|\widehat{x}-x|+|\widehat{y}-y|.
+ |(\hat{x}-\hat{y})-(x-y)|
+ \le|\hat{x}-x|+|\hat{y}-y|.
 \]
 Dividing by $|x-y|$ or $\ulp(x-y)$ illustrates how relative or
 ULP error can be large when $x\approx y$, independently of
@@ -276,19 +279,21 @@ and $3+O(\varepsilon)$. The former can be large when
 $|a|\approx|b|$; factoring avoids subtracting two rounded squares.
 \end{example}
 
-\begin{remark}[An ULP Bound]
+\begin{proposition}[An ULP Bound]
 Suppose $\err_{\mathrm{ulp}}(r', r)\le1$
 and $\rnd(r')$ is finite. Then
 \[
  \err_{\mathrm{ulp}}(\rnd(r'), r)
  \le\err_{\mathrm{ulp}}(r', r)+\frac12.
 \]
+\end{proposition}
+\begin{proof}
 If $\ulp(r')\le\ulp(r)$, apply the triangle inequality and the
 half-ULP rounding bound. Otherwise $r'$ lies just across a
 power-of-two boundary from $r$. The one-ULP assumption keeps
 $r'$ in the first half of the new binade, so it rounds to that
 boundary, no farther from $r$ than $r'$.
-\end{remark}
+\end{proof}
 
 \begin{example}[Stable Quadratic Roots]
 Let $a\ne0$ and $\Delta=b^2-4ac\ge0$. The quadratic roots are
@@ -339,7 +344,7 @@ For $a, b\in\mathbb F$, compare
 If $|a+b|\le\max\mathbb F$, the first is correctly rounded:
 \[
  (a\oplus b)\odiv2
- =\rnd\!\left(\frac{a+b}{2}\right), \qquad
+ =\rnd\!\left(\frac{a+b}{2}\right), \;
  \min(a, b)\le(a\oplus b)\odiv2\le\max(a, b).
 \]
 But computing $a\oplus b$ may overflow even when the exact

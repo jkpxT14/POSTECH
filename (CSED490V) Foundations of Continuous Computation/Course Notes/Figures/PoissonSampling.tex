@@ -1,0 +1,16 @@
+\begin{tikzpicture}[course figure,x=1.35cm,y=4.5cm]
+\draw[course axis] (-.45,0)--(6.6,0) node[right]{$x$};
+\draw[course axis] (0,-.06)--(0,1.12) node[above]{$F(x)$};
+\draw[course guide] (0,1) node[left,text=black]{$1$}--(6.4,1);
+\pgfmathsetmacro{\pm}{exp(-2)}\xdef\lastcdf{0}\xdef\mass{\pm}
+\draw[blue,course curve] (-.4,0)--(0,0);
+\foreach \k in {0,...,6}{
+ \pgfmathsetmacro{\cdf}{\lastcdf+\mass}
+ \draw[blue,course curve] (\k,\cdf)--({min(\k+1,6.4)},\cdf);
+ \draw[blue,fill=white] (\k,\lastcdf) circle (1.7pt);\fill[blue] (\k,\cdf) circle (1.7pt);
+ \node[below] at (\k,0){$\k$};
+ \xdef\lastcdf{\cdf}\pgfmathsetmacro{\nextmass}{2*\mass/(\k+1)}\xdef\mass{\nextmass}
+}
+\draw[red,densely dashed] (0,.55) node[left]{$u$}--(2,.55)--(2,0);
+\fill[red] (2,.55) circle (1.8pt);
+\end{tikzpicture}

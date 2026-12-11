@@ -1,6 +1,5 @@
-\Needspace{8\baselineskip}
+
 \section{Random Numbers}
-\thispagestyle{courseopening}
 
 The preceding computations were deterministic. Probability enters
 computation both as part of a problem (e.g. simulation, generative
@@ -23,7 +22,7 @@ is the linear congruential generator (LCG)
 \[
  x_{t+1}=(ax_t+b)\bmod m
 \]
-with integer parameters and a seed $x_0$. A PRNG is not itself a
+with integer parameters $a,b,m$, $m>0$, and a seed $x_0\in\{0,\dots,m-1\}$. A PRNG is not itself a
 source of independent truly random bits; the random bit model is an
 idealization used to analyze sampling algorithms.
 
@@ -40,9 +39,9 @@ exactly one integer in $\{0, \dots, 2^n-1\}$. Thus the result is uniform
 on that set.
 
 \begin{algorithm}[Uniform Sampling from a Finite Integer Range]
-For $m\in\N$, choose $n=\lceil\log_2m\rceil$. The algorithm
+For $m\in\N$, choose $n=\lceil\lb m\rceil$. The algorithm
 $\randint(m)$ repeats the following until it returns:
-\begin{enumerate}[label=(\roman*)]
+\begin{enumerate}[label=(\arabic*)]
  \item Draw $X=\randpower(n)$ independently of previous trials.
  \item If $X<m$, return $X$; otherwise repeat.
 \end{enumerate}
@@ -50,7 +49,7 @@ $\randint(m)$ repeats the following until it returns:
 Returning $\randpower(n)\bmod m$ instead would generally be biased:
 if $2^n=qm+r$ with $0<r<m$, the first $r$ residues occur $q+1$ times
 and the remaining residues $q$ times among the possible inputs.
-Rejection removes this bias.
+The modulo method is exactly uniform iff $m\mid 2^n$. Rejection removes the bias otherwise.
 
 \begin{proposition}[Correctness of Uniform Integer Sampling]
 The algorithm $\randint(m)$ terminates almost surely. Its output is uniform on
@@ -112,12 +111,12 @@ If $X\sim\Bern(p)$, $0\le p\le1$, then
 \]
 If $X\sim\Normal(0, 1)$, its CDF is
 $\Phi(x)=\int_{-\infty}^x(2\pi)^{-1/2}e^{-t^2/2}\, \dd t$.
-The Bernoulli CDF has jumps, while the normal CDF is continuous
+For $0<p<1$, the Bernoulli CDF has two jumps (one when $p=0$ or $p=1$), while the normal CDF is continuous
 and strictly increasing.
 \end{example}
 \begin{figure}[!htbp]
  \centering\input{Figures/CumulativeDistributionFunctions.tex}
- \caption{CDFs of a Bernoulli random variable with $p=0.4$ and a
+ \caption{CDFs of a Bernoulli random variable with $p=2/5$ and a
  standard normal random variable. Open and closed endpoints indicate
  the right-continuity of the discrete CDF.}
 \end{figure}
@@ -130,7 +129,7 @@ $\sum_{x\in S}p_X(x)=1$.
 \end{definition}
 
 \begin{definition}[Probability Density Function]
-An absolutely continuous random variable $X$ has a probability density
+An absolutely continuous random variable $X$ has a measurable probability density
 function (PDF) $f_X\colon\R\to[0, \infty)$ such that for every Borel
 set $A\subseteq\R$,
 \[

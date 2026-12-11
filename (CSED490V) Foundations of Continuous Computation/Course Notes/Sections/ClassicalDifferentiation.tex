@@ -1,6 +1,5 @@
-\Needspace{8\baselineskip}
+
 \section{Classical Differentiation}
-\thispagestyle{courseopening}
 
 \begin{definition}[Differentiability]
 A function $f\colon\R\to\R$ is differentiable at $x$ if the finite
@@ -20,14 +19,13 @@ $(g\circ f)'(x)=g'(f(x))f'(x)$.
 
 \begin{definition}[Total Derivative]
 A function $\mathbf F\colon\R^N\to\R^M$ is differentiable at
-$\mathbf x$ if there is a matrix $\mathbf A\in\R^{M\times N}$ such that
+$\mathbf x$ if there is a linear map $A\colon\R^N\to\R^M$ such that
 \[
  \lim_{\mathbf h\to\mathbf0}
  \frac{\|\mathbf F(\mathbf x+\mathbf h)-\mathbf F(\mathbf x)
-                 -\mathbf A\mathbf h\|_2}{\|\mathbf h\|_2}=0.
+                 -A(\mathbf h)\|_2}{\|\mathbf h\|_2}=0.
 \]
-The unique matrix $\mathbf A$ is the total derivative in the standard
-bases, or Jacobian matrix $D\mathbf F(\mathbf x)$.
+The unique linear map is the total derivative. We identify it with its matrix in the standard bases, the Jacobian $D\mathbf F(\mathbf x)$.
 \end{definition}
 Taking $\mathbf h=t\mathbf e_i$ shows that the $i$th column is
 $\partial_i\mathbf F(\mathbf x)$ and proves uniqueness. In components,
@@ -46,7 +44,7 @@ vanish, but $f(t, t)=|t|/\sqrt2$ is not $o(\|(t, t)\|_2)$.
 For the primitive functions $+(x_1, x_2)=x_1+x_2$,
 $\times(x_1, x_2)=x_1x_2$, and $\operatorname{proj}_i(\mathbf x)=x_i$,
 the derivative matrices are respectively
-$(1\;1)$, $(x_2\;x_1)$, and $\mathbf e_i^{\mathrm T}$.
+$\begin{pmatrix}1&1\end{pmatrix}$, $\begin{pmatrix}x_2&x_1\end{pmatrix}$, and $\mathbf e_i^{\mathrm T}$.
 
 \begin{theorem}[Chain Rule]
 Let $\mathbf F\colon\R^N\to\R^M$ be differentiable at $\mathbf x$
@@ -67,7 +65,7 @@ gives an increment $D\mathbf G(\mathbf F(\mathbf x))\mathbf k
 with remainder $o(\|\mathbf h\|_2)$.
 \end{proof}
 
-\noindent\textbf{Numerical differentiation.}
+\par\noindent\textbf{Numerical Differentiation}\par
 The goal is to compute or approximate $D\mathbf F(\mathbf x)$.
 Numerical differentiation uses function evaluations alone (a black-box
 method); symbolic and automatic differentiation use the chain rule
@@ -77,7 +75,7 @@ and require access to the computation of the function.
 For a scalar function $f$ and nonzero step $h$, the forward and central
 difference approximations to $f'(x)$ are respectively
 \[
- \frac{f(x+h)-f(x)}h, \qquad
+ \frac{f(x+h)-f(x)}h, \;
  \frac{f(x+h)-f(x-h)}{2h}.
 \]
 \end{definition}
@@ -101,19 +99,19 @@ by $2h$ proves the second bound.
 \end{proof}
 
 \begin{proposition}[Rounding Errors in Numerical Differentiation]
-Suppose $\widehat f$ approximates $f$ with at most $u$ ULPs of error
+Suppose $\hat f$ approximates $f$ with at most $u$ ULPs of error
 at each evaluation, where $u$ is a fixed constant. Assume normal
 function values, no overflow or underflow, and exact evaluation of
 the arguments and the difference quotient arithmetic in the following
-estimate. Then both difference quotients using $\widehat f$ incur
+estimate. Then both difference quotients using $\hat f$ incur
 $O(\varepsilon/|h|)$ error relative to their exact-function counterparts.
 \end{proposition}
 \begin{proof}
-Write $\widehat f(t)=f(t)(1+\delta_t)$ with
+Write $\hat f(t)=f(t)(1+\delta_t)$ with
 $|\delta_t|\le2u\varepsilon$ by the relative/ULP inequalities of
 Section~4. For the forward difference,
 \[
- \left|\frac{\widehat f(x+h)-\widehat f(x)}h
+ \left|\frac{\hat f(x+h)-\hat f(x)}h
        -\frac{f(x+h)-f(x)}h\right|
  \le\frac{2u\varepsilon(|f(x+h)|+|f(x)|)}{|h|}.
 \]
@@ -124,7 +122,7 @@ must be analyzed in an actual implementation.
 \end{proof}
 Consequently the two total-error models are
 \[
- O(|h|)+O\left(\frac{\varepsilon}{|h|}\right), \qquad
+ O(|h|)+O\left(\frac{\varepsilon}{|h|}\right), \;
  O(h^2)+O\left(\frac{\varepsilon}{|h|}\right).
 \]
 A smaller $h$ reduces truncation error but magnifies function evaluation
@@ -154,7 +152,7 @@ uses $N+1$ function evaluations in total, sharing the value at $\mathbf x$.
 The central formula uses $2N$. Both require a number of evaluations
 of order $N$.
 
-\noindent\textbf{Symbolic differentiation.}
+\par\noindent\textbf{Symbolic Differentiation}\par
 Unlike numerical differentiation, symbolic differentiation produces
 an expression for the derivative rather than estimating a difference
 quotient. It is exact under exact arithmetic.
@@ -163,7 +161,7 @@ quotient. It is exact under exact arithmetic.
 Let $\operatorname{Expr}$ be the expression language
 \[
  e::=c\mid x_i\mid e+e\mid e\times e,
- \quad c\in\R, \;1\le i\le N.
+ \; c\in\R, \;1\le i\le N.
 \]
 Here the real-valued semantics $\llbracket e\rrbracket_{\mathrm r}$
 is defined on $\R^N$ by exact arithmetic, extending the real-valued
@@ -208,7 +206,7 @@ The recursive product rule yields
  e'=e'_1(e_2\cdots e_N)
        +e_1\bigl(e'_2(e_3\cdots e_N)+\cdots\bigr).
 \]
-Without common-subexpression sharing, the suffix products of lengths
+Can the derivative always be evaluated in time proportional to the evaluation cost of $e$? Without common-subexpression sharing, the suffix products of lengths
 $1, \dots, N-1$ are duplicated. The syntax tree and evaluation cost
 of this derivative can be $\Theta(N^2)$ although the original tree
 has size $\Theta(N)$. Hence symbolic differentiation is not in general

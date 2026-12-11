@@ -14,22 +14,24 @@ $\displaystyle\lim_{x\to a^+}f(x), \ f(a^{+})$ & Right-hand limit at $a$ \\
 $\displaystyle\lim_{x\to\infty}f(x), \ f(\infty)$ & Limit as $x\to\infty$ \\
 $\displaystyle\lim_{x\to-\infty}f(x), \ f(-\infty)$ & Limit as $x\to-\infty$ \\
 $\displaystyle\lim_{x\to a}f(x)=\pm\infty$ & Infinite limit at $a$, with the sign specified in each case \\
-$\min A$ & Minimum of $A$ \\*
+$\min A$ & Minimum of $A$ \\
 $\max A$ & Maximum of $A$ \\
-$\inf A$ & Infimum of $A$ \\*
+$\inf A$ & Infimum of $A$ \\
 $\sup A$ & Supremum of $A$ \\
-$\displaystyle\argmin_{x\in A}f(x)$ & Set of minimizers of $f$ over $A$ \\*
-$\displaystyle\argmax_{x\in A}f(x)$ & Set of maximizers of $f$ over $A$ \\
 $\displaystyle\min_{x\in A}f(x)$ & Minimum value of $f$ over $A$, when attained \\
 $\displaystyle\max_{x\in A}f(x)$ & Maximum value of $f$ over $A$, when attained \\
-$\mathbf{x}^*$ & Optimal point of an optimization problem \\
-$p^*$ & Optimal value of an optimization problem \\
+$\displaystyle\inf_{x\in A}f(x)$ & Infimum of $f$ over $A$ \\
+$\displaystyle\sup_{x\in A}f(x)$ & Supremum of $f$ over $A$ \\
+$\displaystyle\argmin_{x\in A}f(x)$ & Set of minimizers of $f$ over $A$ \\
+$\displaystyle\argmax_{x\in A}f(x)$ & Set of maximizers of $f$ over $A$ \\
+$\mathbf{x}^*$ & Optimal point, if the optimal value is attained \\
+$p^*$ & Optimal value (infimum for minimization, supremum for maximization), not necessarily attained \\
 $\begin{aligned}[t]
   \text{minimize}&\ f(\mathbf{x})\\
   \text{subject to}&\ g_i(\mathbf{x})\leq0,\\
   &\ h_j(\mathbf{x})=0
-\end{aligned}$ & Constrained minimization problem with objective $f$, inequality constraints indexed by $1\leq i\leq m$, and equality constraints indexed by $1\leq j\leq p$; the constraints define the feasible set \\
-$\mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu})$ & Lagrangian of a constrained minimization problem: $\displaystyle f(\mathbf{x})+\sum_i\lambda_i g_i(\mathbf{x})+\sum_j\nu_j h_j(\mathbf{x})$, with $\lambda_i\geq0$ in the dual problem \\
+\end{aligned}$ & Constrained minimization problem with objective $f$, inequality constraints indexed by $1\leq i\leq m$, and equality constraints indexed by $1\leq j\leq r$; the feasible set consists of points in the common domain satisfying all constraints \\
+$\mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu})$ & Lagrangian of a constrained minimization problem: $\displaystyle f(\mathbf{x})+\sum_i\lambda_i g_i(\mathbf{x})+\sum_j\nu_j h_j(\mathbf{x})$, with sums over the indicated constraints and $\lambda_i\geq0$ in the dual problem \\
 $\boldsymbol{\lambda}$ & Lagrange multiplier vector for inequality constraints \\
 $\boldsymbol{\nu}$ & Lagrange multiplier vector for equality constraints \\
 $\partial f(\mathbf{x})$ & Convex subdifferential of $f$ at $\mathbf{x}$ \\
@@ -202,7 +204,7 @@ $\mathcal{B}(X)$ & Borel $\sigma$-algebra of a topological space $X$ \\
 $\mu(E)$ & Measure of a measurable set $E\in\mathcal{A}$ \\
 $\lambda, \ m$ & Lebesgue measure \\
 $f_*\mu, \ \mu\circ f^{-1}$ & Pushforward measure under a measurable map $f$: $(f_*\mu)(B)=\mu(f^{-1}(B))$ \\
-$\mu\otimes\nu$ & Product measure of $\mu$ and $\nu$; unique under the usual $\sigma$-finiteness assumptions \\
+$\mu\otimes\nu$ & Product measure of $\mu$ and $\nu$; unique when both measures are $\sigma$-finite \\
 $\mu|_A$ & Restriction of $\mu$ to a measurable subset $A$, with its induced $\sigma$-algebra \\
 $\nu\ll\mu$ & Absolute continuity of the measure $\nu$ with respect to $\mu$ \\
 $\nu\perp\mu$ & Mutual singularity of the measures $\nu$ and $\mu$ \\
@@ -239,9 +241,9 @@ $\ell^p$ & $p$-summable scalar sequences, for $0<p<\infty$; as for $L^p$, the us
 $\ell^\infty$ & Bounded scalar sequences \\
 $\|x\|_{\ell^p}, \ \|x\|_p$ & $\ell^p$-norm of the sequence $x$, for $1\leq p<\infty$ \\*
 $\|x\|_{\ell^\infty}, \ \|x\|_\infty$ & Infinity norm of a bounded scalar sequence $x$ \\
-$W^{k,p}(\Omega)$ & Sobolev space of functions in $L^p(\Omega)$ with weak derivatives through order $k$ in $L^p(\Omega)$ ($k\in\Nzero$, $1\leq p\leq\infty$) \\
-$H^k(\Omega)$ & $L^2$-based Sobolev space: $H^k(\Omega)=W^{k,2}(\Omega)$ for nonnegative integer $k$ \\
-$C^{k,\alpha}(\Omega)$ & H\"older space of $k$ times continuously differentiable functions whose order-$k$ derivatives are $\alpha$-H\"older continuous ($0<\alpha\leq1$); specify boundedness or local conventions when relevant \\
+$W^{k,p}(\Omega)$ & Sobolev space of $L^p$ functions on an open set $\Omega$ with weak derivatives through order $k$ in $L^p$ ($k\in\Nzero$, $1\leq p\leq\infty$) \\
+$H^k(\Omega)$ & $L^2$-based Sobolev space: $H^k(\Omega)=W^{k,2}(\Omega)$ ($k\in\Nzero$) \\
+$C^{k,\alpha}(\Omega)$ & H\"older space of $C^k$ functions on an open set $\Omega$ with $\alpha$-H\"older continuous derivatives of order $k$ ($k\in\Nzero$, $0<\alpha\leq1$); specify local or boundedness conventions when relevant \\
 $B_r(x)$ & Open ball $\{y\in X\mid d(x, y)<r\}$ in the metric space $(X, d)$, for $r>0$ \\*
 $\overline{B}_r(x)$ & Closed ball $\{y\in X\mid d(x, y)\leq r\}$, for $r>0$; not necessarily the closure of $B_r(x)$ \\*
 $S_r(x)$ & Metric sphere $\{y\in X\mid d(x, y)=r\}$, for $r>0$ \\

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[course figure,x=1.9cm,y=3.8cm]
+\draw[course axis] (0,0)--(5.8,0) node[right]{$x$};
+\draw[course axis] (0,0)--(0,1.13) node[above]{$F(x)$};
+\foreach \x in {1,2,3,4,5}{\draw (\x,.015)--(\x,-.015) node[below]{$\x$};}
+\foreach \x/\y/\t in {2/.3/{0.3},3/.5/{0.5},4/.8/{0.8}}{
+ \draw[course guide] (0,\y) node[left,text=black]{$\t$}--(\x,\y)--(\x,0);
+ \draw[red,->] (\x,\y)--(\x,{\y-.075});}
+\draw[course guide] (0,1) node[left,text=black]{$1$}--(5.65,1);
+\draw[blue,course curve] (0,0)--(1,0) .. controls (1.5,0) and (1.8,.1) .. (2,.2);
+\draw[blue,fill=white] (2,.2) circle (2pt);
+\draw[blue,course curve] (2,.4).. controls (2.5,.4) and (2.8,.46) .. (3,.5).. controls (3.5,.55) and (3.7,.7)..(4,.8)--(5,.8).. controls (5.25,.91) and (5.45,.95)..(5.65,.97);
+\fill[blue] (2,.4) circle (2pt);
+\end{tikzpicture}

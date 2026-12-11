@@ -1,9 +1,12 @@
-\begin{tikzpicture}
-\begin{axis}[width=.85\linewidth,height=5.6cm,axis lines=left,xmin=-4,xmax=4,ymin=0,ymax=.52,xtick={-3,-2,-1,0,1,2,3},ytick={0,.1,.2,.3,.4,.5},tick label style={font=\scriptsize},xlabel={$x$},ylabel={Density},legend style={font=\scriptsize,draw=none,at={(.98,.98)},anchor=north east}]
-\addplot[fill=blue!12,draw=none,forget plot,domain=-4:4,samples=150]{exp(-x^2/2)/sqrt(2*pi)}\closedcycle;
-\addplot[black,thick,domain=-4:4,samples=150]{exp(-x^2/2)/sqrt(2*pi)};\addlegendentry{$f$}
-\addplot[blue!65!black,dashed,domain=-4:4,samples=150]{1/(pi*(1+x^2))};\addlegendentry{$g$}
-\addplot[red!70!black,thick,domain=-4:4,samples=150]{sqrt(2*pi/exp(1))/(pi*(1+x^2))};\addlegendentry{$cg$}
-\addplot[only marks,mark=*,mark size=1.5pt,forget plot] coordinates {(-1,.2419707)(1,.2419707)};
+\begin{tikzpicture}[course figure]
+\begin{axis}[course plot,width=.9\linewidth,height=6cm,xmin=-4.2,xmax=4.2,ymin=-.055,ymax=.58,xtick={-3,-2,-1,0,1,2,3},ytick={.2,.4},xlabel={$x$},ylabel={Density},clip=false,legend pos=north east]
+% Gray envelope region, blue accepted region; the curves have direct legend labels.
+\addplot[fill=gray!20,draw=none,forget plot,domain=-4:4,samples=180]{sqrt(2*pi/exp(1))/(pi*(1+x^2))}\closedcycle;
+\addplot[fill=blue!16,draw=none,forget plot,domain=-4:4,samples=180]{exp(-x^2/2)/sqrt(2*pi)}\closedcycle;
+\addplot[blue,domain=-4:4,samples=180]{exp(-x^2/2)/sqrt(2*pi)};\addlegendentry{$f$}
+\addplot[black,dashed,domain=-4:4,samples=180]{1/(pi*(1+x^2))};\addlegendentry{$g$}
+\addplot[red,domain=-4:4,samples=180]{sqrt(2*pi/exp(1))/(pi*(1+x^2))};\addlegendentry{$cg$}
+\addplot[only marks,mark=*,mark size=1.6pt,forget plot] coordinates {(-1,.2419707245)(1,.2419707245)};
+\node at (axis cs:0,.12){$B$};\node at (axis cs:0,.445){$A\setminus B$};
 \end{axis}
 \end{tikzpicture}

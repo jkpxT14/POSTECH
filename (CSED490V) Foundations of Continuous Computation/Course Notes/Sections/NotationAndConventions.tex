@@ -10,11 +10,14 @@ that differ from the general mathematical language.
 \begin{coursenotation}
 $\Rc=\{x\in\R\mid x\text{ is computable}\}$ & Set of computable real numbers\\
 $P_{\mathrm{root}}$ & Set of multivariate integer-coefficient polynomials admitting an integer zero\\
+$\alpha\colon\Nzero\to\Q$ & Rational name of $x$: $|\alpha(i)-x|<2^{-i}$ for every $i\in\Nzero$ \\*
+$\A$ & Oracle algorithm \\*
 $\A(\alpha, n)$ & Oracle algorithm's rational output, given a name $\alpha$ and precision $n$\\
 $(E, M)$ & Floating-point format with $E$ exponent bits and $M$ fraction bits\\
-$\gamma_{E, M}$ & Floating-point representation map from bit strings to values\\
-$\overline{\mathbb F}_{E, M}, \ \overline{\mathbb F}$ & Extended floating-point values (including infinities and NaN)\\
-$\mathbb F_{E, M}, \ \mathbb F$ & Finite floating-point values\\
+$\gamma_{E, M}\colon\{0,1\}^{1+E+M}\to\overline{\mathbb F}_{E, M}$ & Floating-point representation map\\
+$\overline{\mathbb F}_{E, M}, \ \overline{\mathbb F}$ & Image of $\gamma_{E, M}$, including infinities and NaN\\
+$\mathbb F_{E, M}, \ \mathbb F$ & Finite values: $\overline{\mathbb F}_{E, M}\setminus\{-\infty,+\infty,\mathrm{NaN}\}$\\
+$b_E=2^{E-1}-1$ & Exponent bias \\
 $e_{\min}=2-2^{E-1}$ & Minimum normal exponent\\
 $e_{\max}=2^{E-1}-1$ & Maximum normal exponent\\
 $\max\mathbb F_{E, M}, \ F_{\max}$ & Largest finite value, $(2-2^{-M})2^{e_{\max}}$\\
@@ -25,31 +28,41 @@ $a\ominus b=\rnd(a-b)$ & Rounded subtraction\\
 $a\otimes b, \ a\odot b$ & Rounded multiplication, $\rnd(ab)$\\
 $a\odiv b, \ a\oslash b$ & Rounded division, $\rnd(a/b)$ ($b\ne0$)\\
 $\fma(a, b, c)=\rnd(ab+c)$ & Fused multiply-add (one rounding)\\
-$\varepsilon=2^{-M-1}$ & Unit roundoff in this course (the general notation is $u$)\\
+$\varepsilon=2^{-M-1}$ & Unit roundoff (called machine epsilon in the lectures; general notation $u$)\\
+$\delta^{\prime}$ & Additive rounding error in the subnormal range \\
+\coursemathgap
 $\displaystyle\err_{\mathrm{ulp}}(\hat x, x)=\frac{|\hat x-x|}{\ulp(x)}$ & ULP error of approximation $\hat x$ relative to $x$\\
-$e_a$ & Exponent of a nonzero finite float $a$; $e_a=e_{\min}$ for subnormals\\
+$e_a$ & Exponent of a finite float $a$; $e_a=e_{\min}$ for zero and subnormals \\
+$\Delta_{\min}=2^{e_{\min}-M}$ & Minimum positive spacing\\
 $\fasttwosum(a, b)$ & Error-free summation returning two floats with real sum $a+b$, under its hypotheses\\
-$\sigma$ & Input valuation of an expression\\
-$\Sigma$ & Set of admissible input valuations\\
+$\sigma=(\sigma_1,\dots,\sigma_N)$ & Input valuation of an expression\\
+$\Sigma$ & Set of admissible input valuations, $\prod_{i=1}^N([l_i,r_i]\cap\mathbb F)$\\
 $\llbracket e\rrbracket(\sigma)$ & Floating-point semantics of expression $e$ at $\sigma$\\
 $\llbracket e\rrbracket_{\mathrm r}(\sigma)$ & Real-valued semantics of expression $e$ at $\sigma$\\
 $\range(e)$ & Interval enclosing all floating-point outputs on $\Sigma$\\
-$\err(e)$ & Absolute-error upper bound on $\Sigma$ (not the error of a single pair of values)\\
+$\err(e)$ & Upper bound on $|\llbracket e\rrbracket(\sigma)-\llbracket e\rrbracket_{\mathrm r}(\sigma)|$ for every $\sigma\in\Sigma$\\
 $P_n$ & Space of real polynomials of degree at most $n$, including zero (Sections 7--8)\\
 $P=\bigcup_{n=0}^{\infty}P_n$ & Space of all real polynomials (Sections 7--8)\\
 $p_n^*, \ p^*$ & Minimax polynomial of degree at most $n$ on the specified set\\
+\coursemathgap
 $\displaystyle\|f\|_{\infty, X}=\max_{x\in X}|f(x)|$ & Uniform norm on a nonempty compact set $X$\\
+\coursemathgap
 $\displaystyle\err_f^n(X)=\min_{p\in P_n}\|f-p\|_{\infty, X}$ & Minimum uniform approximation error over $X$\\
-$\deriv_i(e)$ & Symbolic derivative expression with respect to $x_i$\\
+$u$ & Upper bound on the ULP error of function evaluation (Section 10) \\
+$\deriv_i(e)$ & Expression representing $\partial_i\llbracket e\rrbracket_{\mathrm r}$\\
 $|G|$ & Evaluation size of a computation graph, counting nodes, operand and output references\\
 $\JVP(\mathbf F, \mathbf a)$ & Linear map $\dot{\mathbf a}\mapsto D\mathbf F(\mathbf a)\dot{\mathbf a}$\\
-$\VJP(\mathbf F, \mathbf a)$ & Linear map $\overline{\mathbf b}^{\mathrm T}\mapsto\overline{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)$\\
-$\dot v_k$ & Tangent of intermediate variable $v_k$ in forward-mode AD\\
-$\overline v_k$ & Adjoint of intermediate variable $v_k$ in reverse-mode AD\\
+$\VJP(\mathbf F, \mathbf a)$ & Linear map $\bar{\mathbf b}^{\mathrm T}\mapsto\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)$\\
+$\dot v_k$ & Tangent of $v_k$ in the seeded input direction\\
+$\bar v_k$ & Adjoint of $v_k$, sensitivity of the seeded scalar output\\
 $\randbit()$ & Independent uniform sample from $\{0, 1\}$\\
 $\randpower(n)$ & Uniform sample from $\{0, \dots, 2^n-1\}$\\
 $\randint(m)$ & Uniform sample from $\{0, \dots, m-1\}$ ($m\in\N$)\\
-$X\sim f$ & Random variable with density $f$ (Section 13)\\
+$\rejection(f, g, c)$ & Rejection sampler with target $f$, proposal $g$ and envelope constant $c$ \\
+$X\sim f$ & Random variable with density $f$ (Section 13) \\
+$\Unif(\Omega)$ & Continuous uniform law on $\Omega=[0, 1]^d$ \\
+\coursemathgap
+$\displaystyle\Var(f)=\int_\Omega |f(\mathbf x)-I|^2\,\dd\mathbf x$ & Variance of $f(\mathbf X)$ for $\mathbf X\sim\Unif(\Omega)$, where $\displaystyle I=\int_\Omega f(\mathbf x)\,\dd\mathbf x$\\
 \end{coursenotation}
-\clearpage
+\thispagestyle{coursenotationpage}
 \pagestyle{coursenotes}

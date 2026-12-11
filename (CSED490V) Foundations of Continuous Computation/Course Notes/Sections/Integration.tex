@@ -1,6 +1,5 @@
-\Needspace{8\baselineskip}
+
 \section{Integration}
-\thispagestyle{courseopening}
 
 Let $\Omega=[0, 1]^d$ and let $f\colon\Omega\to\R$ be continuously
 differentiable (with its derivative continuous up to the boundary).
@@ -41,22 +40,23 @@ This is a sufficient worst-case bound for this rule, not a lower bound
 for every quadrature method or every function.
 
 \begin{algorithm}[Monte Carlo Integration]
-Draw independent uniform random vectors $\mathbf X_1, \dots, \mathbf X_N$
-on $\Omega$, and approximate the integral by
+Let $(\mathbf X_i)_{i\in\N}$ be an i.i.d. sequence with $\mathbf X_i\sim\Unif(\Omega)$, and use its first $N$ terms to approximate the integral by
 \[
  I_N=\frac1N\sum_{i=1}^N f(\mathbf X_i).
 \]
 \end{algorithm}
 Uniform sampling can be performed by drawing $d$ independent
 $\Unif(0, 1)$ coordinates for each vector. Since $\Omega$ has unit
-volume, $\Exp(f(\mathbf X_i))=I$.
+volume, $\Exp(f(\mathbf X_i))=I$. Define the course-specific variance
+\[
+ \Var(f)=\int_\Omega |f(\mathbf x)-I|^2\,\dd\mathbf x=\Var(f(\mathbf X_i)).
+\]
 
 \begin{theorem}[Monte Carlo Convergence and Error]
 If $f$ is square-integrable on $\Omega$, then $I_N\to I$ almost
 surely, and
 \[
- \Exp(|I_N-I|^2)=\frac1N\Var(f(\mathbf X_1)),
- \quad\Var(f(\mathbf X_1))=\int_\Omega |f(\mathbf x)-I|^2\, \dd\mathbf x.
+ \Exp(|I_N-I|^2)=\frac{\Var(f)}{N}.
 \]
 \end{theorem}
 \begin{proof}
@@ -68,15 +68,16 @@ in the variance of the sum. Thus
 \[
  \Exp(|I_N-I|^2)=\Var(I_N)
  =\frac1{N^2}\sum_{i=1}^N\Var(f(\mathbf X_i))
- =\frac{\Var(f(\mathbf X_1))}{N}.
+ =\frac{\Var(f)}{N}.
+ \qedhere
 \]
 \end{proof}
 In particular, for $\eta>0$, Chebyshev's inequality gives
 \[
- \Prob(|I_N-I|\ge\eta)\le\frac{\Var(f(\mathbf X_1))}{N\eta^2}.
+ \Prob(|I_N-I|\ge\eta)\le\frac{\Var(f)}{N\eta^2}.
 \]
 For failure probability at most $\alpha\in(0, 1)$, it is sufficient
-to choose $N\ge\Var(f(\mathbf X_1))/(\alpha\eta^2)$, rounded up
+to choose $N\ge\Var(f)/(\alpha\eta^2)$, rounded up
 (and at least one). Thus for fixed variance and confidence the
 sufficient sample size is $O(\eta^{-2})$.
 
@@ -93,8 +94,13 @@ although the variance and cost of generating a sample or evaluating
 $f$ may depend on $d$. For large $d$, this is a decisive advantage
 when those quantities are controlled.
 
-The course connects continuous objects to computation: computable
+The course can be viewed as a continuous version of algorithms, a computational version of calculus, and a foundational treatment of numerical analysis. It connects continuous objects to computation: computable
 reals and floating-point numbers underlie function evaluation;
 function evaluation supports differentiation and sampling, and sampling
 in turn enables Monte Carlo integration. Across these problems the
 central questions are correctness and efficiency.
+
+\begin{figure}[!htb]
+ \centering\input{Figures/CourseReview.tex}
+ \caption{The relationships between the computational problems studied in the course.}
+\end{figure}

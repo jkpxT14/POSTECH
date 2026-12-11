@@ -1,6 +1,5 @@
-\Needspace{8\baselineskip}
+
 \section{Automatic Differentiation}
-\thispagestyle{courseopening}
 
 Let $G$ be a computation graph for $\mathbf F\colon\R^N\to\R^M$,
 and fix an input $\mathbf a\in\R^N$. Assume the primitives are
@@ -8,7 +7,7 @@ differentiable at the evaluated operands and that arithmetic is exact.
 To compute the entry $\partial_i F_j(\mathbf a)$, one may propagate
 the effect of changing $x_i$ forward to the output, or propagate the
 sensitivity of $y_j$ backward to the input. Both approaches apply the
-chain rule while sharing intermediate values.
+chain rule while sharing intermediate values. For a fixed input index $i$, the forward tangent is $\dot v_k=\partial v_k/\partial x_i$ at $\mathbf a$. For a fixed output index $j$, the reverse adjoint $\bar v_k$ accumulates the sensitivity of $y_j$ to the node $v_k$ along all paths from it to that output. General seeds take linear combinations of these sensitivities.
 
 \begin{definition}[Jacobian-Vector Product]
 For differentiable $\mathbf F$ at $\mathbf a$, define the linear map
@@ -50,9 +49,9 @@ at the outputs this is the stated directional derivative.
 \begin{definition}[Vector-Jacobian Product]
 For differentiable $\mathbf F$ at $\mathbf a$, define the linear map
 \[
- \VJP(\mathbf F, \mathbf a)(\overline{\mathbf b}^{\mathrm T})
- =\overline{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a),
- \quad\overline{\mathbf b}\in\R^M.
+ \VJP(\mathbf F, \mathbf a)(\bar{\mathbf b}^{\mathrm T})
+ =\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a),
+ \;\bar{\mathbf b}\in\R^M.
 \]
 The result is a row of length $N$. This is the pullback of an
 output covector to an input covector.
@@ -61,12 +60,12 @@ output covector to an input covector.
 \begin{algorithm}[Reverse-Mode Automatic Differentiation]
 First evaluate the graph at $\mathbf a$ and retain the primitive
 operands needed for their derivatives. Initialize all node adjoints to
-zero and add $\overline b_j$ to the adjoint of the node referred to by
+zero and add $\bar b_j$ to the adjoint of the node referred to by
 output $y_j$. Visit primitive nodes in reverse topological order.
 For $v_k=f_k(v_{k_1}, \dots, v_{k_s})$, perform
 \[
- \overline v_{k_t}\gets\overline v_{k_t}
- +\overline v_k\partial_t f_k(v_{k_1}, \dots, v_{k_s})
+ \bar v_{k_t}\gets\bar v_{k_t}
+ +\bar v_k\partial_t f_k(v_{k_1}, \dots, v_{k_s})
  \;(t=1, \dots, s).
 \]
 If an operand occurs more than once, add each contribution separately.
@@ -75,21 +74,21 @@ input adjoints as a row. A scalar-output instance is backpropagation.
 \end{algorithm}
 
 \begin{theorem}[Correctness of Reverse Mode]
-The returned row equals $\overline{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)$.
-The seed $\overline{\mathbf b}=\mathbf e_j$ gives row $j$ of the Jacobian.
+The returned row equals $\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)$.
+The seed $\bar{\mathbf b}=\mathbf e_j$ gives row $j$ of the Jacobian.
 \end{theorem}
 \begin{proof}
 For any input direction, the first variation of the seeded scalar output
-is initially $\sum_j\overline b_j\dot y_j$. Expand this sum by replacing
+is initially $\sum_j\bar b_j\dot y_j$. Expand this sum by replacing
 output references with their node tangents. Process the nodes in reverse
-topological order: whenever a term $\overline v_k\dot v_k$ appears,
+topological order: whenever a term $\bar v_k\dot v_k$ appears,
 substitute the chain-rule identity from forward mode. The resulting
 coefficient of each operand tangent increases by exactly the specified
 adjoint update. All uses of $v_k$ have already been processed, so this
 eliminates it once and accounts for every path through it. After all
 primitive nodes have been eliminated, the original scalar variation is
-$\sum_i\overline x_i\dot a_i$. By forward-mode correctness it is also
-$\overline{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)\dot{\mathbf a}$.
+$\sum_i\bar x_i\dot a_i$. By forward-mode correctness it is also
+$\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)\dot{\mathbf a}$.
 Equality for every seed $\dot{\mathbf a}$ proves the row identity.
 \end{proof}
 
@@ -97,13 +96,13 @@ Equality for every seed $\dot{\mathbf a}$ proves the row identity.
 Let $v_1=x_1x_2$, $v_2=\exp(v_1)$, and $y=v_2+v_1$.
 Forward mode computes
 \[
- \dot v_1=x_2\dot x_1+x_1\dot x_2, \quad
- \dot v_2=v_2\dot v_1, \quad \dot y=\dot v_2+\dot v_1.
+ \dot v_1=x_2\dot x_1+x_1\dot x_2, \;
+ \dot v_2=v_2\dot v_1, \; \dot y=\dot v_2+\dot v_1.
 \]
-Reverse mode with $\overline y=1$ adds $1$ to both
-$\overline v_2$ and $\overline v_1$, then adds $v_2\overline v_2$
-to $\overline v_1$. Finally it accumulates
-$\overline x_1=(1+v_2)x_2$ and $\overline x_2=(1+v_2)x_1$.
+Reverse mode with $\bar y=1$ adds $1$ to both
+$\bar v_2$ and $\bar v_1$, then adds $v_2\bar v_2$
+to $\bar v_1$. Finally it accumulates
+$\bar x_1=(1+v_2)x_2$ and $\bar x_2=(1+v_2)x_1$.
 Both give the same derivative, without duplicating $v_1$.
 \end{example}
 \begin{figure}[!htbp]
@@ -152,12 +151,12 @@ Jacobian. Recomputing values can trade time for memory.
 \toprule
 Method & Accuracy & Full Jacobian time & Saved primal tape\\\midrule
 Numerical & Approximate & $\Theta(N|G|)$ & None\\
-Symbolic & Exact & May grow superlinearly & None required\\
+Symbolic & Exact & Can be $\Omega(N|G|^2)$ & None required\\
 Forward AD & Exact & $\Theta(N|G|)$ & None required\\
 Reverse AD & Exact & $\Theta(M|G|)$ & $O(|G|)$\\\bottomrule
 \end{tabular}
 \end{center}
-Here ``exact'' refers to exact arithmetic. Numerical differentiation is
+The symbolic bound describes unshared derivative expressions, as in the nested-product example in Section~10; it is not a bound for optimized symbolic algorithms. Here ``exact'' refers to exact arithmetic. Numerical differentiation is
 easy to implement and useful for checking derivative implementations.
 Forward AD is particularly favorable with few inputs; reverse AD with
 few outputs (e.g. scalar losses in machine learning). AD is an efficient

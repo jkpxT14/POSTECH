@@ -1,9 +1,11 @@
-\begin{tikzpicture}[>=Latex,node distance=1.4cm,op/.style={draw,rounded corners=2pt,minimum width=1.4cm,minimum height=.65cm,font=\small},font=\small]
-\node[op] (x) {$x_1$};
-\node[op,right=1.3cm of x,yshift=1.2cm] (e1) {$v_1=e_1$};
-\node[op,right=1.3cm of x] (e2) {$v_2=e_2$};
-\node[op,right=1.3cm of x,yshift=-1.2cm] (e3) {$v_3=e_3$};
-\node[op,right=1.15cm of e2,yshift=-.6cm] (v4) {$v_4=v_2v_3$};
-\node[op,right=1.15cm of v4,yshift=.9cm] (y) {$y=v_1v_4$};
+\begin{tikzpicture}[course figure,vertex/.style={circle,draw,minimum size=7mm,inner sep=1pt}]
+\node[vertex] (x) at (0,0) {$x_1$};
+\node[vertex] (e1) at (2.6,1.35) {$e_1$};
+\node[vertex] (e2) at (2.6,0) {$e_2$};
+\node[vertex] (e3) at (2.6,-1.35) {$e_3$};
+\node[vertex] (v4) at (5.3,-.68) {$\times$};
+\node[vertex] (y) at (8,.35) {$\times$};
 \foreach \a/\b in {x/e1,x/e2,x/e3,e2/v4,e3/v4,e1/y,v4/y}{\draw[->] (\a)--(\b);}
+\node[below=4pt] at (v4.south){$v_4=e_2e_3$};
+\node[right=5pt] at (y.east){$y=e_1v_4$};
 \end{tikzpicture}

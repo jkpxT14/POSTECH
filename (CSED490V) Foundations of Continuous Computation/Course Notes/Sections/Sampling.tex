@@ -1,6 +1,5 @@
-\Needspace{8\baselineskip}
+
 \section{Sampling}
-\thispagestyle{courseopening}
 
 We now assume an ideal generator returning independent samples
 $U\sim\Unif(0, 1)$ (the real-RAM model of sampling). Actual computers
@@ -31,6 +30,7 @@ $F(t)\ge u$. Thus
 (The reverse implication follows directly from the infimum.) Therefore
 \[
  \Prob(X\le x)=\Prob(U\le F(x))=F(x).
+ \qedhere
 \]
 \end{proof}
 
@@ -40,12 +40,16 @@ has density $f(x)=\lambda e^{-\lambda x}$ for $x\ge0$ and zero otherwise.
 Its CDF on $[0, \infty)$ is $F(x)=1-e^{-\lambda x}$. Solving
 $u=1-e^{-\lambda x}$ yields
 \[
- X=-\frac{\log(1-U)}{\lambda}\sim\ExpDist(\lambda).
+ X=-\frac{\ln(1-U)}{\lambda}\sim\ExpDist(\lambda).
 \]
-Since $1-U$ is also uniform on $(0, 1)$, $-\log U/\lambda$ is an
+Since $1-U$ is also uniform on $(0, 1)$, $-\ln U/\lambda$ is an
 equivalent sampler. Endpoints of the uniform interval have probability
 zero in the ideal model, but must be handled in floating-point code.
 \end{example}
+\begin{figure}[!htbp]
+ \centering\input{Figures/ExponentialDistribution.tex}
+ \caption{Density and CDF of the exponential distribution, illustrated for $\lambda=1$.}
+\end{figure}
 
 \begin{example}[Bernoulli Sampling]
 For $p\in[0, 1]$ and $U\sim\Unif(0, 1)$, put
@@ -61,15 +65,25 @@ mapped to the single value $x$.
 \end{example}
 \begin{figure}[!htbp]
  \centering\input{Figures/InversionSampling.tex}
- \caption{A discrete CDF and its generalized inverse ($p=0.4$).
+ \caption{A discrete CDF and its generalized inverse ($p=2/5$).
  The quantile interval corresponding to each jump has the same length
  as that jump. At $u=1-p$, the quantile is $0$.}
+\end{figure}
+\begin{example}
+The CDF in the next figure illustrates both a jump and a flat interval.
+Its generalized inverse satisfies $F^{-1}(0.3)=2$, $F^{-1}(0.5)=3$,
+and $F^{-1}(0.8)=4$. The infimum selects the leftmost point of the
+flat interval even though the ordinary inverse is not defined there.
+\end{example}
+\begin{figure}[!htb]
+ \centering\input{Figures/GeneralizedInverseCDF.tex}
+ \caption{A CDF with a jump at $2$ and a flat interval from $4$ to $5$.}
 \end{figure}
 
 \begin{example}[Poisson Sampling]
 For $\lambda>0$, the Poisson distribution has PMF and CDF
 \[
- p(k)=e^{-\lambda}\frac{\lambda^k}{k!}\;(k\in\Nzero), \qquad
+ p(k)=e^{-\lambda}\frac{\lambda^k}{k!}\;(k\in\Nzero), \;
  F(x)=\sum_{k=0}^{\lfloor x\rfloor}p(k)\;(x\ge0),
 \]
 with $F(x)=0$ for $x<0$. Although there is no simple closed formula
@@ -81,10 +95,14 @@ $p(k)=\lambda p(k-1)/k$ for $k\ge1$.
 Given $\lambda>0$, draw $U\sim\Unif(0, 1)$ and initialize
 $k=0$, $p=e^{-\lambda}$, $s=p$. While $U>s$, perform
 \[
- k\gets k+1, \qquad p\gets\frac{\lambda p}{k}, \qquad s\gets s+p.
+ k\gets k+1, \; p\gets\frac{\lambda p}{k}, \; s\gets s+p.
 \]
 Return $k$.
 \end{algorithm}
+\begin{figure}[!htb]
+ \centering\input{Figures/PoissonSampling.tex}
+ \caption{Inversion of the Poisson CDF ($\lambda=2$); the first level at least $u=0.55$ occurs at $x=2$.}
+\end{figure}
 In exact arithmetic, the loop invariant is $p=p(k)$ and $s=F(k)$.
 Since $F(k)\to1$ and $U<1$ almost surely, the loop terminates at the
 smallest $k$ with $F(k)\ge U$. This is exactly inversion sampling.
@@ -99,9 +117,13 @@ its quantile has no elementary closed form. One may approximate the
 CDF and quantile by polynomials, or use transformation or rejection
 sampling instead.
 
-\noindent\textbf{Transformation sampling.}
+\par\noindent\textbf{Transformation Sampling}\par
 In this section, $X\sim f$ means that the random variable $X$ has
 probability density $f$ (and similarly for a random vector).
+\begin{figure}[!htbp]
+ \centering\input{Figures/TransformationSampling.tex}
+ \caption{A change of coordinates rescales local volume by the absolute Jacobian determinant.}
+\end{figure}
 
 \begin{theorem}[Change of Variables for Densities]
 Let $\Omega\subseteq\R^n$ be open, let $\mathbf X\in\Omega$ almost
@@ -144,8 +166,8 @@ above is stronger: it does not require differentiability or injectivity.
 Draw independent $U_1, U_2\sim\Unif(0, 1)$ and return
 \[
  \begin{aligned}
- X&=\sqrt{-2\log U_1}\cos(2\pi U_2), \\
- Y&=\sqrt{-2\log U_1}\sin(2\pi U_2).
+ X&=\sqrt{-2\ln U_1}\cos(2\pi U_2), \\
+ Y&=\sqrt{-2\ln U_1}\sin(2\pi U_2).
  \end{aligned}
 \]
 Then $X, Y$ are independent standard normal random variables.
@@ -153,7 +175,7 @@ Then $X, Y$ are independent standard normal random variables.
 \begin{proof}
 The transformation $\mathbf T$ maps $(0, 1)^2$ bijectively onto the
 plane with the nonnegative horizontal ray removed. This omitted set
-has two-dimensional measure zero. Put $r=\sqrt{-2\log u_1}$ and
+has two-dimensional measure zero. Put $r=\sqrt{-2\ln u_1}$ and
 $\theta=2\pi u_2$. The polar-coordinate map has Jacobian determinant
 $r$, while $\dd r/\dd u_1=-1/(u_1r)$ and
 $\dd\theta/\dd u_2=2\pi$. Therefore
@@ -172,10 +194,10 @@ independence and both marginals are $\Normal(0, 1)$.
 
 \begin{algorithm}[Rejection Sampling]
 Let $f$ be the desired density and $g$ a proposal density that can be
-sampled. Choose a finite constant $c$ with
+sampled. The algorithm $\rejection(f, g, c)$ uses a finite constant $c$ with
 $f(x)\le cg(x)$ for every $x$ (or almost everywhere). Necessarily
 $c\ge1$, since integration gives $1\le c$. Repeat:
-\begin{enumerate}[label=(\roman*)]
+\begin{enumerate}[label=(\arabic*)]
  \item Draw independently $X\sim g$ and $U\sim\Unif(0, 1)$.
  \item Set $Y=Uc g(X)$. If $Y\le f(X)$, accept and return $X$;
  otherwise reject and repeat.
@@ -225,7 +247,7 @@ The derivative of $(1+x^2)e^{-x^2/2}$ equals
 $x(1-x^2)e^{-x^2/2}$. The ratio is maximal at $x=\pm1$
 (and tends to zero at infinity), giving
 \[
- c=\sqrt{\frac{2\pi}{e}}\approx1.5203, \qquad
+ c=\sqrt{\frac{2\pi}{e}}\approx1.5203, \;
  \frac1c\approx0.6577.
 \]
 Thus about $65.8\%$ of proposals are accepted in the ideal model.
@@ -233,6 +255,5 @@ Thus about $65.8\%$ of proposals are accepted in the ideal model.
 \begin{figure}[!htbp]
  \centering\input{Figures/RejectionSampling.tex}
  \caption{Standard normal target density $f$, standard Cauchy proposal
- $g$, and the envelope $cg$ for $c=\sqrt{2\pi/e}$. The shaded region
- is the acceptance region; the envelope touches $f$ at $x=\pm1$.}
+ $g$, and the envelope $cg$ for $c=\sqrt{2\pi/e}$. The blue region $B$ is accepted; the gray region $A\setminus B$ is rejected; the envelope touches $f$ at $x=\pm1$.}
 \end{figure}

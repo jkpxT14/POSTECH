@@ -1,6 +1,5 @@
-\Needspace{8\baselineskip}
+
 \section{Computable Functions}
-\thispagestyle{courseopening}
 
 \begin{definition}[Computable Function]
 Let $D\subseteq\R$. A function $f\colon D\to\R$ is
@@ -34,7 +33,7 @@ can be supplied to the oracle for $f$.
 \begin{example}[Basic Computable Functions]
 For $r\in\Rc$, the maps $x\mapsto x+r$ and $x\mapsto rx$ are
 computable. So are $|x|$, $\exp x$, $\sin x$, $\sqrt{x}$ on
-$[0, \infty)$, and $\log x$ on $(0, \infty)$.
+$[0, \infty)$, and $\ln x$ on $(0, \infty)$.
 In several variables, $+$, $-$, $\times$, $\min$, and $\max$ are
 computable, as is division on $\{(x, y)\in\R^2\mid y\ne0\}$.
 \end{example}
@@ -54,8 +53,8 @@ terminates and meets its requested error bound.
 \begin{corollary}[Computable Function Operations]
 If $f, g\colon D\to\R$ are computable, then so are
 \[
- |f|, \quad f+g, \quad fg, \quad \min(f, g), \quad\max(f, g),
- \quad\exp\circ f.
+ |f|, \; f+g, \; fg, \; \min(f, g), \;\max(f, g),
+ \;\exp\circ f.
 \]
 Moreover, $f/g$ is computable on $\{x\in D\mid g(x)\ne0\}$.
 \end{corollary}
@@ -77,8 +76,7 @@ vector-valued output.
 \end{proof}
 
 \begin{corollary}[Discontinuous Tests]
-The sign function $\operatorname{sgn}\colon\R\to\{-1, 0, 1\}$ and the step function $x\mapsto\indicator{\{x>0\}}$
-and the predicates $x<y$ and $x=y$, interpreted as
+The step function $H(x)=\indicator{(0,\infty)}(x)$ (denoted by $\operatorname{sgn}(x)$ in the lectures), the usual sign function, and the predicates $x<y$ and $x=y$, interpreted as
 $\{0, 1\}$-valued functions on $\R^2$, are not computable
 on their full domains.
 \end{corollary}
@@ -89,9 +87,13 @@ for $c\in\R\setminus\Rc$, the constant function $x\mapsto c$
 is continuous but not computable. A discontinuity at a point
 in the domain therefore prevents computability there.
 \end{remark}
+\begin{figure}[!htbp]
+ \centering\input{Figures/ComputableFunctions.tex}
+ \caption{At a jump, arbitrarily accurate input approximations need not yield accurate approximations of the function value.}
+\end{figure}
 
 \begin{example}[Discontinuous Functions and Their Domains]
-The step function $x\mapsto\indicator{\{x>0\}}$ is not computable on
+The step function $H$ is not computable on
 $\R$, but is computable on $\R\setminus\{0\}$: refine the
 rational approximation until its sign is certified. The same
 principle makes strict comparison computable on $x\ne y$.
@@ -107,13 +109,16 @@ allow a set of admissible outputs at the discontinuity:
  \end{cases}.
 \]
 For an output approximation with tolerance $2^{-n}$, a multivalued
-oracle must consistently name some admissible value; such a continuous
-single-valued selection does not exist on the whole real line. In a
-weaker relation model where a finite algorithm is required to return an
-exact admissible bit, the same finite-query obstruction at zero applies.
-The example is thus a specification, not a computable single-valued
-function on the original domain. A relaxed specification with overlapping
-admissible outputs on an open neighborhood can be implemented.
+oracle must consistently name some admissible value; no continuous single-valued selection exists. More strongly, even a
+ name-dependent oracle realizer cannot return an admissible bit on every
+ name: on the constant name of zero, compute to precision $n=2$.
+ The rational output determines one of the two bits. The same finite
+ transcript is valid for a sufficiently small input of the opposite sign,
+ for which that bit is inadmissible. Thus the displayed relation alone
+ does not remove the obstruction in the rational-name model. To obtain
+ a computable relation one can allow both outputs on $(-\eta,\eta)$ for
+ a fixed rational $\eta>0$: a rational approximation of error less than
+ $\eta/2$ determines an admissible bit by its sign.
 \end{example}
 
 \begin{theorem}[Computability of the Exponential Function]\label{thm:exp}
@@ -123,25 +128,25 @@ The function $\exp\colon\R\to\R$ is computable.
 First let $x\in[-\frac12, \frac12]$ and let $\alpha$ be a
 rational name. For prescribed $n\in\Nzero$, choose $m=d=n+3$ and put
 \[
- \widehat{x}=\alpha(m), \qquad
- P_d(t)=\sum_{j=0}^{d}\frac{t^j}{j!}, \qquad
- \widehat{y}=P_d(\widehat{x}).
+ \hat{x}=\alpha(m), \;
+ P_d(t)=\sum_{j=0}^{d}\frac{t^j}{j!}, \;
+ \hat{y}=P_d(\hat{x}).
 \]
 This is a finite rational computation. Since
-$|x-\widehat{x}|<2^{-m}$ and $|\widehat{x}|<1$, the mean value
+$|x-\hat{x}|<2^{-m}$ and $|\hat{x}|<1$, the mean value
 theorem and $e<3$ imply
 \[
- |e^x-e^{\widehat{x}}|<3\cdot2^{-m}.
+ |e^x-e^{\hat{x}}|<3\cdot2^{-m}.
 \]
 For $d\ge3$, Taylor's remainder is bounded by
 \[
- |e^{\widehat{x}}-P_d(\widehat{x})|
+ |e^{\hat{x}}-P_d(\hat{x})|
  \le\sum_{j=d+1}^{\infty}\frac1{j!}
  \le\sum_{j=d+1}^{\infty}2^{-j}=2^{-d}.
 \]
 Consequently,
 \[
- |e^x-\widehat{y}|<4\cdot2^{-(n+3)}<2^{-n}.
+ |e^x-\hat{y}|<4\cdot2^{-(n+3)}<2^{-n}.
 \]
 For an arbitrary $x\in\R$, query $\alpha(0)$ and choose
 $k\in\Nzero$ with $(|\alpha(0)|+1)/2^k\le\frac12$.
@@ -170,7 +175,7 @@ If the map were computable, requesting error less than $1/4$ and
 comparing the rational answer with $1/2$ would decide its Boolean
 output exactly. Consider the rational names
 \[
- \alpha(i)=0, \qquad \beta(i)=2^{-(i+1)}
+ \alpha(i)=0, \; \beta(i)=2^{-(i+1)}
  \;(i\in\Nzero),
 \]
 both naming $0$. The decision algorithm returns $0$ after
@@ -211,4 +216,3 @@ promise, neither equality nor strict comparison is decidable
 on all of $\R^2$: their indicator maps are discontinuous
 along $x=y$.
 \end{remark}
-\Needspace{8\baselineskip}

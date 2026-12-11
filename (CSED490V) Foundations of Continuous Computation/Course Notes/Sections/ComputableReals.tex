@@ -1,28 +1,31 @@
-\section{Computable Reals}\thispagestyle{courseopening}
-
+\section{Computable Reals}
 Continuous computation concerns numbers, functions, and operations on
-functions (such as differentiation and integration). A Turing machine
-and the $\lambda$-calculus are equivalent models of computability.
+functions (such as differentiation and integration). Applications include neural networks and gradient-based optimization, numerical solution of equations, simulation, ray tracing, and computational geometry. The central aim is to compute continuous objects correctly and efficiently on finite machines. A Turing machine (Alan Turing, 1936) reads and writes symbols according
+ to fixed rules; the $\lambda$-calculus (Alonzo Church, 1936) constructs and
+ applies functions. These are equivalent models of computability, reflected
+ in imperative and functional programming languages, respectively.
 Since arbitrary reals cannot all have finite descriptions, we ask which
-reals admit algorithms for their rational approximations. One construction
-of $\R$ uses Cauchy sequences of rationals modulo the equivalence
+reals admit algorithms for their rational approximations. The integers arise from signed natural numbers by identifying the two
+ representations of zero. The rationals are equivalence classes of pairs
+ $(a, b)\in\mathbb Z\times(\mathbb Z\setminus\{0\})$, where
+ $(a, b)\sim(c, d)$ iff $ad=bc$. One construction of $\R$ uses Cauchy sequences of rationals modulo the equivalence
 $(q_n)\sim(r_n)$ if $q_n-r_n\to0$. The computability definition below
 requires an effective rate of approximation.
 
 \begin{definition}[Borel Computability]
-A real number $r$ is \emph{Borel-computable} if there exists a computable
-sequence $(q_n)_{n\in\Nzero}\subseteq\Q$ such that
+A real number $r$ is \emph{Borel-computable} (Borel, 1912) if there exists a computable
+sequence $(q_n)_{n\in\Nzero}$ in $\Q$ such that
 \[
  |r-q_n|<2^{-n}\;(n\in\Nzero).
 \]
 \end{definition}
 
 \begin{definition}[Turing Computability]
-A nonnegative real number $r$ is \emph{Turing-computable} if it has a binary
+A nonnegative real number $r$ is \emph{Turing-computable} (Turing, 1936) if it has a binary
 expansion
 \[
  r=a+\sum_{i=0}^{\infty}b_i2^{-(i+1)},
- \qquad a\in\Nzero, \quad b_i\in\{0, 1\},
+ \; a\in\Nzero, \; b_i\in\{0, 1\},
 \]
 for which $i\mapsto b_i$ is computable. A negative real number is
 Turing-computable if its absolute value is Turing-computable. Dyadic
@@ -30,7 +33,6 @@ rationals admit both terminating and repeating-one binary expansions;
 the terminating expansion may be used.
 \end{definition}
 
-\Needspace{11\baselineskip}
 \begin{theorem}[Equivalence of Computability Definitions]
 For $r\in\R$, the following are equivalent:
 \begin{enumerate}[label=(\roman*)]
@@ -68,16 +70,28 @@ of mesh $2^{-(n+1)}$. Search for $m$ and $k\in\Nzero$ such that
  (q_m-2^{-m}, \ q_m+2^{-m})
  \subset\left(\frac{k}{2^{n+1}}, \frac{k+1}{2^{n+1}}\right).
 \]
-For each $m$, compute $k=\lfloor 2^{n+1}q_m\rfloor$ and check the
-two strict endpoint inequalities using rational arithmetic. The search
-terminates because $r$ is not a cell boundary and the intervals shrink
-to $r$. Since $r$ lies in the returned interval,
+The search procedure $\operatorname{find\text{-}i}(n)$ tests $m=0,1,2,\dots$ in order. For each $m$, compute $k=\lfloor 2^{n+1}q_m\rfloor$ and check the
+endpoint inequalities using rational arithmetic, and return $m$ at the first success.
+
+\courseclaim{1} The search terminates.
+
+Let $\delta$ be the distance from $r$ to the nearer cell boundary.
+Since $r$ is not dyadic, $\delta>0$. For sufficiently large $m$,
+$2^{1-m}<\delta$, and the entire approximation interval is inside the cell.
+
+\courseclaim{2} The returned interval is contained in the correct cell.
+
+Since $r$ lies in the returned interval,
 $k=\lfloor 2^{n+1}r\rfloor$; hence the $n$th binary digit is
 \[
  b_n=k\bmod 2.
 \]
 This computes the binary expansion in the non-dyadic case.
 \end{proof}
+\begin{figure}[!htbp]
+ \centering\input{Figures/DyadicIntervals.tex}
+ \caption{An approximation interval eventually lies in the dyadic cell containing $r$.}
+\end{figure}
 
 \begin{remark}
 These definitions determine the same real numbers, not uniformly
@@ -104,7 +118,7 @@ The preceding theorem allows either notion of computability.
 The set $\Rc$ is a subfield of $\R$. In particular,
 \[
  x, y\in\Rc\implies x+y, \ x-y, \ xy\in\Rc,
- \qquad y\ne0\implies\frac{x}{y}\in\Rc.
+ \; y\ne0\implies\frac{x}{y}\in\Rc.
 \]
 \end{proposition}
 \begin{proof}
@@ -168,8 +182,12 @@ real numbers exist.
 Algorithms have countably many finite descriptions, so $\Rc$ is at
 most countable. Every rational is computable by a constant
 approximation sequence; hence $\Q\subseteq\Rc$ and $\Rc$ is infinite.
-Finally, $\R$ is uncountable.
+Finally, $\R$ is uncountable, so $\R\setminus\Rc$ is uncountable.
 \end{proof}
+\begin{figure}[!htbp]
+ \centering\input{Figures/ComputableReals.tex}
+ \caption{The inclusions $\N\subsetneq\Z\subsetneq\Q\subsetneq\{\text{real algebraic numbers}\}\subsetneq\Rc\subsetneq\R$.}
+\end{figure}
 
 \begin{fact}[Hilbert's Tenth Problem]
 No algorithm decides whether an arbitrary multivariate integer-coefficient
@@ -209,4 +227,3 @@ noncomputable set $A\subseteq\Nzero$, the real number
 is noncomputable. Indeed, $A$ is neither finite nor cofinite,
 so the displayed expansion is unique; its computability would decide $A$.
 \end{remark}
-\Needspace{8\baselineskip}
