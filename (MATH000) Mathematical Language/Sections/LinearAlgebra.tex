@@ -19,22 +19,19 @@ $R_i\leftarrow R_i+cR_j$ & Add $c$ times row $j$ to row $i$, for $i\ne j$ \\
 $\mathbf{A}^{\mathrm{T}}$ & Transpose of $\mathbf{A}$ \\
 $\overline{\mathbf{A}}$ & Entrywise complex conjugate of $\mathbf{A}$ \\
 $\mathbf{A}^{\mathrm{H}}$ & Conjugate transpose of $\mathbf{A}$ \\
-$\mathbf{A}^{-1}$ & Inverse of $\mathbf{A}$ \\
-$\mathbf{I}_n, \ \mathbf{I}$ & Identity matrix \\
+$\mathbf{A}^{-1}$ & Inverse of an invertible square matrix $\mathbf{A}$ \\
+$\mathbf{I}_n, \ \mathbf{I}$ & $n\times n$ identity matrix; omit $n$ when understood \\
 $\mathbf{0}_n, \ \mathbf{0}, \ \vec{0}$ & Zero coordinate or geometric vector; $n$ specifies the dimension when needed \\
 $\mathbf{0}_{m\times n}, \ \mathbf{0}$ & Zero matrix; the dimensions may be omitted when understood \\
 $\mathbf{e}_i$ & $i$th standard basis vector \\
 $\mathbf{i}, \mathbf{j}, \mathbf{k}$ & Standard basis vectors of $\R^3$, along the $x$-, $y$-, and $z$-axes, respectively \\
 $\ones_n, \ \ones$ & All-ones vector; $n$ specifies the dimension when needed \\
 $\diag(d_1, \dots, d_n)$ & Diagonal matrix with entries $d_1, \dots, d_n$ \\
-$\det\mathbf{A}, \ \det(\mathbf{A}), \ |\mathbf{A}|$ & Determinant \\
-$\begin{aligned}[t]
-  &\rk\mathbf{A}, \ \rk(\mathbf{A}), \\
-  &\operatorname{rank}\mathbf{A}, \ \operatorname{rank}(\mathbf{A})
-\end{aligned}$ & Rank \\
-$\tr\mathbf{A}, \ \tr(\mathbf{A}), \ \trace(\mathbf{A})$ & Trace \\
-$\adj(\mathbf{A})$ & Adjugate matrix \\
-$M_{ij}$ & Minor of the $(i, j)$-entry: determinant of the submatrix obtained by deleting row $i$ and column $j$ \\
+$\det\mathbf{A}, \ |\mathbf{A}|$ & Determinant of a square matrix \\
+$\rk\mathbf{A}, \ \operatorname{rank}\mathbf{A}$ & Rank of a matrix \\
+$\tr\mathbf{A}, \ \trace\mathbf{A}$ & Trace of a square matrix \\
+$\adj(\mathbf{A})$ & Adjugate of a square matrix \\
+$M_{ij}$ & Minor of the $(i, j)$-entry of a square matrix: determinant of the submatrix obtained by deleting row $i$ and column $j$ \\
 $C_{ij}=(-1)^{i+j}M_{ij}$ & Cofactor of the $(i, j)$-entry \\
 $\mathbf{A}\otimes\mathbf{B}$ & Kronecker product of matrices $\mathbf{A}$ and $\mathbf{B}$ \\
 $\Col(\mathbf{A}), \ \im\mathbf{A}$ & Column space \\
@@ -46,8 +43,8 @@ $0_V, \ 0$ & Zero vector of $V$ \\
 $\Hom_F(V, W)$ & Vector space of $F$-linear maps from $V$ to $W$ \\
 $\End_F(V)$ & $F$-algebra of $F$-linear endomorphisms of $V$ \\*
 $\GL(V), \ \Aut_F(V)$ & Group of $F$-linear automorphisms of $V$ \\
-$\det T, \ \det(T)$ & Determinant of a linear endomorphism $T$ of a finite-dimensional vector space \\*
-$\tr T, \ \tr(T)$ & Trace of a linear endomorphism $T$ of a finite-dimensional vector space \\
+$\det T$ & Determinant of a linear endomorphism $T$ of a finite-dimensional vector space \\*
+$\tr T, \ \trace T$ & Trace of a linear endomorphism $T$ of a finite-dimensional vector space \\
 $\mathcal{L}(X, Y)$ & Space of bounded linear maps from the normed space $X$ to the normed space $Y$ \\*
 $\mathcal{L}(X)$ & Space of bounded linear endomorphisms of $X$: $\mathcal{L}(X)=\mathcal{L}(X, X)$ \\
 $\dim V$ & Dimension of $V$ \\
@@ -58,8 +55,9 @@ $V/U$ & Quotient vector space of $V$ by its vector subspace $U\subseteq V$; elem
 $\ker T$ & Kernel of a linear map $T$ \\
 $\nullity(T)=\dim\ker T$ & Nullity of a linear map $T$ \\
 $\im T$ & Image of a linear map $T$ \\
-$\rk T, \ \rk(T)$ & Rank of a linear map $T$: $\rk T=\dim\im T$ \\
+$\rk T, \ \operatorname{rank}T$ & Rank of a linear map $T$: $\rk T=\dim\im T$ \\
 $\mathcal{B}=(b_1, \dots, b_n)$ & Ordered basis \\
+$\langle e_i, e_j\rangle=\delta_{ij}$ & Orthonormality of a family of vectors $(e_i)$; an orthonormal basis also spans the space (densely in a Hilbert space) \\
 $[v]_{\mathcal{B}}$ & Coordinate vector of $v$ with respect to the ordered basis $\mathcal{B}$, represented as a column \\
 $[T]_{\mathcal{C}\leftarrow\mathcal{B}}$ & Matrix of $T\colon V\to W$ relative to domain basis $\mathcal{B}$ and codomain basis $\mathcal{C}$ \\
 $[T]_{\mathcal{B}}$ & Matrix of an endomorphism $T\colon V\to V$ when the same basis $\mathcal{B}$ is used in the domain and codomain \\
@@ -75,7 +73,7 @@ $\mathbf{u}^{\mathrm{H}}\mathbf{v}$ & Standard Hermitian inner product on $\C^n$
 $\|v\|$ & Norm of $v$ \\
 $\|\mathbf{v}\|, \ |\mathbf{v}|$ & Euclidean magnitude of $\mathbf{v}$ \\*
 \mlmathgap
-$\hat{\mathbf{v}}$ & Unit vector in the direction of $\mathbf{v}$: $\displaystyle\hat{\mathbf{v}}=\frac{\mathbf{v}}{\|\mathbf{v}\|}$ for $\mathbf{v}\ne\mathbf{0}$ \\
+$\hat{\mathbf{v}}$ & Unit vector in the direction of $\mathbf{v}$: $\displaystyle\hat{\mathbf{v}}=\frac{\mathbf{v}}{\|\mathbf{v}\|}$ for $\mathbf{v}\ne\mathbf{0}$; a known unit vector need not carry a hat \\
 \mlmathgap
 $\|\mathbf{x}\|_p$ & Vector $p$-norm: $\displaystyle\|\mathbf{x}\|_p=\left(\sum_{i=1}^n|x_i|^p\right)^{1/p}$, for $1\leq p<\infty$ \\
 $\|\mathbf{x}\|_\infty$ & Vector infinity norm: $\displaystyle\|\mathbf{x}\|_\infty=\max_{1\leq i\leq n}|x_i|$ \\
@@ -87,7 +85,7 @@ $\|\mathbf{A}\|_{\mathrm{F}}$ & Frobenius norm $\displaystyle\sqrt{\sum_{i, j}|a
 $u\perp v$ & Orthogonality \\*
 $U^\perp$ & Orthogonal complement of the subspace $U$ \\
 $\proj_U(x)$ & Orthogonal projection of $x$ onto $U$, when it exists; in a Hilbert space, it exists for every $x$ if $U$ is a closed subspace \\*
-$\proj_v(x)$ & Orthogonal projection of $x$ onto $\Span(v)$ \\
+$\proj_v(x)$ & Orthogonal projection of $x$ onto $\Span(v)$; for $v\ne0$, $\displaystyle\proj_v(x)=\frac{\langle v,x\rangle}{\|v\|^2}v$ \\
 $\mathbf{u}\times\mathbf{v}$ & Cross product in $\R^3$ \\
 $\mathbf{A}^{\mathrm{T}}=\mathbf{A}$ & Real symmetric matrix \\
 $\mathbf{A}^{\mathrm{T}}=-\mathbf{A}$ & Real skew-symmetric matrix \\
@@ -107,17 +105,17 @@ $E_\lambda(\mathbf{A}), \ V_\lambda(\mathbf{A})$ & Eigenspace of $\mathbf{A}$ as
 $\mathbf{J}_k(\lambda)$ & Jordan block of size $k$ with eigenvalue $\lambda$ \\
 $\sigma(\mathbf{A}), \ \spec(\mathbf{A})$ & Spectrum of $\mathbf{A}$ \\
 $\rho(\mathbf{A})$ & Spectral radius \\
-$\mathbf{A}\sim\mathbf{B}$ & Similar square matrices \\
+$\mathbf{A}\sim\mathbf{B}$ & Similar square matrices of the same size \\
 $\mathbf{P}_\lambda$ & Spectral projection associated with the eigenvalue $\lambda$; not necessarily orthogonal \\
 $\mathbf{A}=\mathbf{P}\mathbf{D}\mathbf{P}^{-1}$ & Diagonalization of $\mathbf{A}$, with $\mathbf{D}$ diagonal and $\mathbf{P}$ invertible \\
 $\mathbf{A}=\mathbf{Q}\mathbf{D}\mathbf{Q}^{\mathrm{T}}$ & Orthogonal diagonalization of a real symmetric matrix \\
 $\mathbf{A}=\mathbf{U}\mathbf{D}\mathbf{U}^{\mathrm{H}}$ & Unitary diagonalization of a complex normal matrix \\
 $\displaystyle\mathbf{A}=\sum_{\lambda\in\sigma(\mathbf{A})} \lambda\mathbf{P}_\lambda$ & Spectral decomposition of a diagonalizable matrix $\mathbf{A}$ \\
 \mlmathgap
-$e^{\mathbf{A}}, \ \exp\mathbf{A}$ & Matrix exponential \\
+$e^{\mathbf{A}}, \ \exp\mathbf{A}$ & Exponential of a square matrix \\
 $\mathbf{A}=\mathbf{L}\mathbf{U}$ & LU factorization, with $\mathbf{L}$ lower triangular and $\mathbf{U}$ upper triangular; with row pivoting, $\mathbf{P}\mathbf{A}=\mathbf{L}\mathbf{U}$, where $\mathbf{P}$ is a permutation matrix \\
 $\mathbf{A}=\mathbf{Q}\mathbf{R}$ & QR factorization; $\mathbf{Q}$ has orthonormal columns and $\mathbf{R}$ is upper triangular (upper trapezoidal in general) \\
-$\mathbf{A}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$ & Singular value decomposition (SVD) of $\mathbf{A}$ \\
+$\mathbf{A}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$ & Singular value decomposition (SVD) of $\mathbf{A}$; in the full form, $\mathbf{U}, \mathbf{V}$ are unitary and $\boldsymbol{\Sigma}$ is rectangular diagonal with nonnegative real entries \\
 $\sigma_i(\mathbf{A})$ & $i$th singular value of $\mathbf{A}$ \\
 $\mathbf{A}^\dagger$ & Moore--Penrose pseudoinverse of $\mathbf{A}$ \\
 $\mathbf{A}\succ0$ & Positive definite Hermitian matrix \\*
