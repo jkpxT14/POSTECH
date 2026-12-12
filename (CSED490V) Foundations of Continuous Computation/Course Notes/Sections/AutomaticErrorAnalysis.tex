@@ -77,8 +77,7 @@ The fixed $\Sigma$ is suppressed in the notation.
 We compute both bounds recursively from expression syntax. All arithmetic in the bounds themselves is exact; a floating-point implementation must round upper bounds outward (or otherwise certify the enclosures).
 \end{definition}
 
-\begin{definition}[Recursive Range Analysis]
-For constants and variables, set
+The range analysis is computed recursively. For constants and variables, set
 \[
  \range(c)=[c, c], \;
  \range(x_i)=[l_i, r_i].
@@ -90,7 +89,6 @@ For $\range(e_i)=[a_i, b_i]$, $i=1, 2$, set
  \range(e_1+e_2)
  =[\rnd(a_1+a_2), \rnd(b_1+b_2)].
 \]
-\end{definition}
 Indeed, monotonicity of exact addition and of rounding gives
 \[
  a_1+a_2\le
@@ -99,8 +97,7 @@ Indeed, monotonicity of exact addition and of rounding gives
 \]
 which proves the recursive enclosure.
 
-\begin{definition}[Recursive Absolute-Error Analysis]
-Set
+The absolute-error analysis is also recursive. Set
 \[
  \err(c)=\err(x_i)=0,
  \;\err(-e)=\err(e).
@@ -113,7 +110,6 @@ For $\range(e_i)=[a_i, b_i]$, $i=1, 2$, define
  &+\frac12\ulp(\max\{|a_1+a_2|, |b_1+b_2|\}).
  \end{aligned}
 \]
-\end{definition}
 To verify this rule, write
 $u_i=\llbracket e_i\rrbracket(\sigma)$ and
 $v_i=\llbracket e_i\rrbracket_{\mathrm r}(\sigma)$.
@@ -130,8 +126,7 @@ The triangle inequality and half-ULP bound give
 The monotonicity of $\ulp$ in $|x|$ and the range bounds
 justify the displayed recursion.
 
-\begin{definition}[Multiplication Bounds]
-For $\range(e_i)=[a_i, b_i]$, $i=1, 2$, put
+For multiplication, let $\range(e_i)=[a_i, b_i]$ for $i=1, 2$ and put
 \[
  \begin{aligned}
  p_-&\coloneqq\min\{a_1a_2, a_1b_2, b_1a_2, b_1b_2\}, \\
@@ -152,7 +147,6 @@ $\eta_i=\err(e_i)$, define
  &+\frac12\ulp(\max\{|p_-|, |p_+|\}).
  \end{aligned}
 \]
-\end{definition}
 The four endpoint products bound all exact products from
 the two intervals; rounding preserves that enclosure.
 For $u_i=\llbracket e_i\rrbracket(\sigma)$ and
@@ -167,8 +161,7 @@ $v_i=\llbracket e_i\rrbracket_{\mathrm r}(\sigma)$,
 \]
 proving soundness of the error rule.
 
-\begin{definition}[Square-Root Extension]
-The grammar may be extended by $\sqrt e$ on valuations where
+The same approach extends to square roots. The grammar may be extended by $\sqrt e$ on valuations where
 both semantics of $e$ are nonnegative. Define
 \[
  \begin{aligned}
@@ -188,7 +181,6 @@ set
  &=\sqrt{\err(e)}+\frac12\ulp(\sqrt b).
  \end{aligned}
 \]
-\end{definition}
 Range soundness follows from the monotonicity of square root and
 rounding. For $u, v\ge0$,
 \[
@@ -215,11 +207,8 @@ Independent interval bounds lose correlations between repeated
 occurrences of a variable. For $e=x_1-x_1$, understood as
 $x_1+(-x_1)$, and $x_1\in[-1, 1]$, interval propagation gives
 $[-2, 2]$, although both semantics are identically zero.
-Soundness does not imply sharpness: for $e=x_1+(-x_1)$,
-$\Sigma=[-1, 1]\cap\mathbb F$, both subexpressions have zero
-error, whereas the addition rule gives $\err(e)=\ulp(2)/2>0$.
-Even if the exact range $[0, 0]$ of the expression is known, a
-local half-ULP bound for its addition can still be positive. The true
-error is identically zero.
+For this same expression, the addition rule gives
+$\err(e)=\frac12\ulp(2)>0$ even though the true error is zero.
+Soundness does not imply sharpness.
 \end{remark}
 

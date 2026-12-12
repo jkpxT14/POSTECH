@@ -70,7 +70,8 @@ of mesh $2^{-(n+1)}$. Search for $m$ and $k\in\Nzero$ such that
  (q_m-2^{-m}, \ q_m+2^{-m})
  \subset\left(\frac{k}{2^{n+1}}, \frac{k+1}{2^{n+1}}\right).
 \]
-The search procedure $\operatorname{find\text{-}i}(n)$ tests $m=0,1,2,\dots$ in order. For each $m$, compute $k=\lfloor 2^{n+1}q_m\rfloor$ and check the
+Write $I_m=(q_m-2^{-m}, q_m+2^{-m})$. The search procedure
+$\operatorname{find\text{-}i}(n)$ tests $m=0, 1, 2, \dots$ in order. For each $m$, compute $k=\lfloor 2^{n+1}q_m\rfloor$ and check the
 endpoint inequalities using rational arithmetic, and return $m$ at the first success.
 
 \courseclaim{1} The search terminates.
@@ -117,8 +118,8 @@ The preceding theorem allows either notion of computability.
 \begin{proposition}[Closure under Arithmetic]
 The set $\Rc$ is a subfield of $\R$. In particular,
 \[
- x, y\in\Rc\implies x+y, \ x-y, \ xy\in\Rc,
- \; y\ne0\implies\frac{x}{y}\in\Rc.
+ x+y, \ x-y, \ xy\in\Rc\;(x, y\in\Rc),
+ \;\frac{x}{y}\in\Rc\;(x, y\in\Rc, \ y\ne0).
 \]
 \end{proposition}
 \begin{proof}
@@ -136,7 +137,9 @@ for inversion. This proves field closure.
 
 \begin{proposition}[Real Closedness of Computable Reals]
 Every real root of a nonzero polynomial in $\Rc[X]$ is computable.
-Consequently, $\Rc$ is real closed (not algebraically closed).
+Consequently, $\Rc$ is real closed (Rice, 1954), not algebraically
+closed. In particular, all real algebraic numbers and every real
+$n$th root of a computable real number are computable.
 \end{proposition}
 \begin{proof}
 Let $r$ be a real root. A rational $r$ is already computable.
@@ -153,7 +156,7 @@ of a uniform root-isolation algorithm on arbitrary names.
 \end{proof}
 
 \begin{proposition}[Computability of $\pi$ and $e$]
-The real numbers $\pi$ and $e$ are computable.
+The real numbers $\pi$ and $e$ are computable (Turing, 1936).
 \end{proposition}
 \begin{proof}
 Using the alternating arctangent series,
@@ -186,13 +189,14 @@ Finally, $\R$ is uncountable, so $\R\setminus\Rc$ is uncountable.
 \end{proof}
 \begin{figure}[!htbp]
  \centering\input{Figures/ComputableReals.tex}
- \caption{The inclusions $\N\subsetneq\Z\subsetneq\Q\subsetneq\{\text{real algebraic numbers}\}\subsetneq\Rc\subsetneq\R$.}
+ \caption{Every real algebraic number is computable; among the transcendental numbers, both computable and noncomputable numbers occur.}
 \end{figure}
 
 \begin{fact}[Hilbert's Tenth Problem]
 No algorithm decides whether an arbitrary multivariate integer-coefficient
-polynomial admits an integer zero. In particular, the collection of such
-polynomials having integer zeros is undecidable.
+polynomial admits an integer zero (the negative solution of Hilbert's
+tenth problem, 1970). Examples of integer-coefficient polynomials are
+$5x+3y^3$, $-x^2+4y^2+z$, and $x^n+y^n-z^n$ for fixed $n\in\N$.
 \end{fact}
 
 \begin{proposition}[A Noncomputable Real]

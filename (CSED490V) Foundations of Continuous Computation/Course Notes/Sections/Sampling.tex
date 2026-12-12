@@ -36,20 +36,24 @@ $F(t)\ge u$. Thus
 
 \begin{example}[Exponential Sampling]
 For $\lambda>0$, the exponential distribution $\ExpDist(\lambda)$
-has density $f(x)=\lambda e^{-\lambda x}$ for $x\ge0$ and zero otherwise.
-Its CDF on $[0, \infty)$ is $F(x)=1-e^{-\lambda x}$. Solving
+has density and CDF
+\[
+ f(x)=\begin{cases}
+ 0 & (x<0)\\
+ \lambda e^{-\lambda x} & (x\ge0),
+ \end{cases}
+ \; F(x)=\begin{cases}
+ 0 & (x<0)\\
+ 1-e^{-\lambda x} & (x\ge0).
+ \end{cases}
+\]
+Solving
 $u=1-e^{-\lambda x}$ yields
 \[
  X=-\frac{\ln(1-U)}{\lambda}\sim\ExpDist(\lambda).
 \]
-Since $1-U$ is also uniform on $(0, 1)$, $-\ln U/\lambda$ is an
-equivalent sampler. Endpoints of the uniform interval have probability
-zero in the ideal model, but must be handled in floating-point code.
+The inverse is evaluated for $0<U<1$, as required by the sampling model.
 \end{example}
-\begin{figure}[!htbp]
- \centering\input{Figures/ExponentialDistribution.tex}
- \caption{Density and CDF of the exponential distribution, illustrated for $\lambda=1$.}
-\end{figure}
 
 \begin{example}[Bernoulli Sampling]
 For $p\in[0, 1]$ and $U\sim\Unif(0, 1)$, put
@@ -101,7 +105,7 @@ Return $k$.
 \end{algorithm}
 \begin{figure}[!htb]
  \centering\input{Figures/PoissonSampling.tex}
- \caption{Inversion of the Poisson CDF ($\lambda=2$); the first level at least $u=0.55$ occurs at $x=2$.}
+ \caption{Inversion of the Poisson CDF ($\lambda=2$). The jump at $k$ has size $p(k)$; for $u=0.55$, the quantile is $2$.}
 \end{figure}
 In exact arithmetic, the loop invariant is $p=p(k)$ and $s=F(k)$.
 Since $F(k)\to1$ and $U<1$ almost surely, the loop terminates at the
@@ -117,7 +121,7 @@ its quantile has no elementary closed form. One may approximate the
 CDF and quantile by polynomials, or use transformation or rejection
 sampling instead.
 
-\par\noindent\textbf{Transformation Sampling}\par
+\courseheading{Transformation Sampling}
 In this section, $X\sim f$ means that the random variable $X$ has
 probability density $f$ (and similarly for a random vector).
 \begin{figure}[!htbp]

@@ -6,6 +6,10 @@
 \draw[blue,course curve] (-.4,0)--(0,0);
 \foreach \k in {0,...,6}{
  \pgfmathsetmacro{\cdf}{\lastcdf+\mass}
+ \ifnum\k<3
+  \draw[<->,gray,line width=.45pt] ({\k+.22},\lastcdf)--({\k+.22},\cdf)
+   node[midway,right=1pt,text=black]{$p(\k)$};
+ \fi
  \draw[blue,course curve] (\k,\cdf)--({min(\k+1,6.4)},\cdf);
  \draw[blue,fill=white] (\k,\lastcdf) circle (1.7pt);\fill[blue] (\k,\cdf) circle (1.7pt);
  \node[below] at (\k,0){$\k$};

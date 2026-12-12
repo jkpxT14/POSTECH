@@ -8,7 +8,7 @@ exponent gives a wide dynamic range, unlike fixed-point arithmetic.
 The price is rounding error and a finite representable range.
 
 \begin{definition}[Floating-Point Representation]
-Fix $E\ge2$ and $M\ge1$. A floating-point bit string has a sign
+Fix $E\ge2$ and $M\ge1$ (so that normal and subnormal values exist). A floating-point bit string has a sign
 bit $s$, $E$ exponent bits, and $M$ fraction bits. Write
 \[
  k=(e_1\cdots e_E)_2, \;
@@ -44,10 +44,21 @@ Define
 \]
 Thus $\mathbb F_{E, M}\subseteq\R$ consists of finite values.
 \end{definition}
-\begin{figure}[!htbp]
- \centering\input{Figures/FloatingPointRepresentation.tex}
- \caption{The sign, exponent, and fraction fields of the floating-point representation.}
-\end{figure}
+
+\begin{example}[Binary Representation of $-\pi$]
+In binary scientific notation,
+\[
+ -\pi=(-1)^1(1.1001001000\cdots)_2\,2^1.
+\]
+For $(E, M)=(3, 8)$, the exponent bias is $3$, so the stored
+exponent is $(100)_2$. The leading $1$ is implicit; rounding the
+fraction to eight bits gives the encoding
+\[
+ \underbrace{1}_{\text{sign}}\,
+ \underbrace{100}_{\text{exponent}}\,
+ \underbrace{10010010}_{\text{fraction}}.
+\]
+\end{example}
 
 \begin{remark}
 The bit strings for $+0$ and $-0$ both map to the real value $0$,
@@ -61,12 +72,10 @@ in actual IEEE arithmetic is not modeled by this value map.
 \begin{figure}[!htbp]
  \centering
  \input{Figures/FloatingPointSystemE3M2.tex}
- \caption{The nonnegative $(E, M)=(3, 2)$ format. Of the 32
- nonnegative bit-pattern encodings, 24 are normal, four represent
- zero or a subnormal value, one represents $+\infty$, and three
- represent NaN. The additional yellow marker is the
- nonrepresentable overflow threshold $K_{3, 2}=15$;
- $\max\mathbb F_{3, 2}=14$. The final strip labels the fraction bits of the special encodings, rather than real-number values.}
+ \caption{The $(E, M)=(3, 2)$ format with sign bit $s=0$.
+ The first three strips have linear real-number scales; the last
+ uses schematic positions for the four special encodings, not real values.
+ The yellow threshold is not a representable value.}
  \label{fig:fp-E3M2}
 \end{figure}
 
@@ -77,7 +86,6 @@ threshold are, respectively,
  \max\mathbb F_{E, M}=(2-2^{-M})2^{e_{\max}}, \;
  K_{E, M}=(2-2^{-M-1})2^{e_{\max}}.
 \]
-We also write $F_{\max}=\max\mathbb F_{E, M}$ when useful.
 Fix \emph{round to nearest, ties to even} throughout the notes.
 The rounding map
 $\rnd_{E, M}\colon\R\to\overline{\mathbb F}_{E, M}$ is
@@ -95,10 +103,11 @@ with an even least significant stored significand bit. In particular,
 a tie near zero is rounded to zero. Thus the selected value is unique.
 \end{definition}
 Other rounding modes include rounding upward, downward, and to odd.
-\begin{figure}[!htbp]
- \centering\input{Figures/Rounding.tex}
- \caption{Round to nearest, ties to even ($M=2$): both midpoints round to the endpoint with even last fraction bit.}
-\end{figure}
+For example, with $M=2$, the two midpoints between consecutive
+floats below round to the neighboring value with an even last fraction bit.
+\begin{center}
+ \input{Figures/Rounding.tex}
+\end{center}
 
 \begin{proposition}[Monotonicity of Rounding]
 For $x, y\in\R$,

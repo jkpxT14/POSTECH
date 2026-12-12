@@ -237,6 +237,17 @@ so the relative error is $1$ and the ULP error is $2^M$.
 When large, nearly equal quantities cancel, small errors inherited
 from intermediate calculations may dominate their difference.
 The preceding example loses the small term $a$ in its first addition.
+For $a=1$, $b=2^{M+1}$ and $c=-2^{M+1}$, the binary calculation is
+\[
+\begin{aligned}
+ a+b&=(1.\underbrace{0\cdots0}_{M}1)_2\,2^{M+1},\\
+ a\oplus b&=(1.\underbrace{0\cdots0}_{M})_2\,2^{M+1},\\
+ (a+b)+c&=1,\\
+ (a\oplus b)\oplus c&=0.
+\end{aligned}
+\]
+The discarded bit has little effect before cancellation, but becomes
+the entire exact result after cancellation.
 The effect can also expose pre-existing input errors: if
 $\hat{x}, \hat{y}\in\mathbb F$ approximate $x, y\in\R$,
 then even when subtracting the represented operands is exact,

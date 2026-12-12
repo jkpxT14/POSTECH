@@ -11,7 +11,7 @@ $y(t_0)=y_0$ & Initial condition for a scalar differential equation \\
 $y'+p(t)y=g(t)$ & Standard form of a first-order linear differential equation \\
 $\mu(t)$ & Integrating factor for a first-order linear differential equation \\
 $M(x, y)\,\dd x+N(x, y)\,\dd y=0$ & Differential form of a first-order differential equation \\
-$M_x, M_y, N_x, N_y$ & Examples of subscript notation for partial derivatives \\
+$M_x, M_y, N_x, N_y$ & Partial derivatives of $M$ and $N$ with respect to $x$ and $y$ \\
 $L[y]$ & Linear differential operator applied to $y$; in order $n$, $\displaystyle L[y]=\sum_{k=0}^{n}a_k(t)y^{(k)}$ with $a_n\not\equiv0$ \\
 $L[y]=0$ & Homogeneous linear differential equation \\
 $L[y]=g$ & Nonhomogeneous linear differential equation for nonzero $g$ \\
@@ -52,15 +52,15 @@ $\mathcal{D}(\Omega)$ & Smooth compactly supported test functions on an open set
 $\mathcal{D}'(\Omega)$ & Distributions on $\Omega$, the continuous dual of $\mathcal{D}(\Omega)$ \\
 $\mathcal{S}(\R^n)$ & Schwartz space of smooth rapidly decreasing functions, with all derivatives rapidly decreasing \\
 $\mathcal{S}'(\R^n)$ & Tempered distributions on $\R^n$, the continuous dual of $\mathcal{S}(\R^n)$ \\
-$u_x, u_t, u_{xx}, u_{xy}, u_{tt}, \dots$ & Examples of subscript notation for partial derivatives of a scalar function $u$ \\
+$u_x, u_t, u_{xx}, u_{xy}, u_{tt}, \dots$ & First and higher partial derivatives of a scalar function $u$ in subscript notation \\
 $\Box$ & Wave operator, e.g. $\Box u=\partial_t^2u-c^2\Delta u$ for wave speed $c>0$; specify the sign and scaling conventions \\
 \mlmathgap
 $\partial_{\mathbf{n}}u, \ \displaystyle\frac{\partial u}{\partial n}$ & Normal derivative of $u$: $\partial_{\mathbf{n}}u=\nabla u\cdot\mathbf{n}$, with $\mathbf{n}$ the unit normal; outward on $\partial\Omega$ for boundary conditions \\
 $u|_{\partial\Omega}=g$ & Dirichlet boundary condition on $\partial\Omega$ \\*
 $\partial_{\mathbf{n}}u|_{\partial\Omega}=g$ & Neumann boundary condition on $\partial\Omega$ \\*
 $(\alpha u+\beta\,\partial_{\mathbf{n}}u)|_{\partial\Omega}=g$ & Robin boundary condition on $\partial\Omega$ \\
-$a_n$ & Cosine coefficient of a real $2L$-periodic function: $\displaystyle a_n=\frac{1}{L}\int_{-L}^{L}f(x)\cos\frac{n\pi x}{L}\,\dd x$ for $n\geq0$ \\*
-$b_n$ & Sine coefficient of a real $2L$-periodic function: $\displaystyle b_n=\frac{1}{L}\int_{-L}^{L}f(x)\sin\frac{n\pi x}{L}\,\dd x$ for $n\geq1$ \\*
+$a_n$ & Cosine coefficient of a real $2L$-periodic function integrable over a period ($L>0$): $\displaystyle a_n=\frac{1}{L}\int_{-L}^{L}f(x)\cos\frac{n\pi x}{L}\,\dd x$ for $n\geq0$ \\*
+$b_n$ & Sine coefficient of a real $2L$-periodic function integrable over a period ($L>0$): $\displaystyle b_n=\frac{1}{L}\int_{-L}^{L}f(x)\sin\frac{n\pi x}{L}\,\dd x$ for $n\geq1$ \\*
 \mlmathgap
 $\begin{aligned}[t]
   &f(x)\sim\frac{a_0}{2}+{} \\
@@ -68,10 +68,10 @@ $\begin{aligned}[t]
 \end{aligned}$ & Real Fourier series of a $2L$-periodic function; $\sim$ denotes Fourier expansion \\
 $\mathcal{F}$ & Fourier transform operator \\*
 \mlmathgap
-$\widehat{f}(\boldsymbol{\xi}), \ (\mathcal{F}f)(\boldsymbol{\xi})$ & Fourier transform of $f$ evaluated at $\boldsymbol{\xi}$: $\displaystyle\widehat{f}(\boldsymbol{\xi})=\int_{\R^n}f(\mathbf{x})e^{-2\pi i\mathbf{x}\cdot\boldsymbol{\xi}}\,\dd\mathbf{x}$, where $\dd\mathbf{x}$ is Lebesgue measure \\*
+$\widehat{f}(\boldsymbol{\xi}), \ (\mathcal{F}f)(\boldsymbol{\xi})$ & Fourier transform of $f$ evaluated at $\boldsymbol{\xi}$: $\displaystyle\widehat{f}(\boldsymbol{\xi})=\int_{\R^n}f(\mathbf{x})e^{-2\pi i\mathbf{x}\cdot\boldsymbol{\xi}}\,\dd\mathbf{x}$, for $f\in L^1(\R^n)$; $\dd\mathbf{x}$ denotes Lebesgue measure \\*
 \mlmathgap
 $\mathcal{F}^{-1}$ & Inverse Fourier transform operator \\*
-$(\mathcal{F}^{-1}\widehat{f})(\mathbf{x})$ & Inverse Fourier transform of $\widehat{f}$ evaluated at $\mathbf{x}$ under the same normalization: $\displaystyle(\mathcal{F}^{-1}\widehat{f})(\mathbf{x})=\int_{\R^n}\widehat{f}(\boldsymbol{\xi})e^{2\pi i\mathbf{x}\cdot\boldsymbol{\xi}}\,\dd\boldsymbol{\xi}$ \\
+$(\mathcal{F}^{-1}\widehat{f})(\mathbf{x})$ & Inverse Fourier transform of $\widehat{f}$ evaluated at $\mathbf{x}$, with the same normalization: $\displaystyle(\mathcal{F}^{-1}\widehat{f})(\mathbf{x})=\int_{\R^n}\widehat{f}(\boldsymbol{\xi})e^{2\pi i\mathbf{x}\cdot\boldsymbol{\xi}}\,\dd\boldsymbol{\xi}$ for $\widehat{f}\in L^1(\R^n)$ \\
 $-(py')'+qy=\lambda wy$ & Sturm--Liouville eigenvalue equation, where $p$, $q$, and $w$ are functions of $x$ \\
 $\lambda_n$ & Sturm--Liouville eigenvalue \\
 $\phi_n$ & Sturm--Liouville eigenfunction corresponding to $\lambda_n$ \\
@@ -79,8 +79,8 @@ $\phi_n$ & Sturm--Liouville eigenfunction corresponding to $\lambda_n$ \\
 $\langle f, g\rangle_w$ & Weighted inner product $\displaystyle\langle f, g\rangle_w\coloneqq\int_a^b\overline{f(x)}g(x)w(x)\,\dd x$, on the weighted $L^2$ space with positive weight $w$ a.e. \\
 $\langle\phi_m, \phi_n\rangle_w=\delta_{mn}$ & Weighted orthonormality of eigenfunctions \\
 $G(x, \xi), \ G(\mathbf{x}, \boldsymbol{\xi})$ & Green's function \\
-$\operatorname{Ai}(x)$ & Airy function of the first kind \\
-$\operatorname{Bi}(x)$ & Airy function of the second kind \\
+$\operatorname{Ai}(x)$ & Airy function $\operatorname{Ai}$ \\
+$\operatorname{Bi}(x)$ & Airy function $\operatorname{Bi}$ \\
 $J_\nu(x)$ & Bessel function of the first kind of order $\nu$ \\
 $Y_\nu(x), \ N_\nu(x)$ & Bessel function of the second kind of order $\nu$ \\
 $I_\nu(x)$ & Modified Bessel function of the first kind of order $\nu$ \\
@@ -90,7 +90,7 @@ $H_\nu^{(2)}(x)$ & Hankel function of the second kind of order $\nu$ \\
 $P_n(x)$ & Legendre polynomial of degree $n$ \\
 $P_\nu(x)$ & Legendre function of the first kind of degree $\nu$ \\
 $Q_\nu(x)$ & Legendre function of the second kind of degree $\nu$ \\
-$P_\ell^m(x)$ & Associated Legendre function for integer degree $\ell$ and order $m$ \\
+$P_\ell^m(x)$ & Associated Legendre function for integer degree $\ell$ and order $m$; specify the domain and phase convention when relevant \\
 $H_n(x)$ & Physicists' Hermite polynomial \\
 $\mathrm{He}_n(x)$ & Probabilists' Hermite polynomial \\
 $L_n(x)$ & Ordinary Laguerre polynomial $L_n^{(0)}(x)$ \\*
