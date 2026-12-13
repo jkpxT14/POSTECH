@@ -1,13 +1,15 @@
 
-\section{Integration}
+\section{Integration}\label{sec:Integration}
 
-Let $\Omega=[0, 1]^d$ and let $f\colon\Omega\to\R$ be continuously
-differentiable (with its derivative continuous up to the boundary).
-The problem is to approximate $I=\int_\Omega f(\mathbf x)\, \dd\mathbf x$.
+Let $d\in\N$, $\Omega=[0, 1]^d$, and $f\colon\Omega\to\R$ be integrable.
+The problem is to approximate
+\[
+ I=\int_\Omega f(\mathbf x)\,\dd\mathbf x.
+\]
 
 \begin{algorithm}[Quadrature Method]
-Partition $\Omega$ into $N=m^d$ congruent cubes $Q_i$ of side length
-$1/m$, and let $\boldsymbol\xi_i$ be the center of $Q_i$. Approximate
+For $m\in\N$, divide $\Omega$ into $N=m^d$ congruent closed cubes
+$Q_i$ with pairwise disjoint interiors and side length $\dfrac1m$, and let $\boldsymbol\xi_i$ be the center of $Q_i$. Approximate
 \[
  I\approx\sum_{i=1}^N f(\boldsymbol\xi_i)\operatorname{vol}(Q_i)
    =\frac1N\sum_{i=1}^N f(\boldsymbol\xi_i).
@@ -15,7 +17,7 @@ $1/m$, and let $\boldsymbol\xi_i$ be the center of $Q_i$. Approximate
 \end{algorithm}
 
 \begin{proposition}[Quadrature Error Bound]
-The midpoint quadrature approximation satisfies
+If $f\in C^1(\Omega)$ (with the derivative continuous up to the boundary), the midpoint quadrature approximation satisfies
 \[
  \left|I-\frac1N\sum_{i=1}^N f(\boldsymbol\xi_i)\right|
  \le\frac{\sqrt d}{2N^{1/d}}\max_{\mathbf x\in\Omega}\|\nabla f(\mathbf x)\|_2.
@@ -28,7 +30,7 @@ $\|\mathbf x-\boldsymbol\xi_i\|_2\le\sqrt d/(2m)$.
 Apply the mean-value inequality along that segment:
 \[
  |f(\mathbf x)-f(\boldsymbol\xi_i)|
- \le\max_\Omega\|\nabla f\|_2\, \frac{\sqrt d}{2m}.
+ \le\max_{\mathbf z\in\Omega}\|\nabla f(\mathbf z)\|_2\frac{\sqrt d}{2m}.
 \]
 Integrate on each $Q_i$ and sum. Since the total volume is $1$,
 this gives the asserted bound with $m=N^{1/d}$.
@@ -47,23 +49,23 @@ Let $(\mathbf X_i)_{i\in\N}$ be an i.i.d. sequence with $\mathbf X_i\sim\Unif(\O
 \end{algorithm}
 Uniform sampling can be performed by drawing $d$ independent
 $\Unif(0, 1)$ coordinates for each vector. Since $\Omega$ has unit
-volume, $\Exp(f(\mathbf X_i))=I$. Define the course-specific variance
+volume, $\Exp(f(\mathbf X_i))=I$. For $f\in L^2(\Omega)$, define the
+course-specific variance
 \[
  \Var(f)=\int_\Omega |f(\mathbf x)-I|^2\,\dd\mathbf x=\Var(f(\mathbf X_i)).
 \]
 
 \begin{theorem}[Monte Carlo Convergence and Error]
-If $f$ is square-integrable on $\Omega$, then $I_N\to I$ almost
-surely, and
+For $f\in L^1(\Omega)$, $I_N\xrightarrow{\mathrm{a.s.}}I$.
+If moreover $f\in L^2(\Omega)$, then
 \[
  \Exp(|I_N-I|^2)=\frac{\Var(f)}{N}.
 \]
 \end{theorem}
 \begin{proof}
-The variables $f(\mathbf X_i)$ are independent, identically
-distributed, and integrable (by square-integrability and unit volume).
-The strong law of large numbers yields almost sure convergence.
-Moreover $\Exp(I_N)=I$ and independence eliminates the cross terms
+The variables $f(\mathbf X_i)$ are i.i.d. and integrable.
+The strong law of large numbers yields almost-sure convergence.
+If $f\in L^2(\Omega)$, then $\Exp(I_N)=I$ and independence eliminates the cross terms
 in the variance of the sum. Thus
 \[
  \Exp(|I_N-I|^2)=\Var(I_N)
@@ -72,7 +74,7 @@ in the variance of the sum. Thus
  \qedhere
 \]
 \end{proof}
-In particular, for $\eta>0$, Chebyshev's inequality gives
+For $f\in L^2(\Omega)$ and $\eta>0$, Chebyshev's inequality gives
 \[
  \Prob(|I_N-I|\ge\eta)\le\frac{\Var(f)}{N\eta^2}.
 \]
@@ -85,14 +87,3 @@ The Monte Carlo rate has an exponent independent of dimension,
 although the variance and cost of generating a sample or evaluating
 $f$ may depend on $d$. For large $d$, this is a decisive advantage
 when those quantities are controlled.
-
-The course can be viewed as a continuous version of algorithms, a computational version of calculus, and a foundational treatment of numerical analysis. It connects continuous objects to computation: computable
-reals and floating-point numbers underlie function evaluation;
-function evaluation supports differentiation and sampling, and sampling
-in turn enables Monte Carlo integration. Across these problems the
-central questions are correctness and efficiency.
-
-\begin{figure}[!htb]
- \centering\input{Figures/CourseReview.tex}
- \caption{The relationships between the computational problems studied in the course.}
-\end{figure}

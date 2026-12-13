@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{CourseNotesStyle}[2026/12/12 CSED490V course-notes style v13]
+\ProvidesPackage{CourseNotesStyle}[2026/12/13 CSED490V course-notes style v14]
 % Page design follows the established MATH000/MATH200 document family.
 \RequirePackage[a4paper,margin=1in]{geometry}
 \RequirePackage[T1]{fontenc}
@@ -19,8 +19,10 @@
 \RequirePackage{array}
 \RequirePackage[section]{placeins}
 \RequirePackage{graphicx}
+\RequirePackage{capt-of}
 \RequirePackage{xcolor}
 \RequirePackage[hidelinks]{hyperref}
+\RequirePackage{accsupp}
 \RequirePackage{tikz}
 \usetikzlibrary{decorations.pathreplacing,arrows.meta,positioning,calc}
 \RequirePackage{pgfplots}
@@ -30,16 +32,20 @@
 % The dots scale with the actual glyph box in each mathematical style.
 \newsavebox{\courseodivbox}
 \newdimen\courseodivdiam
-\newcommand{\odiv}{\mathbin{\mathpalette\courseodivaux\relax}}
+\DeclareRobustCommand{\odiv}{\mathbin{\mathpalette\courseodivaux\relax}}
 \newcommand{\courseodivaux}[2]{%
   \begingroup
   \sbox{\courseodivbox}{$\m@th#1\ominus$}%
   \courseodivdiam=\dimexpr\ht\courseodivbox+\dp\courseodivbox\relax
   \tikz[baseline=(sym.base),inner sep=0pt,outer sep=0pt]{%
-    \node[inner sep=0pt,outer sep=0pt] (sym) {\usebox{\courseodivbox}};%
+    \node[inner sep=0pt,outer sep=0pt] (sym) {%
+      \BeginAccSupp{method=hex,unicode,ActualText=2A38}%
+      \usebox{\courseodivbox}%
+      \EndAccSupp{}% 
+    };%
     \begin{scope}[shift={(sym.center)}]
-      \fill (0,{.245*\courseodivdiam}) circle[radius={.077*\courseodivdiam}];%
-      \fill (0,{-.245*\courseodivdiam}) circle[radius={.077*\courseodivdiam}];%
+      \fill (0,{.245*\courseodivdiam}) circle[radius={.070*\courseodivdiam}];%
+      \fill (0,{-.245*\courseodivdiam}) circle[radius={.070*\courseodivdiam}];%
     \end{scope}%
   }%
   \endgroup
@@ -135,10 +141,16 @@
  \bottomrule\endfoot
 }{\end{longtable}}
 \newcommand{\coursemathgap}{\addlinespace[0.25em]}
-\newcommand{\courseclaim}[1]{\par\noindent\textbf{Claim #1.}\hspace{0.5em}}
+\newcommand{\courselocalargument}[3]{%
+ \par\addvspace{3pt}\Needspace{2\baselineskip}%
+ \noindent\textbf{#1 #2.}\hspace{0.5em}#3\par\nobreak\noindent\ignorespaces}
+\newcommand{\courseclaim}[2]{\courselocalargument{Claim}{#1}{#2}}
+\newcommand{\coursecase}[2]{\courselocalargument{Case}{#1}{#2}}
+\newcommand{\coursestep}[2]{\courselocalargument{Step}{#1}{#2}}
 % Consistent textbook figure primitives; color is chosen by mathematical role.
 \definecolor{coursegreen}{RGB}{0,128,0}
 \definecolor{courseorange}{RGB}{255,165,0}
+\definecolor{courseyellow}{RGB}{222,184,0}
 \tikzset{course figure/.style={font=\small,>=Latex},
  course axis/.style={->,line width=.45pt},
  course curve/.style={line width=.85pt},

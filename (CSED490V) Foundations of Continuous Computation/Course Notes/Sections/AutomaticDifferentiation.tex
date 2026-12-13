@@ -1,22 +1,23 @@
 
-\section{Automatic Differentiation}
+\section{Automatic Differentiation}\label{sec:AutomaticDifferentiation}
 
-Let $G$ be a computation graph for $\mathbf F\colon\R^N\to\R^M$,
-and fix an input $\mathbf a\in\R^N$. Assume the primitives are
+Let $G$ be a computation graph for $\mathbf F\colon D\to\R^M$,
+where $D\subseteq\R^N$, and fix an interior point $\mathbf a\in D$. Assume the primitives are
 differentiable at the evaluated operands and that arithmetic is exact.
 To compute the entry $\partial_i F_j(\mathbf a)$, one may propagate
 the effect of changing $x_i$ forward to the output, or propagate the
 sensitivity of $y_j$ backward to the input. Both approaches apply the
-chain rule while sharing intermediate values. For a fixed input index $i$, the forward tangent is $\dot v_k=\partial v_k/\partial x_i$ at $\mathbf a$. For a fixed output index $j$, the reverse adjoint $\bar v_k$ accumulates the sensitivity of $y_j$ to the node $v_k$ along all paths from it to that output. General seeds take linear combinations of these sensitivities.
+chain rule while sharing intermediate values. For a fixed input index $i$, the forward tangent is $\dot v_k=\dfrac{\partial v_k}{\partial x_i}$ at $\mathbf a$. For a fixed output index $j$, the reverse adjoint $\bar v_k$ accumulates the sensitivity of $y_j$ to the node $v_k$ along all paths from it to that output. General seeds take linear combinations of these sensitivities.
 
 \begin{definition}[Jacobian-Vector Product]
-For differentiable $\mathbf F$ at $\mathbf a$, define the linear map
+For differentiable $\mathbf F$ at $\mathbf a$, define
 \[
- \JVP(\mathbf F, \mathbf a)(\dot{\mathbf a})
- =D\mathbf F(\mathbf a)\dot{\mathbf a}
- \in\R^M\;(\dot{\mathbf a}\in\R^N).
+ \begin{aligned}
+ \JVP(\mathbf F, \mathbf a)&\colon\R^N\to\R^M,\\
+ \dot{\mathbf a}&\mapsto D\mathbf F(\mathbf a)\dot{\mathbf a}.
+ \end{aligned}
 \]
-It maps a tangent of the input to a tangent of the output.
+It maps the input tangent space to the output tangent space.
 \end{definition}
 
 \begin{algorithm}[Forward-Mode Automatic Differentiation]
@@ -28,7 +29,7 @@ its tangent
  \dot v_k=\sum_{t=1}^s\partial_t f_k(v_{k_1}, \dots, v_{k_s})\dot v_{k_t}.
 \]
 Constants have zero tangent. Return the tangents at the output nodes.
-Equivalently, apply $\JVP(f_k,(v_{k_1}, \dots, v_{k_s}))$ to the
+Equivalently, apply $\JVP(f_k, (v_{k_1}, \dots, v_{k_s}))$ to the
 column of operand tangents at each node.
 \end{algorithm}
 
@@ -47,14 +48,16 @@ at the outputs this is the stated directional derivative.
 \end{proof}
 
 \begin{definition}[Vector-Jacobian Product]
-For differentiable $\mathbf F$ at $\mathbf a$, define the linear map
+For differentiable $\mathbf F$ at $\mathbf a$, define
 \[
- \VJP(\mathbf F, \mathbf a)(\bar{\mathbf b}^{\mathrm T})
- =\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a),
- \;\bar{\mathbf b}\in\R^M.
+ \begin{aligned}
+ \VJP(\mathbf F, \mathbf a)&\colon M_{1\times M}(\R)\to M_{1\times N}(\R),\\
+ \bar{\mathbf b}^{\mathrm T}&\mapsto\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a).
+ \end{aligned}
 \]
-The result is a row of length $N$. This is the pullback of an
-output covector to an input covector.
+This maps the output cotangent space to the input cotangent space,
+with covectors represented by rows. Each primitive must provide a JVP
+and a VJP for the corresponding mode.
 \end{definition}
 
 \begin{algorithm}[Reverse-Mode Automatic Differentiation]
@@ -79,7 +82,7 @@ The seed $\bar{\mathbf b}=\mathbf e_j$ gives row $j$ of the Jacobian.
 \end{theorem}
 \begin{proof}
 For any input direction, the first variation of the seeded scalar output
-is initially $\sum_j\bar b_j\dot y_j$. Expand this sum by replacing
+is initially $\displaystyle\sum_j\bar b_j\dot y_j$. Expand this sum by replacing
 output references with their node tangents. Process the nodes in reverse
 topological order: whenever a term $\bar v_k\dot v_k$ appears,
 substitute the chain-rule identity from forward mode. The resulting
@@ -87,7 +90,7 @@ coefficient of each operand tangent increases by exactly the specified
 adjoint update. All uses of $v_k$ have already been processed, so this
 eliminates it once and accounts for every path through it. After all
 primitive nodes have been eliminated, the original scalar variation is
-$\sum_i\bar x_i\dot a_i$. By forward-mode correctness it is also
+$\displaystyle\sum_i\bar x_i\dot a_i$. By forward-mode correctness it is also
 $\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)\dot{\mathbf a}$.
 Equality for every seed $\dot{\mathbf a}$ proves the row identity.
 \end{proof}
@@ -96,8 +99,7 @@ Equality for every seed $\dot{\mathbf a}$ proves the row identity.
 Let $v_1=x_1x_2$, $v_2=\exp(v_1)$, and $y=v_2+v_1$.
 Forward mode computes
 \[
- \dot v_1=x_2\dot x_1+x_1\dot x_2, \;
- \dot v_2=v_2\dot v_1, \; \dot y=\dot v_2+\dot v_1.
+ \dot v_1=x_2\dot x_1+x_1\dot x_2, \dot v_2=v_2\dot v_1, \dot y=\dot v_2+\dot v_1.
 \]
 Reverse mode with $\bar y=1$ adds $1$ to both
 $\bar v_2$ and $\bar v_1$, then adds $v_2\bar v_2$
@@ -156,10 +158,10 @@ Forward AD & Exact & $\Theta(N|G|)$ & None required\\
 Reverse AD & Exact & $\Theta(M|G|)$ & $O(|G|)$\\\bottomrule
 \end{tabular}
 \end{center}
-The symbolic bound describes unshared derivative expressions, as in the nested-product example in Section~10; it is not a bound for optimized symbolic algorithms. Here ``exact'' refers to exact arithmetic. Numerical differentiation is
+The symbolic bound describes unshared derivative expressions, as in the nested-product example in Section~\ref{sec:ClassicalDifferentiation}; it is not a bound for optimized symbolic algorithms. Here ``exact'' refers to exact arithmetic. Numerical differentiation is
 easy to implement and useful for checking derivative implementations.
 Forward AD is particularly favorable with few inputs; reverse AD with
 few outputs (e.g. scalar losses in machine learning). AD is an efficient
 way to compose linear approximations by applying the chain rule to the
 computation graph, and is implemented in modern differentiable
-programming frameworks.
+programming frameworks such as PyTorch, TensorFlow, and JAX.

@@ -1,5 +1,5 @@
 
-\section{Minimax Polynomials}
+\section{Minimax Polynomials}\label{sec:MinimaxPolynomials}
 
 Weierstrass's theorem shows that polynomials approximate every
 continuous function arbitrarily well if their degrees are
@@ -11,11 +11,8 @@ Let $f\in C([a, b])$ and $n\in\Nzero$. A polynomial
 $p_n^*\in P_n$ is called a \emph{minimax polynomial} of $f$
 of degree at most $n$ if
 \[
- \|f-p_n^*\|_\infty
- \le\|f-p\|_\infty\;(p\in P_n).
+ p_n^*\in\argmin_{p\in P_n}\|f-p\|_\infty.
 \]
-Equivalently, $p_n^*$ minimizes
-$\max_{x\in[a, b]}|f(x)-p(x)|$ over $p\in P_n$.
 \end{definition}
 
 A minimum need not exist for an arbitrary optimization problem:
@@ -25,8 +22,8 @@ its two minimizers are $-1$ and $1$. Existence and uniqueness
 of minimax polynomials therefore require justification.
 
 \begin{example}[Degree-Zero Minimax Polynomial]
-Let $m=\min_{x\in[a, b]}f(x)$ and
-$M=\max_{x\in[a, b]}f(x)$. Since $f$ is continuous,
+Let $m=\displaystyle\min_{x\in[a, b]}f(x)$ and
+$M=\displaystyle\max_{x\in[a, b]}f(x)$. Since $f$ is continuous,
 these extrema are attained. For any constant $c$,
 \[
  \|f-c\|_\infty=\max\{|M-c|, |m-c|\}
@@ -53,9 +50,7 @@ exists a minimax polynomial $p_n^*\in P_n$ of $f$.
 The vector space $P_n$, equipped with $\|\cdot\|_\infty$,
 is finite-dimensional. Fix
 \[
- C=2\|f\|_\infty+1>0,
- \;
- K=\{p\in P_n\mid\|p\|_\infty\le C\}.
+ C=2\|f\|_\infty+1>0, K=\{p\in P_n\mid\|p\|_\infty\le C\}.
 \]
 Since closed bounded subsets of a finite-dimensional normed
 space are compact, $K$ is compact. Moreover,
@@ -87,9 +82,9 @@ reverse triangle inequality gives the same bounded search set.
 Uniqueness, however, depends on the norm and the approximation space.
 
 \begin{example}[Degree-One Minimax Polynomial]
-For $f(x)=x^2$ on $[0, 1]$, the line $p(x)=x-1/8$ is
-optimal: its error $x^2-x+1/8$ takes values $1/8,-1/8, 1/8$
-at $0, 1/2, 1$, respectively. Its uniform error is $1/8$.
+For $f(x)=x^2$ on $[0, 1]$, the line $p(x)=x-\dfrac18$ is
+optimal: its error $x^2-x+\dfrac18$ takes values $\dfrac18, -\dfrac18, \dfrac18$
+at $0, \dfrac12, 1$, respectively. Its uniform error is $1/8$.
 Starting from the secant $x$, translating down by $1/8$
 balances the positive and negative extrema. For a different initial
 slope, adjusting the slope as well as the intercept may be necessary.
@@ -103,11 +98,11 @@ The theorem below establishes optimality.
 
 \begin{definition}[Alternating Set]
 For a nonempty compact set $X\subseteq[a, b]$ and $g\in C(X)$, write
-$\|g\|_{\infty, X}=\max_{x\in X}|g(x)|$.
-An alternating set of size $m$ for $g$ on $X$ is a set
+$\|g\|_{\infty, X}=\displaystyle\max_{x\in X}|g(x)|$.
+For $m\in\N$, an alternating set of size $m$ for $g$ on $X$ is a set
 $\{x_0<\cdots<x_{m-1}\}\subseteq X$ such that for some $E\in\R$,
 \[
- g(x_i)=(-1)^i E\;(i=0, \dots, m-1), \; |E|=\|g\|_{\infty, X}.
+ g(x_i)=(-1)^i E\;(i=0, \dots, m-1), \quad |E|=\|g\|_{\infty, X}.
 \]
 When the norm is zero, any ordered set of distinct points satisfies
 this equality.
@@ -128,8 +123,8 @@ $n+1$ distinct roots of $q-p$, impossible for a nonzero member
 of $P_n$.
 
 Conversely, suppose there are not $n+2$ alternating extrema.
-The sets $A_+=\{x\in X:r(x)=E_0\}$ and
-$A_-=\{x\in X:r(x)=-E_0\}$ are disjoint compact sets. Their
+The sets $A_+=\{x\in X\mid r(x)=E_0\}$ and
+$A_-=\{x\in X\mid r(x)=-E_0\}$ are disjoint compact sets. Their
 union, in increasing order, consists of at most $n+1$ successive
 sign blocks: otherwise selecting one extremum from each of the
 first $n+2$ blocks would give an alternating set. Opposite-sign
@@ -162,7 +157,7 @@ approximated exactly.
 
 If $f$ is differentiable on $(a, b)$ and the endpoints $x_0, x_{n+1}$
 of an alternating set are given, the remaining $n$ points and
-$n+1$ coefficients of $p(x)=\sum_{j=0}^n c_jx^j$, together with
+$n+1$ coefficients of $p(x)=\displaystyle\sum_{j=0}^n c_jx^j$, together with
 $E$, are $2n+2$ unknowns. They satisfy the $2n+2$ equations
 \[
  \begin{cases}
@@ -180,16 +175,16 @@ nondifferentiable, and the above system is nonlinear; a computational
 method is needed.
 
 \begin{theorem}[Uniqueness of Minimax Polynomials]
-For $a<b$, $f\in C([a, b])$ and $n\in\Nzero$, the minimax polynomial
-$p_n^*$ is unique.
+For $a<b$, $f\in C([a, b])$ and $n\in\Nzero$, \[
+ \argmin_{p\in P_n}\|f-p\|_\infty=\{p_n^*\}.
+\]
 \end{theorem}
 \begin{proof}
 Let $p, q\in P_n$ both attain the optimal error $E_0$. If $E_0=0$,
 they agree on $[a, b]$. Otherwise, by the triangle inequality,
 $(p+q)/2$ is also optimal. At its $n+2$ alternating extrema,
 \[
- f(x_i)-\frac{p(x_i)+q(x_i)}2=(-1)^i E,
- \; |E|=E_0.
+ f(x_i)-\frac{p(x_i)+q(x_i)}2=(-1)^i E, |E|=E_0.
 \]
 Both $f(x_i)-p(x_i)$ and $f(x_i)-q(x_i)$ belong to $[-E_0, E_0]$.
 Their mean equals an endpoint of this interval, so they coincide.
@@ -220,11 +215,13 @@ For a nonempty compact $X\subseteq[a, b]$ and $f\in C(X)$, set
  \err_f^n(X)=\min_{p\in P_n}\|f-p\|_{\infty, X}.
 \]
 For $|X|\le n+1$ the minimum is zero by interpolation; for larger
-sets the norm is a norm on $P_n$ and the existence proof above applies.
+sets the restriction of the norm to $P_n$ is a norm and the existence
+proof above applies. For $|X|=n+1$, the interpolant is unique; for
+$1\le|X|\le n$, it is not unique.
 \end{definition}
 
 \begin{theorem}[Reduction to Finite Sets]
-For $X\subseteq[a, b]$ with $|X|=n+2$,
+Let $a<b$, $f\in C([a, b])$, and $n\in\Nzero$. For $X\subseteq[a, b]$ with $|X|=n+2$,
 \[
  \err_f^n(X)\le\err_f^n([a, b]),
 \]
@@ -240,17 +237,18 @@ $X$ at most $\err_f^n(X)$ and hence is its unique minimizer.
 \end{proof}
 
 \begin{algorithm}[Remez Exchange Algorithm]
-Let $f\in C([a, b])$, $n\in\Nzero$, and let $X$ initially consist
-of $n+2$ distinct ordered points (for example, equally spaced points).
+Let $f\in C([a, b])$, $a<b$, $n\in\Nzero$, and choose an initial
+reference set $X=\{x_0<\cdots<x_{n+1}\}\subseteq[a, b]$ (e.g. equally
+spaced points).
 The method dates to 1934. Repeat the following operations.
 \begin{enumerate}[label=(\arabic*)]
  \item Solve the finite-set system for $\hat p\in P_n$ and $E$.
- \item Compute $\|f-\hat p\|_{\infty,[a, b]}$ and choose a point
+ \item Compute $\|f-\hat p\|_{\infty, [a, b]}$ and choose a point
  $\eta$ attaining it. If this equals $|E|$, return $\hat p$.
- \item If $E=0$, replace any old point by $\eta$. Otherwise insert $\eta$ and remove an old point so that the resulting $n+2$ residuals alternate in sign. Replace $X$ by this new set.
+ \item If $E=0$, replace any old point by $\eta$. Otherwise insert $\eta$ and remove an old point so that the resulting $n+2$ residuals alternate in sign. Update $X\gets(X\setminus\{x_i\})\cup\{\eta\}$, where $x_i$ is the removed point.
 \end{enumerate}
 For a positive stopping tolerance, step (2) may instead stop when
-$\|f-\hat p\|_{\infty,[a, b]}-|E|$ is at most that tolerance.
+$\|f-\hat p\|_{\infty, [a, b]}-|E|$ is at most that tolerance.
 \end{algorithm}
 If $E\ne0$, an interior insertion replaces its neighbor with the same
 sign; an exterior insertion replaces the adjacent endpoint if its sign
@@ -270,16 +268,16 @@ Thus the next finite-set error is positive.
 For one nonterminal exchange from $X$ to $X'$, the finite-set error
 strictly increases. At any iteration,
 \[
- 0\le\|f-\hat p\|_{\infty,[a, b]}-\|f-p_n^*\|_{\infty,[a, b]}
- \le\|f-\hat p\|_{\infty,[a, b]}-\|f-\hat p\|_{\infty, X}.
+ 0\le\|f-\hat p\|_{\infty, [a, b]}-\|f-p_n^*\|_{\infty, [a, b]}
+ \le\|f-\hat p\|_{\infty, [a, b]}-\|f-\hat p\|_{\infty, X}.
 \]
 \end{proposition}
 \begin{proof}
 For ordered points $z_0<\cdots<z_{n+1}$, put
-$w_i=1/\prod_{j\ne i}(z_i-z_j)$. Lagrange interpolation shows
-$\sum_i w_i p(z_i)=0$ for $p\in P_n$ by comparing the coefficient
+$w_i=1/\displaystyle\prod_{j\ne i}(z_i-z_j)$. Lagrange interpolation shows
+$\displaystyle\sum_i w_i p(z_i)=0$ for $p\in P_n$ by comparing the coefficient
 of degree $n+1$. The signs of $w_i$ alternate. Therefore the finite-set
-error is $|\sum_i w_i f(z_i)|/\sum_i|w_i|$.
+error is $|\displaystyle\sum_i w_i f(z_i)|/\displaystyle\sum_i|w_i|$.
 For $X'$, use $f-\hat p$ instead of $f$ in this expression.
 Its alternating residuals have magnitude at least $|E|$, with one
 strictly larger; the weighted average is strictly larger. The zero-error
@@ -302,7 +300,7 @@ $\err_f^n([a, b])$, so they converge.
 The reference points stay uniformly separated. Otherwise a subsequence
 of the ordered reference tuples converges in $[a, b]^{n+2}$ to a tuple
 with at most $n+1$ distinct points. For each tuple define the weights
-$w_i$ as in the preceding proof and normalize them by $\sum_j|w_j|$.
+$w_i$ as in the preceding proof and normalize them by $\displaystyle\sum_j|w_j|$.
 Passing to a further subsequence, the normalized weights converge to
 numbers $\lambda_i$. The limiting signed weighted sum annihilates
 all polynomials in $P_n$. At each distinct limit point, an interpolating
@@ -318,7 +316,7 @@ and $L=b-a$, then each $|w_i|$ lies between $L^{-(n+1)}$ and
 $\delta^{-(n+1)}$. At the new reference set, the weighted-average
 formula in the preceding proof shows that the increase in finite-set
 error is at least $c$ times the old full-error gap
-$\|f-\hat p\|_{\infty,[a, b]}-\|f-\hat p\|_{\infty, X}$.
+$\|f-\hat p\|_{\infty, [a, b]}-\|f-\hat p\|_{\infty, X}$.
 Since the errors converge, their successive differences tend to zero,
 and therefore so does the gap. The error bound proves that the full
 errors converge to $\err_f^n([a, b])$.
@@ -330,8 +328,7 @@ sequence converges uniformly to $p_n^*$.
 \end{proof}
 In particular, stopping when the gap is at most $\Delta>0$ certifies
 \[
- \|f-\hat p\|_{\infty,[a,b]}\le\|f-p_n^*\|_{\infty,[a,b]}+\Delta.
+ \|f-\hat p\|_{\infty, [a, b]}\le\|f-p_n^*\|_{\infty, [a, b]}+\Delta.
 \]
 Computing a global maximizer of the residual is itself a numerical
-problem in implementations; the finite-error certificate remains useful
-when exact termination cannot be expected.
+problem in implementations; the certificate requires an exact maximum or a certified upper bound, not merely evaluation on a finite test grid.

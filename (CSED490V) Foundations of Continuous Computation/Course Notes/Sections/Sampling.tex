@@ -1,16 +1,16 @@
 
-\section{Sampling}
+\section{Sampling}\label{sec:Sampling}
 
 We now assume an ideal generator returning independent samples
-$U\sim\Unif(0, 1)$ (the real-RAM model of sampling). Actual computers
-approximate these samples as in Section~12. The aim is to generate
+$U\sim\Unif(0, 1)$ with $0<U<1$ (the ideal real-RAM model of sampling). Actual computers
+approximate these samples as in Section~\ref{sec:RandomNumbers}. The aim is to generate
 random variables with a prescribed CDF or density.
 
 \begin{definition}[Generalized Inverse of a CDF]
 For a CDF $F\colon\R\to[0, 1]$, its generalized inverse (quantile
 function) is
 \[
- F^{-1}(u)=\inf\{x\in\R\mid F(x)\ge u\}\;(0<u<1).
+ F^{-1}\colon(0, 1)\to\R,\quad F^{-1}(u)=\inf\{x\in\R\mid F(x)\ge u\}.
 \]
 It is finite because $F$ tends to $0$ and $1$ at the two infinities.
 For a continuous strictly increasing CDF with range $(0, 1)$, this
@@ -25,7 +25,7 @@ For $u\in(0, 1)$, let $t=F^{-1}(u)$. By monotonicity of $F$,
 $F(t+1/k)\ge u$ for all $k\in\N$, so right-continuity implies
 $F(t)\ge u$. Thus
 \[
- F^{-1}(u)\le x\iff u\le F(x).
+ F^{-1}(u)\le x\Leftrightarrow u\le F(x).
 \]
 (The reverse implication follows directly from the infimum.) Therefore
 \[
@@ -63,9 +63,11 @@ For $p\in[0, 1]$ and $U\sim\Unif(0, 1)$, put
  1 & (U>1-p).
  \end{cases}
 \]
-Then $X\sim\Bern(p)$. More generally, a jump of $F$ at $x$ corresponds
-to an interval of quantile levels of length $F(x)-F(x^-)$ that are
-mapped to the single value $x$.
+Then $X\sim\Bern(p)$. More generally,
+\[
+ F(x^-)<u\le F(x)\Rightarrow F^{-1}(u)=x\;(0<u<1).
+\]
+The interval of quantile levels has length $F(x)-F(x^-)$.
 \end{example}
 \begin{figure}[!htbp]
  \centering\input{Figures/InversionSampling.tex}
@@ -87,8 +89,7 @@ flat interval even though the ordinary inverse is not defined there.
 \begin{example}[Poisson Sampling]
 For $\lambda>0$, the Poisson distribution has PMF and CDF
 \[
- p(k)=e^{-\lambda}\frac{\lambda^k}{k!}\;(k\in\Nzero), \;
- F(x)=\sum_{k=0}^{\lfloor x\rfloor}p(k)\;(x\ge0),
+ p(k)=e^{-\lambda}\frac{\lambda^k}{k!}\;(k\in\Nzero), F(x)=\sum_{k=0}^{\lfloor x\rfloor}p(k)\;(x\ge0),
 \]
 with $F(x)=0$ for $x<0$. Although there is no simple closed formula
 for its quantile, the probabilities satisfy $p(0)=e^{-\lambda}$ and
@@ -99,7 +100,7 @@ $p(k)=\lambda p(k-1)/k$ for $k\ge1$.
 Given $\lambda>0$, draw $U\sim\Unif(0, 1)$ and initialize
 $k=0$, $p=e^{-\lambda}$, $s=p$. While $U>s$, perform
 \[
- k\gets k+1, \; p\gets\frac{\lambda p}{k}, \; s\gets s+p.
+ k\gets k+1, p\gets\frac{\lambda p}{k}, s\gets s+p.
 \]
 Return $k$.
 \end{algorithm}
@@ -150,9 +151,9 @@ $A\subseteq\mathbf T(\Omega)$, the change-of-variables formula yields
  \begin{aligned}
  \Prob(\mathbf Y\in A)
  &=\Prob(\mathbf X\in\mathbf T^{-1}(A))\\
- &=\int_{\mathbf T^{-1}(A)}p(\mathbf x)\, \dd\mathbf x\\
+ &=\int_{\mathbf T^{-1}(A)}p(\mathbf x)\,\dd\mathbf x\\
  &=\int_A p(\mathbf T^{-1}(\mathbf y))
-         |\det D\mathbf T^{-1}(\mathbf y)|\, \dd\mathbf y.
+         |\det D\mathbf T^{-1}(\mathbf y)|\,\dd\mathbf y.
  \end{aligned}
 \]
 This is precisely the density assertion.
@@ -181,8 +182,7 @@ The transformation $\mathbf T$ maps $(0, 1)^2$ bijectively onto the
 plane with the nonnegative horizontal ray removed. This omitted set
 has two-dimensional measure zero. Put $r=\sqrt{-2\ln u_1}$ and
 $\theta=2\pi u_2$. The polar-coordinate map has Jacobian determinant
-$r$, while $\dd r/\dd u_1=-1/(u_1r)$ and
-$\dd\theta/\dd u_2=2\pi$. Therefore
+$r$, while $\dfrac{\dd r}{\dd u_1}=-\dfrac1{u_1r}$ and $\dfrac{\dd\theta}{\dd u_2}=2\pi$. Therefore
 \[
  |\det D\mathbf T(u_1, u_2)|=\frac{2\pi}{u_1}.
 \]
@@ -198,9 +198,9 @@ independence and both marginals are $\Normal(0, 1)$.
 
 \begin{algorithm}[Rejection Sampling]
 Let $f$ be the desired density and $g$ a proposal density that can be
-sampled. The algorithm $\rejection(f, g, c)$ uses a finite constant $c$ with
-$f(x)\le cg(x)$ for every $x$ (or almost everywhere). Necessarily
-$c\ge1$, since integration gives $1\le c$. Repeat:
+sampled. The algorithm $\rejection(f, g, c)$ uses $c\in[1, \infty)$ s.t. $f(x)\le cg(x)$ ($x\in\R$).
+The lower bound on $c$ follows by integrating the domination inequality.
+Repeat:
 \begin{enumerate}[label=(\arabic*)]
  \item Draw independently $X\sim g$ and $U\sim\Unif(0, 1)$.
  \item Set $Y=Uc g(X)$. If $Y\le f(X)$, accept and return $X$;
@@ -209,39 +209,48 @@ $c\ge1$, since integration gives $1\le c$. Repeat:
 The draws at each iteration are independent of all previous iterations.
 Points where $g(X)=0$ have probability zero and may be rejected.
 \end{algorithm}
-Geometrically, $(X, Y)$ has constant joint density $1/c$ on
-$A=\{(x, y):0\le y\le cg(x)\}$, a set of area $c$. The acceptance
-region is $B=\{(x, y):0\le y\le f(x)\}$, of area $1$.
+Geometrically, define the regions
+\[
+ \begin{aligned}
+ A&=\{(x, y)\in\R^2\mid 0\le y\le cg(x)\},\\
+ B&=\{(x, y)\in\R^2\mid 0\le y\le f(x)\}.
+ \end{aligned}
+\]
+Then $B\subseteq A$, $\operatorname{area}(A)=c$, and $\operatorname{area}(B)=1$.
+The joint density of $(X, Y)$ is $\dfrac1c$ on $A$ (a.e.).
 Thus acceptance restricts the sample to a uniform point in $B$,
-whose horizontal coordinate has density $f$. The best possible
-constant for a fixed proposal is $\operatorname{ess\, sup}_{g>0} f/g$,
-provided $f=0$ almost everywhere where $g=0$; a smaller valid $c$
+whose horizontal coordinate has density $f$. The smallest valid
+constant for a fixed proposal is $\displaystyle\sup_{x\in\{g>0\}}\frac{f(x)}{g(x)}$,
+provided $f=0$ where $g=0$; a smaller valid $c$
 improves acceptance probability.
 
 \begin{theorem}[Correctness and Expected Cost of Rejection Sampling]
-The returned sample has density $f$. The number $N$ of trials through
-acceptance satisfies $N\sim\Geom(1/c)$ and $\Exp(N)=c$.
+The algorithm terminates a.s. and the returned sample has density $f$.
+The number $N$ of trials satisfies
+\[
+ N\sim\Geom\left(\frac1c\right), \quad \Exp(N)=c.
+\]
 \end{theorem}
 \begin{proof}
 Conditionally on $X=x$ with $g(x)>0$, the probability of acceptance
 is $f(x)/(cg(x))$. Hence the probability of acceptance in one trial is
 \[
- \int_{g>0}g(x)\frac{f(x)}{cg(x)}\, \dd x=\frac1c.
+ \int_{g>0}g(x)\frac{f(x)}{cg(x)}\,\dd x=\frac1c.
 \]
 For a Borel set $S$, the probability of both acceptance and $X\in S$
-is $c^{-1}\int_S f(x)\, \dd x$. Summing over possible numbers of
+is $c^{-1}\int_S f(x)\,\dd x$. Summing over possible numbers of
 initial rejections, the returned value $Z$ satisfies
 \[
  \Prob(Z\in S)=\sum_{k=0}^{\infty}(1-1/c)^k
- \frac1c\int_S f(x)\, \dd x=\int_S f(x)\, \dd x.
+ \frac1c\int_S f(x)\,\dd x=\int_S f(x)\,\dd x.
 \]
 Independence gives $\Prob(N>k)=(1-1/c)^k$, so termination is almost
-sure and $\Exp(N)=\sum_{k=0}^{\infty}\Prob(N>k)=c$.
+sure and $\Exp(N)=\displaystyle\sum_{k=0}^{\infty}\Prob(N>k)=c$.
 \end{proof}
 
 \begin{example}[Normal Sampling with a Cauchy Proposal]
 Take the standard Cauchy proposal
-$g(x)=1/(\pi(1+x^2))$. Its CDF is $1/2+\arctan(x)/\pi$,
+$g(x)=\dfrac{1}{\pi(1+x^2)}$. Its CDF is $\dfrac12+\dfrac{\arctan x}{\pi}$,
 so sample it by $X=\tan(\pi(U-1/2))$ for $U\sim\Unif(0, 1)$.
 For target $f(x)=\phi(x)$,
 \[
@@ -251,8 +260,7 @@ The derivative of $(1+x^2)e^{-x^2/2}$ equals
 $x(1-x^2)e^{-x^2/2}$. The ratio is maximal at $x=\pm1$
 (and tends to zero at infinity), giving
 \[
- c=\sqrt{\frac{2\pi}{e}}\approx1.5203, \;
- \frac1c\approx0.6577.
+ c=\sqrt{\frac{2\pi}{e}}\approx1.5203, \frac1c\approx0.6577.
 \]
 Thus about $65.8\%$ of proposals are accepted in the ideal model.
 \end{example}

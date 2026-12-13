@@ -1,5 +1,5 @@
 
-\section{Error-Free Computations}
+\section{Error-Free Computations}\label{sec:ErrorFreeComputations}
 
 Fix $\mathbb F=\mathbb F_{E, M}$ and $\rnd=\rnd_{E, M}$.
 For $a\in\mathbb F\setminus\{0\}$, let
@@ -13,10 +13,9 @@ stated range conditions.
 \begin{lemma}[Integer Significands]
 For $a\in\R$,
 \[
- a\in\mathbb F\iff
+ a\in\mathbb F\Leftrightarrow
  \exists m, e\in\mathbb Z\text{ s.t. }
- a=m2^{e-M}, \; |m|<2^{M+1}, \;
- e_{\min}\le e\le e_{\max}.
+ a=m2^{e-M}, |m|<2^{M+1}, e_{\min}\le e\le e_{\max}.
 \]
 In particular, every $a\in\mathbb F$ is an integer multiple
 of $\Delta_{\min}$.
@@ -36,19 +35,19 @@ $e_{\max}$. The resulting value is normal, subnormal, or zero.
 \begin{theorem}[Hauser's Theorem]
 For $a, b\in\mathbb F$,
 \[
- |a+b|\le2^{e_{\min}+1}\implies a\oplus b=a+b.
+ |a+b|\le2^{e_{\min}+1}\Rightarrow a\oplus b=a+b.
 \]
 \end{theorem}
 \begin{proof}
 Both inputs lie in $\Delta_{\min}\mathbb Z$; hence so does
 $a+b$. Every multiple of $\Delta_{\min}$ of absolute value
-at most $2^{e_{\min}+1}$ is representable by the integer-significand lemma, including the endpoint if it is within the format. Thus rounding is exact.
+at most $2^{e_{\min}+1}$ is representable by the integer-significand lemma, including the endpoint. Thus rounding is exact.
 \end{proof}
 
 \begin{theorem}[Sterbenz's Theorem]
 For $a, b\in\mathbb F$,
 \[
- \frac a2\le b\le2a\implies a\ominus b=a-b.
+ \frac a2\le b\le2a\Rightarrow a\ominus b=a-b.
 \]
 Equivalently, one may require $b/2\le a\le2b$.
 \end{theorem}
@@ -58,7 +57,7 @@ immediate. By symmetry assume $a\ge b$; then $b\le a\le2b$.
 By the integer-significand lemma,
 \[
  a-b=(m_a2^{e_a-e_b}-m_b)2^{e_b-M}
-     =m'2^{e_b-M}, \; m'\in\mathbb Z.
+     =m'2^{e_b-M}, m'\in\mathbb Z.
 \]
 Here $e_a\ge e_b$, and $0\le a-b\le b$ implies
 $0\le m'\le m_b<2^{M+1}$. The lemma yields
@@ -67,19 +66,19 @@ $a-b\in\mathbb F$; subtraction is therefore exact.
 
 Thus Sterbenz guarantees exact subtraction of nearby
 \emph{represented} floats, but does not prevent amplification
-of errors already present in those operands (Section~4).
+of errors already present in those operands (Section~\ref{sec:FloatingPointErrors}).
 
 \begin{proposition}[Exact Scaling by Powers of Two]
 Suppose $a, b\in\mathbb F\setminus\{0\}$ satisfy
 $|a|=(\alpha_0.\alpha_1\dots\alpha_M)_2\, 2^{e_a}$
-and $|b|=2^{e_b}$. If
-$e_a+e_b\in[e_{\min}, e_{\max}]$, then $a\otimes b=ab$.
-Similarly, if $e_a-e_b\in[e_{\min}, e_{\max}]$,
+and $|b|=2^k$ ($k\in\Z$). If
+$e_a+k\in[e_{\min}, e_{\max}]$, then $a\otimes b=ab$.
+Similarly, if $e_a-k\in[e_{\min}, e_{\max}]$,
 then $a\odiv b=a/b$.
 \end{proposition}
 \begin{proof}
 In the integer-significand representation of $a$, multiplication
-or division by $b=\pm2^{e_b}$ only changes the sign and exponent.
+or division by $b=\pm2^k$ only changes the sign and exponent.
 The stated exponent bounds ensure representability by the lemma,
 so rounding is exact.
 \end{proof}
@@ -89,8 +88,7 @@ Let $a, b\in\mathbb F$ be nonzero normal values whose
 binary significands have at least $j$ and $j'$ trailing
 zero bits. If
 \[
- j+j'\ge M+1, \;
- e_{\min}\le e_a+e_b\le e_{\max}-1,
+ j+j'\ge M+1, e_{\min}\le e_a+e_b\le e_{\max}-1,
 \]
 then $ab\in\mathbb F$ and $a\otimes b=ab$.
 \end{proposition}
@@ -109,7 +107,7 @@ range. Hence the exact product is representable.
 \begin{theorem}[Dekker's Theorem]
 For $a, b\in\mathbb F$ with $|a+b|\le\max\mathbb F$, put
 \[
- s=a\oplus b, \; r=(a+b)-s.
+ s=a\oplus b, r=(a+b)-s.
 \]
 Then $r\in\mathbb F$. If $e_a\ge e_b$, the algorithm
 \[
@@ -126,13 +124,13 @@ $a+b=s+z$ exactly.
 \begin{proof}
 We prove two representability claims:
 \[
- s-a\in\mathbb F, \; b-(s-a)\in\mathbb F.
+ s-a\in\mathbb F, b-(s-a)\in\mathbb F.
 \]
 By symmetry in $a$ and $b$, we may assume $e_a\ge e_b$ when
 proving the representability of $r$. The result is immediate if
 $a=0$ or $b=0$. Since rounding is odd, assume $a>0$.
 
-\courseclaim{1} $s-a\in\mathbb F$.
+\courseclaim{1}{$s-a\in\mathbb F$.}
 If $b<0$ and $e_a=e_b=e_{\min}$, Hauser makes the sum exact.
 If $b<0$ and $e_a=e_b>e_{\min}$, the two magnitudes differ
 by a factor below two, so Sterbenz again makes the sum exact.
@@ -151,12 +149,12 @@ Consequently,
  0\le s-a\le b+h\le2^{e_a+1}.
 \]
 The integer-significand lemma gives $s-a\in\mathbb F$
-(the endpoint is itself representable). Hence in all cases,
+(the endpoint, if attained, is within the finite range). Hence in all cases,
 \[
  b'=s\ominus a=s-a.
 \]
 
-\courseclaim{2} $r=b-(s-a)\in\mathbb F$.
+\courseclaim{2}{$r=b-(s-a)\in\mathbb F$.}
 If the sum is exact, $r=0$. Otherwise set
 $h_b=2^{e_b-M}$. The inputs $a, b$ lie on $h_b\mathbb Z$.
 If the rounded sum had spacing smaller than $h_b$, their
@@ -188,7 +186,7 @@ The case $ab=0$ is immediate. By the integer-significand
 lemma, $a=m_a2^{e_a-M}$ and $b=m_b2^{e_b-M}$.
 Therefore the exact product belongs to the binary lattice
 \[
- ab\in h\mathbb Z, \; h=2^{e_a+e_b-2M}
+ ab\in h\mathbb Z, h=2^{e_a+e_b-2M}
  \ge\Delta_{\min}.
 \]
 If the local floating-point spacing at $ab$ is at most $h$,
@@ -202,7 +200,7 @@ Thus, in either case, $r=kh$ for some $k\in\mathbb Z$.
 Since $|a|<2^{e_a+1}$ and $|b|<2^{e_b+1}$,
 we have $|ab|<2^{e_a+e_b+2}$. The half-ULP bound gives
 \[
- |r|\le2^{e_a+e_b-M}, \; |k|\le2^M.
+ |r|\le2^{e_a+e_b-M}, |k|\le2^M.
 \]
 Put $e=e_a+e_b-M$. The hypothesis ensures $e\ge e_{\min}$.
 Also $e\le e_{\max}$: for normal $a, b$, the finite-range
@@ -210,8 +208,7 @@ condition forces $e_a+e_b\le e_{\max}$; if either input
 is subnormal, its assigned exponent is $e_{\min}\le0$.
 Consequently,
 \[
- r=k2^{e-M}, \; |k|\le2^M<2^{M+1},
- \; e_{\min}\le e\le e_{\max}.
+ r=k2^{e-M}, |k|\le2^M<2^{M+1}, e_{\min}\le e\le e_{\max}.
 \]
 The integer-significand lemma gives $r\in\mathbb F$.
 A fused multiply-add rounds the exact quantity $ab-s=r$

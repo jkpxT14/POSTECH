@@ -1,5 +1,7 @@
 
-\section{Classical Differentiation}
+\section{Classical Differentiation}\label{sec:ClassicalDifferentiation}
+
+\courseheading{Preliminaries on Derivatives}
 
 \begin{definition}[Differentiability]
 A function $f\colon\R\to\R$ is differentiable at $x$ if the finite
@@ -25,7 +27,8 @@ $\mathbf x$ if there is a linear map $A\colon\R^N\to\R^M$ such that
  \frac{\|\mathbf F(\mathbf x+\mathbf h)-\mathbf F(\mathbf x)
                  -A(\mathbf h)\|_2}{\|\mathbf h\|_2}=0.
 \]
-The unique linear map is the total derivative. We identify it with its matrix in the standard bases, the Jacobian $D\mathbf F(\mathbf x)$.
+The unique linear map is the total derivative. We identify it with its
+Jacobian matrix $D\mathbf F(\mathbf x)$ in the standard bases.
 \end{definition}
 Taking $\mathbf h=t\mathbf e_i$ shows that the $i$th column is
 $\partial_i\mathbf F(\mathbf x)$ and proves uniqueness. In components,
@@ -38,9 +41,9 @@ $\partial_i\mathbf F(\mathbf x)$ and proves uniqueness. In components,
  \end{pmatrix}.
 \]
 The existence of every partial derivative is not sufficient for total
-differentiability. For example, define $f(x, y)=xy/\sqrt{x^2+y^2}$ away
+differentiability. For example, define $f(x, y)=\dfrac{xy}{\sqrt{x^2+y^2}}$ away
 from $(0, 0)$ and $f(0, 0)=0$. Both partial derivatives at the origin
-vanish, but $f(t, t)=|t|/\sqrt2$ is not $o(\|(t, t)\|_2)$.
+vanish, but $f(t, t)=\dfrac{|t|}{\sqrt2}$ is not $o(\|(t, t)\|_2)$.
 For the primitive functions $+(x_1, x_2)=x_1+x_2$,
 $\times(x_1, x_2)=x_1x_2$, and $\operatorname{proj}_i(\mathbf x)=x_i$,
 the derivative matrices are respectively
@@ -75,8 +78,7 @@ and require access to the computation of the function.
 For a scalar function $f$ and nonzero step $h$, the forward and central
 difference approximations to $f'(x)$ are respectively
 \[
- \frac{f(x+h)-f(x)}h, \;
- \frac{f(x+h)-f(x-h)}{2h}.
+ \frac{f(x+h)-f(x)}h, \frac{f(x+h)-f(x-h)}{2h}.
 \]
 \end{definition}
 
@@ -104,12 +106,12 @@ at each evaluation, where $u$ is a fixed constant. Assume normal
 function values, no overflow or underflow, and exact evaluation of
 the arguments and the difference quotient arithmetic in the following
 estimate. Then both difference quotients using $\hat f$ incur
-$O(\varepsilon/|h|)$ error relative to their exact-function counterparts.
+$O\left(\dfrac{\varepsilon}{|h|}\right)$ error relative to their exact-function counterparts.
 \end{proposition}
 \begin{proof}
 Write $\hat f(t)=f(t)(1+\delta_t)$ with
 $|\delta_t|\le2u\varepsilon$ by the relative/ULP inequalities of
-Section~4. For the forward difference,
+Section~\ref{sec:FloatingPointErrors}. For the forward difference,
 \[
  \left|\frac{\hat f(x+h)-\hat f(x)}h
        -\frac{f(x+h)-f(x)}h\right|
@@ -122,8 +124,7 @@ must be analyzed in an actual implementation.
 \end{proof}
 Consequently the two total-error models are
 \[
- O(|h|)+O\left(\frac{\varepsilon}{|h|}\right), \;
- O(h^2)+O\left(\frac{\varepsilon}{|h|}\right).
+ O(|h|)+O\left(\frac{\varepsilon}{|h|}\right), O(h^2)+O\left(\frac{\varepsilon}{|h|}\right).
 \]
 A smaller $h$ reduces truncation error but magnifies function evaluation
 errors through cancellation. Balancing the two terms suggests steps of
@@ -147,7 +148,9 @@ terms cancel, while the coefficient of $f'(x)$ is $12h$.
 
 For $\mathbf F\colon\R^N\to\R^M$, compute the columns of its
 Jacobian using the standard basis $\mathbf e_i$. The forward formula
-$[\mathbf F(\mathbf x+h\mathbf e_i)-\mathbf F(\mathbf x)]/h$
+\[
+ \frac{\mathbf F(\mathbf x+h\mathbf e_i)-\mathbf F(\mathbf x)}{h}
+\]
 uses $N+1$ function evaluations in total, sharing the value at $\mathbf x$.
 The central formula uses $2N$. Both require a number of evaluations
 of order $N$.
@@ -160,12 +163,11 @@ quotient. It is exact under exact arithmetic.
 \begin{definition}[Symbolic Derivative]
 Let $\operatorname{Expr}$ be the expression language
 \[
- e::=c\mid x_i\mid e+e\mid e\times e,
- \; c\in\R, \;1\le i\le N.
+ e::=c\mid x_i\mid e+e\mid e\times e, c\in\R, 1\le i\le N.
 \]
 Here the real-valued semantics $\llbracket e\rrbracket_{\mathrm r}$
 is defined on $\R^N$ by exact arithmetic, extending the real-valued
-interpretation of Section~6. For $1\le i\le N$, define the expression
+interpretation of Section~\ref{sec:AutomaticErrorAnalysis}. For $i\in\{1, \dots, N\}$, define the expression
 transformation $\deriv_i\colon\operatorname{Expr}\to\operatorname{Expr}$
 recursively:
 \[
@@ -176,14 +178,14 @@ recursively:
  \deriv_i(e_1\times e_2)&=\deriv_i(e_1)\times e_2+e_1\times\deriv_i(e_2).
  \end{aligned}
 \]
-The indicator in the second rule is a constant expression (one or zero).
+The Kronecker delta in the second rule denotes a constant expression.
 \end{definition}
 
 \begin{theorem}[Correctness of Symbolic Differentiation]
-For every expression $e$, $1\le i\le N$, and $\mathbf a\in\R^N$,
 \[
  \llbracket\deriv_i(e)\rrbracket_{\mathrm r}(\mathbf a)
- =\partial_i\llbracket e\rrbracket_{\mathrm r}(\mathbf a).
+ =\partial_i\llbracket e\rrbracket_{\mathrm r}(\mathbf a)
+ \;(e\in\operatorname{Expr}, 1\le i\le N, \mathbf a\in\R^N).
 \]
 \end{theorem}
 \begin{proof}
@@ -230,7 +232,7 @@ this is proportional to the number of nodes and output references.
 For the nested product, compute $v_i=e_i$ first, then the suffix
 products in reverse order, starting with $v_{N-1}v_N$. Shared suffixes
 can be reused rather than recomputed. A computation graph representation
-also enables the chain-rule algorithms in Section~11.
+also enables the chain-rule algorithms in Section~\ref{sec:AutomaticDifferentiation}.
 \begin{figure}[!htbp]
  \centering\input{Figures/ComputationGraph.tex}
  \caption{A straight-line computation of a nested product of three

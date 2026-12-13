@@ -1,5 +1,5 @@
 
-\section{Computable Functions}
+\section{Computable Functions}\label{sec:ComputableFunctions}
 
 \begin{definition}[Computable Function]
 Let $D\subseteq\R$. A function $f\colon D\to\R$ is
@@ -15,8 +15,12 @@ input $n$ halts and returns $\A(\alpha, n)\in\Q$ with
  |\A(\alpha, n)-f(x)|<2^{-n}.
 \]
 Only finitely many oracle queries are made in each computation.
-The definition extends componentwise to maps between subsets of
-$\R^k$ and $\R^m$.
+For maps $\mathbf F\colon D\to\R^m$ with $D\subseteq\R^k$,
+$k, m\in\N$, use rational-vector names
+$\alpha\colon\Nzero\to\Q^k$ with
+$\|\alpha(i)-\mathbf x\|_\infty<2^{-i}$ ($i\in\Nzero$) and the
+analogous output bound in $\R^m$. Equivalently, compute each output
+coordinate from the input names.
 \end{definition}
 
 \begin{remark}
@@ -39,44 +43,44 @@ computable, as is division on $\{(x, y)\in\R^2\mid y\ne0\}$.
 \end{example}
 
 \begin{theorem}[Closure under Composition]
-Let $f\colon D\to E$ and $g\colon E\to\R^m$ be computable,
+Let $\mathbf f\colon D\to E$ and $\mathbf g\colon E\to\R^m$ be computable,
 where $D\subseteq\R^k$ and $E\subseteq\R^\ell$.
-Then $g\circ f$ is computable.
+Then $\mathbf g\circ\mathbf f$ is computable.
 \end{theorem}
 \begin{proof}
-Given a name $\alpha$ of $x$, answer each name query $i$ of the
-oracle for $g$ by running the oracle for $f$ with input $(\alpha, i)$.
-These answers form a valid name of $f(x)$, so the oracle for $g$
+Given a name $\alpha$ of $\mathbf x$, answer each name query $i$ of the
+oracle for $\mathbf g$ by running the oracle for $\mathbf f$ to precision $i$.
+These answers form a valid name of $\mathbf f(\mathbf x)$, so the oracle for $\mathbf g$
 terminates and meets its requested error bound.
 \end{proof}
 
 \begin{corollary}[Computable Function Operations]
 If $f, g\colon D\to\R$ are computable, then so are
 \[
- |f|, \; f+g, \; fg, \; \min(f, g), \;\max(f, g),
- \;\exp\circ f.
+ |f|, f+g, fg, \min(f, g), \max(f, g), \exp\circ f.
 \]
 Moreover, $f/g$ is computable on $\{x\in D\mid g(x)\ne0\}$.
 \end{corollary}
 
 \begin{theorem}[Computability Implies Continuity]
-Every computable $f\colon D\to\R^m$, with $D\subseteq\R^k$,
+Every computable $\mathbf F\colon D\to\R^m$ ($D\subseteq\R^k$)
 is continuous on $D$ in the relative topology.
 \end{theorem}
 \begin{proof}
-It suffices to consider one output coordinate. Fix $x\in D$ and
+It suffices to consider a scalar output $f$. Fix $\mathbf x\in D$ and
 $\eta>0$, choose $n$ with $2^{1-n}<\eta$, and run the oracle on
-a rational name of $x$ at precision $n$. Every queried rational
+a rational name of $\mathbf x$ at precision $n$. Every queried rational
 approximation has strictly positive slack in its defining inequality.
 Since only finitely many queries are made, the same answers are valid
-for every $y\in D$ sufficiently close to $x$; extend them to a rational
-name of $y$. The identical computation returns a common rational $q$.
-Then $|f(y)-f(x)|<2^{1-n}<\eta$. Apply this coordinatewise for a
+for every $\mathbf y\in D$ sufficiently close to $\mathbf x$; extend
+them to a rational name of $\mathbf y$. The identical computation
+returns a common rational $q$. Hence
+$|f(\mathbf y)-f(\mathbf x)|<2^{1-n}<\eta$. Apply this coordinatewise for a
 vector-valued output.
 \end{proof}
 
 \begin{corollary}[Discontinuous Tests]
-The step function $H(x)=\indicator{(0,\infty)}(x)$ (denoted by $\operatorname{sgn}(x)$ in the lectures), the usual sign function, and the predicates $x<y$ and $x=y$, interpreted as
+The step function $H(x)=\indicator{(0, \infty)}(x)$ (denoted by $\operatorname{sgn}(x)$ in the lectures), the usual sign function, and the predicates $x<y$ and $x=y$, interpreted as
 $\{0, 1\}$-valued functions on $\R^2$, are not computable
 on their full domains.
 \end{corollary}
@@ -121,12 +125,10 @@ oracle must consistently name some admissible value; no continuous single-valued
 The function $\exp\colon\R\to\R$ is computable.
 \end{theorem}
 \begin{proof}
-First let $x\in[-\frac12, \frac12]$ and let $\alpha$ be a
+First let $x\in[-\dfrac12, \dfrac12]$ and let $\alpha$ be a
 rational name. For prescribed $n\in\Nzero$, choose $m=d=n+3$ and put
 \[
- \hat{x}=\alpha(m), \;
- P_d(t)=\sum_{j=0}^{d}\frac{t^j}{j!}, \;
- \hat{y}=P_d(\hat{x}).
+ \hat{x}=\alpha(m), P_d(t)=\sum_{j=0}^{d}\frac{t^j}{j!}, \hat{y}=P_d(\hat{x}).
 \]
 This is a finite rational computation. Since
 $|x-\hat{x}|<2^{-m}$ and $|\hat{x}|<1$, the mean value
@@ -145,8 +147,8 @@ Consequently,
  |e^x-\hat{y}|<4\cdot2^{-(n+3)}<2^{-n}.
 \]
 For an arbitrary $x\in\R$, query $\alpha(0)$ and choose
-$k\in\Nzero$ with $(|\alpha(0)|+1)/2^k\le\frac12$.
-Then $|x/2^k|<\frac12$, and a rational name of $x/2^k$ is
+$k\in\Nzero$ with $(|\alpha(0)|+1)/2^k\le\dfrac12$.
+Then $|x/2^k|<\dfrac12$, and a rational name of $x/2^k$ is
 obtained by scaling the oracle answers. Write
 $u=e^{x/2^k}\in(0, 2)$ and $N=2^k$. For any rational $v$ with
 $|u-v|<1$,
@@ -171,12 +173,11 @@ If the map were computable, requesting error less than $1/4$ and
 comparing the rational answer with $1/2$ would decide its Boolean
 output exactly. Consider the rational names
 \[
- \alpha(i)=0, \; \beta(i)=2^{-(i+1)}
+ \alpha(i)=0, \beta(i)=2^{-(i+1)}
  \;(i\in\Nzero),
 \]
 both naming $0$. The decision algorithm returns $0$ after
-only finitely many oracle queries. Let $N$ be at least every
-index queried from $\beta$, and define
+only finitely many oracle queries. Let $N\in\Nzero$ be at least every index queried from $\beta$, and define
 \[
  \beta'(i)=
  \begin{cases}

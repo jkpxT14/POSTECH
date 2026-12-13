@@ -1,5 +1,5 @@
 
-\section{Polynomial Approximation}
+\section{Polynomial Approximation}\label{sec:PolynomialApproximation}
 
 We have studied computable real numbers and floating-point arithmetic.
 We now ask how to evaluate a continuous function
@@ -7,7 +7,7 @@ $f\colon\R\to\R$ at $x\in\mathbb F$ efficiently and to a prescribed
 accuracy. Computability guarantees arbitrarily accurate approximations,
 but does not by itself make their computation efficient.
 
-For example, to evaluate $\exp(x)$ we may choose a Taylor degree $n$,
+For example, to evaluate $\exp x$ we may choose a Taylor degree $n$,
 compute the rational Taylor approximation
 \[
  1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}
@@ -27,8 +27,7 @@ Let $a<b$ and let $C([a, b])$ denote the continuous real-valued
 functions on $[a, b]$. In this section and the next, write
 \[
  \begin{aligned}
- P_n&\coloneqq\left\{\sum_{k=0}^n c_kx^k\ \middle|\ c_k\in\R\right\},
-       \; n\in\Nzero, \\
+ P_n&\coloneqq\left\{\sum_{k=0}^n c_kx^k\middle| c_0, \dots, c_n\in\R\right\}\;(n\in\Nzero), \\
  P&\coloneqq\bigcup_{n=0}^{\infty}P_n.
  \end{aligned}
 \]
@@ -36,10 +35,8 @@ For $f\in C([a, b])$ and $p\in P$, the \emph{uniform} and
 \emph{$L^2$ approximation errors} are, respectively,
 \[
  \|f-p\|_\infty
- =\max_{x\in[a, b]}|f(x)-p(x)|,
- \;
- \|f-p\|_2
- =\left(\int_a^b|f(x)-p(x)|^2\, \dd x\right)^{1/2}.
+ =\max_{x\in[a, b]}|f(x)-p(x)|, \|f-p\|_2
+ =\left(\int_a^b|f(x)-p(x)|^2\,\dd x\right)^{1/2}.
 \]
 We focus on uniform approximation: find $p\in P$ that makes
 $\|f-p\|_\infty$ small, then evaluate $p$ on a computer.
@@ -48,8 +45,12 @@ $\|f-p\|_\infty$ small, then evaluate $p$ on a computer.
 Polynomials are attractive because floating-point addition,
 multiplication, and fused multiply-add are directly supported by
 hardware. Rational functions may sometimes be even more efficient or
-accurate; for instance, a term of the form
-$1/(\pi/2-x)$ can capture the behavior of $\tan x$ near $\pi/2$.
+accurate; for instance, an approximation of the form
+\[
+ \frac{1}{\frac\pi2-x}+p(x)
+\]
+can capture the pole of $\tan x$ near $\dfrac\pi2$ while approximating
+the smooth remainder by a polynomial.
 
 The approximation problem raises three questions:
 \begin{enumerate}[label=(\arabic*)]
@@ -63,10 +64,9 @@ The first question is answered here; the other two lead to
 minimax polynomials.
 
 \begin{theorem}[Weierstrass Approximation Theorem]
-For every $f\in C([a, b])$ and $\varepsilon>0$, there exists
-$p\in P$ such that
 \[
- \|f-p\|_\infty<\varepsilon.
+ \forall f\in C([a, b]), \forall\varepsilon>0,
+ \exists p\in P\text{ s.t. }\|f-p\|_\infty<\varepsilon.
 \]
 \end{theorem}
 \begin{proof}
@@ -80,8 +80,7 @@ Now let $f\in C([0, 1])$. Fix $x\in[0, 1]$. For each $n\ge1$,
 let $X_n$ satisfy $nX_n\sim\Bin(n, x)$.
 Then
 \[
- \Exp(X_n)=x,
- \; \Var(X_n)=\frac{x(1-x)}n
+ \Exp(X_n)=x, \Var(X_n)=\frac{x(1-x)}n
  \le\frac1{4n}.
 \]
 Consider the \emph{Bernstein polynomial}
@@ -98,8 +97,11 @@ as the variance of $X_n$ decreases. Bernstein polynomials are also
 closely related to B\'ezier curves in computer graphics.
 
 Since $f$ is uniformly continuous on $[0, 1]$, choose
-$\delta>0$ such that
-$|s-t|<\delta$ implies $|f(s)-f(t)|<\varepsilon/2$.
+$\delta>0$ s.t.
+\[
+ |s-t|<\delta\Rightarrow |f(s)-f(t)|<\frac\varepsilon2
+ \;(s, t\in[0, 1]).
+\]
 Split the expectation according to
 $|X_n-x|<\delta$ and $|X_n-x|\ge\delta$. Using
 $|f(s)-f(t)|\le2\|f\|_\infty$ and Chebyshev's inequality,
@@ -115,5 +117,5 @@ we obtain, uniformly in $x$,
  \end{aligned}
 \]
 Choose $n>\|f\|_\infty/(\varepsilon\delta^2)$.
-Then $\|f-f_n\|_\infty<\varepsilon$. Hence $f_n$ converges uniformly to $f$.
+Then $\|f-f_n\|_\infty<\varepsilon$. Hence $f_n\rightrightarrows f$ on $[0, 1]$.
 \end{proof}

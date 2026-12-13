@@ -1,5 +1,5 @@
 
-\section{Range Reduction}
+\section{Range Reduction}\label{sec:RangeReduction}
 
 A polynomial approximating $f$ on the whole finite floating-point
 range may require an impractically large degree. Partitioning the
@@ -16,17 +16,20 @@ $r=x-2\pi k\in[0, 2\pi)$. Then $\sin x=\sin r$.
 By reflection and a sign change, choose $s\in\{0, 1\}$ and
 $r'\in[0, \pi/2]$ such that
 \[
- r'=\min\{r, |r-\pi|, |r-2\pi|\}, \;
- \sin r=(-1)^s\sin r',
+ r'=\min\{r, |r-\pi|, |r-2\pi|\}, \sin r=(-1)^s\sin r',
 \]
 where $s=0$ for $r\le\pi$ and $s=1$ otherwise.
 \end{example}
 
 \begin{example}[Table-Based Method]
-Choose $N\in\N$ (e.g. $128$). For $r'\in[0, \pi/2]$, choose
-$i\in\{0, \dots, N\}$ nearest to $2Nr'/\pi$, and put
+Choose $N\in\N$ (e.g. $128$). For $r'\in\left[0, \dfrac\pi2\right]$, set
 \[
- r''=r'-\frac{\pi i}{2N}\in\left[-\frac{\pi}{4N}, \frac{\pi}{4N}\right].
+ i=\left\lfloor\frac{2Nr'}{\pi}+\frac12\right\rfloor
+ \in\{0, \dots, N\}.
+\]
+Ties are assigned to the larger index. Put
+\[
+ r''=r'-\frac{\pi i}{2N}\in\left[-\frac{\pi}{4N}, \frac{\pi}{4N}\right).
 \]
 Precompute $T_{\sin}[i]=\sin(\pi i/(2N))$ and
 $T_{\cos}[i]=\cos(\pi i/(2N))$. If $p_{\sin}$ and $p_{\cos}$
@@ -52,7 +55,7 @@ accurately; the identity alone does not guarantee a small rounding error.
 \courseheading{Floating-Point Implementations}
 Consider the exact reduction
 \[
- r=x-Ck, \; k=\operatorname{int}(x/C),
+ r=x-Ck, k=\operatorname{int}(x/C),
 \]
 where $C\in\R\setminus\{0\}$, $x\in\mathbb F$, $k\in\mathbb Z$,
 and $\operatorname{int}$ denotes a specified integer rounding rule
@@ -61,7 +64,7 @@ correct $k$ has been obtained and is representable in $\mathbb F$.
 The bounds using relative rounding errors assume normal intermediate
 products and no overflow; the ULP estimates in terms of $|r|$ require
 $r\ne0$. Additive subnormal errors must otherwise be accounted for.
-Write $\varepsilon=2^{-M-1}$ as in Section~4.
+Write $\varepsilon=2^{-M-1}$ as in Section~\ref{sec:FloatingPointErrors}.
 
 \begin{algorithm}[Naive Method]
 Set $\hat C=\rnd(C)$ and compute
@@ -79,8 +82,7 @@ holds for the following estimate. With $|\delta_i|\le\varepsilon$,
 \]
 so
 \[
- |\hat r-r|\le |Ck|(2\varepsilon+\varepsilon^2), \;
- \err_{\mathrm{ulp}}(\hat r, r)
+ |\hat r-r|\le |Ck|(2\varepsilon+\varepsilon^2), \err_{\mathrm{ulp}}(\hat r, r)
  \le\frac{|Ck|}{|r|}(2+\varepsilon).
 \]
 The last inequality uses $|r|/\ulp(r)\le1/\varepsilon$.
@@ -88,15 +90,14 @@ When $|Ck|\gg|r|$, cancellation amplifies the errors already present
 in the product, even if the final subtraction is exact.
 
 \begin{algorithm}[Cody--Waite Method]
-Choose $0\le M'\le M$. Store a high part with at most $M'+1$
+Choose $M'\in\{0, \dots, M\}$. Store a high part with at most $M'+1$
 significant binary digits and a low part in the target format:
 \[
- \hat C_{\mathrm h}=\rnd_{E, M'}(C), \;
- \hat C_{\mathrm l}=\rnd_{E, M}(C-\hat C_{\mathrm h}).
+ \hat C_{\mathrm h}=\rnd_{E, M'}(C), \hat C_{\mathrm l}=\rnd_{E, M}(C-\hat C_{\mathrm h}).
 \]
 Here the reduced-precision rounding for $M'=0$ means rounding to
 one significant binary digit, with a consistent nearest rule at ties.
-Compute
+Assume both parts are finite. Compute
 \[
  \hat r=(x\ominus(\hat C_{\mathrm h}\otimes k))
                    \ominus(\hat C_{\mathrm l}\otimes k).
@@ -107,7 +108,7 @@ bits. The integer significands of $\hat C_{\mathrm h}$ and $k$ therefore
 have a product with at most $(M'+1)+(M-M')=M+1$ bits.
 Provided the product is within the representable exponent range
 (in particular it is not rounded by underflow), the first product is
-exact. This is the trailing-zero principle of Section~5. A zero
+exact. This is the trailing-zero principle of Section~\ref{sec:ErrorFreeComputations}. A zero
 product is trivially exact. The first subtraction is exact whenever
 Sterbenz's condition holds (or it is otherwise known to be exact).
 
@@ -119,7 +120,7 @@ argument $r'$ of the final rounding satisfies
 \[
  |r'-r|\le |Ck|2^{-M'-1}(2\varepsilon+\varepsilon^2).
 \]
-If the final rounding is normal, then
+If the final rounding is in the normal range, then
 $\hat r=r'(1+\delta_3)$ and
 \[
  \begin{aligned}

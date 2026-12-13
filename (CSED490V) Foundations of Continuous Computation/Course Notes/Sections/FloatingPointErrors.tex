@@ -1,7 +1,7 @@
 
-\section{Floating-Point Errors}
+\section{Floating-Point Errors}\label{sec:FloatingPointErrors}
 
-Fix a format $(E, M)$ as in Section~3. Write
+Fix a format $(E, M)$ as in Section~\ref{sec:FloatingPointArithmetic}. Write
 $\mathbb F=\mathbb F_{E, M}$ and $\rnd=\rnd_{E, M}$,
 and retain $e_{\min}$, $e_{\max}$, $K_{E, M}$, and
 $\max\mathbb F$ from that section. The rounding mode remains
@@ -25,9 +25,9 @@ For $x\in\R$ and an approximation $\hat{x}\in\R$,
 \[
  \begin{aligned}
  \err_{\mathrm{abs}}(\hat{x}, x)
-  &\coloneqq|x-\hat{x}|, \\
+  &\coloneqq|\hat{x}-x|, \\
  \err_{\mathrm{rel}}(\hat{x}, x)
-  &\coloneqq\frac{|x-\hat{x}|}{|x|}\;(x\ne0).
+  &\coloneqq\frac{|\hat{x}-x|}{|x|}\;(x\ne0).
  \end{aligned}
 \]
 \end{definition}
@@ -38,14 +38,14 @@ $\ulp\colon\R\to\R_{>0}$, where
 \[
  \ulp(x)\coloneqq
  \begin{cases}
- 2^{e-M} & (2^e\le|x|<2^{e+1}, \; e\in\mathbb Z, \ e\ge e_{\min})\\
+ 2^{e-M} & (2^e\le|x|<2^{e+1}, e\in\mathbb Z_{\ge e_{\min}})\\
  2^{e_{\min}-M} & (|x|<2^{e_{\min}})
  \end{cases}.
 \]
 For an approximation $\hat{x}\in\R$, set
 \[
  \err_{\mathrm{ulp}}(\hat{x}, x)
- \coloneqq\frac{|x-\hat{x}|}{\ulp(x)}.
+ \coloneqq\frac{|\hat{x}-x|}{\ulp(x)}.
 \]
 It measures error in units of the local floating-point spacing; for
 values in the same binade, it corresponds to distance measured in
@@ -94,9 +94,9 @@ both errors equal $1$, but $1/(2\varepsilon)=2^M>1$.
 \end{proof}
 
 \begin{proposition}[Rounding Error Bounds]
-For $x\in\R$ with $\rnd(x)$ finite:
+For $x\in\R$ with $|x|<K_{E, M}$:
 \begin{enumerate}[label=(\roman*)]
- \item If $x$ is in the normal range and $x\ne0$, then
+ \item In the normal range,
  \[
  \err_{\mathrm{rel}}(\rnd(x), x)\le\varepsilon.
  \]
@@ -134,7 +134,7 @@ Then the following cases hold:
 \begin{enumerate}[label=(\roman*)]
  \item \emph{Normal range} ($*\in\{+, -, \times, \div\}$):
  \[
- a\circledast b=(a*b)(1+\delta), \;|\delta|\le\varepsilon.
+ a\circledast b=(a*b)(1+\delta), |\delta|\le\varepsilon.
  \]
  \item \emph{Subnormal range}, $*\in\{+, -\}$:
  \[
@@ -142,8 +142,7 @@ Then the following cases hold:
  \]
  \item \emph{Subnormal range}, $*\in\{\times, \div\}$:
  \[
- a\circledast b=a*b+\delta',
- \;|\delta'|\le2^{e_{\min}}\varepsilon.
+ a\circledast b=a*b+\delta', |\delta'|\le2^{e_{\min}}\varepsilon.
  \]
 \end{enumerate}
 In particular, all cases admit
@@ -181,8 +180,7 @@ $ab$, $(a\otimes b)c$, and $abc$ are in the normal range,
 with no intermediate overflow. Then
 \[
  (a\otimes b)\otimes c
- =abc(1+\delta_1)(1+\delta_2),
- \;|\delta_1|, |\delta_2|\le\varepsilon.
+ =abc(1+\delta_1)(1+\delta_2), |\delta_1|, |\delta_2|\le\varepsilon.
 \]
 Consequently,
 \[
@@ -227,8 +225,7 @@ The ratio $|a+b|/|a+b+c|$ can be large. For instance, when
 $2^{M+1}\in\mathbb F$, put $a=1$, $b=2^{M+1}$, and
 $c=-2^{M+1}$. Ties-to-even gives
 \[
- (a\oplus b)\oplus c=0,
- \; a+b+c=1,
+ (a\oplus b)\oplus c=0, a+b+c=1,
 \]
 so the relative error is $1$ and the ULP error is $2^M$.
 \end{example}
@@ -240,8 +237,8 @@ The preceding example loses the small term $a$ in its first addition.
 For $a=1$, $b=2^{M+1}$ and $c=-2^{M+1}$, the binary calculation is
 \[
 \begin{aligned}
- a+b&=(1.\underbrace{0\cdots0}_{M}1)_2\,2^{M+1},\\
- a\oplus b&=(1.\underbrace{0\cdots0}_{M})_2\,2^{M+1},\\
+ a+b&=(1.\underbrace{0\cdots0}_{M}1)_2\, 2^{M+1},\\
+ a\oplus b&=(1.\underbrace{0\cdots0}_{M})_2\, 2^{M+1},\\
  (a+b)+c&=1,\\
  (a\oplus b)\oplus c&=0.
 \end{aligned}
@@ -263,8 +260,7 @@ whether the final subtraction incurs rounding.
 \begin{example}[Stable Evaluation of $a^2-b^2$]
 For $a, b\in\mathbb F$ with $a^2\ne b^2$, compare
 \[
- (a\otimes a)\ominus(b\otimes b),
- \;(a\ominus b)\otimes(a\oplus b).
+ (a\otimes a)\ominus(b\otimes b), (a\ominus b)\otimes(a\oplus b).
 \]
 Assume all exact intermediate results are normal and within the
 finite range. For some $|\delta_i|\le\varepsilon$, the direct
@@ -323,7 +319,7 @@ Rationalization gives the exact alternatives
    &&(b>0),
  \end{aligned}
 \]
-provided the displayed denominators are nonzero.
+The denominators are nonzero under the displayed sign conditions.
 
 An independent problem is that forming $b^2$ may overflow even
 when both roots are finite. For $b\ne0$ the exact identity
@@ -331,7 +327,7 @@ when both roots are finite. For $b\ne0$ the exact identity
  \sqrt{b^2-4ac}=|b|\sqrt{1-\frac{4ac}{b^2}}
 \]
 suggests rescaling, although a real implementation must still
-protect the intermediate quotient. When $|4ac/b^2|\ll1$,
+protect the intermediate quotient. For $t=\dfrac{4ac}{b^2}$ with $|t|\ll1$,
 \[
  \sqrt{1-t}=1-\frac12t-\frac18t^2+O(t^3)
 \]
@@ -339,8 +335,8 @@ explains the cancellation and yields, for example,
 \[
  x_-\approx
  \begin{cases}
- -b/a+c/b & (b>0)\\
- -c/b & (b<0)
+ -\dfrac ba+\dfrac cb & (b>0)\\
+ -\dfrac cb & (b<0)
  \end{cases}.
 \]
 These are asymptotic approximations, not exact identities.
@@ -349,30 +345,28 @@ These are asymptotic approximations, not exact identities.
 \begin{example}[Two Ways to Compute a Mean]
 For $a, b\in\mathbb F$, compare
 \[
- (a\oplus b)\odiv2,
- \;(a\odiv2)\oplus(b\odiv2).
+ (a\oplus b)\odiv2, (a\odiv2)\oplus(b\odiv2).
 \]
 If $|a+b|\le\max\mathbb F$, the first is correctly rounded:
 \[
  (a\oplus b)\odiv2
- =\rnd\!\left(\frac{a+b}{2}\right), \;
- \min(a, b)\le(a\oplus b)\odiv2\le\max(a, b).
+ =\rnd\left(\frac{a+b}{2}\right), \min(a, b)\le(a\oplus b)\odiv2\le\max(a, b).
 \]
 But computing $a\oplus b$ may overflow even when the exact
 mean is representable. The second avoids this intermediate
 overflow. In particular, if $a/2, b/2\in\mathbb F$, both halves
 are exact and the second expression is correctly rounded.
 When halving incurs underflow rounding, each half incurs at most
-$\Delta/2$ absolute error, where $\Delta=2^{e_{\min}-M}$.
+$\dfrac{\Delta_{\min}}2$ absolute error, where $\Delta_{\min}=2^{e_{\min}-M}$.
 If both halves are inexact, they are subnormal (or zero); their sum
-lies on the $\Delta$ lattice and has magnitude at most $2^{e_{\min}+1}$,
-so it is exactly representable by Hauser's theorem (Section~5).
-If only one half is inexact, its perturbation is at most $\Delta/2$;
+lies on the $\Delta_{\min}$ lattice and has magnitude at most $2^{e_{\min}+1}$,
+so it is exactly representable by Hauser's theorem (Section~\ref{sec:ErrorFreeComputations}).
+If only one half is inexact, its perturbation is at most $\dfrac{\Delta_{\min}}2$;
 nearest rounding and the half-ULP bound for the exact mean give at
 most one ULP of total error, including a possible binade crossing.
 Thus in all cases the second expression has at most one ULP of error.
 
-If $\max(|a|,|b|)\ge 2^{e_{\min}+M+3}$, the second expression is
+If $\max(|a|, |b|)\ge 2^{e_{\min}+M+3}$, the second expression is
 correctly rounded. If a half is inexact, the corresponding operand
 has magnitude below $2^{e_{\min}+1}$. The other half is exact and
 has magnitude at least $2^{e_{\min}+M+2}$; its distance to the nearest
@@ -393,17 +387,18 @@ Let
 \[
  C\in[2^{e_{\min}+M+3}, 2^{e_{\max}}]\cap\mathbb F.
 \]
+Assume $e_{\min}+M+3\le e_{\max}$ so such a threshold exists.
 For $a, b\in\mathbb F$, define
 \[
  m(a, b)=
  \begin{cases}
- (a\oplus b)\odiv2 & (|a|<C\text{ and }|b|<C)\\
- (a\odiv2)\oplus(b\odiv2) & (\text{otherwise})
+ (a\oplus b)\odiv2 & (\max\{|a|, |b|\}<C)\\
+ (a\odiv2)\oplus(b\odiv2) & (\max\{|a|, |b|\}\ge C)
  \end{cases}.
 \]
 Then
 \[
- m(a, b)=\rnd\!\left(\frac{a+b}{2}\right)
+ m(a, b)=\rnd\left(\frac{a+b}{2}\right)
  \;(a, b\in\mathbb F).
 \]
 \end{theorem}

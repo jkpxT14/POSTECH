@@ -1,5 +1,5 @@
 
-\section{Random Numbers}
+\section{Random Numbers}\label{sec:RandomNumbers}
 
 The preceding computations were deterministic. Probability enters
 computation both as part of a problem (e.g. simulation, generative
@@ -22,7 +22,7 @@ is the linear congruential generator (LCG)
 \[
  x_{t+1}=(ax_t+b)\bmod m
 \]
-with integer parameters $a,b,m$, $m>0$, and a seed $x_0\in\{0,\dots,m-1\}$. A PRNG is not itself a
+with $a, b\in\Z$, $m\in\N$, and $x_0\in\{0, \dots, m-1\}$. A PRNG is not itself a
 source of independent truly random bits; the random bit model is an
 idealization used to analyze sampling algorithms.
 
@@ -80,8 +80,8 @@ Then $X_n$ is uniform on the dyadic grid
 $\{0, 2^{-n}, \dots, 1-2^{-n}\}$. For $0\le x<1$,
 $\Prob(X_n\le x)=(\lfloor2^nx\rfloor+1)/2^n$, which differs from $x$
 by at most $2^{-n}$. At $x<0$ and $x\ge1$ its CDF agrees with that
-of the continuous uniform distribution. Thus $X_n\xrightarrow{\mathrm d}U$
-for $U\sim\Unif(0, 1)$. Equivalently, using a single infinite sequence
+of the continuous uniform distribution. The CDFs converge uniformly to that of $U\sim\Unif(0, 1)$;
+in particular, $X_n\xrightarrow{\mathrm d}U$. Equivalently, using a single infinite sequence
 of random bits, the partial sums converge to a uniform real with
 absolute error at most $2^{-n}$. This expresses the sense in which the
 uniform distribution is computably approximable.
@@ -101,7 +101,8 @@ continuity of probability for the increasing and decreasing events
 $\{X\le k\}$ and $\{X\le-k\}$.
 
 \begin{example}[Bernoulli and Normal CDFs]
-If $X\sim\Bern(p)$, $0\le p\le1$, then
+For $X\sim\Bern(p)$ ($p\in[0, 1]$), its PMF on $\{0, 1\}$ is
+$p_X(0)=1-p$, $p_X(1)=p$, and its CDF is
 \[
  F_X(x)=\begin{cases}
  0 & (x<0)\\
@@ -110,7 +111,9 @@ If $X\sim\Bern(p)$, $0\le p\le1$, then
  \end{cases}
 \]
 If $X\sim\Normal(0, 1)$, its CDF is
-$\Phi(x)=\int_{-\infty}^x(2\pi)^{-1/2}e^{-t^2/2}\, \dd t$.
+\[
+ \Phi(x)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^x e^{-t^2/2}\,\dd t.
+\]
 For $0<p<1$, the Bernoulli CDF has two jumps (one when $p=0$ or $p=1$), while the normal CDF is continuous
 and strictly increasing.
 \end{example}
@@ -123,26 +126,27 @@ and strictly increasing.
 
 \begin{definition}[Probability Mass Function]
 For a discrete random variable $X$ taking values in a countable set
-$S$, its probability mass function (PMF) is
-$p_X(x)=\Prob(X=x)$ for $x\in S$. It is uniquely determined and
-$\sum_{x\in S}p_X(x)=1$.
+$S$ a.s., its probability mass function (PMF) is
+\[
+ p_X\colon S\to[0, 1],\quad p_X(x)=\Prob(X=x).
+\] It is uniquely determined and
+$\displaystyle\sum_{x\in S}p_X(x)=1$.
 \end{definition}
 
 \begin{definition}[Probability Density Function]
-An absolutely continuous random variable $X$ has a measurable probability density
-function (PDF) $f_X\colon\R\to[0, \infty)$ such that for every Borel
+A random variable $X$ whose law is absolutely continuous has a measurable probability density function (PDF) $f_X\colon\R\to[0, \infty)$ such that for every Borel
 set $A\subseteq\R$,
 \[
- \Prob(X\in A)=\int_A f_X(x)\, \dd x.
+ \Prob(X\in A)=\int_A f_X(x)\,\dd x.
 \]
-In particular, $\int_\R f_X(x)\, \dd x=1$ and $\Prob(X=x)=0$
+In particular, $\int_\R f_X(x)\,\dd x=1$ and $\Prob(X=x)=0$
 for every $x$. Densities are unique up to equality almost everywhere,
 not necessarily pointwise. Absence of atoms alone does not guarantee
 existence of a density.
 \end{definition}
 
 \begin{example}[Poisson PMF and Normal PDF]
-For $X\sim\Poi(1)$, $p_X(k)=e^{-1}/k!$ ($k\in\Nzero$).
+For $X\sim\Poi(1)$, $p_X(k)=\dfrac{e^{-1}}{k!}$ ($k\in\Nzero$).
 For $Y\sim\Normal(0, 1)$,
 $f_Y(y)=(2\pi)^{-1/2}\exp(-y^2/2)$ ($y\in\R$).
 The first function assigns probabilities to individual outcomes;

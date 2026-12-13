@@ -1,6 +1,5 @@
-\section{Computable Reals}
-Continuous computation concerns numbers, functions, and operations on
-functions (such as differentiation and integration). Applications include neural networks and gradient-based optimization, numerical solution of equations, simulation, ray tracing, and computational geometry. The central aim is to compute continuous objects correctly and efficiently on finite machines. A Turing machine (Alan Turing, 1936) reads and writes symbols according
+\section{Computable Reals}\label{sec:ComputableReals}
+A Turing machine (Alan Turing, 1936) reads and writes symbols according
  to fixed rules; the $\lambda$-calculus (Alonzo Church, 1936) constructs and
  applies functions. These are equivalent models of computability, reflected
  in imperative and functional programming languages, respectively.
@@ -13,10 +12,10 @@ $(q_n)\sim(r_n)$ if $q_n-r_n\to0$. The computability definition below
 requires an effective rate of approximation.
 
 \begin{definition}[Borel Computability]
-A real number $r$ is \emph{Borel-computable} (Borel, 1912) if there exists a computable
-sequence $(q_n)_{n\in\Nzero}$ in $\Q$ such that
+A real number $r$ is \emph{Borel-computable} (Borel, 1912) if
+there exists a computable sequence $(q_n)_{n\in\Nzero}$ in $\Q$ s.t.
 \[
- |r-q_n|<2^{-n}\;(n\in\Nzero).
+ \forall n\in\Nzero, |r-q_n|<2^{-n}.
 \]
 \end{definition}
 
@@ -24,8 +23,7 @@ sequence $(q_n)_{n\in\Nzero}$ in $\Q$ such that
 A nonnegative real number $r$ is \emph{Turing-computable} (Turing, 1936) if it has a binary
 expansion
 \[
- r=a+\sum_{i=0}^{\infty}b_i2^{-(i+1)},
- \; a\in\Nzero, \; b_i\in\{0, 1\},
+ r=a+\sum_{i=0}^{\infty}b_i2^{-(i+1)}, a\in\Nzero, b_i\in\{0, 1\},
 \]
 for which $i\mapsto b_i$ is computable. A negative real number is
 Turing-computable if its absolute value is Turing-computable. Dyadic
@@ -55,6 +53,8 @@ satisfy
  0\le r-q_n\le\sum_{i=n+1}^{\infty}2^{-(i+1)}
  =2^{-(n+1)}<2^{-n}.
 \]
+An algorithm for $q_n$ initializes a sum to $a$, adds
+$\dfrac{b_i}{2^{i+1}}$ for $i=0, \dots, n$, and returns the sum.
 Thus Turing computability implies Borel computability.
 
 Conversely, let $|q_m-r|<2^{-m}$ for a computable rational sequence.
@@ -62,26 +62,26 @@ The integer part $a=\lfloor r\rfloor$ can be fixed in the existential
 specification of a binary expansion; this is not asserted to be a
 uniformly computable operation on rational names.
 
-If $r$ is dyadic, its terminating expansion has only finitely many
-nonzero digits and is therefore computable. Otherwise, for each
+If $r$ is dyadic, its terminating expansion has finitely many
+fractional digits $b_0, \dots, b_l$; the digit algorithm returns $b_i$
+for $i\le l$ and $0$ otherwise. Otherwise, for each
 $n\in\Nzero$, the number $r$ lies in the interior of a unique cell
 of mesh $2^{-(n+1)}$. Search for $m$ and $k\in\Nzero$ such that
 \[
- (q_m-2^{-m}, \ q_m+2^{-m})
- \subset\left(\frac{k}{2^{n+1}}, \frac{k+1}{2^{n+1}}\right).
+ (q_m-2^{-m}, q_m+2^{-m})
+ \subseteq\left(\frac{k}{2^{n+1}}, \frac{k+1}{2^{n+1}}\right).
 \]
 Write $I_m=(q_m-2^{-m}, q_m+2^{-m})$. The search procedure
 $\operatorname{find\text{-}i}(n)$ tests $m=0, 1, 2, \dots$ in order. For each $m$, compute $k=\lfloor 2^{n+1}q_m\rfloor$ and check the
 endpoint inequalities using rational arithmetic, and return $m$ at the first success.
 
-\courseclaim{1} The search terminates.
-
-Let $\delta$ be the distance from $r$ to the nearer cell boundary.
+\courseclaim{1}{The search terminates.}
+Let $\delta=\min\left\{r-\dfrac{k}{2^{n+1}}, \dfrac{k+1}{2^{n+1}}-r\right\}$,
+where $k=\lfloor 2^{n+1}r\rfloor$.
 Since $r$ is not dyadic, $\delta>0$. For sufficiently large $m$,
 $2^{1-m}<\delta$, and the entire approximation interval is inside the cell.
 
-\courseclaim{2} The returned interval is contained in the correct cell.
-
+\courseclaim{2}{The returned interval is contained in the correct cell.}
 Since $r$ lies in the returned interval,
 $k=\lfloor 2^{n+1}r\rfloor$; hence the $n$th binary digit is
 \[
@@ -118,8 +118,7 @@ The preceding theorem allows either notion of computability.
 \begin{proposition}[Closure under Arithmetic]
 The set $\Rc$ is a subfield of $\R$. In particular,
 \[
- x+y, \ x-y, \ xy\in\Rc\;(x, y\in\Rc),
- \;\frac{x}{y}\in\Rc\;(x, y\in\Rc, \ y\ne0).
+ x+y, x-y, xy\in\Rc\;(x, y\in\Rc), \frac{x}{y}\in\Rc\;(x, y\in\Rc, y\ne0).
 \]
 \end{proposition}
 \begin{proof}
@@ -136,10 +135,10 @@ for inversion. This proves field closure.
 \end{proof}
 
 \begin{proposition}[Real Closedness of Computable Reals]
-Every real root of a nonzero polynomial in $\Rc[X]$ is computable.
+$\forall p\in\Rc[X]\setminus\{0\}, \forall r\in\R, p(r)=0\Rightarrow r\in\Rc$.
 Consequently, $\Rc$ is real closed (Rice, 1954), not algebraically
-closed. In particular, all real algebraic numbers and every real
-$n$th root of a computable real number are computable.
+closed. In particular, every real algebraic number is computable, and every
+real $n$th root of an element of $\Rc$ is computable ($n\in\N$).
 \end{proposition}
 \begin{proof}
 Let $r$ be a real root. A rational $r$ is already computable.
@@ -170,7 +169,7 @@ For $m\in\Nzero$ let
 The alternating-series estimate gives
 $|\pi-p_m|\le4/(2m+3)$. Taking $m=2^{n+1}$ yields
 $|\pi-p_m|<2^{-n}$, and the finite rational sum is computable.
-Alternatively $\pi^2/6=\sum_{k=1}^{\infty}k^{-2}$ has an effective
+Alternatively $\pi^2/6=\displaystyle\sum_{k=1}^{\infty}k^{-2}$ has an effective
 rational approximation (the tail after $m$ terms is at most $1/m$);
 field closure and real closedness again give $\pi\in\Rc$.
 The computability of $e=\exp(1)$ follows from the computability of
@@ -200,14 +199,16 @@ $5x+3y^3$, $-x^2+4y^2+z$, and $x^n+y^n-z^n$ for fixed $n\in\N$.
 \end{fact}
 
 \begin{proposition}[A Noncomputable Real]
-Let $P$ be the set of integer-coefficient polynomials in finitely many
-variables and let $\phi\colon P\to\N$ be a computable injection. Write
-$P_{\mathrm{root}}\subseteq P$ for the polynomials admitting an integer zero.
+Let $P$ be the set of multivariate integer-coefficient polynomials,
+$\phi\colon P\hookrightarrow\N$ a computable injection (an encoding), and
+\[
+ P_{\mathrm{root}}=\{p\in P\mid p\text{ admits an integer zero}\}.
+\]
 Then
 \[
  r\coloneqq\sum_{p\in P}2^{-\phi(p)}\indicator{P_{\mathrm{root}}}(p)
 \]
-is a noncomputable real in $[0, 1]$.
+is a noncomputable real in $(0, 1)$.
 \end{proposition}
 \begin{proof}
 Because $\phi$ is injective, each $2^{-\phi(p)}$ specifies a distinct
@@ -229,5 +230,5 @@ noncomputable set $A\subseteq\Nzero$, the real number
  r_A\coloneqq\sum_{n=0}^{\infty}2^{-(n+1)}\indicator{A}(n)
 \]
 is noncomputable. Indeed, $A$ is neither finite nor cofinite,
-so the displayed expansion is unique; its computability would decide $A$.
+so the displayed expansion is unique; its computability would decide $A$. For example, $A$ may be the set of indices of programs that halt.
 \end{remark}
