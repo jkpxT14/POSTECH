@@ -1,34 +1,25 @@
 \section{Computable Reals}\label{sec:ComputableReals}
-A Turing machine (Alan Turing, 1936) reads and writes symbols according
- to fixed rules; the $\lambda$-calculus (Alonzo Church, 1936) constructs and
- applies functions. These are equivalent models of computability, reflected
- in imperative and functional programming languages, respectively.
-Since arbitrary reals cannot all have finite descriptions, we ask which
-reals admit algorithms for their rational approximations. The integers arise from signed natural numbers by identifying the two
- representations of zero. The rationals are equivalence classes of pairs
- $(a, b)\in\mathbb Z\times(\mathbb Z\setminus\{0\})$, where
- $(a, b)\sim(c, d)$ iff $ad=bc$. One construction of $\R$ uses Cauchy sequences of rationals modulo the equivalence
-$(q_n)\sim(r_n)$ if $q_n-r_n\to0$. The computability definition below
-requires an effective rate of approximation.
+A Turing machine (Alan Turing, 1936) reads and writes symbols according to fixed rules; the $\lambda$-calculus (Alonzo Church, 1936) constructs and applies functions. These are equivalent models of computability, reflected in imperative and functional programming languages, respectively.
+
+The integers arise from signed natural numbers by identifying the two representations of zero. The rationals are equivalence classes of pairs
+\[
+ (a, b)\in\Z\times(\Z\setminus\{0\}), \quad (a, b)\sim(c, d)\Leftrightarrow ad=bc.
+\]
+One construction of $\R$ uses Cauchy sequences of rationals modulo $(q_n)\sim(r_n)$ iff $q_n-r_n\to0$. Since not every real number has a finite description, we ask which reals admit effective rational approximations.
 
 \begin{definition}[Borel Computability]
-A real number $r$ is \emph{Borel-computable} (Borel, 1912) if
-there exists a computable sequence $(q_n)_{n\in\Nzero}$ in $\Q$ s.t.
+A real number $r$ is \emph{Borel-computable} (Borel, 1912) if there exists a computable sequence $(q_n)_{n\in\Nzero}$ in $\Q$ s.t.
 \[
  \forall n\in\Nzero, |r-q_n|<2^{-n}.
 \]
 \end{definition}
 
 \begin{definition}[Turing Computability]
-A nonnegative real number $r$ is \emph{Turing-computable} (Turing, 1936) if it has a binary
-expansion
+A nonnegative real number $r$ is \emph{Turing-computable} (Turing, 1936) if it has a binary expansion
 \[
- r=a+\sum_{i=0}^{\infty}b_i2^{-(i+1)}, a\in\Nzero, b_i\in\{0, 1\},
+ r=a+\sum_{i=0}^{\infty}b_i2^{-(i+1)}, \quad a\in\Nzero, \ b_i\in\{0, 1\},
 \]
-for which $i\mapsto b_i$ is computable. A negative real number is
-Turing-computable if its absolute value is Turing-computable. Dyadic
-rationals admit both terminating and repeating-one binary expansions;
-the terminating expansion may be used.
+for which $i\mapsto b_i$ is computable. A negative real number is Turing-computable if its absolute value is Turing-computable. Positive dyadic rationals admit terminating and repeating-one expansions; the terminating expansion may be used.
 \end{definition}
 
 \begin{theorem}[Equivalence of Computability Definitions]
@@ -39,55 +30,42 @@ For $r\in\R$, the following are equivalent:
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-It suffices to consider $r\ge0$, as changing the sign of rational
-approximations is effective and binary computability for negative
-numbers is defined through absolute values.
+It suffices to consider $r\ge0$, since changing the sign of a rational approximation is effective.
 
-Suppose $r$ has a computable binary expansion with integer part $a$ and
-digits $b_i$. The computable rationals
+$(\mathrm{ii})\Rightarrow(\mathrm{i})$. Given a computable binary expansion, define
 \[
- q_n=a+\sum_{i=0}^{n}b_i2^{-(i+1)}
+ q_n=a+\sum_{i=0}^{n}b_i2^{-(i+1)}\in\Q.
 \]
-satisfy
+This finite sum is computable (initialize the sum to $a$ and add $\dfrac{b_i}{2^{i+1}}$ for $i=0, \dots, n$). Moreover,
 \[
- 0\le r-q_n\le\sum_{i=n+1}^{\infty}2^{-(i+1)}
- =2^{-(n+1)}<2^{-n}.
+ 0\le r-q_n\le\sum_{i=n+1}^{\infty}2^{-(i+1)}=2^{-(n+1)}<2^{-n}.
 \]
-An algorithm for $q_n$ initializes a sum to $a$, adds
-$\dfrac{b_i}{2^{i+1}}$ for $i=0, \dots, n$, and returns the sum.
-Thus Turing computability implies Borel computability.
 
-Conversely, let $|q_m-r|<2^{-m}$ for a computable rational sequence.
-The integer part $a=\lfloor r\rfloor$ can be fixed in the existential
-specification of a binary expansion; this is not asserted to be a
-uniformly computable operation on rational names.
+$(\mathrm{i})\Rightarrow(\mathrm{ii})$. Let $|q_m-r|<2^{-m}$ for a computable rational sequence. Fix $a=\lfloor r\rfloor$ as part of the existential specification of the expansion; computing $a$ uniformly from arbitrary names is not required.
 
-If $r$ is dyadic, its terminating expansion has finitely many
-fractional digits $b_0, \dots, b_l$; the digit algorithm returns $b_i$
-for $i\le l$ and $0$ otherwise. Otherwise, for each
-$n\in\Nzero$, the number $r$ lies in the interior of a unique cell
-of mesh $2^{-(n+1)}$. Search for $m$ and $k\in\Nzero$ such that
+\coursecase{1}{$r$ is dyadic.}
+The terminating expansion has finitely many fractional digits $b_0, \dots, b_l$; the algorithm returns $b_i$ for $i\le l$ and $0$ otherwise.
+
+\coursecase{2}{$r$ is not dyadic.}
+For each $n\in\Nzero$, search for $m, k\in\Nzero$ s.t.
 \[
- (q_m-2^{-m}, q_m+2^{-m})
- \subseteq\left(\frac{k}{2^{n+1}}, \frac{k+1}{2^{n+1}}\right).
+ I_m=(q_m-2^{-m}, q_m+2^{-m})\subseteq\left(\frac{k}{2^{n+1}}, \frac{k+1}{2^{n+1}}\right).
 \]
-Write $I_m=(q_m-2^{-m}, q_m+2^{-m})$. The search procedure
-$\operatorname{find\text{-}i}(n)$ tests $m=0, 1, 2, \dots$ in order. For each $m$, compute $k=\lfloor 2^{n+1}q_m\rfloor$ and check the
-endpoint inequalities using rational arithmetic, and return $m$ at the first success.
+The procedure $\operatorname{find\text{-}i}(n)$ tests $m=0, 1, 2, \dots$ in order: compute $k=\lfloor 2^{n+1}q_m\rfloor$, test $k\ge0$ and the endpoint inequalities by rational arithmetic, and return $m$ at the first success.
 
 \courseclaim{1}{The search terminates.}
-Let $\delta=\min\left\{r-\dfrac{k}{2^{n+1}}, \dfrac{k+1}{2^{n+1}}-r\right\}$,
-where $k=\lfloor 2^{n+1}r\rfloor$.
-Since $r$ is not dyadic, $\delta>0$. For sufficiently large $m$,
-$2^{1-m}<\delta$, and the entire approximation interval is inside the cell.
+Let $k=\lfloor2^{n+1}r\rfloor$. Since $r$ is not dyadic,
+\[
+ \delta=\min\left\{r-\frac{k}{2^{n+1}}, \frac{k+1}{2^{n+1}}-r\right\}>0.
+\]
+For sufficiently large $m$, $2^{1-m}<\delta$, so $I_m$ lies in the cell.
 
-\courseclaim{2}{The returned interval is contained in the correct cell.}
-Since $r$ lies in the returned interval,
-$k=\lfloor 2^{n+1}r\rfloor$; hence the $n$th binary digit is
+\courseclaim{2}{The returned cell determines the correct bit.}
+Since $r\in I_m$, the returned cell has $k=\lfloor2^{n+1}r\rfloor$, and
 \[
  b_n=k\bmod 2.
 \]
-This computes the binary expansion in the non-dyadic case.
+This computes every fractional digit.
 \end{proof}
 \begin{figure}[!htbp]
  \centering\input{Figures/DyadicIntervals.tex}
@@ -95,63 +73,43 @@ This computes the binary expansion in the non-dyadic case.
 \end{figure}
 
 \begin{remark}
-These definitions determine the same real numbers, not uniformly
-interconvertible representations. A computable binary expansion yields
-rational approximations effectively, whereas no single algorithm can
-convert every rational name into binary digits. For a name of $1/2$,
-a terminating computation of the first fractional digit queries only
-finitely many entries; use the constant name $q_i=1/2$. Each queried
-interval contains numbers on both sides of $1/2$. Choose a non-dyadic
-rational on the side requiring the opposite first digit and extend the
-queried answers to a name of that rational. The computation gives the
-same digit, a contradiction. This does not contradict the existence
-of some computable expansion for each Borel-computable real.
+These definitions determine the same real numbers, not uniformly interconvertible representations. A computable binary expansion yields rational approximations effectively. In the other direction, consider the constant name $q_i=1/2$. Any computation of its first fractional digit queries only finitely many entries. Their error intervals contain numbers on both sides of $1/2$. Choose a non-dyadic rational on the side requiring the opposite bit and extend the queried answers to a name of that rational. The computation gives the same digit, a contradiction. Thus no single algorithm converts all rational names to binary expansions.
 \end{remark}
 
 \begin{definition}[Computable Real Numbers]
 \[
  \Rc\coloneqq\{r\in\R\mid r\text{ is computable}\}.
 \]
-The preceding theorem allows either notion of computability.
 \end{definition}
 
 \begin{proposition}[Closure under Arithmetic]
-The set $\Rc$ is a subfield of $\R$. In particular,
+The set $\Rc$ is a subfield of $\R$. In particular, for $x, y\in\Rc$,
 \[
- x+y, x-y, xy\in\Rc\;(x, y\in\Rc), \frac{x}{y}\in\Rc\;(x, y\in\Rc, y\ne0).
+ x+y, x-y, xy\in\Rc, \quad \frac{x}{y}\in\Rc\; (y\ne0).
 \]
 \end{proposition}
 \begin{proof}
-The rationals are computable. For names $q_n$ of $x$ and $r_n$ of
-$y$, addition and subtraction have error at most $2^{1-n}$. Obtain
-rational bounds on $|x|$ and $|y|$ from their first approximations;
-use $q_nr_n-xy=q_n(r_n-y)+y(q_n-x)$.
-This yields an effective precision for multiplication. If $y\ne0$,
-search its name until $|r_n|>2^{-n}$; then
-$|y|>|r_n|-2^{-n}>0$. For sufficiently accurate rational $r_m$,
-$|r_m|$ also has a positive rational lower bound. The identity
-$|1/r_m-1/y|=|y-r_m|/(|r_m||y|)$ now gives an effective precision
-for inversion. This proves field closure.
+The rationals are computable. For names $q_n$ of $x$ and $r_n$ of $y$,
+\[
+ |(q_n\pm r_n)-(x\pm y)|<2^{1-n}.
+\]
+Obtain rational bounds on $|x|$ and $|y|$ from their first approximations and use
+\[
+ q_nr_n-xy=q_n(r_n-y)+y(q_n-x).
+\]
+This yields an effective precision for multiplication. If $y\ne0$, search until $|r_n|>2^{-n}$, giving $|y|>|r_n|-2^{-n}>0$. For sufficiently accurate $r_m$, both denominators in
+\[
+ \left|\frac1{r_m}-\frac1y\right|=\frac{|y-r_m|}{|r_m||y|}
+\]
+have positive rational lower bounds. This yields an effective precision for inversion.
 \end{proof}
 
 \begin{proposition}[Real Closedness of Computable Reals]
 $\forall p\in\Rc[X]\setminus\{0\}, \forall r\in\R, p(r)=0\Rightarrow r\in\Rc$.
-Consequently, $\Rc$ is real closed (Rice, 1954), not algebraically
-closed. In particular, every real algebraic number is computable, and every
-real $n$th root of an element of $\Rc$ is computable ($n\in\N$).
+Consequently, $\Rc$ is real closed (Rice, 1954), not algebraically closed. In particular, every real algebraic number is computable, and every real $n$th root of an element of $\Rc$ is computable ($n\in\N$).
 \end{proposition}
 \begin{proof}
-Let $r$ be a real root. A rational $r$ is already computable.
-Otherwise replace the polynomial by its square-free part over the
-field $\Rc$, which has $r$ as a simple root. Fix rational endpoints
-of an interval isolating $r$ on which the polynomial takes opposite
-signs. The polynomial can be approximated at each rational midpoint
-by field closure. Its value is nonzero at any midpoint of this
-isolating interval, since $r$ is irrational. Refine the approximation
-until the sign is known, then bisect the sign-changing interval.
-The lengths halve, yielding rational approximations at any prescribed
-precision. This is an existence proof for each fixed root, not a claim
-of a uniform root-isolation algorithm on arbitrary names.
+Let $r$ be a real root. A rational $r$ is already computable. Otherwise replace the polynomial by its square-free part over $\Rc$, so $r$ is simple. Fix rational endpoints of an isolating interval on which the polynomial takes opposite signs. At every rational midpoint in this interval the value is computable by field closure and nonzero, since $r$ is irrational and is the only root in the interval. Refine its approximation until the sign is known, then bisect the sign-changing interval. The lengths halve, giving rational approximations at any prescribed precision. This proves existence for each fixed root, not uniform root isolation from arbitrary names.
 \end{proof}
 
 \begin{proposition}[Computability of $\pi$ and $e$]
@@ -162,45 +120,31 @@ Using the alternating arctangent series,
 \[
  \frac{\pi}{4}=\arctan 1=\sum_{k=0}^{\infty}\frac{(-1)^k}{2k+1}.
 \]
-For $m\in\Nzero$ let
+For $p_m=4\displaystyle\sum_{k=0}^{m}\frac{(-1)^k}{2k+1}$, the alternating-series estimate gives
 \[
- p_m=4\sum_{k=0}^{m}\frac{(-1)^k}{2k+1}\in\Q.
+ |\pi-p_m|\le\frac{4}{2m+3}<2^{-n}\; (m=2^{n+1}).
 \]
-The alternating-series estimate gives
-$|\pi-p_m|\le4/(2m+3)$. Taking $m=2^{n+1}$ yields
-$|\pi-p_m|<2^{-n}$, and the finite rational sum is computable.
-Alternatively $\pi^2/6=\displaystyle\sum_{k=1}^{\infty}k^{-2}$ has an effective
-rational approximation (the tail after $m$ terms is at most $1/m$);
-field closure and real closedness again give $\pi\in\Rc$.
-The computability of $e=\exp(1)$ follows from the computability of
-$\exp\colon\R\to\R$ proved in Theorem~\ref{thm:exp}.
+Alternatively $\dfrac{\pi^2}{6}=\displaystyle\sum_{k=1}^{\infty}k^{-2}$ has an effective rational approximation (tail at most $1/m$ after $m$ terms); field closure and real closedness again give $\pi\in\Rc$.
+The computability of $e=\exp(1)$ follows from Theorem~\ref{thm:exp}.
 \end{proof}
 
 \begin{proposition}[Countability of the Computable Reals]
-The set $\Rc$ is countably infinite. Consequently, noncomputable
-real numbers exist.
+The set $\Rc$ is countably infinite. Consequently, $\R\setminus\Rc$ is uncountable.
 \end{proposition}
 \begin{proof}
-Algorithms have countably many finite descriptions, so $\Rc$ is at
-most countable. Every rational is computable by a constant
-approximation sequence; hence $\Q\subseteq\Rc$ and $\Rc$ is infinite.
-Finally, $\R$ is uncountable, so $\R\setminus\Rc$ is uncountable.
+Algorithms have countably many finite descriptions, so $\Rc$ is at most countable. Since $\Q\subseteq\Rc$, it is infinite. The conclusion follows from the uncountability of $\R$.
 \end{proof}
 \begin{figure}[!htbp]
  \centering\input{Figures/ComputableReals.tex}
- \caption{Every real algebraic number is computable; among the transcendental numbers, both computable and noncomputable numbers occur.}
+ \caption{Every real algebraic number is computable; among transcendental numbers, both computable and noncomputable numbers occur.}
 \end{figure}
 
 \begin{fact}[Hilbert's Tenth Problem]
-No algorithm decides whether an arbitrary multivariate integer-coefficient
-polynomial admits an integer zero (the negative solution of Hilbert's
-tenth problem, 1970). Examples of integer-coefficient polynomials are
-$5x+3y^3$, $-x^2+4y^2+z$, and $x^n+y^n-z^n$ for fixed $n\in\N$.
+No algorithm decides whether an arbitrary multivariate integer-coefficient polynomial admits an integer zero (the negative solution of Hilbert's tenth problem, 1970). Examples are $5x+3y^3$, $-x^2+4y^2+z$, and $x^n+y^n-z^n$ for fixed $n\in\N$.
 \end{fact}
 
 \begin{proposition}[A Noncomputable Real]
-Let $P$ be the set of multivariate integer-coefficient polynomials,
-$\phi\colon P\hookrightarrow\N$ a computable injection (an encoding), and
+Let $P$ be the set of multivariate integer-coefficient polynomials, $\phi\colon P\hookrightarrow\N$ a computable encoding, and
 \[
  P_{\mathrm{root}}=\{p\in P\mid p\text{ admits an integer zero}\}.
 \]
@@ -211,12 +155,7 @@ Then
 is a noncomputable real in $(0, 1)$.
 \end{proposition}
 \begin{proof}
-Because $\phi$ is injective, each $2^{-\phi(p)}$ specifies a distinct
-binary position. Both $P_{\mathrm{root}}$ and its complement in $P$
-are infinite (consider $X-j$ and the nonzero constant polynomials), so this expansion has infinitely many zeros and ones;
-$r$ is not dyadic and its binary expansion is unique.
-If $r$ were computable, its unique binary expansion would be
-computable by the equivalence theorem. Then
+Injectivity assigns distinct binary positions. Both $P_{\mathrm{root}}$ and its complement are infinite (consider $X-j$ and the nonzero constants), so the expansion has infinitely many zeros and ones. Thus $r\in(0, 1)$ is not dyadic and its expansion is unique. If $r$ were computable, so would its bits be. Then
 \[
  p\longmapsto b_{\phi(p)-1}=\indicator{P_{\mathrm{root}}}(p)
 \]
@@ -224,11 +163,9 @@ would decide Hilbert's Tenth Problem, a contradiction.
 \end{proof}
 
 \begin{remark}
-The construction does not depend on $P_{\mathrm{root}}$. For any
-noncomputable set $A\subseteq\Nzero$, the real number
+For any noncomputable set $A\subseteq\Nzero$,
 \[
  r_A\coloneqq\sum_{n=0}^{\infty}2^{-(n+1)}\indicator{A}(n)
 \]
-is noncomputable. Indeed, $A$ is neither finite nor cofinite,
-so the displayed expansion is unique; its computability would decide $A$. For example, $A$ may be the set of indices of programs that halt.
+is noncomputable: $A$ is neither finite nor cofinite, so the expansion is unique, and its computability would decide $A$. For example, $A$ may be the set of indices of programs that halt.
 \end{remark}

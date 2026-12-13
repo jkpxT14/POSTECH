@@ -1,41 +1,43 @@
-\begin{tikzpicture}[course figure,x=1cm,y=1cm,font=\footnotesize]
+\begin{tikzpicture}[course figure,x=1cm,y=1cm,font=\small]
 % Three locally linear value scales and one schematic encoding scale.
-\foreach \yy/\region in {5.65/{$0\le x<1$},3.72/{$1\le x<4$},2.04/{$4\le x<16$},.42/{$16\le x<32$}}{
+\foreach \yy/\region in {6.45/{$0\le x<1$},4.25/{$1\le x<4$},2.25/{$4\le x<16$},.35/{$16\le x<32$}}{
  \draw[course axis] (0,\yy)--(12.35,\yy);
- \node[anchor=south west] at (0,\yy+.14){\region};
+ \node[anchor=south west,inner sep=1pt] at (0,\yy+.20){\region};
 }
-\foreach \v in {0,.0625,.125,.1875}{\fill[blue] ({12*\v},5.65) circle (2.2pt);}
-\foreach \v in {.25,.3125,.375,.4375,.5,.625,.75,.875}{\fill[coursegreen] ({12*\v},5.65) circle (2.2pt);}
-\foreach \v in {1,1.25,1.5,1.75,2,2.5,3,3.5}{\fill[coursegreen] ({4*(\v-1)},3.72) circle (2.2pt);}
-\foreach \v in {4,5,6,7,8,10,12,14}{\fill[coursegreen] ({\v-4},2.04) circle (2.2pt);}
-\fill[courseyellow] (11,2.04) circle (2.2pt);
-\foreach \x/\t in {0/$0$,3/$\frac14$,6/$\frac12$,9/$\frac34$,12/$1$}{
- \draw (\x,5.57)--(\x,5.48);\node[below,inner sep=1pt] at (\x,5.45){\t};}
-\foreach \x/\t in {0/$1$,4/$2$,8/$3$,12/$4$}{
- \draw (\x,3.64)--(\x,3.55);\node[below,inner sep=1pt] at (\x,3.52){\t};}
-\foreach \x/\t in {0/$4$,4/$8$,8/$12$,10/$14$,11/$15$,12/$16$}{
- \draw (\x,1.96)--(\x,1.87);\node[below,inner sep=1pt] at (\x,1.84){\t};}
-\node[above=4pt] at (3,5.65){$2^{e_{\min}}=\frac14$};
-\node[above=4pt] at (4,2.04){$2^{e_{\max}}=8$};
-\node[above=4pt] at (10,2.04){$\max\mathbb F=14$};
-\draw[course guide] (11,2.14)--(11,2.67);
-\node[above,inner sep=1pt] at (11,2.67){$K_{3, 2}=15$};
-% The smallest spacing is labeled once.
-\draw[decorate,decoration={brace,amplitude=3pt,mirror},blue]
- (.75,5.02)--(1.5,5.02)
- node[midway,below=4pt,text=black]{$2^{e_{\min}-M}=\frac1{16}$};
-% The last strip preserves the established positions of the special encodings.
-\fill[courseorange] (0,.42) circle (2.2pt);
-\foreach \x in {3,6,9}{\fill[red] (\x,.42) circle (2.2pt);}
-\foreach \x/\t in {0/$16$,3/$20$,6/$24$,9/$28$,12/$32$}{
- \draw (\x,.34)--(\x,.25);\node[below,inner sep=1pt] at (\x,.22){\t};}
-\node[anchor=south east] at (12,.56){\textit{Schematic positions}};
-% One legend, in the same order as the value and encoding strips.
-\matrix[anchor=north,nodes={font=\footnotesize,inner sep=1pt,anchor=west},column sep=2pt] at (6,-.35){
- \fill[blue] (0,0) circle (2.2pt); & \node{Zero and subnormals (4)}; &
- \fill[coursegreen] (0,0) circle (2.2pt); & \node{Normal (24)}; &
- \fill[courseyellow] (0,0) circle (2.2pt); & \node{Overflow threshold (1)}; &
- \fill[courseorange] (0,0) circle (2.2pt); & \node{$+\infty$ (1)}; &
- \fill[red] (0,0) circle (2.2pt); & \node{NaN (3)}; \\
-};
+\foreach \v in {0,.0625,.125,.1875}{\fill[blue] ({12*\v},6.45) circle (2.2pt);}
+\foreach \v in {.25,.3125,.375,.4375,.5,.625,.75,.875}{\fill[coursegreen] ({12*\v},6.45) circle (2.2pt);}
+\foreach \v in {1,1.25,1.5,1.75,2,2.5,3,3.5}{\fill[coursegreen] ({4*(\v-1)},4.25) circle (2.2pt);}
+\foreach \v in {4,5,6,7,8,10,12,14}{\fill[coursegreen] ({\v-4},2.25) circle (2.2pt);}
+\fill[courseyellow] (11,2.25) circle (2.2pt);
+\foreach \x/\t in {0/0,3/{\frac14},6/{\frac12},9/{\frac34},12/1}{
+ \draw (\x,6.36)--(\x,6.26);\node[below,inner sep=1pt] at (\x,6.23){$\t$};}
+\foreach \x/\t in {0/1,4/2,8/3,12/4}{
+ \draw (\x,4.16)--(\x,4.06);\node[below,inner sep=1pt] at (\x,4.03){$\t$};}
+\foreach \x/\t in {0/4,4/8,8/12,10/14,11/15,12/16}{
+ \draw (\x,2.16)--(\x,2.06);\node[below,inner sep=1pt] at (\x,2.03){$\t$};}
+\node[above=6pt] at (3,6.45){$2^{e_{\min}}=\frac14$};
+\node[above=6pt] at (4,2.25){$2^{e_{\max}}=8$};
+\draw[course guide] (10,2.36)--(10,2.87);
+\node[above,anchor=south east,inner sep=1pt] at (10,2.88){$\max\mathbb F=14$};
+\draw[course guide] (11,2.36)--(11,3.20);
+\node[above,inner sep=1pt] at (11,3.20){$K_{3, 2}=15$};
+\draw[decorate,decoration={brace,amplitude=3pt,mirror}] (.75,5.64)--(1.5,5.64)
+ node[midway,below=5pt]{$2^{e_{\min}-M}=\frac1{16}$};
+% Schematic positions of encodings, not actual real-number values.
+\fill[courseorange] (0,.35) circle (2.2pt);
+\foreach \x in {3,6,9}{\fill[red] (\x,.35) circle (2.2pt);}
+\foreach \x/\t in {0/16,3/20,6/24,9/28,12/32}{
+ \draw (\x,.26)--(\x,.16);\node[below,inner sep=1pt] at (\x,.13){$\t$};}
+\node[anchor=south east,inner sep=1pt] at (12,.55){\textit{Schematic positions}};
+% The same marker size is used in all five legend entries.
+\node[anchor=west] at (.35,-.67){Zero and subnormals (4)};
+\fill[blue] (.15,-.67) circle (2.2pt);
+\node[anchor=west] at (4.8,-.67){Normal (24)};
+\fill[coursegreen] (4.6,-.67) circle (2.2pt);
+\node[anchor=west] at (7.65,-.67){Overflow threshold (1)};
+\fill[courseyellow] (7.45,-.67) circle (2.2pt);
+\node[anchor=west] at (2.4,-1.10){$+\infty$ (1 encoding)};
+\fill[courseorange] (2.2,-1.10) circle (2.2pt);
+\node[anchor=west] at (7.1,-1.10){NaN (3 encodings)};
+\fill[red] (6.9,-1.10) circle (2.2pt);
 \end{tikzpicture}

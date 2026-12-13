@@ -2,7 +2,7 @@
 
 \mlheading{Exposition}
 \begin{ruletable}
-Arguments & State hypotheses and variable scopes clearly. Give complete reasoning using methods and results appropriate to the context, intended level, and purpose of the argument. \\
+Arguments & State hypotheses and variable scopes clearly. Give complete reasoning using methods and results appropriate to the context, intended level, and purpose of the argument. Use established results without reproving them when appropriate. Identify nontrivial results used and respect restrictions on admissible methods and results. \\
 Prose & Write natural, connected mathematical prose; avoid redundant explanations, artificial transitions, and repetitive conclusions. \\
 Symbolic Writing & Prefer symbols when they improve clarity and concision; use natural language when it reads more naturally. \\
 Relations & Distinguish equality, approximation, implication, and equivalence; use each only where justified. \\
@@ -30,9 +30,13 @@ LaTeX & Reuse established environments, semantic macros, and appropriate operato
 \end{ruletable}
 
 \mlheading{Mathematical Environments}
-\noindent Choose environments by mathematical role, not merely by importance. Use ordinary prose for explanations that need no separate environment; nest environments only when the argument warrants it.
+\noindent Choose environments by mathematical role, not merely by importance. Use ordinary prose for explanations that need no separate environment; nest environments only when the exposition warrants it. Include preparatory material only when useful, and combine it rather than subdivide it unnecessarily.
 
 \begin{environmenttable}
+Prerequisites & Prior knowledge assumed of the reader \\*
+Background & Material providing context for the subsequent discussion \\*
+Preliminaries & Definitions, notation, conventions, and results needed for the subsequent development \\
+\mlgroupgap
 Definition & Precise meaning of a term, object, property, or construction \\*
 Notation & Declaration of mathematical notation \\*
 Convention & Standing choice of notation, terminology, normalization, or usage \\
@@ -90,16 +94,18 @@ Answer & Complete requested result without its derivation \\
 
 \Needspace{8\baselineskip}
 \mlsubheading{Environment Forms}
-\noindent Use these default forms in self-authored documents; retain established terminology, including named hypotheses. Use the theorem form for an established named hypothesis and the assumption form for an ordinary premise. Use full environment labels with a terminal period; number related environments consistently within their scope. Numbers and titles are optional; include them only when useful for identification or reference, e.g. \textbf{Theorem.}, \textbf{Theorem 1.}, or \textbf{Theorem 1. Title.} A run-in label is normally followed by a 0.5\,em gap; begin a new line when the body starts with a display, list, or other block. For claims, steps, and cases, start the argument on the next line without extra vertical space or indentation.
+\noindent Use these default forms in self-authored documents; retain established terminology, including named hypotheses. Use the theorem form for an established named hypothesis and the assumption form for an ordinary hypothesis. Use full environment labels with a terminal period; number related environments consistently within their scope. Numbers and titles are optional; include them only when useful for identification or reference, e.g. \textbf{Theorem.}, \textbf{Theorem 1.}, or \textbf{Theorem 1. Title.} A run-in label is normally followed by a 0.5\,em gap; begin a new line when the body starts with a display, list, or other block. For claims, steps, and cases, start the argument on the next line without extra vertical space or indentation.
 
 \begin{formtable}[0.35]
-\mlblockform{\textbf{Theorem 1. Title.}}{\textit{Statement.}} & Theorem, Proposition, Lemma, Corollary, Conjecture, Hypothesis \\
-\mlblockform{\textbf{Definition.}}{Statement.} & Definition, Axiom, Assumption, Fact, Formula, Algorithm, Construction, Design, Example, Counterexample, Application \\
+\mlblockform{\textbf{Preliminaries.}}{Text.} & Prerequisites, Background, Preliminaries. These may also serve as structural headings without terminal periods and may contain other environments. \\
+\mlgroupgap
+\mlblockform{\textbf{Theorem 1. Title.}}{\textit{Statement.}} & Theorem, Proposition, Lemma, Corollary, Conjecture, named Hypothesis. State the hypotheses and conclusion in the statement; present the proof separately. \\
+\mlblockform{\textbf{Definition.}}{Statement.} & Definition, Axiom, Assumption, ordinary Hypothesis, Fact, Formula, Algorithm, Construction, Design, Example, Counterexample, Application. Use Definition to introduce a meaning, not merely to explain a concept. \\
 \mlrunin{\textbf{Problem 1.}}{Statement.} & Question, Problem, Exercise, Open Problem. An open problem presented as a formal named statement may instead use a block heading. \\
 \mlgroupgap
-\mlblockform{\mlrunin{\textbf{Claim 1.}}{Assertion.}}{Argument.} & Claim. Number multiple claims locally when useful. State the assertion, then begin its argument or proof on the next line. \\
-\mlblockform{\mlrunin{\textbf{Step 1.}}{Objective.}}{Argument.} & Step. Number major stages locally. State the objective, then begin its argument on the next line. \\
-\mlblockform{\mlrunin{\textbf{Case 1.}}{Condition.}}{Argument.} & Case. Number cases locally as needed. State the condition, then begin its argument on the next line. \\
+\mlblockform{\mlrunin{\textbf{Claim 1.}}{Assertion.}}{Argument.} & Claim. Number multiple claims locally when useful. State the assertion, then establish it on the next line; use a Proof label if it clarifies the structure. \\
+\mlblockform{\mlrunin{\textbf{Step 1.}}{Objective.}}{Argument.} & Step. Number major stages locally, not individual calculations. State the objective, then begin its argument on the next line. \\
+\mlblockform{\mlrunin{\textbf{Case 1.}}{Condition.}}{Argument.} & Case. Number cases locally as needed. State the condition, then begin its argument on the next line. Ensure that the cases cover all relevant possibilities. \\
 \mlgroupgap
 \mlrunin{\textit{Proof.}}{Argument.}\par\noindent\mlrunin{\textit{Sketch.}}{Argument.} & Proof, Sketch \\
 \mlrunin{\textit{Remark.}}{Text.} & Notation, Convention, Observation, Recall, Motivation, Intuition, Remark, Note, Comment, Warning, Hint, Suggestion, Idea, Strategy, Tactic \\
@@ -151,7 +157,7 @@ References & Keep paper and book titles and detailed bibliographic information o
 
 \Needspace{10\baselineskip}
 \mlheading{Mathematical Shorthand}
-\noindent Use typeset abbreviations when familiar or defined and appropriate to the audience; some are local conventions rather than standard abbreviations. Reserve handwritten shorthand for personal notes, scratch work, and blackboard writing.
+\noindent Use typeset abbreviations when familiar to the intended audience. Define local or uncommon abbreviations before use; prefer full expressions when they read more naturally. Reserve handwritten shorthand for personal notes, scratch work, and blackboard writing.
 
 \mlsubheading{Typeset Abbreviations}
 \begin{abbreviationtable}
@@ -241,5 +247,19 @@ w/o & without \\
 
 \mlheading{Mathematical Phrases}
 \begin{phrasetable}
-We find by inspection that \ldots & Used when a conclusion follows directly from inspection. \\
+Without loss of generality, we may assume that \ldots & Reduction to a representative case without restricting generality \\
+By symmetry, it suffices to consider \ldots & Reduction using a symmetry of the problem or its hypotheses \\
+It suffices to show that \ldots & Reduction to a sufficient assertion \\
+Suppose, for a contradiction, that \ldots & Introduction of a proof by contradiction \\
+We proceed by induction on \ldots & Introduction of an inductive argument \\
+We find by inspection that \ldots & Direct determination by inspection \\
+By a direct computation, we obtain \ldots & Derivation by explicit computation \\
+The remaining cases are analogous. & Omission of arguments when the analogy is clear \\
+It remains to show that \ldots & Identification of the remaining assertion \\
+To see that \ldots\ is well defined, \ldots & Verification of well-definedness \\
+\ldots\ is independent of the choice of \ldots & Independence from an auxiliary choice \\
+\ldots\ is unique up to \ldots & Uniqueness under a specified equivalence \\
+The following conditions are equivalent. & Introduction of equivalent conditions \\
+Equality holds if and only if \ldots & Characterization of equality in an inequality \\
+The bound is sharp. & Assertion that a bound cannot be improved in the stated setting \\
 \end{phrasetable}

@@ -1,175 +1,101 @@
-
 \section{Range Reduction}\label{sec:RangeReduction}
-
-A polynomial approximating $f$ on the whole finite floating-point
-range may require an impractically large degree. Partitioning the
-range into small intervals reduces the required degree but may require
-too many polynomials. Instead, exploit identities of $f$ to reduce its
-argument to one of a small number of small intervals. A typical function
-evaluation consists of three operations: reduce $x$ to $r$ in a small
-interval, evaluate a precomputed polynomial at $r$, and reconstruct the
-answer using the result and precomputed constants or tables.
+A polynomial approximating $f$ on the entire floating-point range may require impractically large degree; partitioning the range may require too many polynomials. Exploit identities of $f$ to reduce its argument. A typical evaluation consists of range reduction $x\mapsto r$, polynomial evaluation at $r$, and reconstruction using precomputed constants or tables.
 
 \begin{example}[Range Reduction for Sine]
-For $x\in\mathbb F$, set $k=\lfloor x/(2\pi)\rfloor$ and
-$r=x-2\pi k\in[0, 2\pi)$. Then $\sin x=\sin r$.
-By reflection and a sign change, choose $s\in\{0, 1\}$ and
-$r'\in[0, \pi/2]$ such that
+For $x\in\mathbb F$, set $k=\lfloor x/(2\pi)\rfloor$ and $r=x-2\pi k\in[0, 2\pi)$. Then $\sin x=\sin r$. By reflection,
 \[
- r'=\min\{r, |r-\pi|, |r-2\pi|\}, \sin r=(-1)^s\sin r',
+ r'=\min\{r, |r-\pi|, |r-2\pi|\}\in[0, \pi/2], \quad \sin r=(-1)^s\sin r',
 \]
 where $s=0$ for $r\le\pi$ and $s=1$ otherwise.
 \end{example}
 
 \begin{example}[Table-Based Method]
-Choose $N\in\N$ (e.g. $128$). For $r'\in\left[0, \dfrac\pi2\right]$, set
+Choose $N\in\N$ (e.g. $128$). For $r'\in[0, \pi/2]$, set
 \[
- i=\left\lfloor\frac{2Nr'}{\pi}+\frac12\right\rfloor
- \in\{0, \dots, N\}.
-\]
-Ties are assigned to the larger index. Put
-\[
+ i=\left\lfloor\frac{2Nr'}{\pi}+\frac12\right\rfloor\in\{0, \dots, N\}, \quad
  r''=r'-\frac{\pi i}{2N}\in\left[-\frac{\pi}{4N}, \frac{\pi}{4N}\right).
 \]
-Precompute $T_{\sin}[i]=\sin(\pi i/(2N))$ and
-$T_{\cos}[i]=\cos(\pi i/(2N))$. If $p_{\sin}$ and $p_{\cos}$
-approximate sine and cosine on the small residual interval, then
+Ties go to the larger index. Precompute $T_{\sin}[i]=\sin(\pi i/(2N))$ and $T_{\cos}[i]=\cos(\pi i/(2N))$. For polynomials $p_{\sin}, p_{\cos}$ approximating sine and cosine on the residual interval,
 \[
  \begin{aligned}
  \sin x&=(-1)^s\sin\left(\frac{\pi i}{2N}+r''\right)\\
- &=(-1)^s\bigl(T_{\sin}[i]\cos r''+T_{\cos}[i]\sin r''\bigr)\\
- &\approx(-1)^s\bigl(T_{\sin}[i]p_{\cos}(r'')
-                 +T_{\cos}[i]p_{\sin}(r'')\bigr).
+ &=(-1)^s(T_{\sin}[i]\cos r''+T_{\cos}[i]\sin r'')\\
+ &\approx(-1)^s(T_{\sin}[i]p_{\cos}(r'')+T_{\cos}[i]p_{\sin}(r'')).
  \end{aligned}
 \]
-Increasing $N$ trades table storage for a smaller approximation interval.
-The argument reduction and final evaluation themselves must be computed
-accurately; the identity alone does not guarantee a small rounding error.
+Increasing $N$ trades storage for a smaller approximation interval. Accurate argument reduction and final evaluation are still required.
 \end{example}
 \begin{figure}[!htbp]
  \centering\input{Figures/SineRangeReduction.tex}
- \caption{Reduction by periodicity and reflection, followed by a table lookup
- at the nearest grid point.}
+ \caption{Reduction by periodicity and reflection, followed by a table lookup at the nearest grid point.}
 \end{figure}
 
 \courseheading{Floating-Point Implementations}
 Consider the exact reduction
 \[
- r=x-Ck, k=\operatorname{int}(x/C),
+ r=x-Ck, \quad k=\operatorname{int}(x/C),
 \]
-where $C\in\R\setminus\{0\}$, $x\in\mathbb F$, $k\in\mathbb Z$,
-and $\operatorname{int}$ denotes a specified integer rounding rule
-(e.g. floor or nearest integer). In the following analyses, assume the
-correct $k$ has been obtained and is representable in $\mathbb F$.
-The bounds using relative rounding errors assume normal intermediate
-products and no overflow; the ULP estimates in terms of $|r|$ require
-$r\ne0$. Additive subnormal errors must otherwise be accounted for.
-Write $\varepsilon=2^{-M-1}$ as in Section~\ref{sec:FloatingPointErrors}.
+where $C\in\R\setminus\{0\}$, $x\in\mathbb F$, $k\in\Z$, and $\operatorname{int}$ denotes a specified integer rounding rule (e.g. floor or nearest integer). Assume the correct $k$ is obtained and is representable in $\mathbb F$. Relative-error bounds below assume normal intermediate rounded quantities and no overflow. ULP estimates involving $|r|$ require $r\ne0$; otherwise use absolute errors. Write $\varepsilon=2^{-M-1}$.
 
 \begin{algorithm}[Naive Method]
-Set $\hat C=\rnd(C)$ and compute
-\[
- \hat r=x\ominus(\hat C\otimes k).
-\]
+Set $\hat C=\rnd(C)$ and compute $\hat r=x\ominus(\hat C\otimes k)$.
 \end{algorithm}
-For example, when $x, C>0$ and $k=\lfloor x/C\rfloor\ge1$,
-$Ck\le x<C(k+1)\le2Ck$. The rounded product is frequently
-within a factor of two of $x$, so Sterbenz's theorem makes the
-subtraction exact. This need not hold at every boundary; assume it
-holds for the following estimate. With $|\delta_i|\le\varepsilon$,
+For $x, C>0$ and $k=\lfloor x/C\rfloor\ge1$, $Ck\le x<C(k+1)\le2Ck$. The rounded product is often within a factor of two of $x$, making subtraction exact by Sterbenz. Assume exact subtraction for the following estimate. With $|\delta_i|\le\varepsilon$,
 \[
- \hat C\otimes k=Ck(1+\delta_1)(1+\delta_2),
+ \hat C\otimes k=Ck(1+\delta_1)(1+\delta_2).
 \]
-so
+Thus
 \[
- |\hat r-r|\le |Ck|(2\varepsilon+\varepsilon^2), \err_{\mathrm{ulp}}(\hat r, r)
- \le\frac{|Ck|}{|r|}(2+\varepsilon).
+ |\hat r-r|\le|Ck|(2\varepsilon+\varepsilon^2), \quad
+ \err_{\mathrm{ulp}}(\hat r, r)\le\frac{|Ck|}{|r|}(2+\varepsilon).
 \]
-The last inequality uses $|r|/\ulp(r)\le1/\varepsilon$.
-When $|Ck|\gg|r|$, cancellation amplifies the errors already present
-in the product, even if the final subtraction is exact.
+The latter uses $|r|/\ulp(r)\le1/\varepsilon$. Cancellation amplifies product errors when $|Ck|\gg|r|$, even if subtraction is exact.
 
 \begin{algorithm}[Cody--Waite Method]
-Choose $M'\in\{0, \dots, M\}$. Store a high part with at most $M'+1$
-significant binary digits and a low part in the target format:
+Choose $M'\in\{0, \dots, M\}$. Store the high part with at most $M'+1$ significant binary digits and the low part in the target format:
 \[
- \hat C_{\mathrm h}=\rnd_{E, M'}(C), \hat C_{\mathrm l}=\rnd_{E, M}(C-\hat C_{\mathrm h}).
+ \hat C_{\mathrm h}=\rnd_{E, M'}(C), \quad \hat C_{\mathrm l}=\rnd_{E, M}(C-\hat C_{\mathrm h}).
 \]
-Here the reduced-precision rounding for $M'=0$ means rounding to
-one significant binary digit, with a consistent nearest rule at ties.
-Assume both parts are finite. Compute
+For $M'=0$, extend the format to one significant binary digit (no nonzero subnormal values); use nearest rounding with ties to the larger magnitude. Assume finite parts. Compute
 \[
- \hat r=(x\ominus(\hat C_{\mathrm h}\otimes k))
-                   \ominus(\hat C_{\mathrm l}\otimes k).
+ \hat r=(x\ominus(\hat C_{\mathrm h}\otimes k))\ominus(\hat C_{\mathrm l}\otimes k).
 \]
 \end{algorithm}
-If $|k|<2^{M-M'}$, the integer $k$ has at most $M-M'$ significant
-bits. The integer significands of $\hat C_{\mathrm h}$ and $k$ therefore
-have a product with at most $(M'+1)+(M-M')=M+1$ bits.
-Provided the product is within the representable exponent range
-(in particular it is not rounded by underflow), the first product is
-exact. This is the trailing-zero principle of Section~\ref{sec:ErrorFreeComputations}. A zero
-product is trivially exact. The first subtraction is exact whenever
-Sterbenz's condition holds (or it is otherwise known to be exact).
+If $|k|<2^{M-M'}$, its integer significand has at most $M-M'$ significant bits. The product with the high part has at most $(M'+1)+(M-M')=M+1$ significant bits. Provided its exponent range permits exact representation (including the subnormal condition), the product is exact. A zero product is exact. The first subtraction is exact whenever Sterbenz's condition holds or exactness is otherwise established.
 
-Put $d=C-\hat C_{\mathrm h}$. In the normal range,
-$|d|\le2^{-M'-1}|C|$. If the low-part rounding and its product
-are normal, the low product equals $dk(1+\delta_1)(1+\delta_2)$.
-Thus, assuming the first product and subtraction exact, the exact
-argument $r'$ of the final rounding satisfies
+Put $d=C-\hat C_{\mathrm h}$. In the normal range, $|d|\le2^{-M'-1}|C|$. If low-part rounding and its product are normal, the low product equals $dk(1+\delta_1)(1+\delta_2)$. Assuming the first product and subtraction exact, the exact argument $r'$ of final rounding satisfies
 \[
- |r'-r|\le |Ck|2^{-M'-1}(2\varepsilon+\varepsilon^2).
+ |r'-r|\le|Ck|2^{-M'-1}(2\varepsilon+\varepsilon^2).
 \]
-If the final rounding is in the normal range, then
-$\hat r=r'(1+\delta_3)$ and
+If final rounding is in the normal range, $\hat r=r'(1+\delta_3)$ and
 \[
  \begin{aligned}
- \err_{\mathrm{ulp}}(\hat r, r)
- &\le\frac{|\hat r-r|}{\varepsilon|r|}\\
- &\le\frac{|Ck|}{|r|}\frac{2+\varepsilon}{2^{M'+1}}
-       (1+\varepsilon)+1.
+ \err_{\mathrm{ulp}}(\hat r, r)&\le\frac{|\hat r-r|}{\varepsilon|r|}\\
+ &\le\frac{|Ck|}{|r|}\frac{(2+\varepsilon)(1+\varepsilon)}{2^{M'+1}}+1.
  \end{aligned}
 \]
-For fixed $C, k, r$ and $M'$, the leading bound is
-$2^{-M'}|Ck|/|r|+1+O(\varepsilon)$, much smaller than for the
-naive method. If the intermediate residual is subnormal, one uses
-its absolute rounding bound instead of the relative-error model.
+For fixed $C, k, r, M'$, the leading bound is $2^{-M'}|Ck|/|r|+1+O(\varepsilon)$, smaller than for the naive method. Use absolute rounding bounds for subnormal residuals.
 
 \begin{remark}[More Than Two Parts]
-One can split $C$ further: successively round the remaining exact
-residual to obtain $C_1, C_2, C_3, \dots$ and subtract their products
-with $k$. If the first two products and subtractions are exact,
-the same analysis applies with $d=C-C_1-C_2$ in place of
-$C-C_1$. With normal reduced-precision rounding of both residuals,
-$|d|\le 2^{-2(M'+1)}|C|$. The resulting ULP error is bounded by
+Successively round the exact residual to obtain $C_1, C_2, C_3, \dots$ and subtract their products with $k$. If the first two products and subtractions are exact, use $d=C-C_1-C_2$. With normal reduced-precision rounding of both residuals, $|d|\le2^{-2(M'+1)}|C|$. The ULP error is bounded by
 \[
  \frac{|Ck|}{|r|}\frac{(2+\varepsilon)(1+\varepsilon)}{2^{2(M'+1)}}+1.
 \]
-The final $1$ is the contribution of the final rounding. As before,
- all exactness and normal-range assumptions must hold.
+The final $1$ comes from final rounding; all exactness and normal-range assumptions still apply.
 \end{remark}
 
 \begin{algorithm}[Cody--Waite with Fast2Sum]
 Use the two parts above and compute
 \[
- (\hat r_{\mathrm h}, \hat r_{\mathrm l})
- =\fasttwosum(x\ominus(\hat C_{\mathrm h}\otimes k),
-                         -(\hat C_{\mathrm l}\otimes k)).
+ (\hat r_{\mathrm h}, \hat r_{\mathrm l})=\fasttwosum(x\ominus(\hat C_{\mathrm h}\otimes k), -(\hat C_{\mathrm l}\otimes k)).
 \]
-The operands may be exchanged if necessary to meet the exponent
-ordering condition of Fast2Sum.
+Exchange the operands if necessary to satisfy the exponent ordering of Fast2Sum.
 \end{algorithm}
-Assuming the first product and subtraction exact and Fast2Sum's
-hypotheses satisfied, the real sum $\hat r_{\mathrm h}+\hat r_{\mathrm l}=r'$.
-There is no final rounding error in this two-part representation:
+Assuming the first product and subtraction exact and Fast2Sum's hypotheses satisfied, $\hat r_{\mathrm h}+\hat r_{\mathrm l}=r'$ exactly. Hence
 \[
- \err_{\mathrm{ulp}}(\hat r_{\mathrm h}+\hat r_{\mathrm l}, r)
- \le\frac{|Ck|}{|r|}\frac{2+\varepsilon}{2^{M'+1}}.
+ \err_{\mathrm{ulp}}(\hat r_{\mathrm h}+\hat r_{\mathrm l}, r)\le\frac{|Ck|}{|r|}\frac{2+\varepsilon}{2^{M'+1}}.
 \]
-The benefit is lost if the pair is immediately rounded back to a
-single float. Subsequent evaluation must support arithmetic on pairs.
-Under the respective hypotheses, the three leading ULP-error bounds
-are summarized below (higher-order terms in $\varepsilon$ are omitted).
+The benefit is lost if the pair is immediately rounded to one float. Subsequent evaluation must support arithmetic on pairs. Under the respective hypotheses, the leading ULP-error bounds are:
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \toprule
@@ -179,6 +105,4 @@ Cody--Waite & $\displaystyle 2^{-M'}\frac{|Ck|}{|r|}+1$ \\[0.35em]
 Cody--Waite with Fast2Sum & $\displaystyle 2^{-M'}\frac{|Ck|}{|r|}$ \\ \bottomrule
 \end{tabular}
 \end{center}
-These methods, along with polynomial approximation and error-free
-transformations, are used in fixed-precision numerical libraries;
-computable-real algorithms motivate arbitrary-precision software such as Mathematica and calculator software. Fixed-precision implementations include mathematical functions in glibc and LLVM libc and numerical libraries such as BLAS.
+These methods, polynomial approximation and error-free transformations are used in fixed-precision numerical libraries. Computable-real algorithms motivate arbitrary-precision software such as Mathematica and calculator software. Fixed-precision implementations include glibc and LLVM libc mathematical functions and numerical libraries such as BLAS.

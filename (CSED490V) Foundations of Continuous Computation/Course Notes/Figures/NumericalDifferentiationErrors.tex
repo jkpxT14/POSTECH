@@ -1,16 +1,11 @@
 \begin{tikzpicture}[course figure]
-\begin{axis}[course plot,width=.88\linewidth,height=6.2cm,xmin=-10,xmax=-1,ymin=-10,ymax=0,
- axis lines=left,xtick={-10,-8,-6,-4,-2},xticklabels={$10^{-10}$,$10^{-8}$,$10^{-6}$,$10^{-4}$,$10^{-2}$},
- ytick={-10,-8,-6,-4,-2,0},yticklabels={$10^{-10}$,$10^{-8}$,$10^{-6}$,$10^{-4}$,$10^{-2}$,$1$},
- xlabel={$|h|$},ylabel={Error},domain=-10:-1,samples=140,legend pos=north east]
-% Coordinates are base-ten logarithms. The stable log-sum-exp identity
-% evaluates log10(10^a+10^b) without tiny intermediate quantities.
-\addplot[gray,densely dashed]{-12-x};\addlegendentry{$\varepsilon/|h|$}
-\addplot[blue]{max(x,-12-x)+ln(1+10^(-abs(2*x+12)))/ln(10)};\addlegendentry{$|h|+\varepsilon/|h|$}
-\addplot[red]{max(2*x,-12-x)+ln(1+10^(-abs(3*x+12)))/ln(10)};\addlegendentry{$h^2+\varepsilon/|h|$}
+\begin{axis}[course plot,width=.88\linewidth,height=6.2cm,xmin=-10,xmax=-1,ymin=-10,ymax=0,axis lines=left,xtick={-10,-8,-6,-4,-2},xticklabels={$10^{-10}$,$10^{-8}$,$10^{-6}$,$10^{-4}$,$10^{-2}$},ytick={-10,-8,-6,-4,-2,0},yticklabels={$10^{-10}$,$10^{-8}$,$10^{-6}$,$10^{-4}$,$10^{-2}$,$1$},xlabel={$|h|$},ylabel={Absolute error},domain=-10:-1,samples=140,legend pos=north east]
+% The coordinates are base-ten logarithms, evaluated by log-sum-exp.
+\addplot[gray,densely dotted]{-12-x};\addlegendentry{$\varepsilon/|h|$}
+\addplot[black]{max(x,-12-x)+ln(1+10^(-abs(2*x+12)))/ln(10)};\addlegendentry{$|h|+\varepsilon/|h|$}
+\addplot[black,dashed]{max(2*x,-12-x)+ln(1+10^(-abs(3*x+12)))/ln(10)};\addlegendentry{$h^2+\varepsilon/|h|$}
 \pgfmathsetmacro{\hcentral}{(-12-ln(2)/ln(10))/3}
 \pgfmathsetmacro{\ecentral}{2*\hcentral+ln(3)/ln(10)}
-\addplot[only marks,mark=*,blue,forget plot] coordinates {(-6,-5.698970004)};
-\addplot[only marks,mark=*,red,forget plot] coordinates {(\hcentral,\ecentral)};
+\addplot[black,only marks,mark=*,forget plot] coordinates {(-6,-5.698970004) (\hcentral,\ecentral)};
 \end{axis}
 \end{tikzpicture}

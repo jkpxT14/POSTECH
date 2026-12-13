@@ -1,89 +1,58 @@
-
 \section{Integration}\label{sec:Integration}
-
-Let $d\in\N$, $\Omega=[0, 1]^d$, and $f\colon\Omega\to\R$ be integrable.
-The problem is to approximate
+Let $d\in\N$, $\Omega=[0, 1]^d$, and $f\colon\Omega\to\R$ be integrable. The problem is to approximate
 \[
- I=\int_\Omega f(\mathbf x)\,\dd\mathbf x.
+ I=\int_\Omega f(\mathbf x)\, \dd\mathbf x.
 \]
+Deterministic quadrature uses regularity of the integrand, whereas Monte Carlo integration uses integrability and, for the mean-square bound, finite variance.
 
 \begin{algorithm}[Quadrature Method]
-For $m\in\N$, divide $\Omega$ into $N=m^d$ congruent closed cubes
-$Q_i$ with pairwise disjoint interiors and side length $\dfrac1m$, and let $\boldsymbol\xi_i$ be the center of $Q_i$. Approximate
+For $m\in\N$, divide $\Omega$ into $N=m^d$ congruent closed cubes $Q_i$ with pairwise disjoint interiors and side length $1/m$. Let $\boldsymbol\xi_i$ be the center of $Q_i$. Use
 \[
- I\approx\sum_{i=1}^N f(\boldsymbol\xi_i)\operatorname{vol}(Q_i)
-   =\frac1N\sum_{i=1}^N f(\boldsymbol\xi_i).
+ I_N^{\mathrm q}=\sum_{i=1}^N f(\boldsymbol\xi_i)\operatorname{vol}(Q_i)=\frac1N\sum_{i=1}^N f(\boldsymbol\xi_i).
 \]
+For Riemann-integrable $f$, these midpoint sums converge as $m\to\infty$. The lecture's quantitative error bound assumes $f\in C^1(\Omega)$, with continuous derivatives up to the boundary.
 \end{algorithm}
 
 \begin{proposition}[Quadrature Error Bound]
-If $f\in C^1(\Omega)$ (with the derivative continuous up to the boundary), the midpoint quadrature approximation satisfies
+Under that $C^1$ assumption,
 \[
- \left|I-\frac1N\sum_{i=1}^N f(\boldsymbol\xi_i)\right|
- \le\frac{\sqrt d}{2N^{1/d}}\max_{\mathbf x\in\Omega}\|\nabla f(\mathbf x)\|_2.
+ |I-I_N^{\mathrm q}|\le\frac{\sqrt d}{2N^{1/d}}\max_{\mathbf x\in\Omega}\|\nabla f(\mathbf x)\|_2.
 \]
 \end{proposition}
 \begin{proof}
-For $\mathbf x\in Q_i$, the line segment from $\boldsymbol\xi_i$
-to $\mathbf x$ lies in $\Omega$ and
-$\|\mathbf x-\boldsymbol\xi_i\|_2\le\sqrt d/(2m)$.
-Apply the mean-value inequality along that segment:
+Put $L=\displaystyle\max_{\mathbf z\in\Omega}\|\nabla f(\mathbf z)\|_2$. For $\mathbf x\in Q_i$, the segment from $\boldsymbol\xi_i$ to $\mathbf x$ lies in $\Omega$. The mean-value inequality gives
 \[
- |f(\mathbf x)-f(\boldsymbol\xi_i)|
- \le\max_{\mathbf z\in\Omega}\|\nabla f(\mathbf z)\|_2\frac{\sqrt d}{2m}.
+ |f(\mathbf x)-f(\boldsymbol\xi_i)|\le L\|\mathbf x-\boldsymbol\xi_i\|_2\le\frac{L\sqrt d}{2m}.
 \]
-Integrate on each $Q_i$ and sum. Since the total volume is $1$,
-this gives the asserted bound with $m=N^{1/d}$.
+Integrate over the cubes and sum (their overlaps have measure zero). Using $\operatorname{vol}(\Omega)=1$ and $m=N^{1/d}$ gives the bound.
 \end{proof}
-For fixed $d$ and gradient bound, a sufficient number of cubes for
-absolute error less than $\eta>0$ is $O(\eta^{-d})$ as $\eta\to0$.
-The exponent grows with dimension, exhibiting the curse of dimensionality.
-This is a sufficient worst-case bound for this rule, not a lower bound
-for every quadrature method or every function.
+For fixed $d$ and gradient bound, a sufficient number of cubes for absolute error below $\eta>0$ is $O(\eta^{-d})$ as $\eta\to0$. This illustrates the curse of dimensionality; it is a sufficient worst-case bound for this rule, not a lower bound for every method or function.
 
 \begin{algorithm}[Monte Carlo Integration]
-Let $(\mathbf X_i)_{i\in\N}$ be an i.i.d. sequence with $\mathbf X_i\sim\Unif(\Omega)$, and use its first $N$ terms to approximate the integral by
+Let $(\mathbf X_i)_{i\in\N}$ be i.i.d. with $\mathbf X_i\sim\Unif(\Omega)$. Use the first $N$ samples:
 \[
  I_N=\frac1N\sum_{i=1}^N f(\mathbf X_i).
 \]
 \end{algorithm}
-Uniform sampling can be performed by drawing $d$ independent
-$\Unif(0, 1)$ coordinates for each vector. Since $\Omega$ has unit
-volume, $\Exp(f(\mathbf X_i))=I$. For $f\in L^2(\Omega)$, define the
-course-specific variance
+Draw $d$ independent $\Unif(0, 1)$ coordinates per vector. Since $\Omega$ has unit volume, $\Exp(f(\mathbf X_i))=I$. For $f\in L^2(\Omega)$, define
 \[
- \Var(f)=\int_\Omega |f(\mathbf x)-I|^2\,\dd\mathbf x=\Var(f(\mathbf X_i)).
+ \Var(f)=\int_\Omega|f(\mathbf x)-I|^2\, \dd\mathbf x=\Var(f(\mathbf X_i)).
 \]
 
 \begin{theorem}[Monte Carlo Convergence and Error]
-For $f\in L^1(\Omega)$, $I_N\xrightarrow{\mathrm{a.s.}}I$.
-If moreover $f\in L^2(\Omega)$, then
+For $f\in L^1(\Omega)$, $I_N\xrightarrow{\mathrm{a.s.}}I$. If moreover $f\in L^2(\Omega)$, then
 \[
- \Exp(|I_N-I|^2)=\frac{\Var(f)}{N}.
+ \Exp(|I_N-I|^2)=\frac{\Var(f)}N.
 \]
 \end{theorem}
 \begin{proof}
-The variables $f(\mathbf X_i)$ are i.i.d. and integrable.
-The strong law of large numbers yields almost-sure convergence.
-If $f\in L^2(\Omega)$, then $\Exp(I_N)=I$ and independence eliminates the cross terms
-in the variance of the sum. Thus
+The variables $f(\mathbf X_i)$ are i.i.d. and integrable, so the strong law of large numbers yields almost-sure convergence. For $f\in L^2(\Omega)$, $\Exp(I_N)=I$ and independence eliminates cross terms:
 \[
- \Exp(|I_N-I|^2)=\Var(I_N)
- =\frac1{N^2}\sum_{i=1}^N\Var(f(\mathbf X_i))
- =\frac{\Var(f)}{N}.
- \qedhere
+ \Exp(|I_N-I|^2)=\Var(I_N)=\frac1{N^2}\sum_{i=1}^N\Var(f(\mathbf X_i))=\frac{\Var(f)}N.\qedhere
 \]
 \end{proof}
 For $f\in L^2(\Omega)$ and $\eta>0$, Chebyshev's inequality gives
 \[
  \Prob(|I_N-I|\ge\eta)\le\frac{\Var(f)}{N\eta^2}.
 \]
-For failure probability at most $\alpha\in(0, 1)$, it is sufficient
-to choose $N\ge\Var(f)/(\alpha\eta^2)$, rounded up
-(and at least one). Thus for fixed variance and confidence the
-sufficient sample size is $O(\eta^{-2})$.
-
-The Monte Carlo rate has an exponent independent of dimension,
-although the variance and cost of generating a sample or evaluating
-$f$ may depend on $d$. For large $d$, this is a decisive advantage
-when those quantities are controlled.
+For failure probability at most $\alpha\in(0, 1)$, it suffices to take $N\ge\max\{1, \lceil\Var(f)/(\alpha\eta^2)\rceil\}$. Thus the sufficient sample size is $O(\eta^{-2})$ for fixed variance and confidence. The exponent is independent of dimension, though variance, sample generation and evaluation cost may depend on $d$. For large $d$, this is an advantage when those quantities are controlled.

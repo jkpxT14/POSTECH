@@ -1,11 +1,12 @@
-\begin{tikzpicture}[course figure,vertex/.style={circle,draw,minimum size=7mm,inner sep=1pt}]
+\begin{tikzpicture}[course figure,vertex/.style={circle,draw,minimum size=8mm,inner sep=1pt}]
 \node[vertex] (x) at (0,0) {$x_1$};
-\node[vertex] (e1) at (2.6,1.35) {$e_1$};
-\node[vertex] (e2) at (2.6,0) {$e_2$};
-\node[vertex] (e3) at (2.6,-1.35) {$e_3$};
-\node[vertex] (v4) at (5.3,-.68) {$\times$};
-\node[vertex] (y) at (8,.35) {$\times$};
+\node[vertex] (e1) at (2.6,1.35) {$v_1$};
+\node[vertex] (e2) at (2.6,0) {$v_2$};
+\node[vertex] (e3) at (2.6,-1.35) {$v_3$};
+\node[vertex] (v4) at (5.3,-.68) {$v_4$};
+\node[vertex] (y) at (8,.35) {$y$};
 \foreach \a/\b in {x/e1,x/e2,x/e3,e2/v4,e3/v4,e1/y,v4/y}{\draw[->] (\a)--(\b);}
-\node[below=4pt] at (v4.south){$v_4=e_2e_3$};
-\node[right=5pt] at (y.east){$y=e_1v_4$};
+\foreach \i in {1,2,3}{\node[right=2pt] at (e\i.east){$=e_\i$};}
+\node[below=5pt] at (v4.south){$v_4=v_2v_3$};
+\node[right=5pt] at (y.east){$y=v_1v_4$};
 \end{tikzpicture}

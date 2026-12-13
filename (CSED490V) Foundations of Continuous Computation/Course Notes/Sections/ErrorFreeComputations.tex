@@ -1,35 +1,15 @@
-
 \section{Error-Free Computations}\label{sec:ErrorFreeComputations}
-
-Fix $\mathbb F=\mathbb F_{E, M}$ and $\rnd=\rnd_{E, M}$.
-For $a\in\mathbb F\setminus\{0\}$, let
-$e_a\in[e_{\min}, e_{\max}]\cap\mathbb Z$ denote its
-floating-point exponent, with $e_a=e_{\min}$ for subnormals;
-put $e_0=e_{\min}$ when needed. Set
-$\Delta_{\min}\coloneqq2^{e_{\min}-M}$.
-All exactness assertions concern finite results under their
-stated range conditions.
+Fix $\mathbb F=\mathbb F_{E, M}$ and $\rnd=\rnd_{E, M}$. For $a\in\mathbb F\setminus\{0\}$, let $e_a\in[e_{\min}, e_{\max}]\cap\Z$ denote its floating-point exponent, with $e_a=e_{\min}$ for subnormals; put $e_0=e_{\min}$. Set $\Delta_{\min}=2^{e_{\min}-M}$. All exactness assertions concern finite results under their stated range conditions.
 
 \begin{lemma}[Integer Significands]
 For $a\in\R$,
 \[
- a\in\mathbb F\Leftrightarrow
- \exists m, e\in\mathbb Z\text{ s.t. }
- a=m2^{e-M}, |m|<2^{M+1}, e_{\min}\le e\le e_{\max}.
+ a\in\mathbb F\Leftrightarrow\exists m, e\in\Z\text{ s.t. }a=m2^{e-M}, \ |m|<2^{M+1}, \ e_{\min}\le e\le e_{\max}.
 \]
-In particular, every $a\in\mathbb F$ is an integer multiple
-of $\Delta_{\min}$.
+In particular, $\mathbb F\subseteq\Delta_{\min}\Z$.
 \end{lemma}
 \begin{proof}
-For a normal value, take $e=e_a$ and let $m$ be its signed
-$(M+1)$-bit significand. For a subnormal, take $e=e_{\min}$
-and $|m|<2^M$; zero is immediate.
-Conversely, normalize the integer $m$ by shifting powers of
-two into the exponent until either the leading bit is in the
-normal significand position or the exponent reaches $e_{\min}$.
-Since $|m|<2^{M+1}$, no more than $M+1$ significant bits
-are required, and the exponent is not raised beyond
-$e_{\max}$. The resulting value is normal, subnormal, or zero.
+For a normal value, take $e=e_a$ and let $m$ be its signed $(M+1)$-bit significand. For subnormals, take $e=e_{\min}$ and $|m|<2^M$; zero is immediate. Conversely, shift the integer significand left and decrease the exponent until either the leading bit is in the normal position or the exponent reaches $e_{\min}$. At most $M+1$ significant bits are needed, so the result is normal, subnormal, or zero.
 \end{proof}
 
 \begin{theorem}[Hauser's Theorem]
@@ -39,9 +19,7 @@ For $a, b\in\mathbb F$,
 \]
 \end{theorem}
 \begin{proof}
-Both inputs lie in $\Delta_{\min}\mathbb Z$; hence so does
-$a+b$. Every multiple of $\Delta_{\min}$ of absolute value
-at most $2^{e_{\min}+1}$ is representable by the integer-significand lemma, including the endpoint. Thus rounding is exact.
+Both inputs lie in $\Delta_{\min}\Z$; hence so does $a+b$. Every multiple of $\Delta_{\min}$ of absolute value at most $2^{e_{\min}+1}$ is representable by the lemma, including the endpoint (use exponent $e_{\min}+1$ there). Thus rounding is exact.
 \end{proof}
 
 \begin{theorem}[Sterbenz's Theorem]
@@ -52,170 +30,85 @@ For $a, b\in\mathbb F$,
 Equivalently, one may require $b/2\le a\le2b$.
 \end{theorem}
 \begin{proof}
-The inequalities imply $a, b\ge0$. The case $ab=0$ is
-immediate. By symmetry assume $a\ge b$; then $b\le a\le2b$.
-By the integer-significand lemma,
+The inequalities imply $a, b\ge0$. The case $ab=0$ is immediate. By symmetry assume $a\ge b$; then $b\le a\le2b$. By the integer-significand lemma,
 \[
- a-b=(m_a2^{e_a-e_b}-m_b)2^{e_b-M}
-     =m'2^{e_b-M}, m'\in\mathbb Z.
+ a-b=(m_a2^{e_a-e_b}-m_b)2^{e_b-M}=m'2^{e_b-M}, \quad m'\in\Z.
 \]
-Here $e_a\ge e_b$, and $0\le a-b\le b$ implies
-$0\le m'\le m_b<2^{M+1}$. The lemma yields
-$a-b\in\mathbb F$; subtraction is therefore exact.
+Here $e_a\ge e_b$, and $0\le a-b\le b$ implies $0\le m'\le m_b<2^{M+1}$. The lemma yields $a-b\in\mathbb F$.
 \end{proof}
-
-Thus Sterbenz guarantees exact subtraction of nearby
-\emph{represented} floats, but does not prevent amplification
-of errors already present in those operands (Section~\ref{sec:FloatingPointErrors}).
+Sterbenz guarantees exact subtraction of nearby represented floats, but does not prevent amplification of their pre-existing errors (Section~\ref{sec:FloatingPointErrors}).
 
 \begin{proposition}[Exact Scaling by Powers of Two]
-Suppose $a, b\in\mathbb F\setminus\{0\}$ satisfy
-$|a|=(\alpha_0.\alpha_1\dots\alpha_M)_2\, 2^{e_a}$
-and $|b|=2^k$ ($k\in\Z$). If
-$e_a+k\in[e_{\min}, e_{\max}]$, then $a\otimes b=ab$.
-Similarly, if $e_a-k\in[e_{\min}, e_{\max}]$,
-then $a\odiv b=a/b$.
+Suppose $a, b\in\mathbb F\setminus\{0\}$ satisfy $|a|=(\alpha_0.\alpha_1\dots\alpha_M)_2\, 2^{e_a}$ and $|b|=2^k$ ($k\in\Z$). Then
+\[
+ \begin{aligned}
+ e_a+k\in[e_{\min}, e_{\max}]&\Rightarrow a\otimes b=ab, \\
+ e_a-k\in[e_{\min}, e_{\max}]&\Rightarrow a\odiv b=a/b.
+ \end{aligned}
+\]
 \end{proposition}
 \begin{proof}
-In the integer-significand representation of $a$, multiplication
-or division by $b=\pm2^k$ only changes the sign and exponent.
-The stated exponent bounds ensure representability by the lemma,
-so rounding is exact.
+In the integer-significand representation of $a$, scaling by $b=\pm2^k$ only changes the sign and exponent. The stated bounds ensure representability by the lemma.
 \end{proof}
 
 \begin{proposition}[Exact Products with Trailing Zeros]
-Let $a, b\in\mathbb F$ be nonzero normal values whose
-binary significands have at least $j$ and $j'$ trailing
-zero bits. If
+Let $a, b\in\mathbb F$ be nonzero normal values whose binary significands have at least $j$ and $j'$ trailing zero bits. If
 \[
- j+j'\ge M+1, e_{\min}\le e_a+e_b\le e_{\max}-1,
+ j+j'\ge M+1, \quad e_{\min}\le e_a+e_b\le e_{\max}-1,
 \]
 then $ab\in\mathbb F$ and $a\otimes b=ab$.
 \end{proposition}
 \begin{proof}
-After removing the trailing zeros, the integer significands
-have at most $M+1-j$ and $M+1-j'$ bits. Their product
-therefore has at most
-\[
- 2(M+1)-j-j'\le M+1
-\]
-significant bits. Its normalized exponent is
-$e_a+e_b$ or $e_a+e_b+1$, both within the normal exponent
-range. Hence the exact product is representable.
+After removing the trailing zeros, the integer significands have at most $M+1-j$ and $M+1-j'$ bits. Their product has at most $2(M+1)-j-j'\le M+1$ significant bits; its normalized exponent is $e_a+e_b$ or $e_a+e_b+1$, both in the normal range. Hence the exact product is representable.
 \end{proof}
 
 \begin{theorem}[Dekker's Theorem]
-For $a, b\in\mathbb F$ with $|a+b|\le\max\mathbb F$, put
-\[
- s=a\oplus b, r=(a+b)-s.
-\]
-Then $r\in\mathbb F$. If $e_a\ge e_b$, the algorithm
+For $a, b\in\mathbb F$ with $|a+b|\le\max\mathbb F$, put $s=a\oplus b$, $r=(a+b)-s$. Then $r\in\mathbb F$. If $e_a\ge e_b$, the algorithm
 \[
  \begin{aligned}
  s&=a\oplus b, \\
  b'&=s\ominus a, \\
  z&=b\ominus b'
- \end{aligned}
- \;(\fasttwosum)
+ \end{aligned}\; (\fasttwosum)
 \]
-returns $(s, z)=(a\oplus b, r)$; in particular,
-$a+b=s+z$ exactly.
+returns $(s, z)=(a\oplus b, r)$; in particular, $a+b=s+z$ exactly.
 \end{theorem}
 \begin{proof}
-We prove two representability claims:
-\[
- s-a\in\mathbb F, b-(s-a)\in\mathbb F.
-\]
-By symmetry in $a$ and $b$, we may assume $e_a\ge e_b$ when
-proving the representability of $r$. The result is immediate if
-$a=0$ or $b=0$. Since rounding is odd, assume $a>0$.
+By symmetry, assume $e_a\ge e_b$ when proving representability of $r$. The result is immediate if $a=0$ or $b=0$. Since rounding is odd, assume $a>0$.
 
 \courseclaim{1}{$s-a\in\mathbb F$.}
-If $b<0$ and $e_a=e_b=e_{\min}$, Hauser makes the sum exact.
-If $b<0$ and $e_a=e_b>e_{\min}$, the two magnitudes differ
-by a factor below two, so Sterbenz again makes the sum exact.
-If $b<0$ and $e_a>e_b$, then $a>|b|$. For $|b|\ge a/2$,
-Sterbenz gives an exact sum; otherwise $a/2\in\mathbb F$ and
-monotonicity yields $a/2\le s\le a$, so Sterbenz makes
-$s-a$ exactly representable.
+If $b<0$ and $e_a=e_b=e_{\min}$, Hauser makes the sum exact. If $b<0$ and $e_a=e_b>e_{\min}$, the magnitudes differ by a factor below two, so Sterbenz makes the sum exact. If $b<0$ and $e_a>e_b$, then $a>|b|$. For $|b|\ge a/2$, Sterbenz gives an exact sum; otherwise $a/2\in\mathbb F$ and monotonicity gives $a/2\le s\le a$, so Sterbenz makes $s-a$ representable.
 
-If $b>0$ and $e_a>e_b$, then $b<a$ and
-$a\le s\le2a$; Sterbenz implies $s-a\in\mathbb F$.
-Finally, if $b>0$ and $e_a=e_b$, put $h=2^{e_a-M}$.
-Both inputs and $s$ are multiples of $h$. The sum rounds
-with error at most $h$, even if it crosses into the next binade.
-Consequently,
+If $b>0$ and $e_a>e_b$, then $b<a$ and $a\le s\le2a$; Sterbenz implies $s-a\in\mathbb F$. Finally, if $b>0$ and $e_a=e_b$, put $h=2^{e_a-M}$. Both inputs and $s$ are multiples of $h$. The rounding error of the sum is at most $h$, even if it crosses into the next binade. Consequently,
 \[
  0\le s-a\le b+h\le2^{e_a+1}.
 \]
-The integer-significand lemma gives $s-a\in\mathbb F$
-(the endpoint, if attained, is within the finite range). Hence in all cases,
-\[
- b'=s\ominus a=s-a.
-\]
+The lemma gives $s-a\in\mathbb F$, including the endpoint if attained (it is within the finite range). Hence $b'=s\ominus a=s-a$.
 
 \courseclaim{2}{$r=b-(s-a)\in\mathbb F$.}
-If the sum is exact, $r=0$. Otherwise set
-$h_b=2^{e_b-M}$. The inputs $a, b$ lie on $h_b\mathbb Z$.
-If the rounded sum had spacing smaller than $h_b$, their
-exact sum, itself a multiple of $h_b$, would already be
-representable. Thus, in the inexact case, $s$ is also a
-multiple of $h_b$. It follows that $r\in h_b\mathbb Z$.
-Nearest rounding, compared with the representable candidate
-$a$, gives
+If the sum is exact, $r=0$. Otherwise put $h_b=2^{e_b-M}$. The inputs lie in $h_b\Z$. If the local spacing of the exact sum were at most $h_b$, the exact sum would be representable. Thus in the inexact case its spacing is a larger binary power, and $s\in h_b\Z$, even across a binade boundary. Consequently $r\in h_b\Z$. Comparing with the representable candidate $a$ gives
 \[
  |r|=|(a+b)-s|\le|(a+b)-a|=|b|.
 \]
-The integer-significand lemma now makes $r$ representable.
-Thus $z=b\ominus b'=r$, and $a+b=s+z$ exactly.
+The integer-significand lemma now makes $r$ representable. Thus $z=b\ominus b'=r$ and $a+b=s+z$ exactly.
 \end{proof}
 
 \begin{theorem}[Boldo's Theorem]
-For $a, b\in\mathbb F$ with $|ab|\le\max\mathbb F$, put
-$s=a\otimes b$ and $r=ab-s$. If
-\[
- e_a+e_b\ge e_{\min}+M,
-\]
-then $r\in\mathbb F$ and
-\[
- r=\fma(a, b, -s).
-\]
+For $a, b\in\mathbb F$ with $|ab|\le\max\mathbb F$, put $s=a\otimes b$, $r=ab-s$. If $e_a+e_b\ge e_{\min}+M$, then $r\in\mathbb F$ and $r=\fma(a, b, -s)$.
 \end{theorem}
 \begin{proof}
-The case $ab=0$ is immediate. By the integer-significand
-lemma, $a=m_a2^{e_a-M}$ and $b=m_b2^{e_b-M}$.
-Therefore the exact product belongs to the binary lattice
+The case $ab=0$ is immediate. By the integer-significand lemma, $a=m_a2^{e_a-M}$ and $b=m_b2^{e_b-M}$, so
 \[
- ab\in h\mathbb Z, h=2^{e_a+e_b-2M}
- \ge\Delta_{\min}.
+ ab\in h\Z, \quad h=2^{e_a+e_b-2M}\ge\Delta_{\min}.
 \]
-If the local floating-point spacing at $ab$ is at most $h$,
-then the exact product, being a multiple of $h$ and within the
-finite range, is representable, so $r=0$. Otherwise that
-spacing is a larger binary power of two than $h$.
-The rounded value $s$ is then also a multiple of $h$,
-including when rounding crosses a binade boundary.
-Thus, in either case, $r=kh$ for some $k\in\mathbb Z$.
-
-Since $|a|<2^{e_a+1}$ and $|b|<2^{e_b+1}$,
-we have $|ab|<2^{e_a+e_b+2}$. The half-ULP bound gives
+If $\ulp(ab)\le h$, then $ab$ is representable and $r=0$. Otherwise its spacing is a larger binary power than $h$, and $s\in h\Z$, including across a binade boundary. Thus $r=kh$ for some $k\in\Z$. Since $|a|<2^{e_a+1}$ and $|b|<2^{e_b+1}$, the half-ULP bound gives
 \[
- |r|\le2^{e_a+e_b-M}, |k|\le2^M.
+ |r|\le2^{e_a+e_b-M}, \quad |k|\le2^M.
 \]
-Put $e=e_a+e_b-M$. The hypothesis ensures $e\ge e_{\min}$.
-Also $e\le e_{\max}$: for normal $a, b$, the finite-range
-condition forces $e_a+e_b\le e_{\max}$; if either input
-is subnormal, its assigned exponent is $e_{\min}\le0$.
-Consequently,
+Put $e=e_a+e_b-M$. The hypothesis ensures $e\ge e_{\min}$. Also $e\le e_{\max}$: for normal $a, b$, finite-range condition forces $e_a+e_b\le e_{\max}$; for a subnormal operand, its exponent is $e_{\min}\le0$. Hence
 \[
- r=k2^{e-M}, |k|\le2^M<2^{M+1}, e_{\min}\le e\le e_{\max}.
+ r=k2^{e-M}, \quad |k|<2^{M+1}, \quad e_{\min}\le e\le e_{\max}.
 \]
-The integer-significand lemma gives $r\in\mathbb F$.
-A fused multiply-add rounds the exact quantity $ab-s=r$
-once, so $\fma(a, b, -s)=\rnd(r)=r$.
+The lemma yields $r\in\mathbb F$. Fused multiply-add rounds the exact quantity $ab-s=r$ once, so $\fma(a, b, -s)=r$.
 \end{proof}
-The exponent bound in Boldo's theorem cannot in general be lowered
-by one. In format $(E, M)=(3, 2)$, take $a=5/8$ and $b=5/4$.
-Here $e_a+e_b=-1=e_{\min}+M-1$. Their exact product is $25/32$,
-which rounds to $3/4$, leaving residual $1/32$. The minimum positive
-float is $1/16$, so this residual is not representable.
+The exponent bound cannot in general be lowered by one. In format $(E, M)=(3, 2)$ take $a=5/8$ and $b=5/4$. Then $e_a+e_b=-1=e_{\min}+M-1$, $ab=25/32$, $s=3/4$, and $r=1/32$. Since the smallest positive float is $1/16$, this residual is not representable.

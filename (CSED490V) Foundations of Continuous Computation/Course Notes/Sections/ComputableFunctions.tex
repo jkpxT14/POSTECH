@@ -1,105 +1,68 @@
-
 \section{Computable Functions}\label{sec:ComputableFunctions}
 
 \begin{definition}[Computable Function]
-Let $D\subseteq\R$. A function $f\colon D\to\R$ is
-\emph{computable} if an oracle algorithm $\A$ exists such that,
-for every $x\in D$, every rational name
-$\alpha\colon\Nzero\to\Q$ satisfying
+Let $D\subseteq\R$. A function $f\colon D\to\R$ is \emph{computable} if there exists an oracle algorithm $\A$ s.t. for every $x\in D$, every rational name $\alpha\colon\Nzero\to\Q$ of $x$,
 \[
- |\alpha(i)-x|<2^{-i}\;(i\in\Nzero),
+ |\alpha(i)-x|<2^{-i}\; (i\in\Nzero),
 \]
-and every $n\in\Nzero$, the algorithm with access to $\alpha$ and
-input $n$ halts and returns $\A(\alpha, n)\in\Q$ with
+and every $n\in\Nzero$, the algorithm with access to $\alpha$ and input $n$ halts with output $\A(\alpha, n)\in\Q$ satisfying
 \[
  |\A(\alpha, n)-f(x)|<2^{-n}.
 \]
 Only finitely many oracle queries are made in each computation.
-For maps $\mathbf F\colon D\to\R^m$ with $D\subseteq\R^k$,
-$k, m\in\N$, use rational-vector names
-$\alpha\colon\Nzero\to\Q^k$ with
-$\|\alpha(i)-\mathbf x\|_\infty<2^{-i}$ ($i\in\Nzero$) and the
-analogous output bound in $\R^m$. Equivalently, compute each output
-coordinate from the input names.
+For $\mathbf F\colon D\to\R^m$ ($D\subseteq\R^k$, $k, m\in\N$), use names $\alpha\colon\Nzero\to\Q^k$ with $\|\alpha(i)-\mathbf x\|_\infty<2^{-i}$ and rational-vector outputs with the analogous error bound in $\R^m$. Equivalently, compute each output coordinate from the input names.
 \end{definition}
 
 \begin{remark}
-The name $\alpha$ need not itself be computable. The same oracle
-algorithm must work for \emph{every} valid rational name, including
-names of noncomputable reals. Unlike a binary-digit oracle, a rational
-name need not settle dyadic boundary cases.
+The name $\alpha$ need not be computable. The same algorithm must work for every valid name, including names of noncomputable reals. Unlike binary-digit oracles, rational names need not settle dyadic boundary cases.
 \end{remark}
 
-If $f\colon D\to\R$ is computable, then
-$f(D\cap\Rc)\subseteq\Rc$: a computable name for $x\in D\cap\Rc$
-can be supplied to the oracle for $f$.
+If $f\colon D\to\R$ is computable, then $f(D\cap\Rc)\subseteq\Rc$: a computable name of $x\in D\cap\Rc$ can be supplied to the oracle for $f$.
 
 \begin{example}[Basic Computable Functions]
-For $r\in\Rc$, the maps $x\mapsto x+r$ and $x\mapsto rx$ are
-computable. So are $|x|$, $\exp x$, $\sin x$, $\sqrt{x}$ on
-$[0, \infty)$, and $\ln x$ on $(0, \infty)$.
-In several variables, $+$, $-$, $\times$, $\min$, and $\max$ are
-computable, as is division on $\{(x, y)\in\R^2\mid y\ne0\}$.
+For $r\in\Rc$, the maps $x\mapsto x+r$ and $x\mapsto rx$ are computable. So are $|x|$, $\exp x$, $\sin x$, $\sqrt{x}$ on $[0, \infty)$, and $\ln x$ on $(0, \infty)$. In several variables, $+$, $-$, $\times$, $\min$, and $\max$ are computable, as is division on $\{(x, y)\in\R^2\mid y\ne0\}$.
 \end{example}
 
 \begin{theorem}[Closure under Composition]
-Let $\mathbf f\colon D\to E$ and $\mathbf g\colon E\to\R^m$ be computable,
-where $D\subseteq\R^k$ and $E\subseteq\R^\ell$.
-Then $\mathbf g\circ\mathbf f$ is computable.
+Let $\mathbf f\colon D\to E$ and $\mathbf g\colon E\to\R^m$ be computable, where $D\subseteq\R^k$ and $E\subseteq\R^\ell$. Then $\mathbf g\circ\mathbf f$ is computable.
 \end{theorem}
 \begin{proof}
-Given a name $\alpha$ of $\mathbf x$, answer each name query $i$ of the
-oracle for $\mathbf g$ by running the oracle for $\mathbf f$ to precision $i$.
-These answers form a valid name of $\mathbf f(\mathbf x)$, so the oracle for $\mathbf g$
-terminates and meets its requested error bound.
+Given a name $\alpha$ of $\mathbf x$, answer each name query $i$ of the oracle for $\mathbf g$ by running the oracle for $\mathbf f$ to precision $i$. These answers form a valid name of $\mathbf f(\mathbf x)$, so the oracle for $\mathbf g$ terminates and meets its error bound.
 \end{proof}
 
 \begin{corollary}[Computable Function Operations]
 If $f, g\colon D\to\R$ are computable, then so are
 \[
- |f|, f+g, fg, \min(f, g), \max(f, g), \exp\circ f.
+ |f|, f+g, f-g, fg, \min(f, g), \max(f, g), \exp\circ f.
 \]
 Moreover, $f/g$ is computable on $\{x\in D\mid g(x)\ne0\}$.
 \end{corollary}
 
 \begin{theorem}[Computability Implies Continuity]
-Every computable $\mathbf F\colon D\to\R^m$ ($D\subseteq\R^k$)
-is continuous on $D$ in the relative topology.
+Every computable $\mathbf F\colon D\to\R^m$ ($D\subseteq\R^k$) is continuous on $D$ in the relative topology.
 \end{theorem}
 \begin{proof}
-It suffices to consider a scalar output $f$. Fix $\mathbf x\in D$ and
-$\eta>0$, choose $n$ with $2^{1-n}<\eta$, and run the oracle on
-a rational name of $\mathbf x$ at precision $n$. Every queried rational
-approximation has strictly positive slack in its defining inequality.
-Since only finitely many queries are made, the same answers are valid
-for every $\mathbf y\in D$ sufficiently close to $\mathbf x$; extend
-them to a rational name of $\mathbf y$. The identical computation
-returns a common rational $q$. Hence
-$|f(\mathbf y)-f(\mathbf x)|<2^{1-n}<\eta$. Apply this coordinatewise for a
-vector-valued output.
+It suffices to consider a scalar output $f$. Fix $\mathbf x\in D$, $\eta>0$, and $n\in\Nzero$ with $2^{1-n}<\eta$. Run the oracle on a name $\alpha$ of $\mathbf x$ at precision $n$. Let $I$ be the finite set of queried indices. For nonempty $I$, put
+\[
+ \delta=\min_{i\in I}(2^{-i}-\|\alpha(i)-\mathbf x\|_\infty)>0.
+\]
+If $I=\varnothing$, take any $\delta>0$. For $\mathbf y\in D$ with $\|\mathbf y-\mathbf x\|_\infty<\delta$, the queried answers extend to a valid name of $\mathbf y$. The identical computation returns a common rational $q$, so
+\[
+ |f(\mathbf y)-f(\mathbf x)|\le |f(\mathbf y)-q|+|q-f(\mathbf x)|<2^{1-n}<\eta.
+\]
+Apply this coordinatewise for vector-valued outputs.
 \end{proof}
 
 \begin{corollary}[Discontinuous Tests]
-The step function $H(x)=\indicator{(0, \infty)}(x)$ (denoted by $\operatorname{sgn}(x)$ in the lectures), the usual sign function, and the predicates $x<y$ and $x=y$, interpreted as
-$\{0, 1\}$-valued functions on $\R^2$, are not computable
-on their full domains.
+The step function $H(x)=\indicator{(0, \infty)}(x)$ (denoted by $\operatorname{sgn}(x)$ in the lectures), the usual sign function, and the predicates $x<y$ and $x=y$ as $\{0, 1\}$-valued functions on $\R^2$ are not computable on their full domains.
 \end{corollary}
 
 \begin{remark}
-Continuity is necessary but not sufficient for computability:
-for $c\in\R\setminus\Rc$, the constant function $x\mapsto c$
-is continuous but not computable. A discontinuity at a point
-in the domain therefore prevents computability there.
+Continuity is necessary but not sufficient: for $c\in\R\setminus\Rc$, the constant function $x\mapsto c$ is continuous but not computable.
 \end{remark}
 
 \begin{example}[Discontinuous Functions and Their Domains]
-The step function $H$ is not computable on
-$\R$, but is computable on $\R\setminus\{0\}$: refine the
-rational approximation until its sign is certified. The same
-principle makes strict comparison computable on $x\ne y$.
-
-Alternatively, outside the single-valued framework above, one may
-allow a set of admissible outputs at the discontinuity:
+The step function $H$ is computable on $\R\setminus\{0\}$: refine the rational approximation until its sign is certified. Outside the single-valued framework, one may instead consider the relation
 \[
  x\longmapsto
  \begin{cases}
@@ -108,108 +71,56 @@ allow a set of admissible outputs at the discontinuity:
   \{0, 1\} & (x=0)
  \end{cases}.
 \]
-For an output approximation with tolerance $2^{-n}$, a multivalued
-oracle must consistently name some admissible value; no continuous single-valued selection exists. More strongly, even a
- name-dependent oracle realizer cannot return an admissible bit on every
- name: on the constant name of zero, compute to precision $n=2$.
- The rational output determines one of the two bits. The same finite
- transcript is valid for a sufficiently small input of the opposite sign,
- for which that bit is inadmissible. Thus the displayed relation alone
- does not remove the obstruction in the rational-name model. To obtain
- a computable relation one can allow both outputs on $(-\eta,\eta)$ for
- a fixed rational $\eta>0$: a rational approximation of error less than
- $\eta/2$ determines an admissible bit by its sign.
+A multivalued oracle must consistently name an admissible value. No continuous single-valued selection exists, and even a name-dependent realizer cannot return an admissible bit for every name: compute to precision $n=2$ on the constant name of zero. The output determines a bit; the same finite transcript is valid for a sufficiently small input of the opposite sign. To obtain a computable relation, allow both outputs on $(-\eta, \eta)$ for a fixed rational $\eta>0$. An approximation with error less than $\eta/2$ then determines an admissible bit by its sign.
 \end{example}
 
 \begin{theorem}[Computability of the Exponential Function]\label{thm:exp}
 The function $\exp\colon\R\to\R$ is computable.
 \end{theorem}
 \begin{proof}
-First let $x\in[-\dfrac12, \dfrac12]$ and let $\alpha$ be a
-rational name. For prescribed $n\in\Nzero$, choose $m=d=n+3$ and put
+First let $x\in[-\dfrac12, \dfrac12]$ with rational name $\alpha$. For $n\in\Nzero$, choose $m=d=n+3$ and put
 \[
- \hat{x}=\alpha(m), P_d(t)=\sum_{j=0}^{d}\frac{t^j}{j!}, \hat{y}=P_d(\hat{x}).
+ \hat{x}=\alpha(m), \quad P_d(t)=\sum_{j=0}^{d}\frac{t^j}{j!}, \quad \hat{y}=P_d(\hat{x}).
 \]
-This is a finite rational computation. Since
-$|x-\hat{x}|<2^{-m}$ and $|\hat{x}|<1$, the mean value
-theorem and $e<3$ imply
+Since $|x-\hat{x}|<2^{-m}$ and $|\hat{x}|<1$, the mean value theorem and $e<3$ give
 \[
  |e^x-e^{\hat{x}}|<3\cdot2^{-m}.
 \]
-For $d\ge3$, Taylor's remainder is bounded by
+For $d\ge3$,
 \[
- |e^{\hat{x}}-P_d(\hat{x})|
- \le\sum_{j=d+1}^{\infty}\frac1{j!}
- \le\sum_{j=d+1}^{\infty}2^{-j}=2^{-d}.
+ |e^{\hat{x}}-P_d(\hat{x})|\le\sum_{j=d+1}^{\infty}\frac1{j!}\le\sum_{j=d+1}^{\infty}2^{-j}=2^{-d}.
 \]
-Consequently,
-\[
- |e^x-\hat{y}|<4\cdot2^{-(n+3)}<2^{-n}.
-\]
-For an arbitrary $x\in\R$, query $\alpha(0)$ and choose
-$k\in\Nzero$ with $(|\alpha(0)|+1)/2^k\le\dfrac12$.
-Then $|x/2^k|<\dfrac12$, and a rational name of $x/2^k$ is
-obtained by scaling the oracle answers. Write
-$u=e^{x/2^k}\in(0, 2)$ and $N=2^k$. For any rational $v$ with
-$|u-v|<1$,
+Consequently $|e^x-\hat{y}|<4\cdot2^{-(n+3)}<2^{-n}$.
+
+For arbitrary $x\in\R$, query $\alpha(0)$ and choose $k\in\Nzero$ with $(|\alpha(0)|+1)/2^k\le\dfrac12$. Then $|x/2^k|<\dfrac12$; scale the oracle answers to name $x/2^k$. Write $u=e^{x/2^k}\in(0, 2)$ and $N=2^k$. For $v\in\Q$ with $|u-v|<1$,
 \[
  |u^N-v^N|\le N3^{N-1}|u-v|.
 \]
-Requesting a sufficiently accurate $v$ and computing the rational
-$v^N$ therefore approximates $e^x$ to arbitrary precision.
+Request sufficiently accurate $v$ and return $v^N$ to approximate $e^x$ at the prescribed precision.
 \end{proof}
 
 \begin{theorem}[Noncomputability of Strict Comparison]
 The map
 \[
- (x, y)\longmapsto
- \begin{cases}1 & (x<y)\\0 & (x\ge y)\end{cases}
- \;(x, y\in\R)
+ (x, y)\longmapsto\begin{cases}1 & (x<y)\\0 & (x\ge y)\end{cases}\; (x, y\in\R)
 \]
 is not computable.
 \end{theorem}
 \begin{proof}
-If the map were computable, requesting error less than $1/4$ and
-comparing the rational answer with $1/2$ would decide its Boolean
-output exactly. Consider the rational names
+Here is a direct finite-query argument. If the map were computable, requesting error less than $1/4$ and comparing the output with $1/2$ would decide the Boolean value exactly. The names
 \[
- \alpha(i)=0, \beta(i)=2^{-(i+1)}
- \;(i\in\Nzero),
+ \alpha(i)=0, \quad \beta(i)=2^{-(i+1)}\; (i\in\Nzero)
 \]
-both naming $0$. The decision algorithm returns $0$ after
-only finitely many oracle queries. Let $N\in\Nzero$ be at least every index queried from $\beta$, and define
+both name $0$. The decision algorithm returns $0$ after finitely many queries. Let $N\in\Nzero$ bound all queried indices of $\beta$ and define
 \[
- \beta'(i)=
- \begin{cases}
- 2^{-(i+1)} & (i\le N)\\
- 2^{-(N+1)} & (i>N)
- \end{cases}.
+ \beta'(i)=\begin{cases}2^{-(i+1)} & (i\le N)\\2^{-(N+1)} & (i>N).\end{cases}
 \]
-It is a valid name for $y'=2^{-(N+1)}>0$, because
-$|\beta'(i)-y'|<2^{-i}$ for $i\le N$ and the error is zero
-otherwise. The finite computation sees exactly the same answers
-on $(\alpha, \beta')$ and $(\alpha, \beta)$, so it still returns
-$0$, whereas $0<y'$ requires output $1$.
+This names $y'=2^{-(N+1)}>0$: the error is less than $2^{-i}$ for $i\le N$ and zero otherwise. The finite computation sees the same answers on $(\alpha, \beta')$ and $(\alpha, \beta)$, but $0<y'$ requires output $1$, a contradiction.
 \end{proof}
 
 \begin{theorem}[Comparison of Unequal Real Numbers]
-Strict comparison is computable on
-\[
- \{(x, y)\in\R^2\mid x\ne y\}.
-\]
+Strict comparison is computable on $\{(x, y)\in\R^2\mid x\ne y\}$.
 \end{theorem}
 \begin{proof}
-Query the names of $x, y$ at successive precisions $i$ until their
-open error intervals are disjoint. Their order then determines the
-strict comparison. Since $|x-y|>0$ and the radii tend to zero, the
-search terminates.
+Query the names of $x, y$ at successive precisions until their open error intervals are disjoint. Their order determines the comparison. Since $|x-y|>0$ and the radii tend to zero, the search terminates.
 \end{proof}
-
-\begin{remark}
-Computable analysis studies real analysis from the perspective of
-computability. When $x\ne y$, sufficiently accurate rational approximations
-must eventually certify their order. Without this a priori
-promise, neither equality nor strict comparison is decidable
-on all of $\R^2$: their indicator maps are discontinuous
-along $x=y$.
-\end{remark}

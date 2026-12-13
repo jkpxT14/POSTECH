@@ -11,31 +11,29 @@ that differ from the general mathematical language.
 $\Rc=\{x\in\R\mid x\text{ is computable}\}$ & Set of computable real numbers\\
 $P_{\mathrm{root}}$ & Set of multivariate integer-coefficient polynomials admitting an integer zero\\
 $\alpha\colon\Nzero\to\Q$ & Rational name of $x$: $|\alpha(i)-x|<2^{-i}$ ($i\in\Nzero$) \\*
-$\A$ & Oracle algorithm \\*
-$\A(\alpha, n)$ & Oracle algorithm's rational output, given a name $\alpha$ and precision $n$\\
+$\A(\alpha, n)$ & Output of an oracle algorithm $\A$, given a name $\alpha$ and precision $n$\\
 $(E, M)$ & Floating-point format with $E$ exponent bits and $M$ fraction bits\\
 $\gamma_{E, M}$ & Floating-point representation map from $\{0, 1\}^{1+E+M}$ to $\R\cup\{-\infty, +\infty, \mathrm{NaN}\}$\\
 $\overline{\mathbb F}_{E, M}, \overline{\mathbb F}$ & Image of $\gamma_{E, M}$, including infinities and NaN\\*
 $\mathbb F_{E, M}, \mathbb F$ & Finite values: $\overline{\mathbb F}_{E, M}\setminus\{-\infty, +\infty, \mathrm{NaN}\}$\\
 $b_E=2^{E-1}-1$ & Exponent bias \\
-$e_{\min}=2-2^{E-1}$ & Minimum normal exponent\\
+$e_{\min}=2-2^{E-1}$ & Minimum normal exponent\\*
 $e_{\max}=2^{E-1}-1$ & Maximum normal exponent\\
+$\Delta_{\min}=2^{e_{\min}-M}$ & Minimum positive spacing\\
 $\max\mathbb F_{E, M}, \max\mathbb F$ & Largest finite value, $(2-2^{-M})2^{e_{\max}}$\\
 $K_{E, M}$ & Positive overflow threshold, $(2-2^{-M-1})2^{e_{\max}}$\\
-$\rnd_{E, M}(x), \rnd(x)$ & Round to nearest, ties to even, in the specified format\\
+$\rnd_{E, M}(x), \rnd(x)$ & Round to nearest, ties to even, in the specified format (rather than $\operatorname{fl}(x)$ in MATH000)\\
 $a\oplus b=\rnd(a+b)$ & Rounded addition\\
 $a\ominus b=\rnd(a-b)$ & Rounded subtraction\\
 $a\otimes b, a\odot b$ & Rounded multiplication, $\rnd(ab)$\\
 $a\odiv b, a\oslash b$ & Rounded division, $\rnd\left(\dfrac ab\right)$ ($b\ne0$)\\
 $\fma(a, b, c)=\rnd(ab+c)$ & Fused multiply-add (one rounding)\\
-$\varepsilon=2^{-M-1}$ & Unit roundoff (lecture notation; $u$ in MATH000). Machine epsilon in MATH000 is $\varepsilon_{\mathrm{mach}}=2^{-M}$\\
-$\ulp(x)$ & Local floating-point spacing at $x$\\*
-$\delta$ & Relative rounding error \\*
+$\varepsilon=2^{-M-1}$ & Unit roundoff (lecture notation; $u$ in MATH000). Machine epsilon is $\varepsilon_{\mathrm{mach}}=2^{-M}$\\
+$\ulp(x)$ & Local spacing scale at $x$, as defined in Section~\ref{sec:FloatingPointErrors}\\*
 $\delta'$ & Additive rounding error in the subnormal range \\
 \coursemathgap
-$\displaystyle\err_{\mathrm{ulp}}(\hat{x}, x)=\frac{|\hat{x}-x|}{\ulp(x)}$ & ULP error of $\hat{x}$ relative to reference $x$. The absolute, relative and ULP errors use the MATH000 argument order (approximation first), reversing the order in the lectures.\\
+$\displaystyle\err_{\mathrm{ulp}}(\hat{x}, x)=\frac{|\hat{x}-x|}{\ulp(x)}$ & ULP error of $\hat{x}$ relative to reference $x$. The absolute, relative and ULP errors follow the MATH000 argument order (approximation first), reversing the order in the lectures.\\
 $e_a$ & Exponent of a finite float $a$; $e_a=e_{\min}$ for zero and subnormals \\
-$\Delta_{\min}=2^{e_{\min}-M}$ & Minimum positive spacing\\
 $\fasttwosum(a, b)$ & Error-free summation returning two floats with real sum $a+b$, under its hypotheses\\
 $\boldsymbol{\sigma}=(\sigma_1, \dots, \sigma_N)$ & Input valuation of an expression\\
 $\displaystyle\Sigma=\prod_{i=1}^N([l_i, r_i]\cap\mathbb F)$ & Set of admissible input valuations\\
@@ -47,8 +45,6 @@ $\err(e)$ & Upper bound on $|\llbracket e\rrbracket(\boldsymbol{\sigma})-\llbrac
 $P_n$ & Space of real polynomials of degree at most $n$, including zero\\*
 $\displaystyle P=\bigcup_{n=0}^{\infty}P_n$ & Space of all real polynomials\\
 $p_n^*, p^*$ & Minimax polynomial of degree at most $n$ on the specified set\\
-\coursemathgap
-$\displaystyle\|f\|_{\infty, X}=\max_{x\in X}|f(x)|$ & Uniform norm on a nonempty compact set $X$\\
 \coursemathgap
 $\displaystyle\err_f^n(X)=\min_{p\in P_n}\|f-p\|_{\infty, X}$ & Minimum uniform approximation error over $X$\\
 \coursemathgap
@@ -67,7 +63,7 @@ $\rejection(f, g, c)$ & Rejection sampler with target $f$, proposal $g$ and enve
 $X\sim f$ & Random variable with density $f$ (Section~\ref{sec:Sampling}) \\
 $\Unif(\Omega)$ & Continuous uniform law on $\Omega=[0, 1]^d$ \\
 \coursemathgap
-$\displaystyle\Var(f)=\int_\Omega |f(\mathbf x)-I|^2\,\dd\mathbf x$ & Variance of $f(\mathbf X)$ for $\mathbf X\sim\Unif(\Omega)$, where $\displaystyle I=\int_\Omega f(\mathbf x)\,\dd\mathbf x$\\
+$\displaystyle\Var(f)=\int_\Omega |f(\mathbf x)-I|^2\, \dd\mathbf x$ & Variance of $f(\mathbf X)$ for $\mathbf X\sim\Unif(\Omega)$, where $\displaystyle I=\int_\Omega f(\mathbf x)\, \dd\mathbf x$\\
 \end{coursenotation}
 \thispagestyle{coursenotationpage}
 \pagestyle{coursenotes}
