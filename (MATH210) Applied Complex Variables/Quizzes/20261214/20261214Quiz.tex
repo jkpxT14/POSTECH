@@ -1,0 +1,515 @@
+\documentclass[11pt,oneside]{article}
+
+\pdfminorversion=7
+\usepackage{QuizStyle}
+
+\hypersetup{
+    pdftitle={20261214 Quiz for MATH210 Applied Complex Variables},
+    pdfauthor={Jungwoo Kim},
+    pdfsubject={Quiz for MATH210 Applied Complex Variables},
+    pdfcreator={LaTeX}
+}
+
+\begin{document}
+
+\quiztitle{20261214 Quiz}
+
+\begin{problem}{1}
+Find the Laurent series of
+\[
+    f(z)=\frac{5z}{z^2+3z-4}
+\]
+on the annulus $1<|z|<4$.
+\end{problem}
+
+\begin{solution}
+Partial fraction decomposition gives
+\[
+    f(z)=\frac{1}{z-1}+\frac{4}{z+4}.
+\]
+For $|z|>1$, the geometric series yields
+\[
+    \frac{1}{z-1}=\frac{1}{z}\frac{1}{1-1/z}
+    =\sum_{n=0}^{\infty}\frac{1}{z^{n+1}}.
+\]
+For $|z|<4$,
+\[
+    \frac{4}{z+4}=\frac{1}{1+z/4}
+    =\sum_{n=0}^{\infty}\left(-\frac{z}{4}\right)^n.
+\]
+Combining the two expansions, we obtain
+\[
+    \boxed{f(z)=\sum_{n=0}^{\infty}\frac{1}{z^{n+1}}
+    +\sum_{n=0}^{\infty}\left(-\frac{z}{4}\right)^n\;(1<|z|<4).}\qedhere
+\]
+\end{solution}
+
+\begin{problem}{2}
+Let
+\[
+    f(z)=\frac{4}{z^2-4}\exp\left(\frac{1}{z^2+1}\right).
+\]
+\begin{problemsubparts}
+    \item Locate and classify the singularities of $f(z)$. If a singularity is a pole, also determine its order.
+    \item Use the residue theorem to evaluate
+    \[
+        \int_C f(z)\,\dd z,
+    \]
+    where $C$ is the circle $|z-1|=2$ with counterclockwise orientation.
+\end{problemsubparts}
+\end{problem}
+
+\begin{solution}
+\leavevmode\par
+\begin{problemsubparts}
+    \item The only possible finite singularities are $z=\pm2,\ \pm i$.
+    At $z=\pm2$, the denominator $z^2-4$ has a simple zero, and the exponential factor is analytic and nonzero. Hence both points are simple poles.
+
+    At $a=\pm i$, the function $1/(z^2+1)$ has a simple pole. Its Laurent expansion has the form $c/(z-a)+h(z)$, where $c=1/(2a)\ne0$ and $h$ is analytic near $a$. Thus
+    \[
+        f(z)=\frac{4e^{h(z)}}{z^2-4}\exp\left(\frac{c}{z-a}\right).
+    \]
+    The prefactor is analytic and nonzero near $a$, whereas the last factor has infinitely many nonzero negative-power terms in its Laurent series. Multiplication by an analytic nonvanishing factor preserves an essential singularity. Therefore
+    \[
+        \boxed{\begin{aligned}
+            z=\pm2&:\ \text{simple poles},\\
+            z=\pm i&:\ \text{essential singularities}.
+        \end{aligned}}
+    \]
+    \item Since $|2-1|=1$, $|\pm i-1|=\sqrt2$, and $|-2-1|=3$, the points $2,i,-i$ lie inside $C$, whereas $-2$ lies outside. By the residue theorem,
+    \[
+        \int_C f(z)\,\dd z
+        =2\pi i\bigl(\Res(f;2)+\Res(f;i)+\Res(f;-i)\bigr).
+    \]
+    Instead of computing the residues at the essential singularities separately, use the residue at infinity. As $z\to\infty$,
+    \[
+        f(z)=\frac{4}{z^2}\frac{1}{1-4/z^2}
+        \exp\left(\frac{1/z^2}{1+1/z^2}\right)=O(z^{-2}).
+    \]
+    Consequently its Laurent series at infinity has no $z^{-1}$ term, and $\Res(f;\infty)=0$. The sum of all finite residues is therefore zero. At $-2$,
+    \[
+        \Res(f;-2)=\lim_{z\to-2}(z+2)f(z)
+        =\left.\frac{4}{z-2}\exp\left(\frac{1}{z^2+1}\right)\right|_{z=-2}
+        =-e^{1/5}.
+    \]
+    Hence
+    \[
+        \boxed{\int_C f(z)\,\dd z=-2\pi i\Res(f;-2)=2\pi i e^{1/5}.}\qedhere
+    \]
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{3}
+Compute the following:
+\begin{problemsubparts}
+    \item $\displaystyle\int_0^\infty\frac{\sin x}{x}\,\dd x$
+    \item $\displaystyle\int_0^{2\pi}\frac{\cos\theta}{5+4\sin\theta}\,\dd\theta$
+    \item $\displaystyle\int_0^\infty\sin(x^2)\,\dd x$
+    \item $\displaystyle\int_0^\infty\frac{\sin^2x}{x^2}\,\dd x$
+\end{problemsubparts}
+\end{problem}
+
+\begin{solution}
+\leavevmode\par
+\begin{problemsubparts}
+    \item Let $F(z)=e^{iz}/z$. For $0<\rho<R$, integrate $F$ around the positively oriented boundary of the upper half-annulus. Let $C_R$ be the outer semicircle, $C_\rho$ the clockwise inner semicircle, and $L_1,L_2$ the real segments from $\rho$ to $R$ and $-R$ to $-\rho$, respectively.
+    \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={map label}]
+        \def\outerR{2.35}
+        \def\innerR{.58}
+        \draw[map axis] (-2.85,0)--(2.95,0) node[right] {$x$};
+        \draw[map axis] (0,-.45)--(0,2.85) node[above] {$y$};
+        \draw[contour] (\outerR,0) arc[start angle=0,end angle=180,radius=\outerR];
+        \draw[contour] (-\outerR,0)--(-\innerR,0);
+        \draw[contour] (-\innerR,0) arc[start angle=180,end angle=0,radius=\innerR];
+        \draw[contour] (\innerR,0)--(\outerR,0);
+        \node[below] at (-\outerR,0) {$-R$};
+        \node[below left] at (-\innerR,0) {$-\rho$};
+        \node[below right] at (\innerR,0) {$\rho$};
+        \node[below] at (\outerR,0) {$R$};
+        \fill (0,0) circle[radius=1.1pt];
+        \node[below] at (0,0) {$O$};
+        \node[above right] at (48:\outerR) {$C_R$};
+        \node[above right] at (40:\innerR) {$C_\rho$};
+        \node[above] at (-1.45,0) {$L_2$};
+        \node[above] at (1.45,0) {$L_1$};
+    \end{tikzpicture}
+    \end{center}
+    The function is analytic on and inside this contour, so the Cauchy--Goursat theorem gives
+    \[
+        \int_{-R}^{-\rho}\frac{e^{ix}}{x}\,\dd x
+        +\int_\rho^R\frac{e^{ix}}{x}\,\dd x
+        +\int_{C_R}F(z)\,\dd z+\int_{C_\rho}F(z)\,\dd z=0.
+    \]
+    Substituting $x=-t$ in the first integral, the sum of the two real-axis integrals is
+    \[
+        \int_\rho^R\frac{e^{ix}-e^{-ix}}{x}\,\dd x
+        =2i\int_\rho^R\frac{\sin x}{x}\,\dd x.
+    \]
+    On $C_R$, put $z=Re^{i\theta}$ ($0\leq\theta\leq\pi$). Using the symmetry of $\sin\theta$ and Jordan's inequality $\sin\theta\geq2\theta/\pi$ on $[0,\pi/2]$, we have
+    \[
+    \begin{aligned}
+        \left|\int_{C_R}F(z)\,\dd z\right|
+        &\leq\int_0^\pi e^{-R\sin\theta}\,\dd\theta\\
+        &\leq2\int_0^{\pi/2}e^{-2R\theta/\pi}\,\dd\theta
+        =\frac{\pi}{R}(1-e^{-R})\longrightarrow0.
+    \end{aligned}
+    \]
+    On $C_\rho$, write $z=\rho e^{i\theta}$, with $\theta$ decreasing from $\pi$ to $0$. Since $e^{i\rho e^{i\theta}}\to1$ uniformly as $\rho\to0^+$,
+    \[
+        \int_{C_\rho}F(z)\,\dd z
+        =i\int_\pi^0e^{i\rho e^{i\theta}}\,\dd\theta
+        \longrightarrow-i\pi.
+    \]
+    Taking $R\to\infty$ and $\rho\to0^+$ in the contour identity gives
+    \[
+        \boxed{\int_0^\infty\frac{\sin x}{x}\,\dd x=\frac{\pi}{2}.}
+    \]
+    \item Since $5+4\sin\theta\geq1$, the real logarithm is well defined throughout the interval. Thus
+    \[
+    \begin{aligned}
+        \int_0^{2\pi}\frac{\cos\theta}{5+4\sin\theta}\,\dd\theta
+        &=\left.\frac14\ln(5+4\sin\theta)\right|_0^{2\pi}\\
+        &=\boxed{0}.
+    \end{aligned}
+    \]
+    \item Integrate the entire function $e^{iz^2}$ around the positively oriented boundary of the sector $0\leq r\leq R$, $0\leq\theta\leq\pi/4$. Denote its circular arc by $C_R$.
+    \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={map label}]
+        \def\rad{3.0}
+        \draw[map axis] (-.35,0)--(3.55,0) node[right] {$x$};
+        \draw[map axis] (0,-.35)--(0,2.85) node[above] {$y$};
+        \draw[contour] (0,0)--(\rad,0);
+        \draw[contour] (\rad,0) arc[start angle=0,end angle=45,radius=\rad];
+        \draw[contour] (45:\rad)--(0,0);
+        \draw[line width=.4pt] (.65,0) arc[start angle=0,end angle=45,radius=.65];
+        \node at (22.5:.94) {$\pi/4$};
+        \node[below left] at (0,0) {$O$};
+        \node[below] at (\rad,0) {$R$};
+        \node[above right] at (45:\rad) {$Re^{i\pi/4}$};
+        \node[right] at (23:\rad) {$C_R$};
+    \end{tikzpicture}
+    \end{center}
+    Along the radial segment returning to $0$, put $z=re^{i\pi/4}$ with $r$ decreasing from $R$ to $0$. Then $iz^2=-r^2$ and $\dd z=e^{i\pi/4}\,\dd r$. By the Cauchy--Goursat theorem,
+    \[
+        \int_0^R e^{ix^2}\,\dd x
+        =e^{i\pi/4}\int_0^R e^{-r^2}\,\dd r
+        -\int_{C_R}e^{iz^2}\,\dd z.
+    \]
+    For $z=Re^{i\theta}$ on $C_R$, the modulus is $e^{-R^2\sin2\theta}$. Since $\sin2\theta\geq4\theta/\pi$ for $0\leq\theta\leq\pi/4$,
+    \[
+    \begin{aligned}
+        \left|\int_{C_R}e^{iz^2}\,\dd z\right|
+        &\leq R\int_0^{\pi/4}e^{-R^2\sin2\theta}\,\dd\theta\\
+        &\leq R\int_0^{\pi/4}e^{-4R^2\theta/\pi}\,\dd\theta
+        =\frac{\pi}{4R}(1-e^{-R^2})\longrightarrow0.
+    \end{aligned}
+    \]
+    Using the Gaussian integral $\displaystyle\int_0^\infty e^{-r^2}\,\dd r=\sqrt\pi/2$ and taking imaginary parts gives
+    \[
+        \boxed{\int_0^\infty\sin(x^2)\,\dd x
+        =\frac{\sqrt\pi}{2}\sin\frac\pi4=\sqrt{\frac\pi8}.}
+    \]
+    \item For $0<\varepsilon<R$, integration by parts gives
+    \[
+        \int_\varepsilon^R\frac{\sin^2x}{x^2}\,\dd x
+        =\left.-\frac{\sin^2x}{x}\right|_\varepsilon^R
+        +\int_\varepsilon^R\frac{\sin2x}{x}\,\dd x.
+    \]
+    The boundary term tends to zero as $\varepsilon\to0^+$ and $R\to\infty$, since $\sin^2x/x=O(x)$ near zero and $0\leq\sin^2x/x\leq1/x$ for $x>0$. Substituting $t=2x$ and using part (a),
+    \[
+        \boxed{\int_0^\infty\frac{\sin^2x}{x^2}\,\dd x
+        =\int_0^\infty\frac{\sin t}{t}\,\dd t=\frac\pi2.}\qedhere
+    \]
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{4}
+Show that for $a,b>0$
+\[
+    \int_0^{2\pi}\frac{\dd\theta}{a^2\sin^2\theta+b^2\cos^2\theta}
+    =\frac{2\pi}{ab}.
+\]
+\end{problem}
+
+\begin{solution}[1]
+If $a=b$, the integrand is the constant $1/a^2$, and the result follows immediately. Suppose $a\ne b$, and let
+\[
+    A=\frac{a^2+b^2}{2},\quad B=\frac{b^2-a^2}{2}.
+\]
+By the double-angle formulas and the substitution $\phi=2\theta$, using $2\pi$-periodicity,
+\[
+    I=\int_0^{2\pi}\frac{\dd\theta}{A+B\cos2\theta}
+    =\int_0^{2\pi}\frac{\dd\phi}{A+B\cos\phi}.
+\]
+Put $z=e^{i\phi}$. Then $\cos\phi=(z+z^{-1})/2$ and $\dd\phi=\dd z/(iz)$. On the positively oriented unit circle $C$,
+\[
+    I=\frac{2}{i}\int_C\frac{\dd z}{Bz^2+2Az+B}.
+\]
+Since $A^2-B^2=a^2b^2$, the two simple poles of the rational integrand are
+\[
+    z_1=\frac{-A+ab}{B}=\frac{a-b}{a+b},\quad
+    z_2=\frac{-A-ab}{B}=\frac{a+b}{a-b}.
+\]
+The assumption $a,b>0$ implies $|z_1|<1<|z_2|$. Writing $h(z)=1/(Bz^2+2Az+B)$, we have
+\[
+    \Res(h;z_1)=\frac{1}{2Bz_1+2A}=\frac{1}{2ab}.
+\]
+The residue theorem now gives
+\[
+    I=\frac{2}{i}\cdot2\pi i\cdot\frac{1}{2ab}=\frac{2\pi}{ab}.\qedhere
+\]
+\end{solution}
+
+\begin{solution}[2]
+By symmetry, the integral is four times its restriction to $[0,\pi/2]$. On that interval, substitute $t=\tan\theta$; then $\dd\theta=\dd t/(1+t^2)$ and
+\[
+    a^2\sin^2\theta+b^2\cos^2\theta=\frac{a^2t^2+b^2}{1+t^2}.
+\]
+Therefore
+\[
+\begin{aligned}
+    \int_0^{2\pi}\frac{\dd\theta}{a^2\sin^2\theta+b^2\cos^2\theta}
+    &=4\int_0^\infty\frac{\dd t}{a^2t^2+b^2}\\
+    &=\left.\frac{4}{ab}\arctan\frac{at}{b}\right|_0^\infty
+    =\frac{2\pi}{ab}.
+\end{aligned}
+\]
+\end{solution}
+
+\begin{problem}{5}
+For a non-constant polynomial
+\[
+    P(z)=a_nz^n+a_{n-1}z^{n-1}+\cdots+a_1z+a_0,
+\]
+where $a_n\ne0$, with complex coefficients, evaluate
+\[
+    \frac{1}{2\pi i}\int_{|z|=R}\frac{zP'(z)}{P(z)}\,\dd z
+\]
+for sufficiently large $R$.
+\end{problem}
+
+\begin{solution}
+As $z\to\infty$, we have
+\[
+\begin{aligned}
+    P(z)&=a_nz^n\left(1+\frac{a_{n-1}}{a_nz}+O(z^{-2})\right),\\
+    zP'(z)&=a_nz^n\left(n+\frac{(n-1)a_{n-1}}{a_nz}+O(z^{-2})\right).
+\end{aligned}
+\]
+In particular, $P(z)\ne0$ for sufficiently large $|z|$. Dividing the two expansions and using $(1+w)^{-1}=1-w+O(w^2)$ near $w=0$, we obtain
+\[
+\begin{aligned}
+    \frac{zP'(z)}{P(z)}
+    &=\left(n+\frac{(n-1)a_{n-1}}{a_nz}+O(z^{-2})\right)
+      \left(1-\frac{a_{n-1}}{a_nz}+O(z^{-2})\right)\\
+    &=n-\frac{a_{n-1}}{a_nz}+O(z^{-2}).
+\end{aligned}
+\]
+For sufficiently large $R$, the integral over the positively oriented circle $|z|=R$, divided by $2\pi i$, equals the coefficient of $z^{-1}$ in this Laurent expansion. Hence
+\[
+    \boxed{\frac{1}{2\pi i}\int_{|z|=R}\frac{zP'(z)}{P(z)}\,\dd z
+    =-\frac{a_{n-1}}{a_n}.}\qedhere
+\]
+\end{solution}
+
+\begin{problem}{6}
+Let $g$ be an analytic function on $|z|\leq1$ and $|g(z)|<1$ for $|z|=1$. How many fixed points (i.e. a point $z_0$ such that $g(z_0)=z_0$) does $g$ have in $|z|<1$?
+\end{problem}
+
+\begin{solution}
+The fixed points of $g$ are precisely the zeros of $z-g(z)$. Both $z$ and $-g(z)$ are analytic on and inside the unit circle, and on $|z|=1$,
+\[
+    |-g(z)|<1=|z|.
+\]
+By Rouch\'e's theorem, $z-g(z)$ and $z$ have the same number of zeros inside the unit circle, counting multiplicities. Since $z$ has exactly one simple zero, $g$ has exactly one fixed point in $|z|<1$, and the corresponding zero of $z-g(z)$ is simple. Thus
+\[
+    \boxed{\text{Number of fixed points in } |z|<1: \ 1.}\qedhere
+\]
+\end{solution}
+
+\begin{problem}{7}
+Find a fractional linear transformation that maps $|z-1|\leq1$ onto $|w-2i|\leq2$.
+\end{problem}
+
+\begin{solution}
+Translate the center $1$ to the origin, dilate by a factor of $2$, and translate the origin to $2i$. This gives the linear fractional transformation
+\[
+    \boxed{w=2(z-1)+2i.}
+\]
+Indeed, $|w-2i|=2|z-1|$, so $|z-1|\leq1$ if and only if $|w-2i|\leq2$. The inverse $z=1+(w-2i)/2$ exists for every $w\in\C$, proving that the image is the entire stated closed disk.
+\end{solution}
+
+\begin{problem}{8}
+Evaluate the area of the image of the set
+\[
+    A=\left\{x+iy\in\C\mid x>0,\ y>0,\ \frac\pi2<xy<\pi\right\}
+\]
+under the map
+\[
+    f(z)=\frac{\exp(z^2-3\pi i/2)-1}{\exp(z^2-3\pi i/2)+1}.
+\]
+\end{problem}
+
+\begin{solution}
+Write the transformation as the composition
+\[
+    \zeta=z^2-\frac{3\pi i}{2},\quad Z=e^\zeta,\quad w=\frac{Z-1}{Z+1}.
+\]
+First, $z\mapsto z^2$ maps the open first quadrant bijectively onto the upper half-plane: in polar form, its argument doubles from $(0,\pi/2)$ to $(0,\pi)$ and its modulus is squared. Also,
+\[
+    \zeta=x^2-y^2+i\left(2xy-\frac{3\pi}{2}\right).
+\]
+The condition $\pi/2<xy<\pi$ is equivalent to $-\pi/2<\ImPart\zeta<\pi/2$. Thus the first transformation maps $A$ bijectively onto the horizontal strip
+\[
+    S=\left\{\zeta\in\C\mid-\frac\pi2<\ImPart\zeta<\frac\pi2\right\}.
+\]
+Next, for $\zeta=s+it\in S$, we have $Z=e^s e^{it}$, with $e^s>0$ and $-\pi/2<t<\pi/2$. Conversely, each $Z$ in the right half-plane has a unique such representation, with $s=\ln|Z|$ and $t=\Arg Z$. Therefore $Z=e^\zeta$ maps $S$ bijectively onto $H=\{Z\in\C\mid\RePart Z>0\}$.
+
+Finally, for $Z\in H$,
+\[
+    |Z+1|^2-|Z-1|^2=4\RePart Z>0,
+\]
+so $|w|<1$. Conversely, if $|w|<1$, then $w\ne1$ and the inverse satisfies
+\[
+    Z=\frac{1+w}{1-w},\qquad \RePart Z=\frac{1-|w|^2}{|1-w|^2}>0.
+\]
+Thus the last transformation maps $H$ bijectively onto $D_1(0)$. The composition gives $f(A)=D_1(0)$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={map label}]
+    % The first-quadrant hyperbolas are sampled from y=c/x.
+    % Each domain is clipped only for display; no artificial boundary is drawn.
+    \begin{scope}[scale=.94]
+        \begin{scope}
+            \clip (0,0) rectangle (3.05,2.85);
+            \path[map region] plot[domain=.2:3.05,samples=110] (\x,{pi/(2*\x)})
+                -- plot[domain=3.05:.2,samples=110] (\x,{pi/\x}) -- cycle;
+            \draw[map boundary] plot[domain=.2:3.05,samples=110] (\x,{pi/(2*\x)});
+            \draw[map boundary] plot[domain=.2:3.05,samples=110] (\x,{pi/\x});
+        \end{scope}
+        \draw[map axis] (-.25,0)--(3.35,0) node[right] {$x$};
+        \draw[map axis] (0,-.25)--(0,3.05) node[above] {$y$};
+        \node[below left] at (0,0) {$O$};
+        \node[fill=white,inner sep=1pt] at (1.23,1.88) {$A$};
+        \node[above right] at (2.04,{pi/2.04}) {$xy=\pi$};
+        \node at (1.75,.43) {$xy=\pi/2$};
+        \node at (1.45,-.52) {$z$-plane};
+    \end{scope}
+    \draw[map arrow] (3.45,1.45)--(4.95,1.45)
+        node[midway,above,font=\scriptsize] {$z^2-3\pi i/2$};
+    \begin{scope}[shift={(7.05,1.40)}]
+        \def\stripheight{1.15}
+        \path[map region] (-1.85,-\stripheight) rectangle (1.85,\stripheight);
+        \draw[map axis] (-2.05,0)--(2.1,0) node[right] {$s$};
+        \draw[map axis] (0,-1.4)--(0,1.55) node[above] {$t$};
+        \draw[map boundary] (-1.85,\stripheight)--(1.85,\stripheight);
+        \draw[map boundary] (-1.85,-\stripheight)--(1.85,-\stripheight);
+        \node[above left] at (0,\stripheight) {$\pi/2$};
+        \node[below left] at (0,-\stripheight) {$-\pi/2$};
+        \node[below left] at (0,0) {$O$};
+        \node at (1,.55) {$S$};
+        \node at (0,-1.92) {$\zeta$-plane};
+    \end{scope}
+    % A serpentine layout keeps all four coordinate planes at readable scale.
+    \draw[map arrow] (8.05,-.61)--(8.05,-1.61) node[midway,right] {$e^\zeta$};
+    \begin{scope}[shift={(7.05,-3.18)}]
+        \path[map region] (0,-1.32) rectangle (1.85,1.32);
+        \draw[map axis] (-1.65,0)--(2.1,0) node[right] {$X$};
+        \draw[map axis] (0,-1.55)--(0,1.58) node[above] {$Y$};
+        \draw[map boundary] (0,-1.32)--(0,1.32);
+        \node[below left] at (0,0) {$O$};
+        \node at (.92,.65) {$H$};
+        \node at (0,-1.93) {$Z$-plane};
+    \end{scope}
+    \draw[map arrow] (4.95,-3.18)--(3.75,-3.18)
+        node[midway,above] {$\frac{Z-1}{Z+1}$};
+    \begin{scope}[shift={(1.5,-3.18)},scale=1.25]
+        \path[map region] (0,0) circle[radius=1];
+        \draw[map axis] (-1.28,0)--(1.42,0) node[right] {$u$};
+        \draw[map axis] (0,-1.25)--(0,1.27) node[above] {$v$};
+        \draw[map boundary] (0,0) circle[radius=1];
+        \node[below left] at (0,0) {$O$};
+        \node[below right] at (1,0) {$1$};
+        \node[below left] at (-1,0) {$-1$};
+        \node[above right] at (0,1) {$i$};
+        \node[below right] at (0,-1) {$-i$};
+        \node at (.45,.45) {$f(A)$};
+        \node at (0,-1.54) {$w$-plane};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+The image is the open unit disk, so its area is
+\[
+    \boxed{\area(f(A))=\pi.}\qedhere
+\]
+\end{solution}
+
+\begin{problem}{9}
+Suppose that $u(z)$ is harmonic in a domain containing the disk $|z-z_0|\leq R$. Show that
+\[
+    u(z_0)=\frac{1}{2\pi}\int_0^{2\pi}u(z_0+Re^{i\theta})\,\dd\theta.
+\]
+\end{problem}
+
+\begin{solution}
+Let $U(r,\theta)=u(z_0+re^{i\theta})$, and for $0<r\leq R$ define
+\[
+    M(r)=\frac{1}{2\pi}\int_0^{2\pi}U(r,\theta)\,\dd\theta.
+\]
+Since $u$ is harmonic on a neighborhood of the closed disk, $U$ is twice continuously differentiable for $r>0$ and satisfies Laplace's equation in polar coordinates:
+\[
+    U_{rr}+\frac1r U_r+\frac1{r^2}U_{\theta\theta}=0.
+\]
+Differentiate under the integral sign. The derivatives involved are continuous on every compact annulus $0<r_1\leq r\leq R$. By the periodicity of $U_\theta$ in $\theta$,
+\[
+\begin{aligned}
+    (rM'(r))'
+    &=\frac{1}{2\pi}\int_0^{2\pi}(rU_{rr}+U_r)\,\dd\theta\\
+    &=-\frac{1}{2\pi r}\int_0^{2\pi}U_{\theta\theta}\,\dd\theta\\
+    &=-\frac{U_\theta(r,2\pi)-U_\theta(r,0)}{2\pi r}=0.
+\end{aligned}
+\]
+It follows that $M(r)=c_1\ln r+c_2$ for constants $c_1,c_2\in\R$. Continuity of $u$ at $z_0$ implies $U(r,\theta)\to u(z_0)$ uniformly in $\theta$ as $r\to0^+$, and hence $M(r)\to u(z_0)$. This forces $c_1=0$ and $c_2=u(z_0)$. Taking $r=R$ gives
+\[
+    u(z_0)=M(R)=\frac{1}{2\pi}\int_0^{2\pi}u(z_0+Re^{i\theta})\,\dd\theta.\qedhere
+\]
+\end{solution}
+
+\begin{problem}{10}
+Prove that every non-constant polynomial
+\[
+    P(z)=a_nz^n+a_{n-1}z^{n-1}+\cdots+a_1z+a_0,
+\]
+where $a_n\ne0$, with complex coefficients has exactly $n$ roots in $\C$. Here we count multiplicities.
+\end{problem}
+
+\begin{solution}[1]
+Let $f(z)=a_nz^n$ and $g(z)=P(z)-f(z)$. For
+\[
+    R>\max\left(1,\frac{\sum_{k=0}^{n-1}|a_k|}{|a_n|}\right),
+\]
+and $|z|=R$,
+\[
+    |g(z)|\leq\sum_{k=0}^{n-1}|a_k|R^k
+    \leq R^{n-1}\sum_{k=0}^{n-1}|a_k|
+    <|a_n|R^n=|f(z)|.
+\]
+Since both functions are entire, Rouch\'e's theorem implies that $P=f+g$ and $f$ have the same number of zeros in $|z|<R$, counting multiplicities. The only zero of $f$ is the origin, of order $n$. Thus $P$ has exactly $n$ zeros in every disk with sufficiently large radius $R$. Because these disks exhaust $\C$, the polynomial has exactly $n$ zeros in $\C$, counting multiplicities.
+\end{solution}
+
+\begin{solution}[2]
+First, every nonconstant polynomial has at least one complex zero. Indeed, suppose that $P(z)\ne0$ for all $z\in\C$. Then $1/P$ is entire. Since
+\[
+    \frac{P(z)}{z^n}\longrightarrow a_n\ne0\quad(z\to\infty),
+\]
+we have $|P(z)|\to\infty$ and $1/P(z)\to0$. The function $1/P$ is therefore bounded outside a sufficiently large disk, and it is bounded on that closed disk by continuity. Liouville's theorem implies that $1/P$ is constant, contradicting the fact that $P$ is nonconstant.
+
+Now apply the factor theorem. A zero $z_1$ gives $P(z)=(z-z_1)Q(z)$ with $\deg Q=n-1$. Repeating the preceding argument for each nonconstant quotient gives
+\[
+    P(z)=a_n\prod_{j=1}^{n}(z-z_j),\qquad z_j\in\C.
+\]
+Every zero of $P$ appears in this product, with its multiplicity equal to the number of times its corresponding linear factor occurs. Hence $P$ has exactly $n$ roots in $\C$, counting multiplicities.
+\end{solution}
+
+\end{document}

@@ -1,0 +1,1445 @@
+\documentclass[11pt,oneside]{article}
+\pdfminorversion=7
+\usepackage{HomeworkStyle}
+\hypersetup{
+  pdftitle={Homework for (CSED490V) Foundations of Continuous Computation},
+  pdfauthor={Jungwoo Kim},
+  pdfsubject={Homework 1--4: problems, solutions, and implementations},
+  pdfcreator={LaTeX}
+}
+\begin{document}
+\homeworktitle{Homework}
+
+For Problems 1.1--1.5, when you prove the computability of a real number or a real function, you should
+explicitly provide an algorithm that is required in the definition of
+computability. In the algorithm, you can only use rational numbers, basic
+operations over rationals (i.e., $+$, $-$, $\times$, $/$, and \code{abs}),
+comparisons between rationals (e.g., $=$, $<$, $\le$), and basic programming
+constructs (i.e., \code{if}, \code{for}, \code{while}).
+
+\begin{problem}{1.1}
+In this problem, ``computable'' means Borel-computable.
+\begin{problemsubparts}
+    \item Prove that if $x, y\in\R$ are computable, then $x+y$ is computable.
+    \item Prove that $\sqrt{k}$ is computable for all integers $k\ge2$.
+
+    \begin{hint}
+    Define $(x_m)_{m\in\Nzero}\subseteq\Q$ by
+    $x_0\coloneqq k$ and
+    \[
+      x_{m+1}\coloneqq\frac12\left(x_m+\frac{k}{x_m}\right).
+    \]
+    Show that there exists $\alpha>0$ such that
+    $0<x_m-\sqrt{k}<k\alpha^m$ for all $m\in\Nzero$.
+    Use this result to prove the original claim.
+    \end{hint}
+    % The original indexes (x_m) by N but specifies x_0; N_0 is intended.
+\end{problemsubparts}
+\end{problem}
+
+\begin{solution}
+\begin{problemsubparts}
+    \item Let $p, r\colon\Nzero\to\Q$ be computable sequences satisfying
+    \[
+        |p(n)-x|<2^{-n}, \qquad |r(n)-y|<2^{-n}
+        \quad(n\in\Nzero).
+    \]
+    On input $n\in\Nzero$, compute $p(n+1)$ and $r(n+1)$ and return
+    $q(n)\coloneqq p(n+1)+r(n+1)$. This algorithm uses only rational
+    addition and calls to the given computable approximation procedures.
+    Moreover,
+    \[
+    |q(n)-(x+y)|
+      \le |p(n+1)-x|+|r(n+1)-y|
+      <2^{-(n+1)}+2^{-(n+1)}=2^{-n}.
+    \]
+    Hence $(q(n))_{n\in\Nzero}$ computes $x+y$.
+
+    \item Fix an integer $k\ge2$, and define $x_0=k$ and
+    \[
+        x_{m+1}=\frac12\left(x_m+\frac{k}{x_m}\right)
+        \qquad(m\in\Nzero).
+    \]
+    The algorithm starts at the rational number $k$ and computes each
+    successive $x_m$ by positive rational arithmetic. Put $s=\sqrt{k}$.
+    Because $k>s>0$,
+    \[
+      x_{m+1}-s
+      =\frac{x_m^2-2sx_m+s^2}{2x_m}
+      =\frac{(x_m-s)^2}{2x_m}>0
+    \]
+    whenever $x_m>s$. By induction, $x_m>s$ for every $m$.
+    Since $0<x_m-s<x_m$, this identity also gives
+    \[
+      0<x_{m+1}-s<\frac{x_m-s}{2}.
+    \]
+    Iteration yields
+    \[
+      0<x_m-s\le\frac{k-s}{2^m}<\frac{k}{2^m}
+      \qquad(m\in\Nzero),
+    \]
+    where the strict inequality at $m=0$ follows from $k-s<k$.
+    Thus the requested estimate holds with $\alpha=\tfrac12$.
+
+    Given $n\in\Nzero$, find an integer $m\ge0$ by starting at $m=0$
+    and incrementing $m$ while $k2^{-m}\ge2^{-n}$.
+    This search terminates because repeated division by $2$ sends
+    $k2^{-m}$ to $0$, and its test uses only rational comparisons.
+    Return the rational number $x_m$, computed by $m$ Newton steps.
+    Then
+    \[
+       |x_m-\sqrt{k}|<k2^{-m}<2^{-n},
+    \]
+    proving the Borel computability of $\sqrt{k}$.
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{1.2}
+Prove that the following problem is decidable (i.e., there is an algorithm
+solving the problem): Given computable functions $f, g\colon\N\to\Q$
+representing distinct computable reals $x, y\in\R$ (i.e.,
+$|f(n)-x|<2^{-n}$ and $|g(n)-y|<2^{-n}$ for all $n\in\N$,
+and $x\ne y$), decide whether $x<y$ or $x>y$.
+\end{problem}
+
+\begin{solution}
+For $n=1, 2, 3, \ldots$, compute $a\coloneqq f(n)$,
+$b\coloneqq g(n)$, and $r\coloneqq2^{-n}$, and perform the following tests:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.5em, topsep=4pt, itemsep=2pt]
+    \item If $a+r\le b-r$, return $x<y$.
+    \item If $b+r\le a-r$, return $x>y$.
+    \item Otherwise, increment $n$ and repeat.
+\end{enumerate}
+Only rational arithmetic, comparisons, and a loop are required.
+If the first condition holds, the approximation guarantees imply
+\[
+ x<a+r\le b-r<y,
+\]
+and hence the answer is correct; the second condition is symmetric.
+
+To prove termination, let $d\coloneqq|x-y|>0$.
+Choose $n$ sufficiently large that $4\cdot2^{-n}<d$.
+If $x<y$, then
+\[
+ f(n)+2^{-n}<x+2\cdot2^{-n}
+   <y-2\cdot2^{-n}<g(n)-2^{-n},
+\]
+so the first test succeeds. If $x>y$, the symmetric argument makes the
+second test succeed. Thus the algorithm always halts and returns the
+correct order under the promise $x\ne y$.
+\end{solution}
+
+\begin{problem}{1.3}
+\begin{problemsubparts}
+    \item Prove that $\exp\colon\R\to\R$ is computable over the entire
+    $\R$. Your proof should be self-contained: it must include all details,
+    and must not refer to any part of the proof covered in class.
+    \item See \code{Codes/Problem1.3.ipynb}.
+\end{problemsubparts}
+\end{problem}
+
+\begin{solution}
+\begin{problemsubparts}
+    \item We give a rational-only oracle algorithm, including an explicit
+    computable error budget, that works for every $x\in\R$.
+    Let $\alpha\colon\Nzero\to\Q$ be an arbitrary rational name of $x$,
+    so that $|\alpha(i)-x|<2^{-i}$ for all $i\in\Nzero$.
+    Fix an output precision $n\in\Nzero$.
+
+    First query $q_0\coloneqq\alpha(0)$. Starting at $B=3$ and
+    increasing $B$ by $1$ as needed, find an integer $B$ such that
+    \[
+        B>|q_0|+2.
+    \]
+    The search uses rational comparisons and terminates. For every
+    $i\in\Nzero$, the approximation inequalities give
+    \[
+       |x|<|q_0|+1<B,
+       \qquad |\alpha(i)|<|x|+1<B.
+    \]
+    Set $C\coloneqq3^B\in\N$, computing it by $B$ successive
+    multiplications by $3$.
+    To justify this bound without using a computability result for
+    $\exp$, observe that for $j\ge2$, $j!\ge2^{j-1}$, with a strict
+    inequality for $j\ge3$. Therefore
+    \[
+      e=\sum_{j=0}^{\infty}\frac1{j!}
+      <2+\sum_{j=2}^{\infty}2^{-(j-1)}=3.
+    \]
+    Since $\exp$ is increasing and $\exp(B)=e^B$ for integer $B$,
+    \[
+      0<\exp(t)\le\exp(B)=e^B<C
+      \qquad(-B\le t\le B).
+    \]
+    In particular, the mean value theorem shows that, for
+    $u, v\in[-B, B]$,
+    \[
+       |\exp(u)-\exp(v)|\le C|u-v|.
+       \tag{1}
+    \]
+    Taylor's theorem with the Lagrange remainder, applied to
+    $P_d(t)\coloneqq\sum_{j=0}^{d}t^j/j!$, similarly gives
+    \[
+       |\exp(t)-P_d(t)|
+       \le C\frac{B^{d+1}}{(d+1)!}
+       \qquad(|t|<B).
+       \tag{2}
+    \]
+
+    Let $\eta\coloneqq2^{-(n+2)}\in\Q$. Using a loop over
+    nonnegative integers, find $m$ such that
+    \[
+       C2^{-m}<\eta.
+       \tag{3}
+    \]
+    Next find $d\ge0$ such that
+    \[
+       C\frac{B^{d+1}}{(d+1)!}<\eta.
+       \tag{4}
+    \]
+    Both comparisons involve rationals. The first search terminates
+    because $2^{-m}\to0$; the second terminates because for
+    $k\ge2B$ the ratio of consecutive quantities
+    $B^{k+1}/(k+1)!$ and $B^k/k!$ is $B/(k+1)<\tfrac12$.
+    One can maintain the rational quantity $CB^k/k!$ inductively,
+    multiplying it by $B/(k+1)$ on each iteration; there is no need to
+    evaluate a real exponential during the search.
+
+    Finally query $q\coloneqq\alpha(m)$ and return
+    \[
+         y\coloneqq P_d(q)=\sum_{j=0}^{d}\frac{q^j}{j!}\in\Q.
+    \]
+    This finite sum uses rational multiplication, division, and addition.
+    By (1)--(4),
+    \begin{align*}
+       |y-\exp(x)|
+       &\le |P_d(q)-\exp(q)|+|\exp(q)-\exp(x)|\\
+       &<\eta+C2^{-m}<2\eta=2^{-(n+1)}<2^{-n}.
+    \end{align*}
+    All searches terminate, and every numerical operation in the
+    algorithm is rational arithmetic or comparison. Because $x$ and its
+    name $\alpha$ were arbitrary, this proves computability of
+    $\exp\colon\R\to\R$.
+
+    \item The accompanying \code{Codes/Problem1.3.ipynb} implements the preceding
+    algorithm as \code{creal\_exp(x)}. It first obtains the integer
+    bound $B$ from \code{x(0)}; it then chooses $m$ using (3),
+    chooses $d$ using (4), and evaluates $P_d(\alpha(m))$ using an exact
+    rational recurrence for its terms. The returned \code{CReal}
+    computes this approximation afresh at each requested precision $n$.
+    Thus its correctness and termination follow from part~(a),
+    for every valid input approximation sequence.
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{1.4}
+In this problem, you should prove claims using only the definition of
+computable functions. Do not use any other results, including those
+covered in class and in Problem~1.5.
+\begin{problemsubparts}
+    \item Prove that $f\colon\R\to\R$ defined by
+    $f(x)\coloneqq(\text{if }x\ge0\text{ then }1\text{ else }0)$
+    is not computable.
+    \item Prove that $g\colon[0, \tfrac12]\to[0, 1]$ defined by
+    $g(x)\coloneqq x+\tfrac13$ is not computable under Turing's definition:
+    A function $h\colon[0, \tfrac12]\to[0, 1]$ is called
+    \emph{computable in Turing's sense} if there exists an algorithm
+    $\A$ that takes $(b_i)_{i\in\Nzero}\subseteq\{0, 1\}$ and
+    $j\in\Nzero$, and returns $0$ or $1$ such that
+    \[
+       h((0.b_0b_1\ldots)_2)=(0.c_0c_1\ldots)_2,
+       \qquad c_j\coloneqq\A((b_i)_{i\in\Nzero}, j).
+    \]
+    % The source prints f instead of h on the left and has a misplaced
+    % parenthesis. The equation above corrects these evident typos.
+    This result shows that Turing's definition of computable functions
+    is not equivalent to, and much more restrictive than, Borel's
+    definition of computable functions.
+\end{problemsubparts}
+\end{problem}
+
+\begin{solution}
+\begin{problemsubparts}
+    \item Suppose for contradiction that an oracle algorithm $\A$
+    computes $f$ in the sense of the definition of a computable function.
+    Give it precision $n=2$ and the name $\alpha(i)=0$ for every
+    $i\in\Nzero$; this names $x=0$.
+    The computation halts and returns some $q\in\Q$ with
+    \[
+       |q-f(0)|=|q-1|<\frac14,
+       \qquad\text{so }q>\frac34.
+    \]
+    Only finitely many indices of $\alpha$ were queried. Let $N$ be
+    at least all of them (take $N=0$ if none were queried), and put
+    $t\coloneqq2^{-(N+2)}>0$.
+    Define a second rational name by
+    \[
+       \beta(i)\coloneqq
+       \begin{cases}
+           0, &i\le N, \\
+          -t, &i>N.
+       \end{cases}
+    \]
+    This is a name of $-t$: for $i\le N$,
+    $|\beta(i)-(-t)|=t<2^{-i}$, and for $i>N$ the error is zero.
+    The algorithm receives exactly the same answers to all oracle
+    queries made during its run on $\alpha$, so its deterministic
+    execution on $\beta$ also halts with output $q$.
+    Yet $f(-t)=0$, which requires $|q|<\tfrac14$, contradicting
+    $q>\tfrac34$. Hence $f$ is not computable.
+
+    \item Suppose that an algorithm $\A$ computes $g$ in the stated
+    binary-digit sense. Consider the real number
+    $x_0\coloneqq\tfrac16$. Its binary expansion is unique, since
+    $\tfrac16$ is not dyadic, and
+    \[
+        g(x_0)=\frac12.
+    \]
+    Run $\A$ on the binary expansion of $x_0$ with output index
+    $j=0$. It must halt after inspecting only finitely many input
+    digits and output a bit $c_0\in\{0, 1\}$.
+    Let $N$ be at least all inspected indices (take $N=0$ if none
+    were inspected). Because $x_0$ is not a dyadic rational, it lies
+    strictly inside the dyadic interval specified by its first
+    $N+1$ binary digits. Consequently there are numbers
+    $x^-<x_0<x^+$ in $[0, \tfrac12]$ that share those digits with
+    $x_0$. We may choose these inputs to be non-dyadic so that their
+    binary expansions are unique.
+
+    On each of these inputs, $\A$ must still return $c_0$, since
+    the finite set of queried input digits has not changed.
+    However,
+    \[
+        g(x^-)<\frac12<g(x^+).
+    \]
+    Every binary expansion of a number strictly below $\tfrac12$
+    has first fractional digit $0$, whereas every binary expansion
+    of a number strictly above $\tfrac12$ (and at most $1$) has
+    first fractional digit $1$.
+    Thus correctness on $x^-$ requires $c_0=0$, while correctness on
+    $x^+$ requires $c_0=1$, a contradiction.
+    This argument does not depend on which of the two binary expansions
+    of $\tfrac12$ the algorithm chooses at $x_0$.
+    Therefore $g$ is not Turing-computable as a function in the stated
+    sense.
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{1.5}
+Prove that if $f\colon\R\to\R$ is computable (under Borel's definition),
+then $f$ is continuous.
+
+\begin{hint}
+To prove that $f$ is continuous, it suffices to prove the
+following: for all $a\in\R$ and $n\in\N$, there exists $m\in\N$ such that
+$|x-a|<2^{-m}$ implies $|f(x)-f(a)|<2^{-n}$ for all $x\in\R$.
+\end{hint}
+\end{problem}
+
+\begin{solution}
+Let $\A$ be an oracle algorithm computing $f$. Fix an arbitrary
+$a\in\R$ and $n\in\N$. For every $i\in\Nzero$, choose a rational
+number $\alpha(i)$ with
+\[
+       |\alpha(i)-a|<2^{-(i+2)}.
+\]
+Such rationals exist by density of $\Q$ in $\R$, even if $a$ is not
+computable. In particular $\alpha$ is a valid rational name of $a$.
+Run $\A$ on this name at precision $n+2$. By computability it halts
+with a rational result $q$ satisfying
+\[
+      |q-f(a)|<2^{-(n+2)}.
+\]
+Let $I\subseteq\Nzero$ be the finite set of oracle indices queried
+in this run. For each $i\in I$, the quantity
+$2^{-i}-|\alpha(i)-a|$ is strictly positive. Consequently, there
+exists $\delta>0$ such that
+\[
+     |x-a|<\delta
+     \quad\Longrightarrow\quad
+     |\alpha(i)-x|<2^{-i}\quad(i\in I).
+\]
+Explicitly, take
+$\delta\coloneqq\min_{i\in I}(2^{-i}-|\alpha(i)-a|)$
+when $I\ne\varnothing$, and $\delta\coloneqq1$ otherwise.
+
+For any $x\in\R$ with $|x-a|<\delta$, construct a rational name
+$\beta$ of $x$ by setting $\beta(i)=\alpha(i)$ for $i\in I$
+and choosing, for each $i\notin I$, any rational $\beta(i)$
+within $2^{-i}$ of $x$.
+This construction need not be uniformly computable: the definition
+requires $\A$ to work for every valid name.
+The names $\alpha$ and $\beta$ give identical answers to every
+query made in the first computation, so $\A(\beta, n+2)=q$.
+It follows that
+\begin{align*}
+ |f(x)-f(a)|
+  &\le |f(x)-q|+|q-f(a)|\\
+  &<2^{-(n+2)}+2^{-(n+2)}=2^{-(n+1)}<2^{-n}.
+\end{align*}
+Choose $m\in\N$ with $2^{-m}<\delta$. Then
+$|x-a|<2^{-m}$ implies the required estimate for every
+$x\in\R$. Since $a$ and $n$ were arbitrary, $f$ is continuous
+on $\R$.
+\end{solution}
+
+\par\medskip
+
+For Problems 2.1--2.6, let $\mathbb F=\mathbb F_{E, M}$ be the set of finite floating-point numbers with $E$-bit
+exponent and $M$-bit fraction. Let $\varepsilon\coloneqq2^{-M-1}$ be
+the unit roundoff of $\mathbb F$, and
+$e_{\min}\coloneqq-2^{E-1}+2$ be the minimum exponent of $\mathbb F$.
+Let $\overline{\mathbb F}\coloneqq\mathbb F\cup\{-\infty, +\infty,
+\mathrm{NaN}\}$. Assume $E, M\ge3$. Write $e_{\max}=2^{E-1}-1$, $\Delta_{\min}=2^{e_{\min}-M}$ and $F_{\max}=\max\mathbb F$. Rounding is to nearest, ties to even.
+% The printed assignment uses \mathbb F with an overbar for the extended set.
+% Its Problem 2.1(a) evaluates gamma^{-1} at +infinity although its
+% displayed domain is finite F; the proof explains the intended extension.
+% The source assignment uses the secondary rounded-division symbol
+% \oslash throughout. The document uses the CN v15 PRIMARY symbol \odiv
+% in both the problem transcription and the solutions; only notation changes.
+% CN v15 identifies \mathbb F_{E, M}, \overline{\mathbb F}_{E, M}.
+
+\begin{problem}{2.1}
+This problem studies interesting properties of floating-point numbers and
+operations.
+\begin{problemsubparts}
+\item Let $\gamma^{-1}\colon\mathbb F\to\{0, 1\}^{1+E+M}$ be the inverse
+of $\gamma\colon\{0, 1\}^{1+E+M}\to\overline{\mathbb F}$
+(defined in class) on $\mathbb F$, where we use
+$\gamma^{-1}(0)\coloneqq(0\ldots0)$.
+For $x\in\mathbb F$, let
+\[
+ \operatorname{succ}(x)\coloneqq
+ \min\{y\in\mathbb F\cup\{+\infty\}\mid y>x\}.
+\]
+Show that for all $x\in\mathbb F$ with $x\ge0$,
+\[
+ \gamma^{-1}(\operatorname{succ}(x))=\gamma^{-1}(x)+1,
+\]
+where $+$ denotes addition of bit strings as binary numbers.
+You must consider every case of $x$.
+\begin{remark}
+This result shows that the successor of a nonnegative float can be
+obtained by a simple bit addition operation.
+\end{remark}
+
+\item Find $a, b, c\in\mathbb F$ such that
+$(a\otimes b)\otimes c\ne a\otimes(b\otimes c)$.
+You should write $a, b, c$ as functions of $M$.
+
+\item Show that for all $a\in[1, 2)\cap\mathbb F$,
+$1\odiv a$ is ``almost'' a multiplicative inverse of $a$:
+\[
+ a\otimes(1\odiv a)\in\{1, 1-\varepsilon\}.
+\]
+\begin{hint}
+Analyze the range of $a(1\odiv a)$.
+\end{hint}
+\begin{remark}
+There exists a float in $[1, 2)$ that has no multiplicative inverse:
+$a\otimes b\ne1$ for some $a\in[1, 2)\cap\mathbb F$ and all
+$b\in\mathbb F$. This highlights one difference from real arithmetic,
+where every real number in $[1, 2)$ does have a (unique)
+multiplicative inverse.
+\end{remark}
+
+\item Let $\operatorname{sqrt}(x)\coloneqq\rnd(\sqrt{x})$ for
+$x\in\mathbb F$ with $x\ge0$. Show that for all $x\in\mathbb F$,
+\[
+ \operatorname{sqrt}(x\otimes x)=|x|.
+\]
+Assume that no overflow and underflow occur in $x\otimes x$.
+\end{problemsubparts}
+\end{problem}
+
+\begin{solution}
+\begin{problemsubparts}
+\item Nonnegative finite floats have sign bit zero, so their encodings
+are ordered lexicographically by exponent field and then by fraction
+field. We check the cases explicitly.
+\begin{problemchoices}
+\item $x=0$: the convention gives the all-zero encoding, and the next
+bit string encodes $\Delta_{\min}$, the least positive subnormal.
+\item $x$ positive subnormal with fraction field smaller than
+$2^M-1$: incrementing that field gives the next multiple of $\Delta_{\min}$.
+\item $x=(2^M-1)\Delta_{\min}$: adding one gives exponent field $1$
+and zero fraction, which encodes the least positive normal
+$2^{e_{\min}}=2^M\Delta_{\min}$.
+\item $x$ normal with fraction field smaller than $2^M-1$:
+increasing the fraction field by one gives the next float in the
+same binade.
+\item $x$ normal with maximal fraction field and nonmaximal finite
+exponent field: the carry increases the exponent field and sets the
+fraction to zero, producing the next binade's least float.
+\item $x=F_{\max}$: the carry changes the all-but-maximal exponent
+field to the all-ones exponent field with zero fraction. This is
+$+\infty=\operatorname{succ}(F_{\max})$.
+\end{problemchoices}
+Every transition is exactly one increment of the unsigned bit string;
+these cases exhaust $x\ge0$. At $x=F_{\max}$, the displayed
+$\gamma^{-1}(+\infty)$ uses the evident extension of the inverse
+to the unique positive-infinity bit pattern (the source statement
+restricts its displayed domain to finite values).
+
+\item Set $h\coloneqq2^{-M}$ and choose
+\[
+ a=b=1+h, \qquad c=\frac32.
+\]
+All three are representable when $M\ge3$. Since
+$(1+h)^2=1+2h+h^2$, and $0<h^2<h/2$, ties-to-even gives
+$a\otimes b=1+2h$. Thus
+\[
+ (a\otimes b)\otimes c
+ =\frac32+3h.
+\]
+On the other hand,
+$bc=\frac32+\frac32h$ is the midpoint between
+$\frac32+h$ and $\frac32+2h$; the even significand is the
+upper endpoint, so $b\otimes c=\frac32+2h$. Hence
+\[
+ a(b\otimes c)=\frac32+\frac72h+2h^2.
+\]
+This rounds to $\frac32+4h$: it lies strictly above the
+midpoint $\frac32+\frac72h$, and below the next midpoint
+because $2h^2<h/2$. Therefore
+\[
+ (a\otimes b)\otimes c=\frac32+3h
+ \ne\frac32+4h=a\otimes(b\otimes c).
+\]
+
+\item Write $u=1/a$ and $b=1\odiv a=\rnd(u)$.
+Because $1/2<u\le1$, the nearest-float error in this range is at most
+$2^{-M-2}=\varepsilon/2$. Consequently
+\[
+ |ab-1|=a|b-u|\le a\varepsilon/2<\varepsilon,
+ \qquad 1-\varepsilon<ab<1+\varepsilon.
+\]
+The float immediately below $1$ is $1-\varepsilon$, while
+the next float above $1$ is $1+2\varepsilon$.
+Every real in $(1-\varepsilon, 1+\varepsilon)$ rounds to either
+$1-\varepsilon$ or $1$ (the midpoint between $1$ and its
+successor is $1+\varepsilon$). Thus
+$a\otimes(1\odiv a)\in\{1-\varepsilon, 1\}$.
+
+\item Put $u=|x|$. The case $u=0$ is immediate.
+The no-underflow assumption forces $u^2$ into the normal range;
+since $e_{\min}<0$, it also forces $u$ to be normal.
+Write $2^e\le u<2^{e+1}$ and put
+$h\coloneqq2^{e-M}$, the spacing immediately above $2^e$.
+If $u=2^e$, then $u^2=2^{2e}$ is representable: the hypotheses
+ensure its exponent is in range. Hence $u\otimes u=u^2$ and the
+claim follows.
+
+Otherwise $u>2^e$, and the adjacent floats on either side of $u$
+are $u-h$ and $u+h$ (if $u+h$ would overflow, the square
+already could not be finite). The corresponding midpoints in the
+square-root variable are $u-h/2$ and $u+h/2$. By the Course Notes'
+ULP bound, rounding $u^2$ produces $t=u\otimes u$ satisfying
+\[
+ |t-u^2|\le\tfrac12\ulp(u^2)\le2^{2e-M}.
+\]
+Here the final inequality uses $u^2<2^{2e+2}$, including the
+binade boundary. Since $u\ge2^e+h$,
+\[
+ \begin{aligned}
+ u^2-(u-h/2)^2&=uh-h^2/4>2^{2e-M}, \\
+ (u+h/2)^2-u^2&=uh+h^2/4>2^{2e-M}.
+ \end{aligned}
+\]
+It follows that
+$(u-h/2)^2<t<(u+h/2)^2$, hence
+$u-h/2<\sqrt t<u+h/2$. Therefore
+$\rnd(\sqrt t)=u=|x|$, as required.
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{2.2}
+This problem studies two ways of computing the mean of $a, b\in\mathbb F$:
+\[
+ \hat m\coloneqq(a\oplus b)\odiv2,
+ \qquad \hat m'\coloneqq(a\odiv2)\oplus(b\odiv2).
+\]
+\begin{problemsubparts}
+\item Show that if $|a+b|\le\max\mathbb F$ and $a\le b$, then
+\[
+ a\le\hat m\le b.
+\]
+\item Show that if $|a+b|\le\max\mathbb F$, then $\hat m$ is
+the correctly-rounded result:
+\[
+ \hat m=\rnd\!\left(\frac{a+b}{2}\right).
+\]
+Also compute the worst-case ULP error of $\hat m$, and find
+$a, b$ achieving this error.
+\begin{hint}
+Consider two cases: $|a+b|\ge2^{e_{\min}+1}$ and otherwise.
+\end{hint}
+\item Show that if $|a|\ge2^{e_{\min}+M+3}$, then $\hat m'$
+is the correctly-rounded result:
+\[
+ \hat m'=\rnd\!\left(\frac{a+b}{2}\right).
+\]
+Also prove that overflow cannot occur.
+\end{problemsubparts}
+\begin{remark}
+Part (a) shows that $\hat m\in[\min(a, b), \max(a, b)]$,
+a desirable property for any mean computation. Parts (b) and (c)
+show that the best possible approximation of the mean can be obtained
+by evaluating $\hat m$ when $|a|, |b|$ are both not too large
+(i.e., less than $2^{e_{\min}+M+3}$), and by using $\hat m'$
+otherwise.
+\end{remark}
+\end{problem}
+
+\begin{solution}
+\begin{problemsubparts}
+\item By part (b), proved below,
+$\hat m=\rnd((a+b)/2)$. Thus it is enough to check that
+rounding a number between two representable endpoints cannot pass
+an endpoint. The exact mean satisfies
+$a\le(a+b)/2\le b$, and $\rnd$ is nondecreasing and fixes
+$a, b\in\mathbb F$ (Lecture 6, and the corresponding CN proposition).
+Hence
+\[
+ a=\rnd(a)\le\rnd\!\left(\frac{a+b}{2}\right)
+ \le\rnd(b)=b.
+\]
+
+\item Put $t=a+b$ and $s=\rnd(t)=a\oplus b$. Let
+$\Delta_{\min}=2^{e_{\min}-M}$ be the least positive subnormal spacing.
+Both $a$ and $b$ are integer multiples of $\Delta_{\min}$, so $t$ is too.
+If $|t|<2^{e_{\min}+1}$, every such multiple is representable;
+therefore $s=t$ and
+$\hat m=\rnd(t/2)$.
+
+If $|t|\ge2^{e_{\min}+1}$, then $s/2$ is exactly
+representable: shifting its significand right one binary exponent
+place stays at or above the normal/subnormal boundary (the case
+$|s|=2^{e_{\min}+1}$ gives $s/2=2^{e_{\min}}$).
+Thus $\hat m=s/2$. If $t$ is exactly representable,
+then $s=t$, so the claim is immediate. Otherwise the two consecutive
+normal floats bracketing $t$ have halves that are consecutive
+representable floats bracketing $t/2$: throughout
+$|t|\ge2^{e_{\min}+1}$ the scaled rounding grid remains normal,
+including at the first normal binade. Halving scales the distances
+to the endpoints by the same factor and preserves their significand
+parities. The nearest choice, including ties-to-even, is therefore
+preserved, giving $s/2=\rnd(t/2)$ also in this case.
+The argument for $t<0$ follows from the oddness of $\rnd$.
+
+Write $m=(a+b)/2$. Since $\hat m=\rnd(m)$ and
+$|m|\le F_{\max}$, the Course Notes' rounding estimate gives
+\[
+ \err_{\mathrm{ulp}}(\hat m, m)\le\frac12.
+\]
+The bound is attained by $a=0$ and $b=\Delta_{\min}$:
+$m=\Delta_{\min}/2$ is exactly halfway between $0$ and $\Delta_{\min}$,
+and ties-to-even gives $\hat m=0$. Since
+$\ulp(\Delta_{\min}/2)=\Delta_{\min}$, the ULP error is exactly $1/2$.
+
+\item Set $H\coloneqq2^{e_{\min}+M+3}$ and suppose
+$|a|\ge H$. In particular $a/2$ is a representable float.
+If $|b|\ge2^{e_{\min}+1}$, then $b/2$ is also exactly
+representable, so
+\[
+ \hat m'=\rnd(a/2+b/2)
+ =\rnd\!\left(\frac{a+b}{2}\right).
+\]
+Otherwise $|b|<2^{e_{\min}+1}$, whence
+$|b/2|<2^{e_{\min}}$ and
+$|\rnd(b/2)|\le2^{e_{\min}}$ by rounding monotonicity.
+Since $|a/2|\ge2^{e_{\min}+M+2}$, the distance from
+$a/2$ to the nearest rounding midpoint in either direction is
+at least $2^{e_{\min}}$ (it is exactly this at the lower-side
+midpoint of the smallest possible binade boundary). It follows that both
+$a/2+b/2$ and $a/2+\rnd(b/2)$ round to $a/2$.
+At equality, the midpoint can occur only at a power-of-two boundary, whose significand is even; ties-to-even therefore selects $a/2$.
+Therefore $\hat m'=\rnd((a+b)/2)$ again.
+
+Finally, by monotonicity, for every $u\in\mathbb F$,
+$|\rnd(u/2)|\le F_{\max}/2$; indeed $F_{\max}/2$ is
+representable and fixes itself under rounding. Hence the exact
+sum of the two halved operands has magnitude at most $F_{\max}$.
+No operation in $\hat m'$ can overflow.
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{2.3}
+This problem studies the variance of $x_1, \ldots, x_n\in\mathbb F$:
+\[
+ s\coloneqq\frac1n\sum_{i=1}^{n}
+ \left(x_i-\frac1n\sum_{j=1}^{n}x_j\right)^2.
+\]
+Let $\hat s\in\mathbb F$ be the result of evaluating $s$ under
+floating-point arithmetic (i.e., $\oplus, \ominus, \otimes, \odiv$
+are used for $+, -, \times, /$, and each sum is evaluated from
+left to right). Assume that no overflow and underflow occur in all
+floating-point operations.
+\begin{problemsubparts}
+\item Show that
+\[
+ (x_1\oplus x_2)\oplus\cdots\oplus x_n
+ =\sum_{i=1}^{n}x_i(1+\delta_i)+O(\varepsilon^2)
+\]
+for some $\delta_1, \ldots, \delta_n$ with
+$|\delta_i|<(n-1)\varepsilon$.
+You may ignore all $\varepsilon^2$ terms as $O(\varepsilon^2)$.
+\item Show that
+\[
+ \frac{|s-\hat s|}{|s|}
+ \le(n+3)\varepsilon+O(\varepsilon^2).
+\]
+\end{problemsubparts}
+\end{problem}
+% Solutions to Problem 2.3(a),(b) intentionally withheld: (a) is impossible
+% for n=1 because |delta_1|<0 is required; (b) is false even for
+% nonzero s, e.g. (x1, x2)=(1, 1+2^{-M}) yields relative error 1 under
+% appropriately wide normal exponent ranges. Also s=0 makes the ratio
+% undefined. Do not silently amend the professor's statements.
+
+\begin{problem}{2.4}
+This problem studies an accurate method for computing the sum of floats,
+called the Kahan summation algorithm. It computes
+$x_1+\cdots+x_n$ as follows:
+\begin{quote}
+\small\ttfamily
+def ksum(x1, ..., xn):\\
+\hspace*{1.5em}(s, r) := (0, 0)\\
+\hspace*{1.5em}for i = 1, ..., n:\\
+\hspace*{3em}x'i := xi \(\oplus\) r\\
+\hspace*{3em}(s, r) := fast2sum(s, x'i)\\
+\hspace*{1.5em}return s
+\end{quote}
+where \code{fast2sum} is the algorithm from class. Assume that no
+overflow and underflow occur in all floating-point operations.
+Show that
+\[
+ \left|\operatorname{ksum}(x_1, \ldots, x_n)
+ -\sum_{i=1}^{n}x_i\right|
+ \le3\varepsilon\sum_{i=1}^{n}|x_i|+O(\varepsilon^2).
+\]
+You may ignore all $\varepsilon^2$ terms as $O(\varepsilon^2)$.
+\begin{remark}
+As seen in Problem 2.3(a), naive summation has a first-order error
+proportional to $(n-1)\varepsilon\sum_i|x_i|$, whereas the Kahan
+summation has first-order error $3\varepsilon\sum_i|x_i|$.
+Thus its first-order coefficient is independent of $n$.
+\end{remark}
+\end{problem}
+
+\begin{solution}
+We must account for the fact that the inputs to \code{fast2sum} need
+not be ordered by exponent. We first establish the estimate that
+for finite intermediate results,
+\[
+ (s, r)=\fasttwosum(a, b)
+ \quad\Longrightarrow\quad
+ s+r=a+b+d,
+ \qquad |d|\le\varepsilon|b|+O(\varepsilon^2)|b|.
+ \tag{1}
+\]
+If $e_a\ge e_b$, the Dekker theorem in Lecture 9 (and the CN)
+gives $d=0$. Otherwise $|a|<|b|$, except that $a=0$ is
+trivial. Write
+\[
+ s=\rnd(a+b), \quad t=\rnd(s-a), \quad r=\rnd(b-t).
+\]
+The relative error estimate for addition and subtraction holds even
+in the subnormal range, since their exact results are integer
+multiples of the smallest subnormal spacing. Therefore
+\[
+ |s-(a+b)|\le\varepsilon|a+b|
+ \le2\varepsilon|b|,
+ \qquad
+ |s-a|\le(1+2\varepsilon)|b|.
+\]
+It follows that
+\[
+ |t-b|\le
+ |t-(s-a)|+|s-(a+b)|
+ \le(3\varepsilon+2\varepsilon^2)|b|.
+\]
+For $M\ge3$, the multiplier is less than $1/2$; thus $t$ and
+$b$ have the same sign and their magnitudes differ by a factor
+smaller than $2$. Sterbenz's theorem makes $b\ominus t=b-t$
+exact. Consequently
+\[
+ d=s+r-a-b=(s-a)-t,
+ \qquad |d|\le\varepsilon(1+2\varepsilon)|b|,
+\]
+which proves (1) without assuming a favorable operand order.
+
+Let $s_i, r_i$ be the values after iteration $i$, with
+$s_0=r_0=0$, and let
+$b_i\coloneqq x_i\oplus r_{i-1}$. Define
+\[
+ \eta_i\coloneqq b_i-(x_i+r_{i-1}),
+ \quad d_i\coloneqq(s_i+r_i)-(s_{i-1}+b_i),
+ \quad \rho_i\coloneqq s_i-(s_{i-1}+b_i).
+\]
+Applying the CN relative-error bound for addition and (1),
+\[
+ \begin{aligned}
+ |\eta_i|&\le\varepsilon(|x_i|+|r_{i-1}|), \\
+ |d_i|&\le\varepsilon|b_i|+O(\varepsilon^2)|b_i|, \\
+ |\rho_i|&\le\varepsilon|s_{i-1}+b_i|.
+ \end{aligned}
+ \tag{2}
+\]
+For each fixed $n$, induction over the loop gives
+\[
+ |s_i|\le\sum_{j=1}^{i}|x_j|+O(\varepsilon)
+ \sum_{j=1}^{i}|x_j|,
+ \qquad
+ |r_i|=O(\varepsilon)\sum_{j=1}^{i}|x_j|.
+ \tag{3}
+\]
+Indeed $s_i=\rnd(s_{i-1}+b_i)$ and
+$|r_i|\le|\rho_i|+|d_i|$; (2) then gives the two bounds
+simultaneously by induction. In particular, (2)--(3) imply
+\[
+ |\eta_i|\le\varepsilon|x_i|
+ +O(\varepsilon^2)\sum_{j=1}^{i-1}|x_j|,
+ \qquad
+ |d_i|\le\varepsilon|x_i|
+ +O(\varepsilon^2)\sum_{j=1}^{i}|x_j|.
+ \tag{4}
+\]
+The exact telescoping identity
+\[
+ s_i+r_i=\sum_{j=1}^{i}x_j
+  +\sum_{j=1}^{i}(\eta_j+d_j)
+\]
+follows directly from the definitions. On the last iteration, instead
+of introducing $d_n$ and subtracting $r_n$, use
+$s_n=s_{n-1}+b_n+\rho_n$. Thus
+\[
+ s_n-\sum_{j=1}^{n}x_j
+ =\sum_{j=1}^{n-1}(\eta_j+d_j)+\eta_n+\rho_n.
+\]
+By (3),
+$|\rho_n|\le\varepsilon\sum_{j=1}^{n}|x_j|
++O(\varepsilon^2)\sum_{j=1}^{n}|x_j|$.
+Combining this estimate with (4) gives
+\[
+ \boxed{\left|s_n-\sum_{j=1}^{n}x_j\right|
+ \le3\varepsilon\sum_{j=1}^{n}|x_j|
+ +O(\varepsilon^2)\sum_{j=1}^{n}|x_j|.}
+\]
+As usual, the constants hidden in the second-order term may depend
+on the fixed length $n$. This proves the stated first-order bound.
+\end{solution}
+
+\begin{problem}{2.5}
+This problem studies the computation of rounding errors arising from
+floating-point addition and multiplication. Assume that no overflow
+occurs in all the floating-point operations.
+\begin{problemsubparts}
+\item Let $a, b\in\mathbb F$, and let
+$(s, r)\coloneqq\fasttwosum(a, b)$. Show that
+$e_a\ge e_b$ implies $s-a\in\mathbb F$, where $e_x$
+denotes the exponent of $x\in\mathbb F$ as in class.
+\item Find $a, b\in\mathbb F$ with $e_a<e_b$ such that
+$s+r\ne a+b$, where $(s, r)\coloneqq\fasttwosum(a, b)$.
+Write $a, b$ as functions of $M$ and $e_{\min}$.
+\item Find $a, b\in\mathbb F$ with
+$e_a+e_b=e_{\min}+M-1$ such that
+$ab-(a\otimes b)\notin\mathbb F$.
+Write $a, b$ as functions of $M$ and $e_{\min}$.
+\end{problemsubparts}
+\begin{remark}
+Parts (b) and (c) show that the preconditions discussed in class for
+exactly computing rounding errors from $\oplus$ and $\otimes$
+cannot be weakened.
+\end{remark}
+\end{problem}
+
+\begin{solution}
+\begin{problemsubparts}
+\item Put $s\coloneqq\rnd(a+b)$. By symmetry under simultaneous
+negation, we may assume $a\ge0$. When $a=0$, the hypothesis
+$e_a\ge e_b$ forces $e_b=e_{\min}$ under the zero-exponent
+convention of Lecture 9, and $s-a=b\in\mathbb F$ immediately.
+We henceforth take $a>0$.
+
+First suppose $b<0$. If $e_a=e_b=e_{\min}$, then
+$|a|, |b|<2^{e_{\min}+1}$, so
+$|a+b|<2^{e_{\min}+1}$ and Hauser's exact-addition theorem
+implies $s=a+b$. If $e_a=e_b>e_{\min}$, both $a$
+and $-b$ are normal floats in the same binade and hence
+$a/2<-b<2a$. Sterbenz's theorem again gives $s=a+b$.
+In either case $s-a=b\in\mathbb F$.
+If $e_a>e_b$, then $0<-b<2^{e_a}\le a$. When
+$-b\ge a/2$, Sterbenz makes $a+b$ exact. Otherwise,
+$e_a>e_{\min}$ makes $a/2\in\mathbb F$ and
+$a/2<a+b<a$. By monotonicity of rounding,
+$a/2\le s\le a$; applying Sterbenz to $a$ and $s$
+proves $s-a\in\mathbb F$.
+
+Now suppose $b\ge0$. If $e_a>e_b$, then $0\le b<a$,
+so $a\le a+b<2a$. When $2a\in\mathbb F$, monotonicity
+gives $a\le s\le2a$; if $2a\notin\mathbb F$, then
+$e_a=e_{\max}$ and finite $s\le F_{\max}<2a$.
+In both cases Sterbenz gives $s-a\in\mathbb F$.
+
+Finally suppose $b\ge0$ and $e_a=e_b=e$. Set
+$h\coloneqq2^{e-M}$. The integer-significand lemma in the
+Course Notes shows that $a, b$ are integer multiples of $h$
+and $0\le b\le2^{e+1}-h$, including when $e=e_{\min}$
+and one or both operands are subnormal. The exact sum obeys
+$0<a+b<2^{e+2}$. Nearest rounding in this range has error
+at most $h$, and the rounded sum $s$ is also an integer
+multiple of $h$. Consequently,
+\[
+ 0\le s-a\le b+|s-(a+b)|\le b+h\le2^{e+1},
+ \qquad s-a\in h\mathbb Z.
+\]
+Every nonnegative multiple of $h$ no larger than $2^{e+1}$
+is representable (by the integer-significand lemma, with
+$2^{e+1}$ itself allowed only when within the finite range).
+If $e=e_{\max}$, the same-sign case cannot yield a finite
+rounded sum; thus there is no exception at the largest
+exponent. We conclude $s-a\in\mathbb F$ in every case.
+% The old proof wrongly excluded -b>2a when e_a>=e_b;
+% this is possible for subnormals, e.g. a=Delta, b=-3Delta.
+% Those cases are handled above using Hauser's theorem.
+
+\item Choose
+\[
+ a\coloneqq\Delta_{\min}=2^{e_{\min}-M}, \qquad b\coloneqq1.
+\]
+Then $e_a=e_{\min}<0=e_b$, and $a$ is too small to affect
+the rounding of $a+b$ at $1$: indeed
+$0<a\le2^{-M-2}<\tfrac12\ulp(1)$ for $E, M\ge3$.
+The predecessor of $1$ is $1-2^{-M-1}$, and $a\le2^{-M-2}$. Thus $1-a$ rounds to $1$ as well, with a tie going to $1$ by its even significand. Consequently the algorithm computes
+\[
+ s=a\oplus b=1,
+ \qquad b'=s\ominus a=1,
+ \qquad r=b\ominus b'=0.
+\]
+Therefore $s+r=1\ne1+\Delta_{\min}=a+b$.
+\end{problemsubparts}
+\end{solution}
+% Problem 2.5(c) is intentionally stated without a solution. For example,
+% For M>2^E-2, the required exponent sum exceeds e_max, and any
+% qualifying product overflows; E=3, M=7 is one explicit obstruction.
+% For M<=2^E-2 the statement HAS examples, e.g. write
+% t=e_min+M-1, u=floor(t/2), v=t-u and take
+% a=2^u(1+2^{-M}), b=2^v(1+2^{-M}): residual = Delta_min/2.
+% Nevertheless 5(c) has no solution here by the agreed rule: the
+% original unrestricted parameter claim is not uniformly feasible.
+
+\begin{problem}{2.6}
+This problem studies automatic analyses for bounding the range and
+absolute error of an expression. Consider an expression language similar
+to that discussed in class:
+\[
+ e::=c\mid x_i\mid-e\mid e+e\mid e\times e\mid\sqrt e,
+\]
+where $c\in\mathbb F$ and $i\in\{0, \ldots, n-1\}$.
+Assume that only expressions that do not overflow and do not evaluate
+$\sqrt{\phantom{x}}$ on negative inputs are considered. The floating-point
+semantics $\llbracket e\rrbracket\colon\mathbb F^n\to\mathbb F$
+and real-valued semantics
+$\llbracket e\rrbracket_{\mathrm r}\colon\mathbb F^n\to\mathbb R$
+are defined as in class. Design functions
+$\range(e, \Sigma)\subseteq\R$ and
+$\err(e, \Sigma)\in\R$ satisfying, for all
+$\sigma\in\Sigma$,
+\[
+ \llbracket e\rrbracket(\sigma)\in\range(e, \Sigma),
+ \qquad
+ |\llbracket e\rrbracket(\sigma)
+   -\llbracket e\rrbracket_{\mathrm r}(\sigma)|
+ \le\err(e, \Sigma).
+\]
+For $\Sigma=[l_0, r_0]\times\cdots\times[l_{n-1}, r_{n-1}]$,
+the elementary cases are defined as follows:
+\[
+\begin{aligned}
+ \range(c, \Sigma)&=[c, c], &
+ \err(c, \Sigma)&=0, \\
+ \range(x_i, \Sigma)&=[l_i, r_i], &
+ \err(x_i, \Sigma)&=0, \\
+ \range(-e_1, \Sigma)&=[-b, -a]
+   &&\text{if }\range(e_1, \Sigma)=[a, b], \\
+ \err(-e_1, \Sigma)&=\err(e_1, \Sigma).
+\end{aligned}
+\]
+If $\range(e_i, \Sigma)=[a_i, b_i]$, the remaining
+given rules are
+\[
+\begin{aligned}
+ \range(e_1+e_2, \Sigma)
+  &=[\rnd(a_1+a_2), \rnd(b_1+b_2)], \\
+ \err(e_1+e_2, \Sigma)
+  &=\err(e_1, \Sigma)
+   +\err(e_2, \Sigma)\\
+  &\quad+\tfrac12\ulp\!\left(\max\{|a_1+a_2|, |b_1+b_2|\}\right).
+\end{aligned}
+\]
+Assume additionally that all computations performed in
+$\range$ and $\err$ do not overflow
+or evaluate a real-valued or floating-point square root on a
+negative input. With this assumption, the displayed addition rule
+is simpler than the general version discussed in class.
+\begin{problemsubparts}
+\item Define $\range(e_1\times e_2, \Sigma)$ and
+$\range(\sqrt{e_1}, \Sigma)$, and prove their soundness.
+\item Define $\err(e_1\times e_2, \Sigma)$ and
+$\err(\sqrt{e_1}, \Sigma)$, and prove their soundness.
+You may assume $\llbracket e\rrbracket_{\mathrm r}(\sigma)
+\in\range(e, \Sigma)$ for all $e, \Sigma, \sigma$,
+even though this need not hold in general.
+\begin{hint}
+Use $\sqrt a-\sqrt b=(a-b)/(\sqrt a+\sqrt b)$ for $a, b>0$.
+\end{hint}
+\item See \code{Codes/Problem2.6.ipynb}.
+\end{problemsubparts}
+\end{problem}
+
+\begin{solution}
+As in the latest CN, fix $\Sigma$ and abbreviate
+$\range(e, \Sigma)$ to $\range(e)$.
+Similarly, abbreviate $\err(e, \Sigma)$ to $\err(e)$. The original assignment's error operator is denoted by $\err$ here, as in the CN.
+All intervals below enclose floating-point semantics; part (b) uses
+the additional real-semantics hypothesis stated in the problem.
+Since the float semantics is defined on $\mathbb F^n$, the
+quantification over the real box $\Sigma$ is understood on
+$\Sigma\cap\mathbb F^n$, exactly as in the CN's admissible
+valuation set. This does not change the assignment's written box.
+\begin{problemsubparts}
+\item Let
+$\range(e_i)=[a_i, b_i]$ and define
+\[
+ \begin{aligned}
+ L&\coloneqq\min\{a_1a_2, a_1b_2, b_1a_2, b_1b_2\}, \\
+ U&\coloneqq\max\{a_1a_2, a_1b_2, b_1a_2, b_1b_2\}.
+ \end{aligned}
+\]
+Set
+\[
+ \boxed{\range(e_1\times e_2)
+ \coloneqq[\rnd(L), \rnd(U)].}
+ \tag{1}
+\]
+Indeed, if $u_i=\llbracket e_i\rrbracket(\sigma)$, then
+$u_i\in[a_i, b_i]$. The ordinary real product of two numbers in
+these intervals belongs to $[L, U]$ (the extrema of a bilinear
+function on a rectangle occur at its corners). The CN
+monotonicity theorem therefore gives
+$\rnd(L)\le\rnd(u_1u_2)\le\rnd(U)$, as required.
+
+For the square root, write $\range(e_1)=[a, b]$
+and put $a_+\coloneqq\max\{0, a\}$. The promised nonnegative
+square-root arguments ensure $b\ge0$. Set
+\[
+ \boxed{\range(\sqrt{e_1})
+ \coloneqq[\rnd(\sqrt{a_+}), \rnd(\sqrt b)].}
+ \tag{2}
+\]
+Every reachable $u=\llbracket e_1\rrbracket(\sigma)$ satisfies
+$a_+\le u\le b$. Both square root and nearest rounding are
+nondecreasing, proving soundness. Clipping the lower endpoint at
+zero is necessary when a conservative input interval extends below
+zero even though no reachable evaluation does.
+
+\item Put $E_i\coloneqq\err(e_i)$ and
+$U_i\coloneqq\max\{|a_i|, |b_i|\}$.
+For multiplication, define
+\[
+ \boxed{\err(e_1\times e_2)
+ \coloneqq U_1E_2+U_2E_1+E_1E_2
+ +\tfrac12\ulp(U_1U_2).}
+ \tag{3}
+\]
+To justify it, write $u_i=\llbracket e_i\rrbracket(\sigma)$
+and $v_i=\llbracket e_i\rrbracket_{\mathrm r}(\sigma)$.
+Then $|u_i|\le U_i$ and $|u_i-v_i|\le E_i$, so
+$|v_i|\le U_i+E_i$. Therefore
+\[
+ \begin{aligned}
+ |u_1u_2-v_1v_2|
+ &\le |u_1||u_2-v_2|+|u_1-v_1||v_2|\\
+ &\le U_1E_2+E_1(U_2+E_2).
+ \end{aligned}
+\]
+The real product has $|u_1u_2|\le U_1U_2$; by the CN
+rounding bound,
+$|\rnd(u_1u_2)-u_1u_2|\le\tfrac12\ulp(U_1U_2)$.
+The triangle inequality proves (3).
+
+For the square root, let $\range(e_1)=[a, b]$
+and $b\ge0$. One sound definition is
+\[
+ \boxed{\err(\sqrt{e_1})
+ \coloneqq\sqrt{E_1}+\tfrac12\ulp(\sqrt b).}
+ \tag{4}
+\]
+Indeed, $u=\llbracket e_1\rrbracket(\sigma)\in[0, b]$,
+and the additional hypothesis ensures
+$v=\llbracket e_1\rrbracket_{\mathrm r}(\sigma)\ge0$.
+For $u, v\ge0$ with $u+v>0$,
+\[
+ |\sqrt u-\sqrt v|
+ =\frac{|u-v|}{\sqrt u+\sqrt v}
+ \le\sqrt{|u-v|}\le\sqrt{E_1};
+\]
+If $u=v=0$, the desired inequality holds directly; if exactly one is zero, the displayed estimate is an equality. The rounding of $\sqrt u$ contributes at most
+$\tfrac12\ulp(\sqrt u)\le\tfrac12\ulp(\sqrt b)$,
+which proves (4). Both (3) and (4) are conservative rather than
+necessarily sharp.
+
+\item The provided \code{Codes/Problem2.6.ipynb} implements (1)--(4) by recursion
+over the expression tree, in addition to the given constant, variable,
+negation, and addition cases. The binary64 range functions use actual
+floating-point operations for endpoints; the error function converts
+those endpoints exactly to rationals and forms all bounds with rational
+arithmetic. The notebook refines the provided \code{sqrt\_rational()} helper:
+integer square roots now give a certified \emph{rational upper
+enclosure}, avoiding possible downward rounding in a plain
+\code{math.sqrt()} conversion. The same enclosure safely bounds
+the ULP at the square-root upper endpoint.
+
+For the degree-$n$ polynomial
+\[
+ p_n(x)=\sum_{j=0}^{n}c_jx^j,
+ \qquad c_j=\rnd(1/j!), \qquad n\in\{2, 3, 4, 5\},
+\]
+the notebook constructs Horner's nested evaluation and the separate
+power-sum expression, and runs the analysis on $x\in[-1, 1]$.
+The resulting absolute-error bounds, displayed here in decimal
+form for comparison, are
+\[
+ \begin{array}{@{}c@{\qquad}cc@{}}
+ \toprule
+ n & \text{Horner} & \text{Power sum} \\
+ \midrule
+ 2&4.9960\cdot10^{-16}&6.6613\cdot10^{-16}\\
+ 3&5.6899\cdot10^{-16}&9.3906\cdot10^{-16}\\
+ 4&5.8634\cdot10^{-16}&1.1785\cdot10^{-15}\\
+ 5&5.9067\cdot10^{-16}&1.4051\cdot10^{-15}\\
+ \bottomrule
+ \end{array}
+\]
+The certified values are the exact \code{Rational} objects returned
+by the notebook, not the displayed decimal approximations. Horner's
+method has a smaller upper bound in each case because it requires
+fewer separately rounded products and handles accumulated terms
+within one nested expression. The separate power construction adds
+rounding errors and independently propagated interval widths.
+\end{problemsubparts}
+\end{solution}
+
+% Homework 3: the following conventions apply to Problems 3.1--3.5.
+\par\medskip
+For Problems 3.1--3.5, let $C([a, b])$ denote the continuous real-valued functions on $[a, b]$ ($a<b$), and put $\|g\|_\infty=\displaystyle\max_{x\in[a, b]}|g(x)|$. Let $P_n$ be the space of real polynomials of degree at most $n$ ($n\in\Nzero$). For $f\in C([a, b])$, denote its minimax polynomial in $P_n$ by $p_n^*$.
+
+\begin{problem}{3.1}
+This problem completes the proof of the Weierstrass Approximation Theorem discussed in class. Let $f\in C([0, 1])$ and $n\ge1$. As in class, define
+\[
+ f_n(x)\coloneqq\Exp(f(X_n(x)))=\sum_{k=0}^n\binom nk x^k(1-x)^{n-k}f\left(\frac{k}{n}\right)\;(x\in[0, 1]),
+\]
+where $nX_n(x)\sim\Bin(n, x)$. Let $\varepsilon>0$. By uniform continuity, there exists $\delta>0$ s.t. $|f(x)-f(y)|<\varepsilon/2$ whenever $x, y\in[0, 1]$ and $|x-y|<\delta$. Show that
+\[
+ \|f-f_n\|_\infty\le\frac{\varepsilon}{2}+\frac{\|f\|_\infty}{2\delta^2n}.
+\]
+\begin{hint}
+Use Chebyshev's inequality $\Prob(|Y-\Exp(Y)|\ge t)\le\Var(Y)/t^2$ ($t>0$), together with $\Exp(X_n(x))=x$ and $\Var(X_n(x))=x(1-x)/n$.
+\end{hint}
+\end{problem}
+\begin{solution}
+Fix $x\in[0, 1]$ and write $X=X_n(x)$. Splitting the expectation according to $|X-x|<\delta$ and its complement gives
+\[
+\begin{aligned}
+ |f_n(x)-f(x)|&\le\Exp(|f(X)-f(x)|)\\
+ &\le\frac\varepsilon2+2\|f\|_\infty\Prob(|X-x|\ge\delta)\\
+ &\le\frac\varepsilon2+\frac{2\|f\|_\infty x(1-x)}{n\delta^2}\\
+ &\le\frac\varepsilon2+\frac{\|f\|_\infty}{2n\delta^2}.
+\end{aligned}
+\]
+Taking the maximum over $x\in[0, 1]$ proves the claim.
+\end{solution}
+
+\begin{problem}{3.2}
+This problem studies minimax polynomials. For $f\in C([a, b])$ and $p\in P_n$, an alternating set for $f-p$ of size $k+1$ is a set $\{x_0<\cdots<x_k\}\subseteq[a, b]$ s.t. for some $s\in\{0, 1\}$,
+\[
+ (f-p)(x_i)=(-1)^{s+i}\|f-p\|_\infty\;(i=0, \dots, k).
+\]
+\begin{problemsubparts}
+\item Let $f\in C([a, b])$. Prove or disprove the following, giving a concrete counterexample for each false assertion.
+\begin{problemchoices}
+\item There cannot exist an alternating set of size $n+3$ for $f-p_n^*$.
+\item There exists a unique alternating set of size $n+2$ for $f-p_n^*$.
+\item If there is an alternating set for $f-p$ of size $n+1$, then $p=p_n^*$.
+\end{problemchoices}
+\item Suppose $f\in C([a, b])$ is twice differentiable on $(a, b)$ and $f''(x)>0$ on $(a, b)$. Find $p_1^*(x)=\alpha(x-c)+\beta$, where $c\in(a, b)$ is the unique solution of
+\[
+ f'(c)=\frac{f(b)-f(a)}{b-a}.
+\]
+Express $\alpha, \beta$ in terms of $a, b, c$ and $f$. The existence and uniqueness of $c$ follow from the Mean Value Theorem and strict convexity.
+\begin{hint}Show that $a, b$ should be the endpoints of any alternating set for $f-p_1^*$.
+\end{hint}
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+\item All three assertions are false.
+\begin{problemchoices}
+\item For any $n\ge0$, take $f(x)=\cos((n+2)\pi x)$ on $[0, 1]$ and $p=0$. At the $n+3$ points $x_i=i/(n+2)$, the residual equals $(-1)^i$. By the Alternation Theorem, $p_n^*=0$, but the entire set is alternating.
+\item In the same example, both $\{x_0, \dots, x_{n+1}\}$ and $\{x_1, \dots, x_{n+2}\}$ are alternating sets of size $n+2$.
+\item For $n\ge1$, on $[-1, 1]$ take $f(x)=2+T_n(x)$ and $p(x)=2$, where $T_n(\cos\theta)=\cos(n\theta)$ is the Chebyshev polynomial. Its $n+1$ successive extrema give an alternating set for $f-p$. But $f\in P_n$, so $p_n^*=f\ne p$. For $n=0$, $f=1$, $p=0$ give a singleton alternating set but $p\ne p_0^*$.
+\end{problemchoices}
+\item Let $\ell(x)=f(a)+\alpha(x-a)$ be the secant line, where $\alpha=(f(b)-f(a))/(b-a)$. The residual $r=f-\ell$ vanishes at $a, b$ and is strictly negative inside. Its derivative $f'-\alpha$ is strictly increasing and vanishes only at $c$, so its unique minimum is $r(c)=-d$, where $d=\ell(c)-f(c)>0$. Thus $-d\le r(x)\le0$. Put $p=\ell-d/2$. The residual $f-p$ has norm $d/2$ and alternates at $a, c, b$ with values $d/2,-d/2, d/2$. The Alternation Theorem and uniqueness give $p=p_1^*$. Rewriting around $c$ yields
+\[
+ \boxed{\alpha=\frac{f(b)-f(a)}{b-a}, \quad
+ \beta=\frac{f(c)+f(a)+\alpha(c-a)}{2}.}
+\]
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{3.3}
+This problem studies minimax polynomials of odd functions. Let $a>0$ and $f\in C([-a, a])$ be odd.
+\begin{problemsubparts}
+\item Show that $p_n^*$ is odd. Deduce that $p_0^*=0$ and $p_{2n}^*=p_{2n-1}^*$ for all $n\ge1$.
+\begin{hint}Use uniqueness and the fact that an odd polynomial has only odd-degree terms.\end{hint}
+\item Consider $a=1$ and $f(x)=\sin x$. Let $c\in(0, 1)$ be the unique solution of
+\[
+ \cos c=\frac{\sin c+\sin 1}{c+1}.
+\]
+Show that $p_2^*(x)=(\cos c)x$.
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+\item If $p=p_n^*$, then $q(x)=-p(-x)$ lies in $P_n$ and $\|f-q\|_\infty=\|f-p\|_\infty$ by oddness of $f$ and symmetry of the interval. Uniqueness implies $p=q$. An odd constant is zero, and an odd polynomial in $P_{2n}$ lies in $P_{2n-1}$. Hence the optimum over $P_{2n}$ is attainable in $P_{2n-1}$, and uniqueness gives the claimed equality.
+\item Put $p(x)=x\cos c$ and $r(x)=\sin x-p(x)$. On $[0, 1]$, $r'(x)=\cos x-\cos c$ is positive on $[0, c)$ and negative on $(c, 1]$. Since $r(0)=0$, $r(c)>0$. The defining equation for $c$ gives $r(1)=-r(c)$. By oddness, $|r(x)|\le r(c)$ on $[-1, 1]$, and $-1, -c, c, 1$ form an alternating set with residuals $r(c), -r(c), r(c), -r(c)$. The Alternation Theorem for $P_2$ proves $p=p_2^*$.
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{3.4}
+This problem studies the Remez Exchange Algorithm. It has four parts (a)--(d); see \code{Codes/Problem3.4.ipynb}.
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+\item Given $X=\{x_0<\cdots<x_{n+1}\}$, solve the square linear system
+\[
+ \sum_{j=0}^n c_j x_i^j+(-1)^i E=f(x_i)\;(i=0, \dots, n+1).
+\]
+In the homogeneous system, $E\ne0$ forces $n+1$ distinct roots of $p\in P_n$, a contradiction. If $E=0$, $p$ vanishes at all $n+2$ points. Thus the system is invertible. The resulting residual alternates on $X$ with norm $|E|$, proving finite-set optimality. The notebook computes and plots the quadratic approximant to $\sin$ at $X=\{0, 0.2, 0.6, 1\}$.
+\item If all reference residuals vanish, replace any point by $\eta$. Otherwise, insert $\eta$ in order. For an interior insertion remove its neighbor having the same residual sign. For an exterior insertion remove the adjacent endpoint if its sign matches, and the opposite endpoint otherwise. The resulting $n+2$ residuals alternate.
+\item Let $G$ be the prescribed grid of 10, 000 equally spaced points, and initialize $X\subseteq G$. At each iteration, compute $p$ by (a), choose $\eta\in\argmax_{x\in G}|f(x)-p(x)|$, and apply (b) if necessary. In exact arithmetic,
+\[
+ 0\le\|f-p\|_{\infty, G}-\err_f^n(G)
+ \le\|f-p\|_{\infty, G}-\err_f^n(X).
+\]
+Thus stop when the last difference is at most $\Delta$. The finite-set error strictly increases at every nonterminal exchange (Remez Error Bounds in the CN); as there are finitely many reference sets, the exact grid algorithm terminates. In the numerical implementation, the minimum absolute reference residual is used as a lower estimate when the signs alternate, and arithmetic stagnation is reported rather than claimed as convergence.
+\item With $\Delta=10^{-12}$, the notebook computes the following grid errors for the minimax and Taylor approximations to $\sin$ on $[-1, 1]$.
+\[
+\begin{array}{@{}rcc@{}}
+\toprule
+ n & \text{Minimax} & \text{Taylor}\\\midrule
+0&8.414710\cdot10^{-1}&8.414710\cdot10^{-1}\\
+1&3.913307\cdot10^{-2}&1.585290\cdot10^{-1}\\
+2&3.913307\cdot10^{-2}&1.585290\cdot10^{-1}\\
+3&4.995335\cdot10^{-4}&8.137651\cdot10^{-3}\\
+4&4.995335\cdot10^{-4}&8.137651\cdot10^{-3}\\
+5&3.004688\cdot10^{-6}&1.956819\cdot10^{-4}\\\bottomrule
+\end{array}
+\]
+The coefficients and residual plots are recorded in the notebook. The alternating extrema explain optimality in the limit of the exact exchange method. The computed errors and stopping criterion concern the finite grid and working precision, not a certified continuous maximum. Problem 3.3 explains the agreement between consecutive odd and even degrees.
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{3.5}
+This problem studies an implementation of the $\sinh$ function over 16-bit half-precision floats. See \code{Codes/Problem3.5.ipynb}.
+\end{problem}
+\begin{solution}
+By oddness it suffices to approximate $\sinh a$ for $a=|x|$. For $0<a<1$, evaluate the odd Taylor polynomial in nested form,
+\[
+ a+a^3\left(\frac1{3!}+a^2\left(\frac1{5!}+\frac{a^2}{7!}\right)\right).
+\]
+For larger finite inputs below the overflow cutoff, choose $k$ by rounding $a\otimes\rnd(1/\ln2)$ to an integer. Reduce the argument using Cody--Waite splitting:
+\[
+ C_{\mathrm h}=0.6875, \quad C_{\mathrm l}=\rnd(\ln2-C_{\mathrm h}),
+\]
+\[
+ \hat r=(a\ominus(C_{\mathrm h}\otimes k))\ominus(C_{\mathrm l}\otimes k).
+\]
+The high part has few significant bits, making $C_{\mathrm h}k$ exact for the relevant integers. Evaluate the degree-five Taylor approximation to $\exp$ at $\hat r$ and $-\hat r$, then reconstruct using
+\[
+ \sinh a=2^{k-1}e^r-2^{-k-1}e^{-r}, \qquad r=a-k\ln2.
+\]
+The positive term is scaled as $2^{k-2}(2e^r)$ to avoid premature overflow. Return the result with the sign of $x$; return signed zero and NaN unchanged. The first nonnegative binary16 input whose correctly rounded $\sinh$ is infinite is $11.7890625$ (the preceding float is $11.78125$); handle this and larger magnitudes as overflow. The cutoff follows from $\sinh a\ge K_{5, 10}=65520$, not from a table of function values.
+
+The implementation uses only the prescribed operations and constants; the cutoff is an input threshold. The supplied \code{analyze\_impl()} reports the following results against the binary16 rounding of the NumPy reference.
+\[
+\begin{array}{@{}rc@{}}
+\toprule
+\text{Float distance}&\text{Number of inputs}\\\midrule
+0&61, 750\\1&1, 740\\\bottomrule
+\end{array}
+\]
+The maximum floating-point and integer operation counts are 31 and 9, respectively. All 63, 490 tested inputs (including signed zeros and infinities, excluding NaNs) have distance at most one. The distance here is the evaluator's number of representable steps between two floats, not the real-valued ULP-error ratio.
+\end{solution}
+
+\begin{problem}{4.1}
+This problem studies a generalization of the forward and central differences discussed in class. For $n\in\N$ and $c_{-n}, \dots, c_n\in\R$, define
+\[
+ D_hf(x)\coloneqq\frac1h\sum_{i=-n}^n c_i f(x+ih),
+\]
+where $h>0$, $f\colon\R\to\R$ and $x\in\R$. Assume all operations are exact, including evaluations of $f$. Find (i) the smallest $n$ for which there exist coefficients satisfying $|D_hf(x)-f'(x)|=O(h^4)$ as $h\to0$ for every smooth $f$ and every $x\in\R$; and (ii) the corresponding coefficients.
+\begin{hint}Use Taylor's theorem to derive a linear system. For the smallest $n$, show that $c_i=-c_{-i}$ for $0\le i\le n$.\end{hint}
+\end{problem}
+\begin{solution}
+Taylor expansion through degree four gives
+\[
+ D_hf(x)=\sum_{k=0}^4\frac{h^{k-1}f^{(k)}(x)}{k!}\sum_{i=-n}^n i^kc_i+O(h^4).
+\]
+Consequently the necessary and sufficient conditions are $\displaystyle\sum_{i=-n}^n i^kc_i=\delta_{k1}$ for $k=0, \dots, 4$ (necessity follows by testing monomials $(t-x)^k$). For $n=1$, the equations for $k=1$ and $k=3$ have identical left sides but different right sides. For $n=2$, the system is a square Vandermonde system on $-2,-1, 0, 1, 2$, hence invertible. Reflection and negation preserve the system, so uniqueness implies $c_i=-c_{-i}$ and $c_0=0$. The remaining equations are
+\[
+ 2c_1+4c_2=1, \qquad 2c_1+16c_2=0.
+\]
+Solving gives
+\[
+ \boxed{n=2, \quad(c_{-2}, c_{-1}, c_0, c_1, c_2)=\left(\frac1{12},-\frac23, 0, \frac23,-\frac1{12}\right).}
+\]
+These coefficients satisfy all five equations, so the Taylor remainder gives the required order.
+\end{solution}
+
+\begin{problem}{4.2}
+This problem studies forward-mode and reverse-mode automatic differentiation. It has three parts (a)--(c); see \code{Codes/Problem4.2.ipynb}.
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+\item For a scalar primitive $f$, the local JVP is $Df(\mathbf x)\dot{\mathbf x}$, and the VJP with scalar seed $\bar y$ is $\bar yDf(\mathbf x)$. Thus the respective rules for identity, addition, multiplication and square root are
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+f&\text{JVP}&\text{VJP}\\\midrule
+x&\dot x&\bar y\\
+x_1+x_2&\dot x_1+\dot x_2&(\bar y\ \bar y)\\
+x_1x_2&x_2\dot x_1+x_1\dot x_2&(\bar y x_2\ \bar y x_1)\\
+\sqrt x&\dot x/(2\sqrt x)&\bar y/(2\sqrt x)\\\bottomrule
+\end{array}
+\]
+The square-root rule applies at differentiable inputs $x>0$. For softmax $\mathbf s(\mathbf x)$, $s_i=e^{x_i}/\sum_j e^{x_j}$ and
+\[
+ \partial_j s_i=s_i(\delta_{ij}-s_j), \qquad D\mathbf s=\operatorname{diag}(\mathbf s)-\mathbf s\mathbf s^{\mathrm T}.
+\]
+The symmetric Jacobian gives the same coordinate formula for a tangent or a cotangent seed $\mathbf w$: $s_i(w_i-\mathbf s^{\mathrm T}\mathbf w)$. The notebook evaluates this in linear time without constructing the matrix.
+\item First version the assigned variables, preserving each operand value before overwriting it. Seed the differentiated input with tangent $1$ and other inputs with $0$. For each primal assignment, append its local JVP with the corresponding primal values and tangents. Return the tangent of \code{RET}. Induction over the assignments using the Chain Rule proves correctness.
+\item Evaluate the versioned primal program, initialize all adjoints to zero except the return value, which has adjoint $1$. Traverse the assignments in reverse order. Each local VJP gives contributions to its operands; add each occurrence separately, including repeated operands. After processing all assignments, the adjoint of the differentiated input is the desired partial derivative by reverse-mode correctness. All generated variables use fresh names beginning with \code{D}. The notebook retains the supplied program representation and interpreter; its transformations concern primal programs and differentiable inputs.
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{4.3}
+This problem studies the cheap gradient principle and its application. A straight-line program $P$ with inputs $x_1, \dots, x_n$ is a sequence of assignments
+\[
+ v_k\coloneqq a_k\circ_k b_k\;(k=1, \dots, L),
+\]
+where $\circ_k\in\{+,-, \times,/\}$, and each operand is a real constant, an input $x_i$, or a variable $v_j$ with $j<k$. Such $P$ uses $L$ operations and computes $v_L$; more generally it computes $r$ if $r$ is the value of some $v_k$. Assume no division by zero occurs.
+\begin{problemsubparts}
+\item Let $f\colon\R^n\to\R$. Suppose $P$ uses $L$ operations and computes $f(\mathbf x)$, where $\mathbf x=(x_1, \dots, x_n)^{\mathrm T}$ denotes the coordinate column vector. Show that a straight-line program with the same inputs uses at most $5L$ operations and computes $f(\mathbf x), \partial_1f(\mathbf x), \dots, \partial_nf(\mathbf x)$.
+\begin{hint}Use reverse-mode AD. For $v_k=a_k/b_k$, the local partial derivatives are $1/b_k$ and $-v_k/b_k$.\end{hint}
+\item Let $n\ge2$ and $\mathbf X=(x_{ij})\in\R^{n\times n}$. Suppose $P$ uses $L$ operations and computes $\det\mathbf X$. Show that a straight-line program with the same inputs uses at most $5L+n^2$ operations and computes all entries of $\mathbf X^{-1}$ whenever $\det\mathbf X\ne0$.
+\begin{hint}Let $\mathbf C=(C_{ij})$, where $C_{ij}=(-1)^{i+j}\det\mathbf X^{(ij)}$ and $\mathbf X^{(ij)}$ is obtained by deleting row $i$ and column $j$. You may use $\det\mathbf X=\displaystyle\sum_{j=1}^n x_{ij}C_{ij}$ and $\mathbf X^{-1}=\mathbf C^{\mathrm T}/\det\mathbf X$ when $\det\mathbf X\ne0$.\end{hint}
+\end{problemsubparts}
+\begin{remark}Part (b) shows that the cost of computing the inverse is at most a constant multiple of the cost of computing the determinant (since $L\ge n^2-1$). For instance, Gaussian elimination computes a determinant in $O(n^3)$ operations, so the inverse can also be computed in $O(n^3)$ operations.\end{remark}
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+\item Evaluate the original program in $L$ operations, keeping all primal values. Seed the adjoint of the output with $1$, and initialize the remaining adjoints symbolically to $0$. In reverse order, for an assignment $v=a\circ b$ with adjoint $d=\bar v$, perform the following updates, omitting updates to constant operands:
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\circ&\text{Updates}&\text{At most}\\\midrule
++&\bar a\gets\bar a+d, \ \bar b\gets\bar b+d&2\\
+-&\bar a\gets\bar a+d, \ \bar b\gets\bar b-d&2\\
+\times&\bar a\gets\bar a+db, \ \bar b\gets\bar b+da&4\\
+/&t=d/b, \ \bar a\gets\bar a+t, \ \bar b\gets\bar b-tv&4\\\bottomrule
+\end{array}
+\]
+The division rule reuses the already computed quotient $v$. When operands coincide, the updates are performed successively. The Chain Rule gives the input adjoints $\partial_i f$. Each update can be emitted as a new straight-line assignment (the old adjoint is a constant or a previously computed value). The first reverse step at the output has $d=1$ and zero prior adjoints, so it uses at most three operations: for division compute $t=1/b$, use $t$ directly for the first contribution, and compute $0-tv$ for the second; addition, subtraction and multiplication use at most two. If both operands are the same, the division case needs at most three operations using $t-tv$. This saves at least one operation relative to $4L$, which permits an explicit $0+0$ assignment for any input whose derivative was never assigned. If the output is an earlier node, omit the irrelevant reverse suffix and use the same argument. Thus at most $L+4L=5L$ operations suffice, including explicit zero outputs.
+\item Fix $i, j$. Cofactor expansion in row $i$ gives $\partial(\det\mathbf X)/\partial x_{ij}=C_{ij}$, because each cofactor in that row is independent of the row entries. By (a), compute $\det\mathbf X$ and every $C_{ij}$ in at most $5L$ operations. For nonsingular $\mathbf X$,
+\[
+ (\mathbf X^{-1})_{ij}=\frac{C_{ji}}{\det\mathbf X}.
+\]
+Exactly $n^2$ additional divisions suffice, giving the requested upper bound $5L+n^2$.
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{4.4}
+This problem studies the Box--Muller Method. Let $U_1, U_2\sim\Unif(0, 1)$ be independent and put $(X_1, X_2)=\mathbf T(U_1, U_2)$, where $\mathbf T\colon(0, 1)^2\to\R^2$ is defined by
+\[
+ \mathbf T(u_1, u_2)=\left(\sqrt{-2\ln u_1}\cos(2\pi u_2), \sqrt{-2\ln u_1}\sin(2\pi u_2)\right).
+\]
+\begin{problemsubparts}
+\item Show that $\mathbf T$ is injective and continuously differentiable, and $\det D\mathbf T(\mathbf u)\ne0$ for every $\mathbf u\in(0, 1)^2$.
+\item Show that the joint density of $(X_1, X_2)$ satisfies $f_{X_1, X_2}(x_1, x_2)=\phi(x_1)\phi(x_2)$ for every $(x_1, x_2)\in\operatorname{im}\mathbf T=\R^2\setminus\{(c, 0)\mid c\ge0\}$, where $\phi$ is the standard normal density.
+\begin{hint}You may use $\det D\mathbf T^{-1}(\mathbf x)=1/\det D\mathbf T(\mathbf T^{-1}(\mathbf x))$ on the image.\end{hint}
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+\item Put $r=\sqrt{-2\ln u_1}>0$ and $\theta=2\pi u_2\in(0, 2\pi)$. Both variables are determined uniquely by their polar coordinates in the image plane with the nonnegative horizontal ray removed. The inverse is $u_1=e^{-r^2/2}$, $u_2=\theta/(2\pi)$, proving injectivity and the image assertion. All factors are smooth on the open square. The polar map has determinant $r$, and the radial-angular map has determinant $-2\pi/(u_1r)$. By the Chain Rule,
+\[
+ \det D\mathbf T(\mathbf u)=-\frac{2\pi}{u_1}\ne0.
+\]
+\item The joint density of $(U_1, U_2)$ equals $1$ on $(0, 1)^2$. Apply the change-of-variables theorem to $\mathbf T$; at a point in its image the inverse Jacobian has absolute determinant $u_1/(2\pi)$. Therefore the joint density there is
+\[
+ f_{X_1, X_2}(x_1, x_2)=\frac{e^{-(x_1^2+x_2^2)/2}}{2\pi}=\phi(x_1)\phi(x_2).
+\]
+The omitted ray has Lebesgue measure zero, so the joint law factors into two independent standard normal laws.
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{4.5}
+This problem studies rejection sampling for the tail of the standard normal distribution. Let $a>0$ and $X\sim\Normal(0, 1)$. We want to sample the conditional distribution of $X$ given $X\ge a$, whose density is
+\[
+ f(x)\coloneqq\begin{cases}
+ \dfrac{\phi(x)}{\Prob(X\ge a)} & (x\ge a), \\
+ 0 &(x<a).
+ \end{cases}
+\]
+\begin{problemsubparts}
+\item Consider rejection sampling with proposal density
+\[
+ g_\lambda(x)\coloneqq\begin{cases}
+ \lambda e^{-\lambda(x-a)} &(x\ge a), \\0 &(x<a),
+ \end{cases}\qquad(\lambda>0).
+\]
+Find $\lambda$ as a function of $a$ maximizing the acceptance probability.
+\item Compare with the method that samples a standard normal repeatedly until $X\ge a$. Find the limits as $a\to\infty$ of the acceptance probabilities of (i) this method and (ii) the optimal method from (a). Which is better?
+\begin{hint}You may use $\displaystyle\lim_{a\to\infty}\frac{\Prob(X\ge a)}{a^{-1}\phi(a)}=1$.\end{hint}
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+\item Write $Q(a)=\Prob(X\ge a)$. By the rejection sampling theorem, maximizing acceptance is equivalent to minimizing the envelope constant
+\[
+ c_\lambda=\sup_{x\ge a}\frac{f(x)}{g_\lambda(x)}
+ =\frac{1}{\sqrt{2\pi}Q(a)\lambda}\sup_{x\ge a}e^{-x^2/2+\lambda(x-a)}.
+\]
+The concave exponent has its unconstrained maximum at $x=\lambda$. Hence
+\[
+ c_\lambda=\frac1{\sqrt{2\pi}Q(a)}\begin{cases}
+ \dfrac{e^{-a^2/2}}{\lambda}&(0<\lambda\le a), \\
+ \dfrac{e^{\lambda^2/2-a\lambda}}{\lambda}&(\lambda\ge a).
+ \end{cases}
+\]
+The first branch decreases. On the second branch, $(\ln c_\lambda)'=\lambda-a-1/\lambda$ increases strictly, is negative at $a$, and has its unique zero at
+\[
+ \boxed{\lambda^*=\frac{a+\sqrt{a^2+4}}2.}
+\]
+This is the unique global minimizer.
+\item The standard normal proposal accepts with probability $Q(a)\to0$. The optimized exponential proposal accepts with probability
+\[
+ \frac1{c_{\lambda^*}}=\sqrt{2\pi}Q(a)\lambda^*e^{a\lambda^*-(\lambda^*)^2/2}
+ =\frac{aQ(a)}{\phi(a)}\frac{\lambda^*}{a}e^{-(\lambda^*-a)^2/2}.
+\]
+By the hint, the first factor tends to $1$. The optimality equation gives $\lambda^*-a=1/\lambda^*\to0$, and $\lambda^*/a\to1$. Thus the second acceptance probability tends to $1$. The limits are $\boxed{0\text{ and }1}$, respectively, so the optimized proposal is asymptotically far more efficient.
+\end{problemsubparts}
+\end{solution}
+
+\end{document}

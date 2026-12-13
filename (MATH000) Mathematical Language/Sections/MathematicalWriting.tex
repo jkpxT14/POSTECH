@@ -5,7 +5,7 @@
 Arguments & State hypotheses and variable scopes clearly. Give complete reasoning using methods and results appropriate to the context, intended level, and purpose of the argument. Use established results without reproving them when appropriate. Identify nontrivial results used and respect restrictions on admissible methods and results. \\
 Prose & Write natural, connected mathematical prose; avoid redundant explanations, artificial transitions, and repetitive conclusions. \\
 Symbolic Writing & Prefer symbols when they improve clarity and concision; use natural language when it reads more naturally. \\
-Relations & Distinguish equality, approximation, implication, and equivalence; use each only where justified. \\
+Relations & Distinguish equality, approximation, implication, and equivalence; use each only where justified. Distinguish negation of a particular assertion from failure of a relation to hold in general. State the relevant assumptions and give a counterexample when asserting general failure. \\
 Conditions & Prefer parentheses with a modest separating space for short application conditions, e.g. $P(x)\;(x\in A)$. Use quantifiers or prose when the logical scope is important; use s.t. for such that. \\
 Paragraphs & Keep logically related statements together; start a new paragraph at a meaningful transition. \\
 Ordering & Arrange material by logical dependence, structural role, and established preference. \\
@@ -14,7 +14,7 @@ Subdivision & Preserve the established structure of the document. Introduce head
 
 \mlheading{Typography and Layout}
 \begin{ruletable}
-Headings & Use concise, meaningful titles, a consistent hierarchy, and title case for self-authored English documents. Omit terminal periods from structural headings. \\
+Headings & Use concise, meaningful titles, a consistent hierarchy of size, weight, and spacing, and title case for self-authored English documents. Omit terminal periods from structural headings. \\
 Body Text & Use regular upright type for ordinary prose; follow the environment forms for statements and labels. \\
 Boldface & In prose, reserve bold upright type primarily for structural headings and labels; in mathematics, follow the notation conventions. \\
 Italics & Use italics for terms being defined, publication titles, conventional labels, and restrained emphasis. Do not repeatedly italicize established terms. \\
@@ -24,13 +24,14 @@ Mathematics & Keep short expressions inline when they fit naturally. Display sub
 Punctuation & Treat inline and displayed mathematics as parts of the surrounding sentence. \\
 Line Breaks & Let text wrap naturally. Break lines and indent according to the actual paragraph or structural unit, not for visual convenience. A display alone does not start or end a paragraph; avoid inserting blank source lines around it unless a paragraph break is intended. \\
 Spacing & Use natural, consistent, proportionate horizontal and vertical spacing for comparable roles. Avoid excessive gaps in text or mathematics; use \verb|\quad|, \verb|\qquad|, and other manual spacing only for meaningful separation. \\
+Tables & Use consistent alignment and proportionate column widths, with restrained rules and spacing to distinguish meaningful groups. Repeat column headings on continuation pages. Avoid shrinking mathematical notation merely to fit a column. \\
 Page Flow & Let material flow naturally across pages. Keep headings with the beginning of their contents and closely related material together where practical. Avoid unnecessary forced breaks, excessive blank space, and arbitrary compression of type or spacing. \\
 Figures and Graphs & Use mathematically accurate, conventional textbook-style figures and graphs with notation consistent with the text. Use appropriate axes, scales, proportions, labels, line styles, weights, and colors. Distinguish schematic representations from quantitative plots. Include figures only when they serve a clear expository purpose. \\
 LaTeX & Reuse established environments, semantic macros, and appropriate operator classes. Prefer natural typesetting to unnecessary manual spacing, breaks, or other local formatting overrides. \\
 \end{ruletable}
 
 \mlheading{Mathematical Environments}
-\noindent Choose environments by mathematical role, not merely by importance. Use ordinary prose for explanations that need no separate environment; nest environments only when the exposition warrants it. Include preparatory material only when useful, and combine it rather than subdivide it unnecessarily.
+\noindent Choose environments by mathematical role, not merely by importance. Use ordinary prose for explanations that need no separate environment; nest environments only when the exposition warrants it. Include preparatory material only when useful: list assumed knowledge, supply relevant context, or establish material needed later. A brief review of assumed knowledge is also appropriate. Combine related material rather than subdividing it unnecessarily.
 
 \begin{environmenttable}
 Prerequisites & Prior knowledge assumed of the reader \\*
@@ -92,39 +93,39 @@ Solution & Reasoned resolution of a mathematical task \\*
 Answer & Complete requested result without its derivation \\
 \end{environmenttable}
 
-\Needspace{8\baselineskip}
 \mlsubheading{Environment Forms}
-\noindent Use these default forms in self-authored documents; retain established terminology, including named hypotheses. Use the theorem form for an established named hypothesis and the assumption form for an ordinary hypothesis. Use full environment labels with a terminal period; number related environments consistently within their scope. Numbers and titles are optional; include them only when useful for identification or reference, e.g. \textbf{Theorem.}, \textbf{Theorem 1.}, or \textbf{Theorem 1. Title.} A run-in label is normally followed by a 0.5\,em gap; begin a new line when the body starts with a display, list, or other block. For claims, steps, and cases, start the argument on the next line without extra vertical space or indentation.
+\noindent Use the following representative forms in self-authored documents; retain established terminology, including named hypotheses. Choose run-in or block layout according to the role and structure of the content, not length alone. Structural headings may contain several environments. Use the theorem form for an established named hypothesis and the assumption form for an ordinary hypothesis. Use full environment labels with a terminal period; number related environments consistently within their scope. Numbers and titles are optional; include them only when useful for identification or reference, e.g. \textbf{Theorem.}, \textbf{Theorem 1.}, or \textbf{Theorem 1. Title.} A run-in label is normally followed by a 0.5\,em gap; begin a new line when the body starts with a display, list, or other block. For claims, steps, and cases, start the argument on the next line without extra vertical space or indentation.
 
 \begin{formtable}[0.35]
-\mlblockform{\textbf{Preliminaries.}}{Text.} & Prerequisites, Background, Preliminaries. These may also serve as structural headings without terminal periods and may contain other environments. \\
+\mlrunin{\textbf{Prerequisites.}}{Differentiation and Jacobian matrices.} & Prerequisites, Background, Preliminaries: run-in form for a brief statement or list. \\
+\mlblockform{\textbf{Background. Linear Maps.}}{Linear maps connect vector spaces with their coordinate representations.} & Block form for independent exposition; a title may identify a particular topic. \\
+\mlblockform{{\normalsize\bfseries Preliminaries}}{\textbf{Definition.}\par\noindent A basis is a linearly independent spanning set.} & Structural heading (without a terminal period) for material containing other environments. \\
 \mlgroupgap
-\mlblockform{\textbf{Theorem 1. Title.}}{\textit{Statement.}} & Theorem, Proposition, Lemma, Corollary, Conjecture, named Hypothesis. State the hypotheses and conclusion in the statement; present the proof separately. \\
-\mlblockform{\textbf{Definition.}}{Statement.} & Definition, Axiom, Assumption, ordinary Hypothesis, Fact, Formula, Algorithm, Construction, Design, Example, Counterexample, Application. Use Definition to introduce a meaning, not merely to explain a concept. \\
-\mlrunin{\textbf{Problem 1.}}{Statement.} & Question, Problem, Exercise, Open Problem. An open problem presented as a formal named statement may instead use a block heading. \\
+\mlblockform{\textbf{Theorem 1. Title.}}{\textit{Statement.}} & Theorem, Proposition, Lemma, Corollary, Conjecture, named Hypothesis. State the hypotheses and conclusion in the statement; present any accompanying proof separately. \\
+\mlblockform{\textbf{Definition.}}{Statement.}\par\smallskip\mlrunin{\textbf{Assumption.}}{$n\geq1$.} & Definition, Axiom, Assumption, ordinary Hypothesis, Fact, Formula, Algorithm, Construction, Design, Example, Counterexample, Application. Use block form by default, or run-in form for a concise statement that reads naturally on the same line. Use Definition to introduce a meaning, not merely to explain a concept. \\
+\mlrunin{\textbf{Problem 1.}}{Statement.} & Question, Problem, Exercise, Open Problem. Use run-in form by default; a block heading may be used when the task begins with a block or is presented as a formal named statement. \\
 \mlgroupgap
 \mlblockform{\mlrunin{\textbf{Claim 1.}}{Assertion.}}{Argument.} & Claim. Number multiple claims locally when useful. State the assertion, then establish it on the next line; use a Proof label if it clarifies the structure. \\
 \mlblockform{\mlrunin{\textbf{Step 1.}}{Objective.}}{Argument.} & Step. Number major stages locally, not individual calculations. State the objective, then begin its argument on the next line. \\
 \mlblockform{\mlrunin{\textbf{Case 1.}}{Condition.}}{Argument.} & Case. Number cases locally as needed. State the condition, then begin its argument on the next line. Ensure that the cases cover all relevant possibilities. \\
 \mlgroupgap
-\mlrunin{\textit{Proof.}}{Argument.}\par\noindent\mlrunin{\textit{Sketch.}}{Argument.} & Proof, Sketch \\
-\mlrunin{\textit{Remark.}}{Text.} & Notation, Convention, Observation, Recall, Motivation, Intuition, Remark, Note, Comment, Warning, Hint, Suggestion, Idea, Strategy, Tactic \\
+\mlendform{\mlrunin{\textit{Proof.}}{Argument.}}{\ordinaryqed}\par\noindent\mlrunin{\textit{Sketch.}}{Argument.} & Proof, Sketch. Use run-in labels; begin with a block when required by the argument. \\
+\mlrunin{\textit{Remark.}}{Text.} & Notation, Convention, Observation, Recall, Motivation, Intuition, Remark, Note, Comment, Warning, Hint, Suggestion, Idea, Strategy, Tactic. Use run-in form by default; use a block label or multiple paragraphs when the material warrants it. \\
 \mlgroupgap
-\mlrunin{\textit{Solution.}}{Argument.} & In documents with solutions, give each problem its solution, normally immediately afterward; retain its subpart structure. \\*
+\mlendform{\mlrunin{\textit{Solution.}}{Argument.}}{\ordinaryqed}\par\smallskip\mlrunin{\textit{Solution.}}{Solving, we obtain}\par\noindent\hfill$\boxed{x=2}$\hfill\llap{\ordinaryqed} & In documents with solutions, give each problem its solution, normally immediately afterward; retain its subpart structure. \\*
 \mlrunin{\textit{Solution 1.}}{Argument.}\par\noindent\mlrunin{\textit{Solution 2.}}{Argument.} & Number solutions locally only for genuinely distinct methods, not steps or subparts. \\*
 \mlrunin{\textit{Answer.}}{$a$}\par\noindent\mlrunin{\textit{Answer.}}{(a) $a_1$, (b) $a_2$} & Give the complete final result without an additional box, matching subpart labels when applicable. Omit redundant answers after solutions. \\
 \end{formtable}
 
-\Needspace{5\baselineskip}
-\noindent End proofs and solutions with the appropriate symbol below. Prefer the right end of the final line or display; use a separate right-aligned line only when needed for natural placement. Omit the symbol after individual claims, steps, cases, and answers; use it for a sketch only when appropriate.
+\Needspace{10\baselineskip}
+\noindent End proofs and solutions with the appropriate symbol below (adopted convention). Choose by the significance of the result, not merely the length or difficulty of the argument. Prefer the right end of the final line or display; use a separate right-aligned line only when needed for natural placement. Omit the symbol after individual claims, steps, cases, and answers; use it for a sketch only when appropriate.
 
 \begin{qedsymboltable}
 \ordinaryqed & Ordinary proofs and solutions \\
-\majorqed & Substantial, difficult, or particularly important proofs and solutions \\
-\exceptionalqed & Exceptionally difficult, significant, or paper-level proofs and solutions \\
+\majorqed & Proofs and solutions of central results in the document or subject \\
+\exceptionalqed & Culminating proofs of exceptional mathematical significance, such as the resolution of a major open problem or a substantial research result \\
 \end{qedsymboltable}
 
-\Needspace{9\baselineskip}
 \mlsubheading{Titles and Attributions}
 \noindent Include titles, sources, names, years, and author attributions only when available and when they serve a meaningful purpose, such as identifying a well-known result or documenting a relevant origin. Omit them otherwise; use only verifiable information. A title follows the environment label and optional number, without parentheses, and ends with a period. Problem and exercise headings instead use the following parenthetical forms when warranted.
 
@@ -132,13 +133,14 @@ Answer & Complete requested result without its derivation \\
 \textbf{Problem 1. (Source, Name).} & Official source and established mathematical name \\*
 \textbf{Problem 1. (Source).} & Official source only \\
 \textbf{Problem 1. (Name).} & Established mathematical name only \\*
-\textbf{Problem 1. (Year, Author).} & Established year--author attribution when neither an official source nor a mathematical name is available \\
+\textbf{Problem 1. (Year, Author).} & Established year--author attribution when historical or mathematical origin is significant \\
 \textbf{Problem 1.} & No attribution needed \\
 \end{formtable}
 
 \begin{ruletable}
 Source & Use a verifiable official competition or examination: year, term if relevant, competition or institution, then course or examination if needed. Retain original problem numbers when the document calls for them. \\
 Name & Use an established mathematical name, not an invented description or the name of a method merely used in the solution. \\
+Year & Use the verified year appropriate to the attribution; distinguish the date of posing, publication, or resolution when relevant. \\
 Author & Prefer full personal names; allow established shortened forms, particularly for long names. Preserve spelling, diacritics, and name order. \\
 Institutions and Events & Use established names and abbreviations for institutions, competitions, and examinations. \\
 References & Keep paper and book titles and detailed bibliographic information outside problem headings; cite them separately when needed. \\
@@ -149,13 +151,12 @@ References & Keep paper and book titles and detailed bibliographic information o
 \noindent Use upright enumeration labels according to structural role, not nesting depth. Use bold for standalone child problems and named steps or cases; regular weight for lists and clauses.
 
 \begin{enumerationtable}
-\textbf{1.1.}\ \textbf{1.2.}\ \ldots & Independent child problems or standalone units under a common parent, each separately stated, solved, and referenced \\*
-\textup{(1), (2), (3), \ldots} & Ordinary parallel enumeration of choices, cases, alternatives, examples, or steps \\*
+\textbf{1.1.}\ \textbf{1.2.}\ \ldots & Independent child problems or standalone units under a common parent, each separately stated, solved, and referenced \\
+\textup{(1), (2), (3), \ldots} & Ordinary parallel enumeration of choices, cases, alternatives, examples, or steps \\
 \textup{(a), (b), (c), \ldots} & Connected subparts of a single problem or task, sharing a statement, setup, or context \\*
 \textup{(i), (ii), (iii), \ldots} & Formal clauses of definitions, theorems, propositions, lemmas, or related statements \\
 \end{enumerationtable}
 
-\Needspace{10\baselineskip}
 \mlheading{Mathematical Shorthand}
 \noindent Use typeset abbreviations when familiar to the intended audience. Define local or uncommon abbreviations before use; prefer full expressions when they read more naturally. Reserve handwritten shorthand for personal notes, scratch work, and blackboard writing.
 

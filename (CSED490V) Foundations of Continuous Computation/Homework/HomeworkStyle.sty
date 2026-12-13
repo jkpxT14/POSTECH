@@ -1,8 +1,8 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{HomeworkStyle}[2026/10/27 CSED490V homework style v4]
+\ProvidesPackage{HomeworkStyle}[2026/12/13 CSED490V homework style v1 (unified)]
 
 % The course identity, notation, typefaces, page margins, and running heads
-% follow CourseNotesStyle v9 (2026/10/27) and (MATH000) Mathematical Language.
+% follow CourseNotesStyle v15 (2026/12/13) and (MATH000) Mathematical Language.
 % Problem/Solution/Hint follow the same-line MATH200/MATH261 document family.
 \RequirePackage[a4paper,margin=1in]{geometry}
 \RequirePackage[T1]{fontenc}
@@ -15,11 +15,13 @@
 \RequirePackage{dsfont}
 \RequirePackage{mathtools}
 \RequirePackage{stmaryrd}
+\SetSymbolFont{stmry}{bold}{U}{stmry}{m}{n}
 \RequirePackage{enumitem}
 \RequirePackage{booktabs}
 \RequirePackage{graphicx}
 \RequirePackage{xcolor}
 \RequirePackage[hidelinks]{hyperref}
+\RequirePackage{accsupp}
 \RequirePackage{tikz}
 
 % Match the Course Notes' institutional identity.
@@ -34,29 +36,49 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\Rc}{\mathbb{R}_C}
+\newcommand{\Rc}{\mathbb{R}_{\mathrm C}}
 \newcommand{\A}{\mathcal{A}}
 \newcommand{\indicator}[1]{\mathds{1}_{#1}}
 \DeclareMathOperator{\rnd}{rnd}
 \DeclareMathOperator{\fma}{fma}
 \DeclareMathOperator{\ulp}{ulp}
 \DeclareMathOperator{\fasttwosum}{fast2sum}
-% Same primary circled obelus as CourseNotesStyle v9.
-\newcommand{\odiv}{\mathbin{\mathpalette\courseodivaux\relax}}
+% CN v15: circled obelus, scaled to the active math style.
 \makeatletter
+\newsavebox{\courseodivbox}
+\newdimen\courseodivdiam
+\DeclareRobustCommand{\odiv}{\mathbin{\mathpalette\courseodivaux\relax}}
 \newcommand{\courseodivaux}[2]{%
-  \def\courseodivfactor{1}%
-  \ifx#1\scriptstyle\def\courseodivfactor{.7}\fi
-  \ifx#1\scriptscriptstyle\def\courseodivfactor{.5}\fi
-  \tikz[baseline=(sym.base),inner sep=0pt]{%
-    \node[inner sep=0pt,outer sep=0pt] (sym) {$\m@th#1\ominus$};%
-    \begin{scope}[shift={(sym.center)},scale=\courseodivfactor]
-      \fill (0,0.195em) circle[radius=0.053em];%
-      \fill (0,-0.195em) circle[radius=0.053em];%
+  \begingroup
+  \sbox{\courseodivbox}{$\m@th#1\ominus$}%
+  \courseodivdiam=\dimexpr\ht\courseodivbox+\dp\courseodivbox\relax
+  \tikz[baseline=(sym.base),inner sep=0pt,outer sep=0pt]{%
+    \node[inner sep=0pt,outer sep=0pt] (sym) {%
+      \BeginAccSupp{method=hex,unicode,ActualText=2A38}%
+      \usebox{\courseodivbox}%
+      \EndAccSupp{}%
+    };%
+    \begin{scope}[shift={(sym.center)}]
+      \fill (0,{.245*\courseodivdiam}) circle[radius={.070*\courseodivdiam}];%
+      \fill (0,{-.245*\courseodivdiam}) circle[radius={.070*\courseodivdiam}];%
     \end{scope}%
   }%
+  \endgroup
 }
 \makeatother
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Unif}{Unif}
+\newcommand{\Normal}{\mathcal{N}}
+\DeclareMathOperator{\err}{err}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\ordinaryqed}{\ensuremath{\square}}
+\newcommand{\majorqed}{\ensuremath{\blacksquare}}
+\newcommand{\exceptionalqed}{\textup{Q.E.D.}}
+\renewcommand{\qedsymbol}{\ordinaryqed}
 
 % Inline program identifiers/keywords use unobtrusive LM monospaced type.
 \DeclareRobustCommand{\code}[1]{\texttt{#1}}
@@ -83,10 +105,10 @@
   \ifstrempty{#1}{\problemheading{#2}}{\problemheading{#2.\ (#1)}}%
 }{\par\vspace{6pt}}
 \newenvironment{solution}[1][]{%
-  \par\Needspace{6\baselineskip}\vspace{6pt}\noindent
+  \par\Needspace{3\baselineskip}\vspace{6pt}\noindent
   \ifstrempty{#1}{\textit{Solution.}}{\textit{Solution #1.}}%
   \hspace{0.5em}\ignorespaces
-}{\par\nobreak\noindent\hfill$\square$\par\vspace{6pt}}
+}{\unskip\nobreak\hfill\ordinaryqed\par\vspace{6pt}}
 \newenvironment{hint}{%
   \par\Needspace{3\baselineskip}\vspace{4pt}\noindent
   \textit{Hint.}\hspace{0.5em}\ignorespaces
@@ -109,13 +131,12 @@
 \setlength{\parindent}{1.5em}
 \raggedbottom
 
-% Match CN v9/MATH000 topmarks and page numbers. Homework-specific right head.
+% Match CN v15/MATH000 topmarks and page numbers. Homework-specific right head.
 \newcommand{\homeworkshortname}{Homework}
-\newcommand{\sethomeworknumber}[1]{\renewcommand{\homeworkshortname}{Homework #1}}
 \newpagestyle{homework}{%
   \sethead{\small\textit{(CSED490V) Foundations of Continuous Computation}}{}%
     {\small\textit{\homeworkshortname}}%
-  \setfoot{}{\thepage}{}%
+  \setfoot{}{\small\thepage}{}%
   \setheadrule{0.4pt}%
 }
 \pagestyle{homework}

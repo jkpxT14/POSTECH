@@ -1,0 +1,84 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{QuizStyle}[2026/12/14 MATH210 quiz style]
+
+% Design follows the 20261026 quiz; notation follows current MATH000.
+\RequirePackage[a4paper,margin=1in]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{microtype}
+\RequirePackage{etoolbox}
+\RequirePackage{needspace}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools,dsfont}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\RequirePackage{enumitem,booktabs,xcolor}
+\RequirePackage[hidelinks]{hyperref}
+
+\definecolor{POSTECHRed}{RGB}{166,25,85}
+\definecolor{KAISTBlue}{RGB}{0,65,145}
+\definecolor{SNUBlue}{RGB}{15,15,112}
+\newcommand{\institutiontext}[2]{\texorpdfstring{\textcolor{#1}{#2}}{#2}}
+\DeclareRobustCommand{\POSTECH}{\institutiontext{POSTECHRed}{POSTECH}}
+\DeclareRobustCommand{\PohangUniversityOfScienceAndTechnology}{%
+    \institutiontext{POSTECHRed}{Pohang University of Science and Technology}%
+}
+\DeclareRobustCommand{\KAIST}{\institutiontext{KAISTBlue}{KAIST}}
+\DeclareRobustCommand{\SNU}{\institutiontext{SNUBlue}{SNU}}
+
+\newcommand{\quiztitle}[1]{%
+    \thispagestyle{empty}%
+    \begin{center}
+        \vspace*{1.1cm}
+        {\LARGE\bfseries #1\par}
+        \vspace{0.25cm}
+        {\large for (MATH210) Applied Complex Variables\par}
+        \vspace{0.75cm}
+        {\normalsize Jungwoo Kim\\
+        Department of Mathematics\\
+        \PohangUniversityOfScienceAndTechnology\par}
+    \end{center}
+    \vspace{0.45cm}
+}
+
+\newcommand{\problemheading}[1]{%
+    \par\Needspace{4\baselineskip}\vspace{6pt}\noindent
+    \textbf{Problem #1.}\hspace{0.5em}\ignorespaces
+}
+\newenvironment{problem}[1]{\problemheading{#1}}{\par\vspace{6pt}}
+\newenvironment{solution}[1][]{%
+    \par\Needspace{3\baselineskip}\vspace{6pt}%
+    \begin{proof}[\ifstrempty{#1}{Solution}{Solution #1}]\ignorespaces
+}{\end{proof}\vspace{6pt}}
+\renewcommand{\qedsymbol}{\ensuremath{\square}}
+\newenvironment{hint}{\par\Needspace{2\baselineskip}\vspace{2pt}\noindent\textit{Hint.}\hspace{0.5em}\ignorespaces}{\par\vspace{3pt}}
+\newenvironment{remark}{\par\Needspace{3\baselineskip}\vspace{4pt}\noindent\textit{Remark.}\hspace{0.5em}\ignorespaces}{\par\vspace{6pt}}
+\newlist{problemsubparts}{enumerate}{1}
+\setlist[problemsubparts]{label=(\alph*),leftmargin=2.5em,labelsep=0.6em,itemsep=0.3em,topsep=0.4em,parsep=0pt,partopsep=0pt,align=left}
+
+% Canonical notation from MATH000 (2026/12/11).
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Nzero}{\mathbb{N}_0}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator{\Arg}{Arg}
+\DeclareMathOperator{\Log}{Log}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+\DeclareMathOperator*{\Res}{Res}
+\DeclareMathOperator{\PV}{PV}
+\DeclareMathOperator{\area}{area}
+
+% Textbook-style vector figures. Axes, boundaries, and contours have distinct roles.
+\tikzset{
+    map axis/.style={gray!75,line width=.4pt,-{Stealth[length=2mm]}},
+    map boundary/.style={line width=.75pt,densely dashed},
+    map region/.style={fill=black!12,draw=none},
+    map label/.style={font=\small,inner sep=2pt},
+    map arrow/.style={-{Stealth[length=2.5mm]},line width=.6pt},
+    contour/.style={line width=.85pt,postaction={decorate},
+        decoration={markings,mark=at position .52 with {\arrow{Stealth[length=2.5mm]}}}}
+}
+\raggedbottom
