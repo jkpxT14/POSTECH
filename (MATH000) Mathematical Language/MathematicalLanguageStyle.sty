@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{MathematicalLanguageStyle}[2026/12/13 MATH000 document style]
+\ProvidesPackage{MathematicalLanguageStyle}[2026/12/15 MATH000 document style]
 
 % Mathematical Language style and canonical notation
 % (MATH000) Mathematical Language - Notation and Conventions
@@ -18,7 +18,7 @@
 \RequirePackage{trimclip}
 \RequirePackage{graphicx}
 
-% Personal convention: Use a rounded arc accent from yhmath; preserve hat and tilde glyphs.
+% Personal preference: Use a rounded arc accent from yhmath; preserve hat and tilde glyphs.
 \DeclareSymbolFont{mlarcs}{OMX}{yhex}{m}{n}
 \DeclareMathAccent{\arc}{\mathord}{mlarcs}{"F3}
 
@@ -111,7 +111,7 @@
 % Linear algebra
 \DeclareMathOperator{\rref}{rref}
 \DeclareMathOperator{\diag}{diag}
-% Personal convention: Prefer rk to rank.
+% Personal preference: Prefer rk to rank.
 \DeclareMathOperator{\rk}{rk}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\trace}{trace}
@@ -204,21 +204,28 @@
 % Common vector/matrix symbols
 \newcommand{\ones}{\mathbf{1}}
 
-% Personal convention: A reverse negation stroke denotes failure of general validity.
-% Reflect only the standard negation stroke, retaining the base relation's width
-% and math style. The zero-width overlay also accommodates narrow relations.
+% Personal notation: A reverse negation stroke denotes failure of general validity.
+% Reflect the standard negated glyph for equality or the opposite implication:
+% this preserves its optical size, stroke, and alignment. The generic fallback
+% overlays the reflected standard negation stroke without widening the relation.
 \DeclareRobustCommand{\notnecessarily}[1]{\mathrel{\mathpalette\ml@notnecessarily{#1}}}
+\newcommand{\ml@mirrorrelation}[2]{\reflectbox{$\m@th#1#2$}}
 \newcommand{\ml@notnecessarily}[2]{%
-  \ooalign{\hfil$\m@th#1#2$\hfil\cr
-    \hfil\makebox[0pt]{\reflectbox{$\m@th#1\not\mathrel{\phantom{=}}$}}\hfil\cr}%
+  \ifstrequal{#2}{=}{\ml@mirrorrelation{#1}{\ne}}{%
+  \ifstrequal{#2}{\Rightarrow}{\ml@mirrorrelation{#1}{\nLeftarrow}}{%
+  \ifstrequal{#2}{\Leftarrow}{\ml@mirrorrelation{#1}{\nRightarrow}}{%
+  \ifstrequal{#2}{\Leftrightarrow}{\ml@mirrorrelation{#1}{\nLeftrightarrow}}{%
+    \ooalign{\hfil$\m@th#1#2$\hfil\cr
+      \hfil\makebox[0pt]{\reflectbox{$\m@th#1\not\mathrel{\phantom{=}}$}}\hfil\cr}%
+  }}}}%
 }
 
 % Map arrows
-% Personal convention: The adopted bijection arrow combines the injective hook with the surjective
+% Personal notation: The adopted bijection arrow combines the injective hook with the surjective
 % double arrowhead. \joinrel joins the two relation glyphs without ad hoc spacing.
 \DeclareRobustCommand{\bijarrow}{\mathrel{\lhook\joinrel\twoheadrightarrow}}
 
-% Personal convention: The proper normal subgroup symbol uses the upper part of AMS \trianglelefteq and
+% Personal notation: The proper normal subgroup symbol uses the upper part of AMS \trianglelefteq and
 % the lower part of AMS \lneq. Both glyphs share the same advance width,
 % baseline, and lower-bar geometry in the AMS 10, 7, and 5 point fonts.
 % Clipping at the baseline preserves the original vector outlines and
@@ -298,6 +305,8 @@
 % Generic environment forms: match the adopted run-in spacing and block layout.
 \newcommand{\mlrunin}[2]{#1\hspace{0.5em}#2}
 \newcommand{\mlblockform}[2]{#1\par\noindent#2}
+% Structural heading in a form specimen: the actual local-heading hierarchy.
+\newcommand{\mlformheading}[1]{{\large\bfseries #1\par}\nobreak\smallskip\noindent}
 % Example of a completed argument, with the ending mark at the right margin.
 \newcommand{\mlendform}[2]{#1\unskip\nobreak\hfill\enspace#2}
 

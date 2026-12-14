@@ -2,7 +2,8 @@
 \Needspace{10\baselineskip}
 \section{Probability and Statistics}
 
-Random variables and statistics are generally denoted by uppercase letters, and their realizations by the corresponding lowercase letters. Critical values indexed by $\alpha$ use upper-tail probability $\alpha$. Specify the parametrization of a distribution when it is not clear from context; the letter choices alone do not determine the parameter roles.
+% Personal convention: Distinguish random variables/statistics and realizations by letter case.
+Random variables and statistics are generally denoted by uppercase letters, and their realizations by the corresponding lowercase letters. Critical values indexed by $\alpha$ use upper-tail probability $\alpha$ ($0<\alpha<1$). Specify the parametrization of a distribution when it is not clear from context; the letter choices alone do not determine the parameter roles.
 
 \begin{notationtable}
 $(\Omega, \mathcal{F}, \Prob)$ & Probability space with sample space $\Omega$, event $\sigma$-algebra $\mathcal{F}$, and probability measure $\Prob$ \\
@@ -61,6 +62,7 @@ $\chi_\alpha^2(\nu), \ \chi_{\alpha, \nu}^2$ & Upper-tail critical value of the 
 $t_\alpha(\nu), \ t_{\alpha, \nu}$ & Upper-tail critical value of Student's $t$ distribution \\
 $F_\alpha(\nu_1, \nu_2), \ F_{\alpha, \nu_1, \nu_2}, \ f_\alpha(\nu_1, \nu_2)$ & Upper-tail critical value of the $F$ distribution, with numerator and denominator degrees of freedom $\nu_1$ and $\nu_2$, respectively \\
 \mlgroupgap
+% Personal preference: Parentheses first for expectation, with square brackets retained.
 $\Exp(X), \ \Exp[X], \ \mu_X, \ \mu$ & Expectation (mean) of $X$ \\
 $\boldsymbol{\mu}=\Exp(\mathbf{X})$ & Mean vector of a random vector $\mathbf{X}$ \\
 $\Exp_\theta(X), \ \Exp_\theta[X]$ & Expectation of $X$ under $\Prob_\theta$ \\
@@ -73,8 +75,6 @@ $\sigma_X, \ \sigma$ & Population standard deviation of $X$: $\sigma_X=\sqrt{\Va
 $\Cov(X, Y)$ & Covariance of $X$ and $Y$, in particular for square-integrable variables \\
 $\boldsymbol{\Sigma}=\Cov(\mathbf{X})$ & Positive semidefinite covariance matrix of a square-integrable real random column vector $\mathbf{X}$, with $(i, j)$-entry $\Cov(X_i, X_j)$ \\
 $\Corr(X, Y), \ \rho_{X, Y}, \ \rho$ & Pearson correlation coefficient of $X$ and $Y$, for finite positive variances \\
-$R$ & Sample correlation coefficient as a statistic \\*
-$r$ & Observed sample correlation coefficient \\
 \mlgroupgap
 $\varphi_X(t), \ \varphi(t)$ & Characteristic function of $X$: $\varphi_X(t)=\Exp(e^{itX})$ \\
 $M_X(t), \ M(t)$ & Moment-generating function (mgf) of $X$: $M_X(t)=\Exp(e^{tX})$ where this expectation is finite \\*
@@ -98,6 +98,8 @@ $\displaystyle s^2=\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar{x})^2$ & Observed sample v
 \mlmathgap
 $S=\sqrt{S^2}$ & Sample standard deviation as a statistic \\*
 $s=\sqrt{s^2}$ & Observed sample standard deviation \\
+$R$ & Sample correlation coefficient as a statistic \\*
+$r$ & Observed sample correlation coefficient \\
 $S_{\mathrm{p}}^2$ & Pooled sample variance as a statistic \\*
 $s_{\mathrm{p}}^2$ & Observed pooled sample variance \\
 $S_{\mathrm{p}}=\sqrt{S_{\mathrm{p}}^2}$ & Pooled sample standard deviation as a statistic \\*
@@ -113,6 +115,7 @@ $\hat{p}$ & Observed sample proportion \\
 $\Bias(\hat{\Theta})$ & Bias of the estimator $\hat{\Theta}$: $\Bias(\hat{\Theta})=\Exp_\theta(\hat{\Theta})-\theta$ \\
 $\MSE(\hat{\Theta})$ & Mean squared error of the estimator $\hat{\Theta}$: $\MSE(\hat{\Theta})=\Exp_\theta\bigl((\hat{\Theta}-\theta)^2\bigr)$ \\
 $\SE(\hat{\Theta})$ & Standard error of the estimator $\hat{\Theta}$: $\SE(\hat{\Theta})=\sqrt{\Var_\theta(\hat{\Theta})}$ \\
+% Personal convention: Likelihood takes parameter first and observed data second, separated by a semicolon.
 $L(\theta; \mathbf{x})$ & Likelihood function for parameter $\theta$ given observed data $\mathbf{x}$ \\
 $\ell(\theta; \mathbf{x})=\ln L(\theta; \mathbf{x})$ & Log-likelihood function \\
 $\hat{\Theta}_{\mathrm{ML}}$ & Maximum likelihood estimator, as a statistic \\
@@ -126,10 +129,12 @@ $1-\alpha$ & Confidence level \\
 $[L, U]$ & Confidence interval with random endpoints \\*
 $[\ell, u]$ & Observed confidence interval \\
 $p\text{-value}$ & Probability under the null hypothesis of a result at least as extreme as the observed result, as defined by the test; for a composite null, use the specified test convention \\
+\mlgroupgap
 $X_n\asto X$ & Almost-sure convergence \\*
 $X_n\probto X$ & Convergence in probability \\*
 $X_n\Lpto{p}X$ & Convergence in $L^p$ \\*
-$X_n\distto X, \ X_n\Rightarrow X$ & Convergence in distribution \\*
+$X_n\distto X, \ X_n\Rightarrow X$ & Convergence in distribution \\
+\mlgroupgap
 $(X_t)_{t\in T}$ & Stochastic process indexed by $T$ \\
 $(\mathcal{F}_t)_{t\in T}$ & Filtration of sub-$\sigma$-algebras of $\mathcal{F}$, nondecreasing in the time index $t\in T$ \\
 \mlgroupgap

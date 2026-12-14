@@ -1,0 +1,1882 @@
+\documentclass[11pt,oneside]{article}
+\pdfminorversion=7
+\usepackage{QuizStyle}
+\hypersetup{
+    pdftitle={20261215 Quiz for MATH230 Probability \& Statistics},
+    pdfauthor={Jungwoo Kim},
+    pdfsubject={Quiz for MATH230 Probability \& Statistics},
+    pdfcreator={LaTeX}
+}
+\begin{document}
+\quiztitle{20261215 Quiz}
+
+\begin{exercise}{10.19}
+A researcher claims that mice whose average life span is 32 months will live about 40 months when 40\% of dietary calories are replaced by vitamins and protein. A sample of 64 mice on this diet has mean life span 38 months and standard deviation 5.8 months. Is there evidence that $\mu<40$? Use a $p$-value.
+\end{exercise}
+
+\begin{solution}
+\[H_0:\mu=40,\qquad H_1:\mu<40.\]
+Use the large-sample normal approximation with $s$ in place of $\sigma$. \[z=\frac{\bar x-40}{s/\sqrt n}=\frac{38-40}{5.8/\sqrt{64}}\approx -2.75862.\]
+\[p\text{-value}\approx \Phi(-2.75862)\approx\boxed{0.0029}.\]
+The data provide evidence for a mean life span below 40 months at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.20}
+A supermarket sells apples in bundles of five. A random sample of 49 bundles has mean weight 970 g and standard deviation 70 g. Test $\mu=1000$ g against $\mu<1000$ g at the 0.05 level.
+\end{exercise}
+
+\begin{solution}
+\[H_0:\mu=1000,\qquad H_1:\mu<1000.\]
+Use the large-sample normal approximation with $s$ in place of $\sigma$. \[z=\frac{\bar x-1000}{s/\sqrt n}=\frac{970-1000}{70/\sqrt{49}}\approx -3.\]
+\[p\text{-value}\approx \Phi(-3)\approx\boxed{0.00135}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for a lower mean weight.
+\end{solution}
+
+\begin{exercise}{10.21}
+Automobile batteries have approximately normally distributed lifetimes with mean 3.5 years and standard deviation 0.5 years. A random sample of 32 batteries has mean lifetime 3.4 years. Test $\mu=3.5$ against $\mu\ne3.5$; give a $p$-value.
+\end{exercise}
+
+\begin{solution}
+\[H_0:\mu=3.5,\qquad H_1:\mu\ne3.5.\]
+The population standard deviation is known. \[z=\frac{\bar x-3.5}{\sigma/\sqrt n}=\frac{3.4-3.5}{0.5/\sqrt{32}}\approx -1.13137.\]
+\[p\text{-value}\approx 2\Phi(-|-1.13137|)\approx\boxed{0.2579}.\]
+The data provide little evidence for a change in mean lifetime at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.22}
+A random sample of 225 male Transcendental Meditation practitioners meditates an average of 8.5 hours per week, with standard deviation 2.25 hours. Do men who practice TM meditate more than 8 hours per week on average? Give a $p$-value.
+\end{exercise}
+
+\begin{solution}
+\[H_0:\mu=8,\qquad H_1:\mu>8.\]
+Use the large-sample normal approximation with $s$ in place of $\sigma$. \[z=\frac{\bar x-8}{s/\sqrt n}=\frac{8.5-8}{2.25/\sqrt{225}}\approx 3.33333.\]
+\[p\text{-value}\approx 1-\Phi(3.33333)\approx\boxed{0.00043}.\]
+The data provide evidence for a mean exceeding 8 hours at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.23}
+Test the hypothesis that a coffee vending machine dispenses an average of 240 mL per operation. Ten cups contain $245,\allowbreak 238,\allowbreak 246,\allowbreak 242,\allowbreak 237,\allowbreak 241,\allowbreak 236,\allowbreak 238,\allowbreak 240,\allowbreak 241$ mL. Assume normality and use $\alpha=0.05$.
+\end{exercise}
+
+\begin{solution}
+\[H_0:\mu=240,\qquad H_1:\mu\ne240.\]
+From the observations, $\bar x=240.4$, $s=3.30656$. Use Student\textquotesingle s $t$ statistic with $\nu=9$ degrees of freedom. Under $H_0$, $T\sim t_{9}$. \[t=\frac{\bar x-240}{s/\sqrt n}=\frac{240.4-240}{3.30656/\sqrt{10}}\approx 0.38255.\]
+\[p\text{-value}\approx 2\Prob(T\ge |0.38255|)\approx\boxed{0.71093}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for a different mean volume.
+\end{solution}
+
+\begin{exercise}{10.26}
+The human requirement for salt is 220 mg per day. Twenty similar servings of a cereal have mean sodium content 244 mg and standard deviation 24.5 mg. Assuming normality, is the mean sodium content greater than 220 mg at the 0.05 level?
+\end{exercise}
+
+\begin{solution}
+\[H_0:\mu=220,\qquad H_1:\mu>220.\]
+Use Student\textquotesingle s $t$ statistic with $\nu=19$ degrees of freedom. Under $H_0$, $T\sim t_{19}$. \[t=\frac{\bar x-220}{s/\sqrt n}=\frac{244-220}{24.5/\sqrt{20}}\approx 4.38087.\]
+\[p\text{-value}\approx \Prob(T\ge 4.38087)\approx\boxed{0.00016}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for a mean above 220 mg.
+\end{solution}
+
+\begin{exercise}{10.28}
+Water absorbency (percent) for 25 cotton fiber pieces has mean 20 and standard deviation 1.5; for 25 acetate fiber pieces the mean is 12 and standard deviation 1.25. Assuming normal populations with equal variances, is cotton more absorbent on average? Use $\alpha=0.05$.
+\end{exercise}
+
+\begin{solution}
+Let the subscripts $1,2$ refer to the groups in the stated comparison order. \[H_0:\mu_1-\mu_2=0,\qquad H_1:\mu_1-\mu_2>0.\]
+Use the pooled statistic: \[s_{\mathrm p}^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}\approx 1.90625,\qquad \nu=48.\] Under $H_0$, use $T\sim t_{48}$.\[t=\frac{\bar x_1-\bar x_2-0}{s_{\mathrm p}\sqrt{1/n_1+1/n_2}}=\frac{20-12-0}{0.39051}\approx 20.4859.\]
+\[p\text{-value}\approx \Prob(T\ge 20.4859)\approx\boxed{1.13\times10^{-25}}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for greater cotton absorbency.
+\end{solution}
+
+\begin{exercise}{10.29}
+The quantity of sugar purchased by supermarket customers is normally distributed with mean 2.3 kg. For 20 customers the sample mean is 2.15 kg and standard deviation 0.34 kg. Test $\mu=2.3$ against $\mu<2.3$ at the 0.05 level.
+\end{exercise}
+
+\begin{solution}
+\[H_0:\mu=2.3,\qquad H_1:\mu<2.3.\]
+Use Student\textquotesingle s $t$ statistic with $\nu=19$ degrees of freedom. Under $H_0$, $T\sim t_{19}$. \[t=\frac{\bar x-2.3}{s/\sqrt n}=\frac{2.15-2.3}{0.34/\sqrt{20}}\approx -1.973.\]
+\[p\text{-value}\approx \Prob(T\le -1.973)\approx\boxed{0.03161}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for a smaller mean purchase.
+\end{solution}
+
+\begin{exercise}{10.30}
+Two independent normal samples have $n_1=26$, $\sigma_1=4.9$, $\bar x_1=78$, and $n_2=38$, $\sigma_2=3.2$, $\bar x_2=74$. Test $\mu_1=\mu_2$ against $\mu_1\ne\mu_2$ and give a $p$-value.
+\end{exercise}
+
+\begin{solution}
+Let the subscripts $1,2$ refer to the groups in the stated comparison order. \[H_0:\mu_1-\mu_2=0,\qquad H_1:\mu_1-\mu_2\ne0.\]
+The population variances are known.\[z=\frac{\bar x_1-\bar x_2-0}{\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}}=\frac{78-74-0}{1.09222}\approx 3.66228.\]
+\[p\text{-value}\approx 2\Phi(-|3.66228|)\approx\boxed{0.00025}.\]
+The data provide evidence for different population means at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.32}
+According to \textit{Amstat News} (December 2004), salaries of associate professors of statistics at research and other institutions are compared. Independent samples of 200 from each group have means \$70,750 and \$65,200, with standard deviations \$6000 and \$5000, respectively. Test whether the mean salary at research institutions is \$2000 higher, at the 0.01 level.
+\end{exercise}
+
+\begin{solution}
+Let the subscripts $1,2$ refer to the groups in the stated comparison order. \[H_0:\mu_1-\mu_2=2000,\qquad H_1:\mu_1-\mu_2\ne2000.\]
+Use the normal approximation for the difference of independent sample means.\[z=\frac{\bar x_1-\bar x_2-2000}{\sqrt{s_1^2/n_1+s_2^2/n_2}}=\frac{70750-65200-2000}{552.26805}\approx 6.42804.\]
+\[p\text{-value}\approx 2\Phi(-|6.42804|)\approx\boxed{1.29\times10^{-10}}.\]
+Reject $H_0$ at $\alpha=0.01$; there is evidence for a difference other than 2000 dollars.
+\end{solution}
+
+\begin{exercise}{10.33}
+At substrate concentration 2.0 mol/L, 12 reactions give mean velocity 8.8 and standard deviation 1.2 micromoles per 30 minutes; at 1.5 mol/L, 15 reactions give mean 7.5 and standard deviation 1.5. Does increasing concentration increase mean velocity by more than 0.5? Use $\alpha=0.01$ and assume approximately normal populations with equal variances.
+\end{exercise}
+
+\begin{solution}
+Let the subscripts $1,2$ refer to the groups in the stated comparison order. \[H_0:\mu_1-\mu_2=0.5,\qquad H_1:\mu_1-\mu_2>0.5.\]
+Use the pooled statistic: \[s_{\mathrm p}^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}\approx 1.8936,\qquad \nu=25.\] Under $H_0$, use $T\sim t_{25}$.\[t=\frac{\bar x_1-\bar x_2-0.5}{s_{\mathrm p}\sqrt{1/n_1+1/n_2}}=\frac{8.8-7.5-0.5}{0.53295}\approx 1.50107.\]
+\[p\text{-value}\approx \Prob(T\ge 1.50107)\approx\boxed{0.07293}.\]
+Fail to reject $H_0$ at $\alpha=0.01$; there is insufficient evidence for an increase greater than 0.5.
+\end{solution}
+
+\begin{exercise}{10.34}
+A physics course with laboratory work has 11 students, mean grade 85, and standard deviation 4.7; a course without labs has 17 students, mean 79, and standard deviation 6.1. Students are randomly assigned. Does the laboratory course increase the average grade by as much as 8 points? Assume normal populations with equal variances and use a $p$-value.
+\end{exercise}
+
+\begin{solution}
+Let the subscripts $1,2$ refer to the groups in the stated comparison order. \[H_0:\mu_1-\mu_2=8,\qquad H_1:\mu_1-\mu_2<8.\]
+Use the pooled statistic: \[s_{\mathrm p}^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}\approx 31.39462,\qquad \nu=26.\] Under $H_0$, use $T\sim t_{26}$.\[t=\frac{\bar x_1-\bar x_2-8}{s_{\mathrm p}\sqrt{1/n_1+1/n_2}}=\frac{85-79-8}{2.16813}\approx -0.92245.\]
+\[p\text{-value}\approx \Prob(T\le -0.92245)\approx\boxed{0.18239}.\]
+The data provide little evidence for an increase smaller than 8 points at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.35}
+Eleven patients are selected to compare two insomnia medicines. The times to fall asleep (minutes) are Medicine X: $22, 24, 18, 28, 16, 20$. Medicine Y: $18, 20, 14, 20, 14$. Is medicine Y more effective at the 0.05 level? Assume normal populations with equal variances.
+\end{exercise}
+
+\begin{solution}
+Let the subscripts $1,2$ refer to the groups in the stated comparison order. \[H_0:\mu_1-\mu_2=0,\qquad H_1:\mu_1-\mu_2>0.\]
+The sample summaries are $(n_1,\bar x_1,s_1)=(6,\allowbreak 21.33333,\allowbreak 4.32049)$ and $(n_2,\bar x_2,s_2)=(5,\allowbreak 17.2,\allowbreak 3.03315)$. Use the pooled statistic: \[s_{\mathrm p}^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}\approx 14.45926,\qquad \nu=9.\] Under $H_0$, use $T\sim t_{9}$.\[t=\frac{\bar x_1-\bar x_2-0}{s_{\mathrm p}\sqrt{1/n_1+1/n_2}}=\frac{21.33333-17.2-0}{2.30255}\approx 1.79511.\]
+\[p\text{-value}\approx \Prob(T\ge 1.79511)\approx\boxed{0.0531}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for a shorter mean time for medicine Y.
+\end{solution}
+
+\begin{exercise}{10.38}
+A UCLA researcher claims that reducing dietary calories by about 40\% (with vitamins and protein restored) extends mouse life by 8 months. A restricted-diet sample of 15 mice has mean 37.6 months and standard deviation 2.8; a normal-diet sample of 10 has mean 32.1 and standard deviation 3.2. Test the claim against an increase of less than 8 months at $\alpha=0.05$. Assume normal populations with equal variances.
+\end{exercise}
+
+\begin{solution}
+Let the subscripts $1,2$ refer to the groups in the stated comparison order. \[H_0:\mu_1-\mu_2=8,\qquad H_1:\mu_1-\mu_2<8.\]
+Use the pooled statistic: \[s_{\mathrm p}^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}\approx 8.77913,\qquad \nu=23.\] Under $H_0$, use $T\sim t_{23}$.\[t=\frac{\bar x_1-\bar x_2-8}{s_{\mathrm p}\sqrt{1/n_1+1/n_2}}=\frac{37.6-32.1-8}{1.20962}\approx -2.06676.\]
+\[p\text{-value}\approx \Prob(T\le -2.06676)\approx\boxed{0.0251}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for an increase of less than 8 months.
+\end{solution}
+
+\begin{exercise}{10.39}
+Film running times (minutes) are Company 1: $102, 86, 98, 109, 92$. Company 2: $81, 165, 97, 134, 92, 87, 114$. Test whether the mean for company 2 exceeds that for company 1 by 10 minutes against an increase of less than 10 minutes. Use $\alpha=0.1$; assume normal populations with unequal variances. In the comparison use company 2 first.
+\end{exercise}
+
+\begin{solution}
+Let the subscripts $1,2$ refer to the groups in the stated comparison order. \[H_0:\mu_1-\mu_2=10,\qquad H_1:\mu_1-\mu_2<10.\]
+The sample summaries are $(n_1,\bar x_1,s_1)=(7,\allowbreak 110,\allowbreak 30.22141)$ and $(n_2,\bar x_2,s_2)=(5,\allowbreak 97.4,\allowbreak 8.87694)$. Use the unequal-variance $t$ statistic. The Satterthwaite degrees of freedom are \[\nu=\frac{(s_1^2/n_1+s_2^2/n_2)^2}{(s_1^2/n_1)^2/(n_1-1)+(s_2^2/n_2)^2/(n_2-1)}\approx 7.37559.\] Use $\nu=7$ for the table. Under $H_0$, use $T\sim t_{7}$ approximately.\[t=\frac{\bar x_1-\bar x_2-10}{\sqrt{s_1^2/n_1+s_2^2/n_2}}=\frac{110-97.4-10}{12.09282}\approx 0.215.\]
+\[p\text{-value}\approx \Prob(T\le 0.215)\approx\boxed{0.58205}.\]
+Fail to reject $H_0$ at $\alpha=0.1$; there is insufficient evidence for a difference smaller than 10 minutes.
+\end{solution}
+
+\begin{exercise}{10.40}
+Thirty-two pregnant women, aged 15--32 and in the last three months of pregnancy, were studied at Virginia Tech. Before blood collection they avoided breakfast, vitamin supplements and foods high in ascorbic acid. Plasma ascorbic acid (mg/100 mL) values are:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Nonsmokers & Smokers \\
+\midrule
+0.97 & 0.48 \\
+1.16 & 0.71 \\
+0.72 & 0.98 \\
+0.86 & 0.68 \\
+1 & 1.18 \\
+0.85 & 1.36 \\
+0.81 & 0.78 \\
+0.58 & 1.64 \\
+0.62 &  \\
+0.57 &  \\
+1.32 &  \\
+0.64 &  \\
+1.24 &  \\
+0.98 &  \\
+0.99 &  \\
+1.09 &  \\
+0.9 &  \\
+0.92 &  \\
+0.74 &  \\
+0.78 &  \\
+0.88 &  \\
+1.24 &  \\
+0.94 &  \\
+1.18 &  \\
+\bottomrule
+\end{tabular}
+\end{center}
+Test whether the means differ, assuming normal populations with unequal variances. Give a $p$-value.
+\end{exercise}
+
+\begin{solution}
+Let the subscripts $1,2$ refer to the groups in the stated comparison order. \[H_0:\mu_1-\mu_2=0,\qquad H_1:\mu_1-\mu_2\ne0.\]
+The sample summaries are $(n_1,\bar x_1,s_1)=(24,\allowbreak 0.91583,\allowbreak 0.21441)$ and $(n_2,\bar x_2,s_2)=(8,\allowbreak 0.97625,\allowbreak 0.39148)$. Use the unequal-variance $t$ statistic. The Satterthwaite degrees of freedom are \[\nu=\frac{(s_1^2/n_1+s_2^2/n_2)^2}{(s_1^2/n_1)^2/(n_1-1)+(s_2^2/n_2)^2/(n_2-1)}\approx 8.44419.\] Use $\nu=8$ for the table. Under $H_0$, use $T\sim t_{8}$ approximately.\[t=\frac{\bar x_1-\bar x_2-0}{\sqrt{s_1^2/n_1+s_2^2/n_2}}=\frac{0.91583-0.97625-0}{0.14516}\approx -0.4162.\]
+\[p\text{-value}\approx 2\Prob(T\ge |-0.4162|)\approx\boxed{0.68821}.\]
+The data provide little evidence for different mean ascorbic acid levels at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.42}
+Five subjects have systolic blood pressure (mmHg) measured using analog and digital equipment.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Analog & Digital \\
+\midrule
+121 & 120 \\
+126 & 127 \\
+128 & 127 \\
+123 & 121 \\
+127 & 128 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Assuming normality, test equality of mean readings at the 0.05 level.
+\end{exercise}
+
+\begin{solution}
+Let $D_i$ be the paired difference (first measurement minus second). \[H_0:\mu_D=0,\qquad H_1:\mu_D\ne0.\]\[\bar d=0.4,\quad s_D=1.34164,\quad \nu=4.\]
+\[t=\frac{\bar d-0}{s_D/\sqrt{5}}\approx 0.66667,\qquad p\text{-value}=2\Prob(T\ge |0.66667|)\approx\boxed{0.54147}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for a difference between the methods.
+\end{solution}
+
+\begin{exercise}{10.43}
+Fifteen college men performed a timed arm movement before and after fatigue. The sum of absolute deviations from a target time of 500 ms over five performances was recorded for each condition.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Postfatigue & Prefatigue \\
+\midrule
+91 & 158 \\
+59 & 92 \\
+215 & 65 \\
+226 & 98 \\
+223 & 33 \\
+91 & 89 \\
+92 & 148 \\
+177 & 58 \\
+134 & 142 \\
+116 & 117 \\
+153 & 74 \\
+219 & 66 \\
+143 & 109 \\
+164 & 57 \\
+100 & 85 \\
+\bottomrule
+\end{tabular}
+\end{center}
+An increase after fatigue supports the claim that practice under fatigue distorts performance. Test the claim assuming normality.
+\end{exercise}
+
+\begin{solution}
+Let $D_i$ be the paired difference (first measurement minus second). \[H_0:\mu_D=0,\qquad H_1:\mu_D>0.\]\[\bar d=54.13333,\quad s_D=83.00247,\quad \nu=14.\]
+\[t=\frac{\bar d-0}{s_D/\sqrt{15}}\approx 2.52592,\qquad p\text{-value}=\Prob(T\ge 2.52592)\approx\boxed{0.01211}.\]
+The data provide evidence for an increase after fatigue at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.44}
+Sorbic acid residues (ppm) in eight ham slices were measured after dipping and after 60 days of storage.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Before storage & After storage \\
+\midrule
+224 & 116 \\
+270 & 96 \\
+400 & 239 \\
+444 & 329 \\
+590 & 437 \\
+660 & 597 \\
+1400 & 689 \\
+680 & 576 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Assuming normality, is there evidence at the 0.05 level that storage affects the mean residue concentration?
+\end{exercise}
+
+\begin{solution}
+Let $D_i$ be the paired difference (first measurement minus second). \[H_0:\mu_D=0,\qquad H_1:\mu_D\ne0.\]\[\bar d=198.625,\quad s_D=210.1652,\quad \nu=7.\]
+\[t=\frac{\bar d-0}{s_D/\sqrt{8}}\approx 2.67312,\qquad p\text{-value}=2\Prob(T\ge |2.67312|)\approx\boxed{0.03186}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for a change in mean concentration.
+\end{solution}
+
+\begin{exercise}{10.46}
+In Exercise 9.91, seven women followed a diet for two weeks. Their weights (kg) are:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Before diet & After diet \\
+\midrule
+58.5 & 60 \\
+60.3 & 54.9 \\
+61.7 & 58.1 \\
+69 & 62.1 \\
+64 & 58.5 \\
+62.6 & 59.9 \\
+56.7 & 54.4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the $t$ distribution to test a mean reduction of 4.5 kg against a smaller reduction, assuming approximately normal differences. Give a $p$-value.
+\end{exercise}
+
+\begin{solution}
+Let $D_i$ be the paired difference (first measurement minus second). \[H_0:\mu_D=4.5,\qquad H_1:\mu_D<4.5.\]\[\bar d=3.55714,\quad s_D=2.776,\quad \nu=6.\]
+\[t=\frac{\bar d-4.5}{s_D/\sqrt{7}}\approx -0.89862,\qquad p\text{-value}=\Prob(T\le -0.89862)\approx\boxed{0.20174}.\]
+The data provide little evidence for a reduction smaller than 4.5 kg at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.47}
+In Exercise 10.20, the test of $\mu=1000$ g against $\mu<1000$ g uses $\alpha=0.05$. How large a sample is required for power 0.90 when $\mu=950$ g? Assume $\sigma=70$ g.
+\end{exercise}
+
+\begin{solution}
+For the one-sided normal test, the standardized departure is $\Delta=50/70$. With $\alpha=0.05$ and $\beta=0.1$, the lecture sample-size formula gives \[n\ge\left(\frac{(z_{0.05}+z_{0.1})70}{50}\right)^2\approx 16.78514.\] Rounding up, $\boxed{n=17}$.
+\end{solution}
+
+\begin{exercise}{10.48}
+For Exercise 10.19 (test $\mu=40$ months against $\mu<40$), assume normally distributed lifetimes and $\sigma=5.8$ months. Find the sample size required for Type II error probability 0.1 at $\mu=35.9$.
+\end{exercise}
+
+\begin{solution}
+The level $\alpha$ is not specified, so a unique numerical sample size cannot be determined. For a lower-tailed normal test, $\beta=0.1$ when the departure is $40-35.9=4.1$. Thus \[\boxed{n=\left\lceil\left(\frac{5.8(z_\alpha+z_{0.1})}{4.1}\right)^2\right\rceil}.\] For example, at $\alpha=0.05$, this gives $n=18$.
+\end{solution}
+
+\begin{exercise}{10.49}
+In Exercise 10.24, the previous mean student commuting distance is 8.4 km, with known standard deviation 1.4 km. For a two-sided test at $\alpha=0.05$, how large a sample is required for power 0.95 when the mean differs from 8.4 km by 0.8 km?
+\end{exercise}
+
+\begin{solution}
+For the two-sided normal test, the standardized departure is $\Delta=0.8/1.4$. With $\alpha=0.05$ and $\beta=0.05$, the lecture sample-size formula gives \[n\approx\left(\frac{(z_{0.025}+z_{0.05})1.4}{0.8}\right)^2\approx 39.7963.\] Rounding up, $\boxed{n=40}$.
+\end{solution}
+
+\begin{exercise}{10.50}
+In Exercise 10.31, institute A claims that its students score at least 10 points more than those of B. Samples of 50 from each have means 85 and 78 and standard deviations 8 and 5, respectively. The test uses $\alpha=0.05$. How large a sample from each institute is required for power 0.95 when the true difference is 8?
+\end{exercise}
+
+\begin{solution}
+Use the lower-tailed test of $\mu_A-\mu_B=10$ against $\mu_A-\mu_B<10$. With equal sample sizes and the previous standard deviations as planning estimates, the normal-based approximation gives \[n\approx\frac{(z_{0.05}+z_{0.05})^2(8^2+5^2)}{(10-8)^2}\approx240.80.\] Thus plan for $\boxed{n=241}$ students in each group. The population variances are not given, so this is an approximate planning calculation.
+\end{solution}
+
+\begin{exercise}{10.51}
+In Exercise 10.22, test $\mu=8$ hours against $\mu>8$. Find the sample size needed for power 0.8 when the mean exceeds 8 by $1.2\sigma$, at $\alpha=0.05$.
+\end{exercise}
+
+\begin{solution}
+Because $\sigma$ is unknown, use the one-sample $t$-test planning procedure (Table A.8). The standardized departure is $\Delta=1.2$, and $\beta=0.2$. Under the alternative the null-centered statistic has a noncentral $t$ distribution with $n-1$ degrees of freedom and noncentrality $1.2\sqrt n$. The power is $\Prob(T>t_{0.05}(n-1))$. Evaluating it at $n=5$ and $n=6$ gives $0.71191$ and $0.80806$, respectively. Hence $\boxed{n=6}$. The normal-based approximation gives 5, as in the textbook answer, but 5 does not attain the required power for the unknown-variance $t$ test.
+\end{solution}
+
+\begin{exercise}{10.52}
+For testing $H_0:\mu=10$ against $H_1:\mu\ne10$ at $\alpha=0.05$, find the sample size for Type II error probability at most 0.1 when the true mean differs from 10 by 0.5. A preliminary sample estimates $\sigma$ as 1.25.
+\end{exercise}
+
+\begin{solution}
+The standardized departure is $\Delta=0.5/1.25=0.4$. The normal-based approximation is \[n\approx\left(\frac{(z_{0.025}+z_{0.1})1.25}{0.5}\right)^2\approx65.67,\] so it suggests 66 observations. For the unknown-variance $t$ procedure (Table A.8), the noncentrality is $0.4\sqrt n$ and the power is $\Prob(|T|>t_{0.025}(n-1))$. At $n=67$ and $n=68$ the powers are $0.89727$ and $0.90163$. Thus using the $t$ procedure, $\boxed{n=68}$ (based on the preliminary estimate).
+\end{solution}
+
+\begin{exercise}{10.54}
+Nine subjects were exposed to breathing chambers with and without a high concentration of carbon monoxide in random order. Their breathing frequencies (breaths/min) are:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+With CO & Without CO \\
+\midrule
+30 & 30 \\
+45 & 40 \\
+26 & 25 \\
+25 & 23 \\
+34 & 30 \\
+51 & 49 \\
+46 & 41 \\
+32 & 35 \\
+30 & 28 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Make a one-sided test of equality of mean frequencies at $\alpha=0.05$. Assume approximate normality.
+\end{exercise}
+
+\begin{solution}
+The direction is not specified. If the prespecified alternative is an increase with CO, use the following upper-tailed test; for a decrease the lower-tail $p$-value is approximately $0.9768$, so the conclusion would differ. Let $D_i$ be the paired difference (first measurement minus second). \[H_0:\mu_D=0,\qquad H_1:\mu_D>0.\]\[\bar d=2,\quad s_D=2.54951,\quad \nu=8.\]
+\[t=\frac{\bar d-0}{s_D/\sqrt{9}}\approx 2.35339,\qquad p\text{-value}=\Prob(T\ge 2.35339)\approx\boxed{0.02322}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for an increased mean frequency with CO.
+\end{solution}
+
+\begin{exercise}{10.55}
+A soft-drink company believes that 30\% of its customers prefer mango flavor. Of 24 customers tested, 10 bought mango-flavored items. Assess the claim at the 0.05 level.
+\end{exercise}
+
+\begin{solution}
+\[H_0:p=0.3,\qquad H_1:p\ne0.3.\]Under $H_0$, $X\sim\Bin(24,0.3)$. Using the lecture\textquotesingle s exact binomial tail (doubled-tail convention), \[p\text{-value}=\min\{1,2\Prob_{0.3}(X\ge10)\}\approx\boxed{0.30556}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for a proportion different from 0.30.
+\end{solution}
+
+\begin{exercise}{10.56}
+A past survey found that 30\% of engineering students used their own vehicles for commuting. In a new random sample of 26 students, 11 do so. Has the proportion increased? Use $\alpha=0.05$.
+\end{exercise}
+
+\begin{solution}
+\[H_0:p=0.3,\qquad H_1:p>0.3.\]Under $H_0$, $X\sim\Bin(26,0.3)$. Using the lecture\textquotesingle s exact binomial tail, \[p\text{-value}=\Prob_{0.3}(X\ge 11)\approx\boxed{0.12529}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for an increased proportion.
+\end{solution}
+
+\begin{exercise}{10.57}
+A new radar device is evaluated by simulated aircraft trials. In 300 trials, 250 simulated kills occur. Test at the 0.04 level the claim that the probability of a kill does not exceed the existing device\textquotesingle s probability of 0.8.
+\end{exercise}
+
+\begin{solution}
+\[H_0:p=0.8,\qquad H_1:p>0.8.\]The observed proportion is $\hat p=250/300\approx 0.83333$. The large-sample null-based standard error gives \[z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}=\frac{0.83333-0.8}{\sqrt{0.8(1-0.8)/300}}\approx 1.44338.\]\[p\text{-value}\approx 1-\Phi(1.44338)\approx\boxed{0.07446}.\]
+Fail to reject $H_0$ at $\alpha=0.04$; there is insufficient evidence for a probability above 0.8.
+\end{solution}
+
+\begin{exercise}{10.59}
+It is claimed that two-thirds of the employees in a town prefer public transport. In a random sample of 900 employees, 582 use public transport. Assess the claim using a $p$-value.
+\end{exercise}
+
+\begin{solution}
+\[H_0:p=\frac23,\qquad H_1:p\ne\frac23.\]The observed proportion is $\hat p=582/900\approx 0.64667$. The large-sample null-based standard error gives \[z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}=\frac{0.64667-0.66667}{\sqrt{0.66667(1-0.66667)/900}}\approx -1.27279.\]\[p\text{-value}\approx 2\Phi(-|-1.27279|)\approx\boxed{0.20309}.\]
+The data provide little evidence for a proportion different from two-thirds at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.60}
+It is estimated that more than 60\% of mouth cancer patients chew tobacco. Of 120 randomly sampled patients, 84 are tobacco users. Assess the estimate at the 0.05 level.
+\end{exercise}
+
+\begin{solution}
+\[H_0:p=0.6,\qquad H_1:p>0.6.\]The observed proportion is $\hat p=84/120\approx 0.7$. The large-sample null-based standard error gives \[z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}=\frac{0.7-0.6}{\sqrt{0.6(1-0.6)/120}}\approx 2.23607.\]\[p\text{-value}\approx 1-\Phi(2.23607)\approx\boxed{0.01267}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for a proportion above 0.60.
+\end{solution}
+
+\begin{exercise}{10.61}
+Among 2000 babies whose parents were surveyed during a flu epidemic, 120 babies with flu received a new medicine and 29 recovered within two days. Of 280 babies with flu who did not receive it, 56 recovered within two days. Is there significant evidence of greater recovery with the medicine?
+\end{exercise}
+
+\begin{solution}
+\[H_0:p_1-p_2=0,\qquad H_1:p_1-p_2>0.\]\[\hat p_1=\frac{29}{120},\quad \hat p_2=\frac{56}{280},\quad \hat p=\frac{29+56}{120+280}\approx 0.2125.\] Under $H_0$ the common proportion is estimated by the pooled proportion $\hat p$. \[z=\frac{\hat p_1-\hat p_2}{\sqrt{\hat p(1-\hat p)(1/n_1+1/n_2)}}\approx 0.93352.\]\[p\text{-value}\approx 1-\Phi(0.93352)\approx\boxed{0.17528}.\]The data provide little evidence for a higher recovery proportion among recipients at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.62}
+In a previous experiment 25\% of rats on a 20\% coffee bean diet and exposed to a cancer-causing chemical developed tumors. In a repetition, 16 of 48 rats developed tumors. Has the proportion increased? Use $\alpha=0.05$.
+\end{exercise}
+
+\begin{solution}
+\[H_0:p=0.25,\qquad H_1:p>0.25.\]The observed proportion is $\hat p=16/48\approx 0.33333$. The large-sample null-based standard error gives \[z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}=\frac{0.33333-0.25}{\sqrt{0.25(1-0.25)/48}}\approx 1.33333.\]\[p\text{-value}\approx 1-\Phi(1.33333)\approx\boxed{0.09121}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for an increased tumor proportion.
+\end{solution}
+
+\begin{exercise}{10.63}
+Of 104 urban residents, 24 smoke; of 108 suburban residents, 34 smoke. Is there a significant difference between the two population proportions? Use a $p$-value.
+\end{exercise}
+
+\begin{solution}
+\[H_0:p_1-p_2=0,\qquad H_1:p_1-p_2\ne0.\]\[\hat p_1=\frac{24}{104},\quad \hat p_2=\frac{34}{108},\quad \hat p=\frac{24+34}{104+108}\approx 0.27358.\] Under $H_0$ the common proportion is estimated by the pooled proportion $\hat p$. \[z=\frac{\hat p_1-\hat p_2}{\sqrt{\hat p(1-\hat p)(1/n_1+1/n_2)}}\approx -1.37226.\]\[p\text{-value}\approx 2\Phi(-|-1.37226|)\approx\boxed{0.16998}.\]The data provide little evidence for different smoking proportions at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.64}
+In a 1979 Census Bureau fertility study, random samples of childless wives aged 25--29 were asked whether they planned to have children. Of 300 married less than two years, 240 planned to have children; of 400 married five years, 288 did so. Is the first population proportion higher? Use a $p$-value.
+\end{exercise}
+
+\begin{solution}
+\[H_0:p_1-p_2=0,\qquad H_1:p_1-p_2>0.\]\[\hat p_1=\frac{240}{300},\quad \hat p_2=\frac{288}{400},\quad \hat p=\frac{240+288}{300+400}\approx 0.75429.\] Under $H_0$ the common proportion is estimated by the pooled proportion $\hat p$. \[z=\frac{\hat p_1-\hat p_2}{\sqrt{\hat p(1-\hat p)(1/n_1+1/n_2)}}\approx 2.43304.\]\[p\text{-value}\approx 1-\Phi(2.43304)\approx\boxed{0.00749}.\]The data provide evidence for a higher proportion in the first group at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.65}
+In an engineering college, 180 of 365 final-semester boys and 142 of 324 girls obtained jobs through campus recruitment. At the 0.05 level, can we conclude that the proportion of boys placed is higher?
+\end{exercise}
+
+\begin{solution}
+\[H_0:p_1-p_2=0,\qquad H_1:p_1-p_2>0.\]\[\hat p_1=\frac{180}{365},\quad \hat p_2=\frac{142}{324},\quad \hat p=\frac{180+142}{365+324}\approx 0.46734.\] Under $H_0$ the common proportion is estimated by the pooled proportion $\hat p$. \[z=\frac{\hat p_1-\hat p_2}{\sqrt{\hat p(1-\hat p)(1/n_1+1/n_2)}}\approx 1.44103.\]\[p\text{-value}\approx 1-\Phi(1.44103)\approx\boxed{0.07479}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for a higher placement proportion for boys.
+\end{solution}
+
+\begin{exercise}{10.68}
+The time for high school seniors to complete a standardized test is normal with standard deviation 6 minutes. A random sample of 20 has standard deviation 4.51 minutes. Test $\sigma=6$ against $\sigma<6$ at the 0.05 level.
+\end{exercise}
+
+\begin{solution}
+\[H_0:\sigma^2=36,\qquad H_1:\sigma^2<36.\]Under $H_0$, $Q=(n-1)S^2/36\sim\chi^2_{19}$. The observed statistic is \[q=\frac{19\cdot 20.3401}{36}\approx 10.73505.\]\[p\text{-value}=\Prob(Q\le 10.73505)\approx\boxed{0.06757}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for a smaller standard deviation.
+\end{solution}
+
+\begin{exercise}{10.70}
+Contributions to a rescue squad by working residents of a city are normally distributed with standard deviation \$1.40. A random sample of 12 sanitation employees has standard deviation \$1.75. Is the standard deviation for sanitation workers larger at the 0.01 level?
+\end{exercise}
+
+\begin{solution}
+\[H_0:\sigma^2=1.96,\qquad H_1:\sigma^2>1.96.\]Under $H_0$, $Q=(n-1)S^2/1.96\sim\chi^2_{11}$. The observed statistic is \[q=\frac{11\cdot 3.0625}{1.96}\approx 17.1875.\]\[p\text{-value}=\Prob(Q\ge 17.1875)\approx\boxed{0.10245}.\]
+Fail to reject $H_0$ at $\alpha=0.01$; there is insufficient evidence for greater variability.
+\end{solution}
+
+\begin{exercise}{10.71}
+A soft-drink machine is out of control if the variance of its contents exceeds $1.15$ (in squared deciliters). A random sample of 25 drinks has variance 2.03. Assuming approximate normality, does this indicate that the machine is out of control at the 0.05 level?
+\end{exercise}
+
+\begin{solution}
+\[H_0:\sigma^2=1.15,\qquad H_1:\sigma^2>1.15.\]Under $H_0$, $Q=(n-1)S^2/1.15\sim\chi^2_{24}$. The observed statistic is \[q=\frac{24\cdot 2.03}{1.15}\approx 42.36522.\]\[p\text{-value}=\Prob(Q\ge 42.36522)\approx\boxed{0.01174}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for variance greater than 1.15.
+\end{solution}
+
+\begin{exercise}{10.73}
+Assembly times are approximately normal for both men and women. Samples of 11 men and 14 women have standard deviations 6.1 and 5.3, respectively. Test $\sigma_1^2=\sigma_2^2$ against $\sigma_1^2>\sigma_2^2$ (men first). Use a $p$-value.
+\end{exercise}
+
+\begin{solution}
+\[H_0:\sigma_1^2/\sigma_2^2=1,\qquad H_1:\sigma_1^2/\sigma_2^2>1.\]Assuming independent normal samples, $F=(S_1^2/S_2^2)\sim F_{10,13}$ under $H_0$. The sample variances are $s_1^2\approx 37.21$ and $s_2^2\approx 28.09$. Thus \[f=\frac{s_1^2}{s_2^2}\approx 1.32467.\]\[p\text{-value}=\Prob(F\ge 1.32467)\approx\boxed{0.31183}.\]The data provide little evidence for greater variance for men at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.74}
+In Exercise 10.41, density measurements (organisms per square meter) at two Cedar Run stations are:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Station 1 & Station 2 \\
+\midrule
+5030 & 2800 \\
+4980 & 2810 \\
+13700 & 4670 \\
+11910 & 1330 \\
+10730 & 6890 \\
+8130 & 3320 \\
+11400 & 7720 \\
+26850 & 1230 \\
+860 & 7030 \\
+17660 & 2130 \\
+2200 & 7330 \\
+22800 & 2190 \\
+4250 &  \\
+1130 &  \\
+15040 &  \\
+1690 &  \\
+\bottomrule
+\end{tabular}
+\end{center}
+Assuming normal populations, test equality of variances at $\alpha=0.05$.
+\end{exercise}
+
+\begin{solution}
+\[H_0:\sigma_1^2/\sigma_2^2=1,\qquad H_1:\sigma_1^2/\sigma_2^2\ne1.\]Assuming independent normal samples, $F=(S_1^2/S_2^2)\sim F_{15,11}$ under $H_0$. The sample variances are $s_1^2\approx 62005060$ and $s_2^2\approx 6147935.60606$. Thus \[f=\frac{s_1^2}{s_2^2}\approx 10.08551.\]\[p\text{-value}=2\min\{\Prob(F\le 10.08551),\Prob(F\ge 10.08551)\}\approx\boxed{0.00045}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for different density variances.
+\end{solution}
+
+\begin{exercise}{10.75}
+With reference to Exercise 10.39, test equality of the film running-time variances against unequal variances. Use a $p$-value; label company 1 first.
+\end{exercise}
+
+\begin{solution}
+\[H_0:\sigma_1^2/\sigma_2^2=1,\qquad H_1:\sigma_1^2/\sigma_2^2\ne1.\]Assuming independent normal samples, $F=(S_1^2/S_2^2)\sim F_{4,6}$ under $H_0$. The sample variances are $s_1^2\approx 78.8$ and $s_2^2\approx 913.33333$. Thus \[f=\frac{s_1^2}{s_2^2}\approx 0.08628.\]\[p\text{-value}=2\min\{\Prob(F\le 0.08628),\Prob(F\ge 0.08628)\}\approx\boxed{0.03298}.\]The data provide evidence for different running-time variances at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.76}
+Two instruments measuring atmospheric sulfur monoxide give the readings below.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Instrument A & Instrument B \\
+\midrule
+0.86 & 0.87 \\
+0.82 & 0.74 \\
+0.75 & 0.63 \\
+0.61 & 0.55 \\
+0.89 & 0.76 \\
+0.64 & 0.7 \\
+0.81 & 0.69 \\
+0.68 & 0.57 \\
+0.65 & 0.53 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Assuming approximately normal populations, test $\sigma_A=\sigma_B$ against $\sigma_A\ne\sigma_B$. Give a $p$-value.
+\end{exercise}
+
+\begin{solution}
+\[H_0:\sigma_1^2/\sigma_2^2=1,\qquad H_1:\sigma_1^2/\sigma_2^2\ne1.\]Assuming independent normal samples, $F=(S_1^2/S_2^2)\sim F_{8,8}$ under $H_0$. The sample variances are $s_1^2\approx 0.01083$ and $s_2^2\approx 0.01249$. Thus \[f=\frac{s_1^2}{s_2^2}\approx 0.86719.\]\[p\text{-value}=2\min\{\Prob(F\le 0.86719),\Prob(F\ge 0.86719)\}\approx\boxed{0.84519}.\]The data provide little evidence for different measurement variances at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.77}
+Alcohol content of soy sauce on two production lines was measured eight times.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Line 1 & Line 2 \\
+\midrule
+0.48 & 0.38 \\
+0.39 & 0.37 \\
+0.42 & 0.39 \\
+0.52 & 0.41 \\
+0.4 & 0.38 \\
+0.48 & 0.39 \\
+0.52 & 0.4 \\
+0.52 & 0.39 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Assume normal populations. Test $\sigma_1=\sigma_2$ against $\sigma_1\ne\sigma_2$; give a $p$-value.
+\end{exercise}
+
+\begin{solution}
+\[H_0:\sigma_1^2/\sigma_2^2=1,\qquad H_1:\sigma_1^2/\sigma_2^2\ne1.\]Assuming independent normal samples, $F=(S_1^2/S_2^2)\sim F_{7,7}$ under $H_0$. The sample variances are $s_1^2\approx 0.00306$ and $s_2^2\approx 0.00016$. Thus \[f=\frac{s_1^2}{s_2^2}\approx 19.66667.\]\[p\text{-value}=2\min\{\Prob(F\le 19.66667),\Prob(F\ge 19.66667)\}\approx\boxed{0.00084}.\]The data provide evidence for different alcohol-content variances at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.80}
+The grades in a statistics course have frequencies 
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Grade & Frequency \\
+\midrule
+A & 14 \\
+B & 18 \\
+C & 32 \\
+D & 20 \\
+F & 16 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Test uniformity at the 0.05 level.
+\end{exercise}
+
+\begin{solution}
+$H_0$: the five grades are equally likely; $H_1$: they are not. With $n=100$, each expected count is $100/5=20$.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Class & Observed $o_i$ & Expected $e_i$ \\
+\midrule
+A & 14 & 20 \\
+B & 18 & 20 \\
+C & 32 & 20 \\
+D & 20 & 20 \\
+F & 16 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts after grouping are at least 5. No parameters are estimated from these data, so $\nu=4$. Under $H_0$ the statistic is approximately chi-squared: \[q=\sum_{i=1}^{5}\frac{(o_i-e_i)^2}{e_i}\approx 10,\qquad p\text{-value}=\Prob(Q\ge 10)\approx\boxed{0.04043},\quad Q\sim\chi^2_{4}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for nonuniform grade probabilities.
+\end{solution}
+
+\begin{exercise}{10.81}
+A die is tossed 240 times. The frequencies for faces 1 through 6 are $32, 38, 46, 44, 34, 46$. Test whether the die is fair at $\alpha=0.05$.
+\end{exercise}
+
+\begin{solution}
+$H_0$: all six faces have probability $1/6$; $H_1$: not all do. The expected frequency is $240/6=40$.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Class & Observed $o_i$ & Expected $e_i$ \\
+\midrule
+1 & 32 & 40 \\
+2 & 38 & 40 \\
+3 & 46 & 40 \\
+4 & 44 & 40 \\
+5 & 34 & 40 \\
+6 & 46 & 40 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts after grouping are at least 5. No parameters are estimated from these data, so $\nu=5$. Under $H_0$ the statistic is approximately chi-squared: \[q=\sum_{i=1}^{6}\frac{(o_i-e_i)^2}{e_i}\approx 4.8,\qquad p\text{-value}=\Prob(Q\ge 4.8)\approx\boxed{0.44077},\quad Q\sim\chi^2_{5}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for a departure from fairness.
+\end{solution}
+
+\begin{exercise}{10.82}
+Three marbles are drawn without replacement from an urn containing 5 red and 3 green marbles. The number $X$ of red marbles is recorded and all three are replaced before the next trial. In 112 trials the frequencies for $X=0,1,2,3$ are $1, 31, 55, 25$. Test fit to the hypergeometric distribution at $\alpha=0.05$.
+\end{exercise}
+
+\begin{solution}
+$H_0$: $X\sim\operatorname{Hypergeom}(8,5,3)$; $H_1$: not this distribution. The probabilities are $\binom5x\binom3{3-x}/\binom83$. Multiplying by 112 gives expected counts $(2,30,60,20)$. Merge the first two categories because the first has expected count below 5.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Class & Observed $o_i$ & Expected $e_i$ \\
+\midrule
+$0,1$ & 32 & 32 \\
+$2$ & 55 & 60 \\
+$3$ & 25 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts after grouping are at least 5. No parameters are estimated from these data, so $\nu=2$. Under $H_0$ the statistic is approximately chi-squared: \[q=\sum_{i=1}^{3}\frac{(o_i-e_i)^2}{e_i}\approx 1.66667,\qquad p\text{-value}=\Prob(Q\ge 1.66667)\approx\boxed{0.4346},\quad Q\sim\chi^2_{2}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for a departure from the hypergeometric model.
+\end{solution}
+
+\begin{exercise}{10.83}
+A coin is tossed until the first head. In 256 independent repetitions the frequencies for $X=1,\ldots,8$ are $136, 60, 34, 12, 9, 1, 3, 1$. Test fit to $\Geom(1/2)$ at the 0.05 level.
+\end{exercise}
+
+\begin{solution}
+$H_0$: $\Prob(X=x)=2^{-x}$ for $x\in\N$; $H_1$: not this model. Include the unobserved tail. For $x\ge6$, the expected frequency is $256\Prob(X\ge6)=8$; combine this tail to avoid small expected counts.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Class & Observed $o_i$ & Expected $e_i$ \\
+\midrule
+1 & 136 & 128 \\
+2 & 60 & 64 \\
+3 & 34 & 32 \\
+4 & 12 & 16 \\
+5 & 9 & 8 \\
+$\ge6$ & 5 & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts after grouping are at least 5. No parameters are estimated from these data, so $\nu=5$. Under $H_0$ the statistic is approximately chi-squared: \[q=\sum_{i=1}^{6}\frac{(o_i-e_i)^2}{e_i}\approx 3.125,\qquad p\text{-value}=\Prob(Q\ge 3.125)\approx\boxed{0.68072},\quad Q\sim\chi^2_{5}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for a departure from the geometric model.
+\end{solution}
+
+\begin{exercise}{10.84}
+The final examination grades from Exercise 1.18 are $23,\allowbreak 60,\allowbreak 79,\allowbreak 32,\allowbreak 57,\allowbreak 74,\allowbreak 52,\allowbreak 70,\allowbreak 82,\allowbreak 36,\allowbreak 80,\allowbreak 77,\allowbreak 81,\allowbreak 95,\allowbreak 41,\allowbreak 65,\allowbreak 92,\allowbreak 85,\allowbreak 55,\allowbreak 76,\allowbreak 52,\allowbreak 10,\allowbreak 64,\allowbreak 75,\allowbreak 78,\allowbreak 25,\allowbreak 80,\allowbreak 98,\allowbreak 81,\allowbreak 67,\allowbreak 41,\allowbreak 71,\allowbreak 83,\allowbreak 54,\allowbreak 64,\allowbreak 72,\allowbreak 88,\allowbreak 62,\allowbreak 74,\allowbreak 43,\allowbreak 60,\allowbreak 78,\allowbreak 89,\allowbreak 76,\allowbreak 84,\allowbreak 48,\allowbreak 84,\allowbreak 90,\allowbreak 15,\allowbreak 79,\allowbreak 34,\allowbreak 67,\allowbreak 17,\allowbreak 82,\allowbreak 69,\allowbreak 74,\allowbreak 63,\allowbreak 80,\allowbreak 85,\allowbreak 61$. Test goodness of fit to $\Normal(65,21^2)$ at the 0.05 level, using the class frequencies corresponding to the tens-digit stems.
+\end{exercise}
+
+\begin{solution}
+$H_0$: the specified normal distribution fits; $H_1$: it does not. Because grades are integers, use half-integer class boundaries and include both tails. For a class with boundaries $a,b$, use $e_i=60[\Phi((b-65)/21)-\Phi((a-65)/21)]$. Merge adjacent classes with small expected counts, including both tails. The resulting grouping is shown below.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Class & Observed $o_i$ & Expected $e_i$ \\
+\midrule
+$(-\infty, 39.5)$ & 8 & 6.73916 \\
+$(39.5, 49.5)$ & 4 & 7.07454 \\
+$(49.5, 59.5)$ & 5 & 9.98815 \\
+$(59.5, 69.5)$ & 11 & 11.28843 \\
+$(69.5, 79.5)$ & 14 & 10.21288 \\
+$(79.5, 89.5)$ & 14 & 7.39649 \\
+$(89.5, \infty)$ & 4 & 7.30035 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts after grouping are at least 5. No parameters are estimated from these data, so $\nu=6$. Under $H_0$ the statistic is approximately chi-squared: \[q=\sum_{i=1}^{7}\frac{(o_i-e_i)^2}{e_i}\approx 12.86244,\qquad p\text{-value}=\Prob(Q\ge 12.86244)\approx\boxed{0.04527},\quad Q\sim\chi^2_{6}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for a departure from the specified normal distribution.
+\end{solution}
+
+\begin{exercise}{10.85}
+The lifetimes (years, rounded to the nearest tenth) of 30 fuel pumps from Exercise 1.19 are $2,\allowbreak 3,\allowbreak 0.3,\allowbreak 3.3,\allowbreak 1.3,\allowbreak 0.4,\allowbreak 0.2,\allowbreak 6,\allowbreak 5.5,\allowbreak 6.5,\allowbreak 0.2,\allowbreak 2.3,\allowbreak 1.5,\allowbreak 4,\allowbreak 5.9,\allowbreak 1.8,\allowbreak 4.7,\allowbreak 0.7,\allowbreak 4.5,\allowbreak 0.3,\allowbreak 1.5,\allowbreak 0.5,\allowbreak 2.5,\allowbreak 5,\allowbreak 1,\allowbreak 6,\allowbreak 5.6,\allowbreak 6,\allowbreak 1.2,\allowbreak 0.2$. Test goodness of fit to $\Normal(1.8,0.4^2)$ at the 0.01 level using the stem classes.
+\end{exercise}
+
+\begin{solution}
+$H_0$: the specified normal distribution fits; $H_1$: it does not. Use the integer-stem classes with half-tenth boundaries. The very small expected tail counts require substantial merging; the grouped test may have low power to detect tail departures. For a class with boundaries $a,b$, use $e_i=30[\Phi((b-1.8)/0.4)-\Phi((a-1.8)/0.4)]$. Merge adjacent classes with small expected counts, including both tails. The resulting grouping is shown below.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Class & Observed $o_i$ & Expected $e_i$ \\
+\midrule
+$(-\infty, 1.95)$ & 14 & 19.38509 \\
+$(1.95, \infty)$ & 16 & 10.61491 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts after grouping are at least 5. No parameters are estimated from these data, so $\nu=1$. Under $H_0$ the statistic is approximately chi-squared: \[q=\sum_{i=1}^{2}\frac{(o_i-e_i)^2}{e_i}\approx 4.22789,\qquad p\text{-value}=\Prob(Q\ge 4.22789)\approx\boxed{0.03976},\quad Q\sim\chi^2_{1}.\]
+Fail to reject $H_0$ at $\alpha=0.01$; there is insufficient evidence for a departure from the specified normal distribution.
+\end{solution}
+
+\begin{exercise}{10.86}
+A study of 180 individuals records hypertension and smoking habits. Test independence at the 0.05 level.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & Nonsmokers & Moderate & Heavy \\
+\midrule
+Hypertension & 21 & 36 & 30 \\
+No hypertension & 48 & 26 & 19 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{exercise}
+
+\begin{solution}
+$H_0$: the two classifications are independent; $H_1$: they are dependent. For each cell, $e_{ij}=(	ext{row total})(	ext{column total})/n$. The expected counts are:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & Nonsmokers & Moderate & Heavy \\
+\midrule
+Hypertension & 33.35 & 29.96667 & 23.68333 \\
+No hypertension & 35.65 & 32.03333 & 25.31667 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts exceed 5. Thus, with $\nu=(2-1)(3-1)=2$, \[q=\sum_{i=1}^{2}\sum_{j=1}^{3}\frac{(o_{ij}-e_{ij})^2}{e_{ij}}\approx 14.46358.\]\[p\text{-value}=\Prob(Q\ge 14.46358)\approx\boxed{0.00072},\quad Q\sim\chi^2_{2}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for dependence between hypertension and smoking habits.
+\end{solution}
+
+\begin{exercise}{10.87}
+A school study classifies 60 boys and 40 girls by mathematical ability. Test independence of gender and ability at $\alpha=0.05$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Boys & Girls \\
+\midrule
+Below average & 18 & 10 \\
+Average & 32 & 18 \\
+Above average & 10 & 12 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{exercise}
+
+\begin{solution}
+$H_0$: the two classifications are independent; $H_1$: they are dependent. For each cell, $e_{ij}=(	ext{row total})(	ext{column total})/n$. The expected counts are:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Boys & Girls \\
+\midrule
+Below average & 16.8 & 11.2 \\
+Average & 30 & 20 \\
+Above average & 13.2 & 8.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts exceed 5. Thus, with $\nu=(3-1)(2-1)=2$, \[q=\sum_{i=1}^{3}\sum_{j=1}^{2}\frac{(o_{ij}-e_{ij})^2}{e_{ij}}\approx 2.48701.\]\[p\text{-value}=\Prob(Q\ge 2.48701)\approx\boxed{0.28837},\quad Q\sim\chi^2_{2}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for dependence between gender and ability.
+\end{solution}
+
+\begin{exercise}{10.88}
+A random sample of 200 retired married men is classified by education and number of children. Test independence of family size and education at $\alpha=0.05$.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & 0--1 & 2--3 & Over 3 \\
+\midrule
+Elementary & 14 & 37 & 32 \\
+Secondary & 19 & 42 & 17 \\
+College & 12 & 17 & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{exercise}
+
+\begin{solution}
+$H_0$: the two classifications are independent; $H_1$: they are dependent. For each cell, $e_{ij}=(	ext{row total})(	ext{column total})/n$. The expected counts are:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & 0--1 & 2--3 & Over 3 \\
+\midrule
+Elementary & 18.675 & 39.84 & 24.485 \\
+Secondary & 17.55 & 37.44 & 23.01 \\
+College & 8.775 & 18.72 & 11.505 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts exceed 5. Thus, with $\nu=(3-1)(3-1)=4$, \[q=\sum_{i=1}^{3}\sum_{j=1}^{3}\frac{(o_{ij}-e_{ij})^2}{e_{ij}}\approx 7.46439.\]\[p\text{-value}=\Prob(Q\ge 7.46439)\approx\boxed{0.11329},\quad Q\sim\chi^2_{4}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for dependence between education and family size.
+\end{solution}
+
+\begin{exercise}{10.90}
+Survival data on 100 widows and 100 widowers following the death of their spouses are given below. At the 0.05 level, test equality of the proportions in the survival-time categories.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Widow & Widower \\
+\midrule
+Less than 5 years & 25 & 39 \\
+5--10 years & 42 & 40 \\
+More than 10 years & 33 & 21 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{exercise}
+
+\begin{solution}
+$H_0$: the category proportions are the same in all groups; $H_1$: at least one group differs. For each cell, $e_{ij}=(	ext{row total})(	ext{column total})/n$. The expected counts are:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Widow & Widower \\
+\midrule
+Less than 5 years & 32 & 32 \\
+5--10 years & 41 & 41 \\
+More than 10 years & 27 & 27 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts exceed 5. Thus, with $\nu=(3-1)(2-1)=2$, \[q=\sum_{i=1}^{3}\sum_{j=1}^{2}\frac{(o_{ij}-e_{ij})^2}{e_{ij}}\approx 5.77795.\]\[p\text{-value}=\Prob(Q\ge 5.77795)\approx\boxed{0.05563},\quad Q\sim\chi^2_{2}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for different survival-category distributions.
+\end{solution}
+
+\begin{exercise}{10.91}
+An independent opinion poll of 1000 households compared their current standard of living with one year earlier. Test equality of the category proportions in the four periods using a $p$-value.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & Better & Same & Not as good \\
+\midrule
+Jan. 1980 & 72 & 144 & 84 \\
+May 1980 & 63 & 135 & 102 \\
+Sept. 1980 & 47 & 100 & 53 \\
+Jan. 1981 & 40 & 105 & 55 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{exercise}
+
+\begin{solution}
+$H_0$: the category proportions are the same in all groups; $H_1$: at least one group differs. For each cell, $e_{ij}=(	ext{row total})(	ext{column total})/n$. The expected counts are:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & Better & Same & Not as good \\
+\midrule
+Jan. 1980 & 66.6 & 145.2 & 88.2 \\
+May 1980 & 66.6 & 145.2 & 88.2 \\
+Sept. 1980 & 44.4 & 96.8 & 58.8 \\
+Jan. 1981 & 44.4 & 96.8 & 58.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts exceed 5. Thus, with $\nu=(4-1)(3-1)=6$, \[q=\sum_{i=1}^{4}\sum_{j=1}^{3}\frac{(o_{ij}-e_{ij})^2}{e_{ij}}\approx 5.92445.\]\[p\text{-value}=\Prob(Q\ge 5.92445)\approx\boxed{0.43171},\quad Q\sim\chi^2_{6}.\]The data provide little evidence for differences among periods at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.92}
+Three cough remedies were each tried on 50 students. Test whether the remedies are equally effective using a $p$-value.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & NyQuil & Robitussin & Triaminic \\
+\midrule
+No relief & 11 & 13 & 9 \\
+Some relief & 32 & 28 & 27 \\
+Total relief & 7 & 9 & 14 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{exercise}
+
+\begin{solution}
+$H_0$: the category proportions are the same in all groups; $H_1$: at least one group differs. For each cell, $e_{ij}=(	ext{row total})(	ext{column total})/n$. The expected counts are:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & NyQuil & Robitussin & Triaminic \\
+\midrule
+No relief & 11 & 11 & 11 \\
+Some relief & 29 & 29 & 29 \\
+Total relief & 10 & 10 & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts exceed 5. Thus, with $\nu=(3-1)(3-1)=4$, \[q=\sum_{i=1}^{3}\sum_{j=1}^{3}\frac{(o_{ij}-e_{ij})^2}{e_{ij}}\approx 3.81003.\]\[p\text{-value}=\Prob(Q\ge 3.81003)\approx\boxed{0.43233},\quad Q\sim\chi^2_{4}.\]The data provide little evidence for different relief distributions at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.93}
+A survey of parents in Craig, Giles, Franklin and Montgomery counties records attitudes toward prayer in public schools. Test homogeneity of attitudes, using a $p$-value.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & Craig & Giles & Franklin & Mont. \\
+\midrule
+Favor & 65 & 66 & 40 & 34 \\
+Oppose & 42 & 30 & 33 & 42 \\
+No opinion & 93 & 54 & 27 & 24 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{exercise}
+
+\begin{solution}
+$H_0$: the category proportions are the same in all groups; $H_1$: at least one group differs. For each cell, $e_{ij}=(	ext{row total})(	ext{column total})/n$. The expected counts are:
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & Craig & Giles & Franklin & Mont. \\
+\midrule
+Favor & 74.54545 & 55.90909 & 37.27273 & 37.27273 \\
+Oppose & 53.45455 & 40.09091 & 26.72727 & 26.72727 \\
+No opinion & 72 & 54 & 36 & 36 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts exceed 5. Thus, with $\nu=(3-1)(4-1)=6$, \[q=\sum_{i=1}^{3}\sum_{j=1}^{4}\frac{(o_{ij}-e_{ij})^2}{e_{ij}}\approx 31.09937.\]\[p\text{-value}=\Prob(Q\ge 31.09937)\approx\boxed{2.43\times10^{-05}},\quad Q\sim\chi^2_{6}.\]The data provide evidence for differences in attitudes across counties at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.94}
+Two hundred voters from each of Indiana, Kentucky and Ohio were surveyed about school busing. Test equality of attitude proportions at the 0.05 level.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & Support & Do not support & Undecided \\
+\midrule
+Indiana & 82 & 97 & 21 \\
+Kentucky & 107 & 66 & 27 \\
+Ohio & 93 & 74 & 33 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{exercise}
+
+\begin{solution}
+$H_0$: the category proportions are the same in all groups; $H_1$: at least one group differs. For each cell, $e_{ij}=(	ext{row total})(	ext{column total})/n$. The expected counts are:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & Support & Do not support & Undecided \\
+\midrule
+Indiana & 94 & 79 & 27 \\
+Kentucky & 94 & 79 & 27 \\
+Ohio & 94 & 79 & 27 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts exceed 5. Thus, with $\nu=(3-1)(3-1)=4$, \[q=\sum_{i=1}^{3}\sum_{j=1}^{3}\frac{(o_{ij}-e_{ij})^2}{e_{ij}}\approx 12.56405.\]\[p\text{-value}=\Prob(Q\ge 12.56405)\approx\boxed{0.01361},\quad Q\sim\chi^2_{4}.\]
+Reject $H_0$ at $\alpha=0.05$; there is evidence for differences in attitudes across states.
+\end{solution}
+
+\begin{exercise}{10.96}
+Of 200 wives in Denver, 52 regularly watch at least one soap opera; of 150 in Phoenix, 31 do; and of 150 in Rochester, 37 do. Test equality of the three proportions at the 0.05 level.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & Denver & Phoenix & Rochester \\
+\midrule
+Watch & 52 & 31 & 37 \\
+Do not watch & 148 & 119 & 113 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{exercise}
+
+\begin{solution}
+$H_0$: the category proportions are the same in all groups; $H_1$: at least one group differs. For each cell, $e_{ij}=(	ext{row total})(	ext{column total})/n$. The expected counts are:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & Denver & Phoenix & Rochester \\
+\midrule
+Watch & 48 & 36 & 36 \\
+Do not watch & 152 & 114 & 114 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts exceed 5. Thus, with $\nu=(2-1)(3-1)=2$, \[q=\sum_{i=1}^{2}\sum_{j=1}^{3}\frac{(o_{ij}-e_{ij})^2}{e_{ij}}\approx 1.38889.\]\[p\text{-value}=\Prob(Q\ge 1.38889)\approx\boxed{0.49935},\quad Q\sim\chi^2_{2}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for different viewing proportions.
+\end{solution}
+
+\begin{exercise}{10.101}
+Ten subjects were randomly assigned to complete a computer task with either a standard Fortran procedure or newly developed facilitation tools. The completion times are:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Standard & Tools \\
+\midrule
+161 & 132 \\
+169 & 162 \\
+174 & 134 \\
+158 & 138 \\
+163 & 133 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Assuming normal populations with equal variances, assess whether the tools increase speed.
+\end{exercise}
+
+\begin{solution}
+Let the subscripts $1,2$ refer to the groups in the stated comparison order. \[H_0:\mu_1-\mu_2=0,\qquad H_1:\mu_1-\mu_2>0.\]
+The sample summaries are $(n_1,\bar x_1,s_1)=(5,\allowbreak 165,\allowbreak 6.44205)$ and $(n_2,\bar x_2,s_2)=(5,\allowbreak 139.8,\allowbreak 12.61745)$. Use the pooled statistic: \[s_{\mathrm p}^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}\approx 100.35,\qquad \nu=8.\] Under $H_0$, use $T\sim t_{8}$.\[t=\frac{\bar x_1-\bar x_2-0}{s_{\mathrm p}\sqrt{1/n_1+1/n_2}}=\frac{165-139.8-0}{6.33561}\approx 3.97752.\]
+\[p\text{-value}\approx \Prob(T\ge 3.97752)\approx\boxed{0.00204}.\]
+The data provide evidence for a shorter mean completion time with the tools at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.104}
+One hundred parents were sampled at random in each of Maryland, Virginia, Georgia and Alabama and asked whether they favored placing Bibles in elementary schools. Test equality of the proportions at $\alpha=0.01$.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & MD & VA & GA & AL \\
+\midrule
+Yes & 65 & 71 & 78 & 82 \\
+No & 35 & 29 & 22 & 18 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{exercise}
+
+\begin{solution}
+$H_0$: the category proportions are the same in all groups; $H_1$: at least one group differs. For each cell, $e_{ij}=(	ext{row total})(	ext{column total})/n$. The expected counts are:
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & MD & VA & GA & AL \\
+\midrule
+Yes & 74 & 74 & 74 & 74 \\
+No & 26 & 26 & 26 & 26 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All expected counts exceed 5. Thus, with $\nu=(2-1)(4-1)=3$, \[q=\sum_{i=1}^{2}\sum_{j=1}^{4}\frac{(o_{ij}-e_{ij})^2}{e_{ij}}\approx 8.83576.\]\[p\text{-value}=\Prob(Q\ge 8.83576)\approx\boxed{0.03156},\quad Q\sim\chi^2_{3}.\]
+Fail to reject $H_0$ at $\alpha=0.01$; there is insufficient evidence for different proportions favoring the proposal.
+\end{solution}
+
+\begin{exercise}{10.105}
+White blood cell leukocytes of six foals were measured before and after surgery (all values $\times10^{-3}$).
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Postsurgery & Presurgery \\
+\midrule
+10.6 & 10.8 \\
+16.6 & 12.9 \\
+17.2 & 9.59 \\
+14 & 8.81 \\
+10.6 & 12 \\
+8.6 & 6.07 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Use a paired $t$-test to determine whether surgery changes the mean leukocyte count.
+\end{exercise}
+
+\begin{solution}
+Let $D_i$ be the paired difference (first measurement minus second). \[H_0:\mu_D=0,\qquad H_1:\mu_D\ne0.\]\[\bar d=2.905,\quad s_D=3.35574,\quad \nu=5.\]
+\[t=\frac{\bar d-0}{s_D/\sqrt{6}}\approx 2.12048,\qquad p\text{-value}=2\Prob(T\ge |2.12048|)\approx\boxed{0.08745}.\]
+The data provide little evidence for a change in mean leukocytes at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.106}
+A treatment group of 15 people attended lectures twice weekly for eight weeks on reducing cholesterol. A randomly selected control group of 18 people of similar age did not. The final cholesterol levels were:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Treatment & Control \\
+\midrule
+129 & 151 \\
+131 & 132 \\
+154 & 196 \\
+172 & 195 \\
+115 & 188 \\
+126 & 198 \\
+175 & 187 \\
+191 & 168 \\
+122 & 115 \\
+238 & 165 \\
+159 & 137 \\
+156 & 208 \\
+176 & 133 \\
+175 & 217 \\
+126 & 191 \\
+ & 193 \\
+ & 140 \\
+ & 146 \\
+\bottomrule
+\end{tabular}
+\end{center}
+At the 5\% level, test whether the treatment lowers mean cholesterol.
+\end{exercise}
+
+\begin{solution}
+Let the subscripts $1,2$ refer to the groups in the stated comparison order. \[H_0:\mu_1-\mu_2=0,\qquad H_1:\mu_1-\mu_2<0.\]
+The sample summaries are $(n_1,\bar x_1,s_1)=(15,\allowbreak 156.33333,\allowbreak 33.09006)$ and $(n_2,\bar x_2,s_2)=(18,\allowbreak 170,\allowbreak 30.7877)$. Assuming approximately normal independent populations, use Welch\textquotesingle s test without assuming equal variances. Use the unequal-variance $t$ statistic. The Satterthwaite degrees of freedom are \[\nu=\frac{(s_1^2/n_1+s_2^2/n_2)^2}{(s_1^2/n_1)^2/(n_1-1)+(s_2^2/n_2)^2/(n_2-1)}\approx 29.0394.\] Use $\nu=29$ for the table. Under $H_0$, use $T\sim t_{29}$ approximately.\[t=\frac{\bar x_1-\bar x_2-0}{\sqrt{s_1^2/n_1+s_2^2/n_2}}=\frac{156.33333-170-0}{11.20968}\approx -1.21918.\]
+\[p\text{-value}\approx \Prob(T\le -1.21918)\approx\boxed{0.1163}.\]
+Fail to reject $H_0$ at $\alpha=0.05$; there is insufficient evidence for lower mean cholesterol with the program.
+\end{solution}
+
+\begin{exercise}{10.107}
+Ten springs made from steel rods from each of two companies were tested for bounciness.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Company A & Company B \\
+\midrule
+9.3 & 11 \\
+8.8 & 9.8 \\
+6.8 & 9.9 \\
+8.7 & 10.2 \\
+8.5 & 10.1 \\
+6.7 & 9.7 \\
+8 & 11 \\
+6.5 & 11.1 \\
+9.2 & 10.2 \\
+7 & 9.6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Can we conclude that there is virtually no difference in the means? Use a $p$-value. Should the variances be pooled?
+\end{exercise}
+
+\begin{solution}
+Let the subscripts $1,2$ refer to the groups in the stated comparison order. \[H_0:\mu_1-\mu_2=0,\qquad H_1:\mu_1-\mu_2\ne0.\]
+The sample summaries are $(n_1,\bar x_1,s_1)=(10,\allowbreak 7.95,\allowbreak 1.09874)$ and $(n_2,\bar x_2,s_2)=(10,\allowbreak 10.26,\allowbreak 0.56999)$. Assuming independent approximately normal samples, the variance ratio is $f=3.7158$ with degrees of freedom $(9,9)$. The two-sided $F$-test $p$-value is $0.06373$. At the conventional $0.05$ level, there is no strong evidence of unequal variances; pooling is reasonable under an equal-variance assumption. Use the pooled statistic: \[s_{\mathrm p}^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}\approx 0.76606,\qquad \nu=18.\] Under $H_0$, use $T\sim t_{18}$.\[t=\frac{\bar x_1-\bar x_2-0}{s_{\mathrm p}\sqrt{1/n_1+1/n_2}}=\frac{7.95-10.26-0}{0.39142}\approx -5.90156.\]
+\[p\text{-value}\approx 2\Prob(T\ge |-5.90156|)\approx\boxed{1.38\times10^{-05}}.\]
+The data provide evidence for different mean bounciness at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{10.109}
+Numbers of defects per 100,000 lines of software code developed in the United States and Japan are listed below.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+U.S. & Japan \\
+\midrule
+48 & 50 \\
+39 & 48 \\
+42 & 42 \\
+52 & 40 \\
+40 & 43 \\
+48 & 48 \\
+52 & 50 \\
+52 & 46 \\
+54 & 38 \\
+48 & 38 \\
+52 & 36 \\
+55 & 40 \\
+43 & 40 \\
+46 & 48 \\
+48 & 48 \\
+52 & 45 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Is there evidence of a significant difference in population means? Should the variances be pooled?
+\end{exercise}
+
+\begin{solution}
+Let the subscripts $1,2$ refer to the groups in the stated comparison order. \[H_0:\mu_1-\mu_2=0,\qquad H_1:\mu_1-\mu_2\ne0.\]
+The sample summaries are $(n_1,\bar x_1,s_1)=(16,\allowbreak 48.1875,\allowbreak 4.99625)$ and $(n_2,\bar x_2,s_2)=(16,\allowbreak 43.75,\allowbreak 4.6833)$. Assuming independent approximately normal samples, the variance ratio is $f=1.13811$ with degrees of freedom $(15,15)$. The two-sided $F$-test $p$-value is $0.80545$. At the conventional $0.05$ level, there is no strong evidence of unequal variances; pooling is reasonable under an equal-variance assumption. Use the pooled statistic: \[s_{\mathrm p}^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}\approx 23.44792,\qquad \nu=30.\] Under $H_0$, use $T\sim t_{30}$.\[t=\frac{\bar x_1-\bar x_2-0}{s_{\mathrm p}\sqrt{1/n_1+1/n_2}}=\frac{48.1875-43.75-0}{1.71201}\approx 2.59198.\]
+\[p\text{-value}\approx 2\Prob(T\ge |2.59198|)\approx\boxed{0.0146}.\]
+The data provide evidence for different mean defect counts at the conventional $0.05$ level (no level is specified).
+\end{solution}
+
+\begin{exercise}{11.1}
+Twenty-five individuals at Virginia Tech were tested for static arm strength $x$ and dynamic overhead lifting ability $y$.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$x$ & $y$ & $x$ & $y$ \\
+\midrule
+17.3 & 71.7 & 29.6 & 78.3 \\
+19.3 & 48.3 & 29.9 & 60 \\
+19.5 & 88.3 & 29.9 & 71.7 \\
+19.7 & 75 & 30.3 & 85 \\
+22.9 & 91.7 & 31.3 & 85 \\
+23.1 & 100 & 36 & 88.3 \\
+26.4 & 73.3 & 39.5 & 100 \\
+26.8 & 65 & 40.4 & 100 \\
+27.6 & 75 & 44.3 & 100 \\
+28.1 & 88.3 & 44.6 & 91.7 \\
+28.2 & 68.3 & 50.4 & 100 \\
+28.7 & 96.7 & 55.9 & 71.7 \\
+29 & 76.7 &  &  \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exercisesubparts}
+\item Estimate $\beta_0$ and $\beta_1$ in $\Exp(Y\mid x)=\beta_0+\beta_1x$.
+\item Estimate $\Exp(Y\mid x=30)$.
+\item Plot residuals against arm strength and comment.
+\end{exercisesubparts}
+
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item For the least-squares fit, $\bar x=31.148$, $\bar y=82$, $\sum (x_i-\bar x)^2=2336.6824$, and $\sum (x_i-\bar x)(y_i-\bar y)=1310.64$. Thus \[b_1=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2}\approx 0.5609,\qquad b_0=\bar y-b_1\bar x\approx 64.52916.\]\[\boxed{\hat y\approx 64.52916+0.5609x}.\]
+\item Substituting $x=30$ into the fitted line gives $\boxed{\hat y\approx 81.35609}$.
+\item The residuals are $e_i=y_i-(b_0+b_1x_i)$. \begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.76\linewidth,height=.46\linewidth,axis lines=left,xlabel={Arm strength $x$},ylabel={Residual $e$},xmin=14.984,xmax=58.216,ymin=-32.011342,ymax=27.470964,tick align=outside,tick label style={font=\small},label style={font=\small},scaled ticks=false,clip=true]
+\addplot[black,dashed,thin,domain=14.984:58.216,samples=2] {0};
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {
+(17.3,-2.532687369) (19.3,-27.05448295) (19.5,12.83333749) (19.7,-0.5788420711) (22.9,14.32628499) (23.1,22.51410543) (26.4,-6.036857281) (26.8,-14.5612164) (27.6,-5.009934632) (28.1,8.009616472) (28.2,-12.04647331) (28.7,16.0730778) (29,-4.095191542) (29.6,-2.831730217) (29.9,-21.29999955) (29.9,-9.599999555) (30.3,3.475641328) (31.3,2.914743536) (36,3.578523911) (39.5,13.31538164) (40.4,12.81057362) (44.3,10.62307223) (44.6,2.154802895) (50.4,7.201595698) (55.9,-24.18334216)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The residuals have considerable scatter and the largest arm-strength observation has a large negative residual. The bounded lift measurements and the pattern suggest caution about a simple linear model.
+\end{exercisesubparts}
+
+\end{solution}
+
+\begin{exercise}{11.2}
+Midterm report grades $x$ and final examination grades $y$ for nine students are:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+$x$ & $y$ \\
+\midrule
+77 & 82 \\
+50 & 66 \\
+71 & 78 \\
+72 & 34 \\
+81 & 47 \\
+94 & 85 \\
+96 & 99 \\
+99 & 99 \\
+67 & 68 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exercisesubparts}
+\item Estimate the regression line.
+\item Estimate the final grade for a student with midterm grade 85.
+\end{exercisesubparts}
+
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item For the least-squares fit, $\bar x=78.55556$, $\bar y=73.11111$, $\sum (x_i-\bar x)^2=2018.22222$, and $\sum (x_i-\bar x)(y_i-\bar y)=1568.44444$. Thus \[b_1=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2}\approx 0.77714,\qquad b_0=\bar y-b_1\bar x\approx 12.06232.\]\[\boxed{\hat y\approx 12.06232+0.77714x}.\]
+\item Substituting $x=85$ into the fitted line gives $\boxed{\hat y\approx 78.11936}$.
+\end{exercisesubparts}
+
+\end{solution}
+
+\begin{exercise}{11.3}
+Amounts of a chemical compound $y$ (grams) dissolving in 100 g of water at temperatures $x$ (${}^\circ$C) were recorded.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$x$ & $y$ & $x$ & $y$ \\
+\midrule
+0 & 8 & 45 & 31 \\
+0 & 6 & 45 & 33 \\
+0 & 8 & 45 & 28 \\
+15 & 12 & 60 & 44 \\
+15 & 10 & 60 & 39 \\
+15 & 14 & 60 & 42 \\
+30 & 25 & 75 & 48 \\
+30 & 21 & 75 & 51 \\
+30 & 24 & 75 & 44 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exercisesubparts}
+\item Find the regression line.
+\item Graph the line on a scatter diagram.
+\item Estimate the amount dissolving at $50^\circ$C.
+\end{exercisesubparts}
+
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item For the least-squares fit, $\bar x=37.5$, $\bar y=27.11111$, $\sum (x_i-\bar x)^2=11812.5$, and $\sum (x_i-\bar x)(y_i-\bar y)=6705$. Thus \[b_1=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2}\approx 0.56762,\qquad b_0=\bar y-b_1\bar x\approx 5.8254.\]\[\boxed{\hat y\approx 5.8254+0.56762x}.\]
+\item The fitted regression line and observations are shown below.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.76\linewidth,height=.46\linewidth,axis lines=left,xlabel={Temperature $x$ (${}^\circ$C)},ylabel={Amount $y$ (g)},xmin=-4.5,xmax=79.5,ymin=1.3253968,ymax=55.5,tick align=outside,tick label style={font=\small},label style={font=\small},scaled ticks=false,clip=true]
+\addplot[black,thick,domain=0.0:75.0,samples=2] {5.8253968254+(0.567619047619)*x};
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {
+(0,8) (0,6) (0,8) (15,12) (15,10) (15,14) (30,25) (30,21) (30,24) (45,31) (45,33) (45,28) (60,44) (60,39) (60,42) (75,48) (75,51) (75,44)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item Substituting $x=50$ into the fitted line gives $\boxed{\hat y\approx 34.20635\text{ g}}$.
+\end{exercisesubparts}
+
+\end{solution}
+
+\begin{exercise}{11.4}
+Ten individuals have ages $x$ (years) and systolic blood pressures $y$ (mmHg).
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+$x$ & $y$ \\
+\midrule
+38 & 140 \\
+46 & 200 \\
+25 & 122 \\
+18 & 120 \\
+32 & 138 \\
+36 & 130 \\
+52 & 142 \\
+44 & 145 \\
+28 & 128 \\
+20 & 114 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exercisesubparts}
+\item Find the regression line.
+\item Estimate age at blood pressure 136 using $\hat x=(136-b_0)/b_1$.
+\end{exercisesubparts}
+
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item For the least-squares fit, $\bar x=33.9$, $\bar y=137.9$, $\sum (x_i-\bar x)^2=1160.9$, and $\sum (x_i-\bar x)(y_i-\bar y)=1705.9$. Thus \[b_1=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2}\approx 1.46946,\qquad b_0=\bar y-b_1\bar x\approx 88.08519.\]\[\boxed{\hat y\approx 88.08519+1.46946x}.\]
+\item Solving $136=b_0+b_1x$ gives $\boxed{\hat x=(136-b_0)/b_1\approx 32.60701\text{ years}}$.
+\end{exercisesubparts}
+
+\end{solution}
+
+\begin{exercise}{11.5}
+The following coded temperatures $x$ and amounts of converted sugar $y$ were observed.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+$x$ & $y$ \\
+\midrule
+1 & 8.1 \\
+1.1 & 7.8 \\
+1.2 & 8.5 \\
+1.3 & 9.8 \\
+1.4 & 9.5 \\
+1.5 & 8.9 \\
+1.6 & 8.6 \\
+1.7 & 10.2 \\
+1.8 & 9.3 \\
+1.9 & 9.2 \\
+2 & 10.5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exercisesubparts}
+\item Estimate the regression line.
+\item Estimate the mean converted sugar at coded temperature 1.75.
+\item Plot residuals against temperature and comment.
+\end{exercisesubparts}
+
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item For the least-squares fit, $\bar x=1.5$, $\bar y=9.12727$, $\sum (x_i-\bar x)^2=1.1$, and $\sum (x_i-\bar x)(y_i-\bar y)=1.99$. Thus \[b_1=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2}\approx 1.80909,\qquad b_0=\bar y-b_1\bar x\approx 6.41364.\]\[\boxed{\hat y\approx 6.41364+1.80909x}.\]
+\item Substituting $x=1.75$ into the fitted line gives $\boxed{\hat y\approx 9.57955}$.
+\item The residuals are $e_i=y_i-(b_0+b_1x_i)$. \begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.76\linewidth,height=.46\linewidth,axis lines=left,xlabel={Coded temperature $x$},ylabel={Residual $e$},xmin=0.94,xmax=2.06,ymin=-0.88245455,ymax=1.2088182,tick align=outside,tick label style={font=\small},label style={font=\small},scaled ticks=false,clip=true]
+\addplot[black,dashed,thin,domain=0.94:2.06,samples=2] {0};
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {
+(1,-0.1227272727) (1.1,-0.6036363636) (1.2,-0.08454545455) (1.3,1.034545455) (1.4,0.5536363636) (1.5,-0.2272727273) (1.6,-0.7081818182) (1.7,0.7109090909) (1.8,-0.37) (1.9,-0.6509090909) (2,0.4681818182)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Residuals fluctuate around zero without a clear monotone trend or obvious change in spread; the linear fit is a reasonable initial description.
+\end{exercisesubparts}
+
+\end{solution}
+
+\begin{exercise}{11.6}
+Coded normal stress $x$ and shear resistance $y$ of metal specimens are given below.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+$x$ & $y$ \\
+\midrule
+26.8 & 26.5 \\
+25.4 & 27.3 \\
+28.9 & 24.2 \\
+23.6 & 27.1 \\
+27.7 & 23.6 \\
+23.9 & 25.9 \\
+24.7 & 26.3 \\
+28.1 & 22.5 \\
+26.9 & 21.7 \\
+27.4 & 21.4 \\
+22.6 & 25.8 \\
+25.6 & 24.9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exercisesubparts}
+\item Estimate the regression line.
+\item Estimate shear resistance at normal stress 24.5.
+\end{exercisesubparts}
+
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item For the least-squares fit, $\bar x=25.96667$, $\bar y=24.76667$, $\sum (x_i-\bar x)^2=43.04667$, and $\sum (x_i-\bar x)(y_i-\bar y)=-29.53333$. Thus \[b_1=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2}\approx -0.68608,\qquad b_0=\bar y-b_1\bar x\approx 42.5818.\]\[\boxed{\hat y\approx 42.5818-0.68608x}.\]
+\item Substituting $x=24.5$ into the fitted line gives $\boxed{\hat y\approx 25.77291}$.
+\end{exercisesubparts}
+
+\end{solution}
+
+\begin{exercise}{11.7}
+The pilot plot data from Daniel and Wood (1971) relate acid content by titration $y$ to organic acid content by extraction and weighing $x$.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+$x$ & $y$ \\
+\midrule
+123 & 76 \\
+55 & 62 \\
+100 & 66 \\
+75 & 58 \\
+159 & 88 \\
+109 & 70 \\
+48 & 37 \\
+138 & 82 \\
+164 & 88 \\
+28 & 43 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exercisesubparts}
+\item Plot the data; does a linear model appear suitable?
+\item Fit a simple linear regression.
+\item Graph the fitted line on the plot.
+\end{exercisesubparts}
+
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item The observations and fitted regression line are shown below.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.76\linewidth,height=.46\linewidth,axis lines=left,xlabel={Organic acid content $x$},ylabel={Titration acid content $y$},xmin=19.84,xmax=172.16,ymin=31.9,ymax=94.744393,tick align=outside,tick label style={font=\small},label style={font=\small},scaled ticks=false,clip=true]
+\addplot[black,thick,domain=28.0:164.0,samples=2] {31.7086603632+(0.353266663031)*x};
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {
+(123,76) (55,62) (100,66) (75,58) (159,88) (109,70) (48,37) (138,82) (164,88) (28,43)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The points exhibit a strong positive, roughly linear association. A linear model is plausible.
+\item For the least-squares fit, $\bar x=99.9$, $\bar y=67$, $\sum (x_i-\bar x)^2=20168.9$, and $\sum (x_i-\bar x)(y_i-\bar y)=7125$. Thus \[b_1=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2}\approx 0.35327,\qquad b_0=\bar y-b_1\bar x\approx 31.70866.\]\[\boxed{\hat y\approx 31.70866+0.35327x}.\]
+\item The fitted line is included in the plot in part (a).
+\end{exercisesubparts}
+
+\end{solution}
+
+\begin{exercise}{11.8}
+At a college, students scoring below 35 on a mathematics placement test are assigned to a remedial class. Placement scores $x$ and final course grades $y$ for 20 students in the regular course are given.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$x$ & $y$ & $x$ & $y$ \\
+\midrule
+50 & 53 & 90 & 54 \\
+35 & 41 & 80 & 91 \\
+35 & 61 & 60 & 48 \\
+40 & 56 & 60 & 71 \\
+55 & 68 & 60 & 71 \\
+65 & 36 & 40 & 47 \\
+35 & 11 & 55 & 53 \\
+60 & 70 & 50 & 68 \\
+90 & 79 & 65 & 57 \\
+35 & 59 & 50 & 79 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exercisesubparts}
+\item Plot a scatter diagram.
+\item Find the regression line predicting course grade from placement score.
+\item Graph the fitted line on the scatter diagram.
+\item If 60 is the minimum passing grade, below which placement score should students be denied admission?
+\end{exercisesubparts}
+
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item The observations and fitted regression line are shown below.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.76\linewidth,height=.46\linewidth,axis lines=left,xlabel={Placement score $x$},ylabel={Course grade $y$},xmin=31.7,xmax=93.3,ymin=3,ymax=99,tick align=outside,tick label style={font=\small},label style={font=\small},scaled ticks=false,clip=true]
+\addplot[black,thick,domain=35.0:90.0,samples=2] {32.5059144677+(0.471064604186)*x};
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {
+(50,53) (35,41) (35,61) (40,56) (55,68) (65,36) (35,11) (60,70) (90,79) (35,59) (90,54) (80,91) (60,48) (60,71) (60,71) (40,47) (55,53) (50,68) (65,57) (50,79)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item For the least-squares fit, $\bar x=55.5$, $\bar y=58.65$, $\sum (x_i-\bar x)^2=5495$, and $\sum (x_i-\bar x)(y_i-\bar y)=2588.5$. Thus \[b_1=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2}\approx 0.47106,\qquad b_0=\bar y-b_1\bar x\approx 32.50591.\]\[\boxed{\hat y\approx 32.50591+0.47106x}.\]
+\item The fitted line is included in the plot in part (a).
+\item Solving $60=b_0+b_1x$ gives $\boxed{\hat x=(60-b_0)/b_1\approx 58.36585}$.
+The fitted grade reaches 60 at this score; for integer scores, a cutoff of 59 is indicated by the fitted model.
+\end{exercisesubparts}
+
+\end{solution}
+
+\begin{exercise}{11.9}
+A retailer records weekly advertising expenditures $x$ (dollars) and sales $y$ (dollars).
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+$x$ & $y$ \\
+\midrule
+40 & 385 \\
+20 & 400 \\
+25 & 395 \\
+20 & 365 \\
+30 & 475 \\
+50 & 440 \\
+40 & 490 \\
+20 & 420 \\
+50 & 560 \\
+40 & 525 \\
+25 & 480 \\
+50 & 510 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exercisesubparts}
+\item Plot a scatter diagram.
+\item Find the regression line.
+\item Estimate weekly sales at advertising costs of \$35.
+\item Plot residuals against advertising cost and comment.
+\end{exercisesubparts}
+
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item The scatter diagram is shown below.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.76\linewidth,height=.46\linewidth,axis lines=left,xlabel={Advertising cost $x$ (\$)},ylabel={Sales $y$ (\$)},xmin=18.2,xmax=51.8,ymin=345.5,ymax=579.5,tick align=outside,tick label style={font=\small},label style={font=\small},scaled ticks=false,clip=true]
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {
+(40,385) (20,400) (25,395) (20,365) (30,475) (50,440) (40,490) (20,420) (50,560) (40,525) (25,480) (50,510)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item For the least-squares fit, $\bar x=34.16667$, $\bar y=453.75$, $\sum (x_i-\bar x)^2=1641.66667$, and $\sum (x_i-\bar x)(y_i-\bar y)=5287.5$. Thus \[b_1=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2}\approx 3.22081,\qquad b_0=\bar y-b_1\bar x\approx 343.70558.\]\[\boxed{\hat y\approx 343.70558+3.22081x}.\]
+\item Substituting $x=35$ into the fitted line gives $\boxed{\hat y\approx 456.43401\text{ dollars}}$.
+\item The residuals are $e_i=y_i-(b_0+b_1x_i)$. \begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.76\linewidth,height=.46\linewidth,axis lines=left,xlabel={Advertising cost $x$ (\$)},ylabel={Residual $e$},xmin=18.2,xmax=51.8,ymin=-101.86929,ymax=70.10533,tick align=outside,tick label style={font=\small},label style={font=\small},scaled ticks=false,clip=true]
+\addplot[black,dashed,thin,domain=18.2:51.8,samples=2] {0};
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {
+(40,-87.53807107) (20,-8.121827411) (25,-29.22588832) (20,-43.12182741) (30,34.67005076) (50,-64.74619289) (40,17.46192893) (20,11.87817259) (50,55.25380711) (40,52.46192893) (25,55.77411168) (50,5.253807107)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Residuals appear on both sides of zero with substantial dispersion at repeated costs; there is no compelling systematic curvature in this small sample.
+\end{exercisesubparts}
+
+\end{solution}
+
+\begin{exercise}{11.11}
+Engine thrust $y$ is related to exhaust temperature $x$ (${}^\circ$F), with other important variables held constant.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+$x$ & $y$ \\
+\midrule
+1760 & 4300 \\
+1652 & 4650 \\
+1485 & 3200 \\
+1390 & 3150 \\
+1820 & 4950 \\
+1665 & 4010 \\
+1550 & 3810 \\
+1700 & 4500 \\
+1270 & 3008 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exercisesubparts}
+\item Plot the data.
+\item Fit a simple linear regression and plot the line.
+\end{exercisesubparts}
+
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item The observations and fitted regression line are shown below.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.76\linewidth,height=.46\linewidth,axis lines=left,xlabel={Exhaust temperature $x$ (${}^\circ$F)},ylabel={Thrust $y$},xmin=1237,xmax=1853,ymin=2597.3011,ymax=5144.2,tick align=outside,tick label style={font=\small},label style={font=\small},scaled ticks=false,clip=true]
+\addplot[black,thick,domain=1270.0:1820.0,samples=2] {-1847.63300364+(3.65286153322)*x};
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {
+(1760,4300) (1652,4650) (1485,3200) (1390,3150) (1820,4950) (1665,4010) (1550,3810) (1700,4500) (1270,3008)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item For the least-squares fit, $\bar x=1588$, $\bar y=3953.11111$, $\sum (x_i-\bar x)^2=258358$, and $\sum (x_i-\bar x)(y_i-\bar y)=943746$. Thus \[b_1=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2}\approx 3.65286,\qquad b_0=\bar y-b_1\bar x\approx -1847.633.\]\[\boxed{\hat y\approx -1847.633+3.65286x}.\]
+\end{exercisesubparts}
+
+\end{solution}
+
+\begin{exercise}{11.12}
+An experimental pilot plant records ambient temperature $x$ (${}^\circ$F) and electricity consumption $y$ (BTU), holding other factors constant.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+$x$ & $y$ \\
+\midrule
+27 & 250 \\
+45 & 285 \\
+72 & 320 \\
+58 & 295 \\
+31 & 265 \\
+60 & 298 \\
+34 & 267 \\
+74 & 321 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exercisesubparts}
+\item Plot the data.
+\item Estimate the slope and intercept.
+\item Predict consumption at $65^\circ$F.
+\end{exercisesubparts}
+
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item The scatter diagram is shown below.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.76\linewidth,height=.46\linewidth,axis lines=left,xlabel={Temperature $x$ (${}^\circ$F)},ylabel={Power consumption $y$ (BTU)},xmin=24.18,xmax=76.82,ymin=242.9,ymax=328.1,tick align=outside,tick label style={font=\small},label style={font=\small},scaled ticks=false,clip=true]
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {
+(27,250) (45,285) (72,320) (58,295) (31,265) (60,298) (34,267) (74,321)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item For the least-squares fit, $\bar x=50.125$, $\bar y=287.625$, $\sum (x_i-\bar x)^2=2394.875$, and $\sum (x_i-\bar x)(y_i-\bar y)=3314.375$. Thus \[b_1=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2}\approx 1.38394,\qquad b_0=\bar y-b_1\bar x\approx 218.25476.\]\[\boxed{\hat y\approx 218.25476+1.38394x}.\]
+\item Substituting $x=65$ into the fitted line gives $\boxed{\hat y\approx 308.21118\text{ BTU}}$.
+\end{exercisesubparts}
+
+\end{solution}
+
+\begin{exercise}{11.13}
+Daily rainfall $x$ (0.01 cm) and particulate removed $y$ ($\mu$g/m$^3$) were recorded.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+$x$ & $y$ \\
+\midrule
+4.3 & 126 \\
+4.5 & 121 \\
+5.9 & 116 \\
+5.6 & 118 \\
+6.1 & 114 \\
+5.2 & 118 \\
+3.8 & 132 \\
+2.1 & 141 \\
+7.5 & 108 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exercisesubparts}
+\item Find the regression line predicting particulate removed.
+\item Estimate particulate removed at $x=4.8$.
+\end{exercisesubparts}
+
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item For the least-squares fit, $\bar x=5$, $\bar y=121.55556$, $\sum (x_i-\bar x)^2=19.26$, and $\sum (x_i-\bar x)(y_i-\bar y)=-121.8$. Thus \[b_1=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2}\approx -6.32399,\qquad b_0=\bar y-b_1\bar x\approx 153.17549.\]\[\boxed{\hat y\approx 153.17549-6.32399x}.\]
+\item Substituting $x=4.8$ into the fitted line gives $\boxed{\hat y\approx 122.82035\text{ }\mu\text{g/m}^3}$.
+\end{exercisesubparts}
+
+\end{solution}
+
+\begin{exercise}{11.15(a)}
+With reference to Exercise 11.1, evaluate $s^2$.
+\end{exercise}
+
+\begin{solution}
+For the fitted line of Exercise 11.1, the error sum of squares is \[\mathrm{SSE}=\sum_{i=1}^{25}(y_i-b_0-b_1x_i)^2\approx 4056.32492.\] There are two fitted coefficients, so \[\boxed{s^2=\frac{\mathrm{SSE}}{n-2}\approx 176.36195}.\]
+\end{solution}
+
+\begin{exercise}{11.16(a)}
+With reference to Exercise 11.2, evaluate $s^2$.
+\end{exercise}
+
+\begin{solution}
+For the fitted line of Exercise 11.2, the error sum of squares is \[\mathrm{SSE}=\sum_{i=1}^{9}(y_i-b_0-b_1x_i)^2\approx 2653.98547.\] There are two fitted coefficients, so \[\boxed{s^2=\frac{\mathrm{SSE}}{n-2}\approx 379.14078}.\]
+\end{solution}
+
+\begin{exercise}{11.17(a)}
+With reference to Exercise 11.5, evaluate $s^2$.
+\end{exercise}
+
+\begin{solution}
+For the fitted line of Exercise 11.5, the error sum of squares is \[\mathrm{SSE}=\sum_{i=1}^{11}(y_i-b_0-b_1x_i)^2\approx 3.60173.\] There are two fitted coefficients, so \[\boxed{s^2=\frac{\mathrm{SSE}}{n-2}\approx 0.40019}.\]
+\end{solution}
+
+\begin{exercise}{11.18(a)}
+With reference to Exercise 11.6, evaluate $s^2$.
+\end{exercise}
+
+\begin{solution}
+For the fitted line of Exercise 11.6, the error sum of squares is \[\mathrm{SSE}=\sum_{i=1}^{12}(y_i-b_0-b_1x_i)^2\approx 26.88452.\] There are two fitted coefficients, so \[\boxed{s^2=\frac{\mathrm{SSE}}{n-2}\approx 2.68845}.\]
+\end{solution}
+
+\begin{exercise}{11.19(a)}
+With reference to Exercise 11.3, evaluate $s^2$.
+\end{exercise}
+
+\begin{solution}
+For the fitted line of Exercise 11.3, the error sum of squares is \[\mathrm{SSE}=\sum_{i=1}^{18}(y_i-b_0-b_1x_i)^2\approx 105.89206.\] There are two fitted coefficients, so \[\boxed{s^2=\frac{\mathrm{SSE}}{n-2}\approx 6.61825}.\]
+\end{solution}
+
+\begin{exercise}{11.28}
+Consider the regression-through-the-origin model
+\[Y_i=\beta_1x_i+\varepsilon_i\;(i=1,\dots,n),\]
+where the errors are independent with mean zero and common variance $\sigma^2$. Assume $\sum_{i=1}^n x_i^2>0$.
+\begin{exercisesubparts}
+\item Show that the least-squares estimate of the slope is $b_1=\sum_{i=1}^n x_iy_i/\sum_{i=1}^n x_i^2$.
+\item Show that $\Var(B_1)=\sigma^2/\sum_{i=1}^n x_i^2$.
+\item Show that $B_1$ is unbiased for $\beta_1$.
+\end{exercisesubparts}
+\end{exercise}
+
+\begin{solution}
+\begin{exercisesubparts}
+\item For an observed sample, minimize $Q(b)=\sum_{i=1}^n(y_i-bx_i)^2$. Differentiating gives
+\[Q'(b)=-2\sum_{i=1}^nx_i(y_i-bx_i),\qquad Q''(b)=2\sum_{i=1}^nx_i^2>0.\]
+Thus the unique minimizer is $b_1=\sum_{i=1}^nx_iy_i/\sum_{i=1}^nx_i^2$.
+\item Replacing $y_i$ by $Y_i$ gives
+\[B_1=\frac{\sum_{i=1}^nx_iY_i}{\sum_{i=1}^nx_i^2}=\beta_1+\frac{\sum_{i=1}^nx_i\varepsilon_i}{\sum_{i=1}^nx_i^2}.\]
+By independence,
+\[\Var(B_1)=\frac{\sum_{i=1}^nx_i^2\sigma^2}{(\sum_{i=1}^nx_i^2)^2}=\frac{\sigma^2}{\sum_{i=1}^nx_i^2}.\]
+\item Since $\Exp(\varepsilon_i)=0$,
+\[\Exp(B_1)=\beta_1+\frac{\sum_{i=1}^nx_i\Exp(\varepsilon_i)}{\sum_{i=1}^nx_i^2}=\beta_1.\]
+Hence $B_1$ is unbiased.
+\end{exercisesubparts}
+\end{solution}
+
+\end{document}

@@ -161,4 +161,35 @@ In $G_1$, vertices of opposite parity are adjacent, and any two distinct vertice
 Every vertex $v\in V$ has exactly $500$ neighbors distinct from $v$ in $G_1$, namely the vertices of opposite parity. In $G_2$, it has exactly $499$ such neighbors, namely the other vertices of the same parity. An isomorphism preserves the number of neighbors distinct from each vertex, so $G_1\not\cong G_2$. Counting only distinct neighbors avoids any ambiguity from the loops $(v,v)\in E_2$ in the given definition.
 \end{solution}
 
+
+\begin{problem}{4.1}
+Let $G$ be a simple graph with $2n$ vertices. Show that if $G$ has at least $n^2+1$ edges, then $G$ is not bipartite.
+\end{problem}
+
+\begin{solution}
+Suppose that $G$ is bipartite, with parts $V_1$ and $V_2$. Let $a=|V_1|$ and $b=|V_2|$. Then $a+b=2n$. Every edge joins a vertex of $V_1$ to a vertex of $V_2$, and since $G$ is simple, there is at most one edge for each such pair. Hence
+\[
+    |E(G)|\leq ab=\frac{(a+b)^2-(a-b)^2}{4}\leq n^2.
+\]
+This contradicts $|E(G)|\geq n^2+1$. Therefore $G$ is not bipartite.
+\end{solution}
+
+\begin{problem}{4.2}
+Let $K_{n, m}$ be the complete bipartite graph with parts of sizes $n$ and $m$, where $n, m\geq2$. Show that $K_{n, m}$ is Hamiltonian if and only if $n=m$. (Hint: Use proof by contradiction and the parity of the vertices visited in a Hamiltonian cycle.)
+\end{problem}
+
+\begin{solution}
+Suppose that $K_{n, m}$ has a Hamiltonian cycle. Since every edge joins vertices from different parts, the vertices visited by the cycle alternate between the two parts. The cycle returns to its starting vertex, so it visits equally many vertices from each part. As a Hamiltonian cycle visits every vertex exactly once before returning, we must have $n=m$.
+
+Conversely, suppose that $n=m$. Write the two parts as $V_1=\{v_1, \ldots, v_n\}$ and $V_2=\{u_1, \ldots, u_n\}$. Since all pairs of vertices from different parts are adjacent,
+\[
+    (v_1, u_1, v_2, u_2, \ldots, v_n, u_n, v_1)
+\]
+is a Hamiltonian cycle. Therefore $K_{n, m}$ is Hamiltonian if and only if $n=m$.
+\end{solution}
+
+\begin{remark}
+For the sufficiency, one may also use Dirac's Theorem: when $n=m\geq2$, the graph $K_{n, n}$ has $2n\geq4$ vertices and $\delta(K_{n, n})=n$, so it is Hamiltonian.
+\end{remark}
+
 \end{document}

@@ -916,4 +916,80 @@ Hence $S^2$ is an unbiased estimator of $\sigma^2$.
 \end{problemsubparts}
 \end{solution}
 
+\begin{problem}{10.1}
+A beverage machine is designed to dispense an average of 200 milliliters per cup. Assume that the amount dispensed is normally distributed with unknown mean $\mu$ and known standard deviation $10$ milliliters. A random sample of 25 cups is selected. If $196<\bar X<204$, the machine is considered to be operating satisfactorily; otherwise, we conclude that $\mu\ne200$.
+\begin{problemsubparts}
+\item State the null and alternative hypotheses.
+\item Find the probability of committing a Type I error.
+\item Find the probability of committing a Type II error when $\mu=206$ milliliters.
+\end{problemsubparts}
+The following approximate standard normal probabilities are provided, where $\Phi(z)=\Prob(Z\leq z)$:
+\[
+\begin{aligned}
+\Phi(-5)&\approx0.0000,& \Phi(-3)&\approx0.0013,\\
+\Phi(-2)&\approx0.0228,& \Phi(-1)&\approx0.1587.
+\end{aligned}
+\]
+\end{problem}
+
+\begin{solution}
+\begin{problemsubparts}
+\item The hypotheses are
+\[\boxed{H_0:\mu=200,\qquad H_1:\mu\ne200}.\]
+The rejection region is $\bar X\leq196$ or $\bar X\geq204$.
+\item The sampling distribution is $\bar X\sim\mathcal N(\mu,10^2/25)=\mathcal N(\mu,4)$. Under $H_0$,
+\[
+\begin{aligned}
+\alpha&=\Prob_{200}(\bar X\leq196\text{ or }\bar X\geq204)\\
+&=\Phi(-2)+1-\Phi(2)=2\Phi(-2)\approx\boxed{0.0456}.
+\end{aligned}
+\]
+\item At $\mu=206$, nonrejection of $H_0$ is a Type II error. Hence
+\[
+\begin{aligned}
+\beta(206)&=\Prob_{206}(196<\bar X<204)\\
+&=\Phi\left(\frac{204-206}{2}\right)-\Phi\left(\frac{196-206}{2}\right)\\
+&=\Phi(-1)-\Phi(-5)\approx\boxed{0.1587}.
+\end{aligned}
+\]
+\end{problemsubparts}
+\end{solution}
+
+\begin{problem}{10.2}
+Let $X_1,\dots,X_n$ ($n\geq2$) be a random sample from a lognormal distribution with unknown parameters $\mu$ and $\sigma^2>0$. Its probability density function is
+\[
+f(x;\mu,\sigma^2)=\frac{1}{x\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(\ln x-\mu)^2}{2\sigma^2}\right)\;(x>0).
+\]
+\begin{problemsubparts}
+\item Obtain the likelihood function and the log-likelihood function for $\mu$ and $\sigma^2$.
+\item Derive the maximum likelihood estimator of $\mu$.
+\item Derive the maximum likelihood estimator of $\sigma^2$.
+\end{problemsubparts}
+You may assume that the likelihood has a unique interior maximizer.
+\end{problem}
+
+\begin{solution}
+\begin{problemsubparts}
+\item For observed data $\mathbf{x}=(x_1,\dots,x_n)$, independence gives
+\[
+\boxed{L(\mu,\sigma^2;\mathbf{x})=(2\pi\sigma^2)^{-n/2}\prod_{i=1}^n\frac{1}{x_i}\exp\left(-\frac{1}{2\sigma^2}\sum_{i=1}^n(\ln x_i-\mu)^2\right)}.
+\]
+Taking the natural logarithm gives
+\[
+\boxed{\begin{aligned}
+\ell(\mu,\sigma^2;\mathbf{x})={}&-\frac n2\ln(2\pi)-\frac n2\ln\sigma^2\\
+&-\sum_{i=1}^n\ln x_i-\frac{1}{2\sigma^2}\sum_{i=1}^n(\ln x_i-\mu)^2.
+\end{aligned}}
+\]
+\item The likelihood is assumed to have a unique interior maximizer. At that point,
+\[\frac{\partial\ell}{\partial\mu}=\frac1{\sigma^2}\sum_{i=1}^n(\ln x_i-\mu)=0.\]
+Thus $\hat\mu_{\mathrm{ML}}=n^{-1}\sum_{i=1}^n\ln x_i$. Replacing observations by random variables gives the estimator
+\[\boxed{\hat M_{\mathrm{ML}}=\frac1n\sum_{i=1}^n\ln X_i}.\]
+\item Differentiating with respect to $\sigma^2$ yields
+\[\frac{\partial\ell}{\partial(\sigma^2)}=-\frac n{2\sigma^2}+\frac{1}{2(\sigma^2)^2}\sum_{i=1}^n(\ln x_i-\mu)^2=0.\]
+Substitution of $\hat\mu_{\mathrm{ML}}$ gives the estimate $\hat\sigma^2_{\mathrm{ML}}=n^{-1}\sum_{i=1}^n(\ln x_i-\hat\mu_{\mathrm{ML}})^2$. The corresponding estimator is
+\[\boxed{\widehat{\Sigma^2}_{\mathrm{ML}}=\frac1n\sum_{i=1}^n(\ln X_i-\hat M_{\mathrm{ML}})^2}.\]
+\end{problemsubparts}
+\end{solution}
+
 \end{document}
