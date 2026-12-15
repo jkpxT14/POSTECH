@@ -27,7 +27,7 @@ Since $S$ lies over a rectangle of positive area, $c\ne0$; otherwise its project
 \[
     \dd S=\sqrt{1+f_x^2+f_y^2}\,\dd x\,\dd y.
 \]
-Here $f_x=-a/c$ and $f_y=-b/c$, so the area factor is
+Here $f_x=-\dfrac ac$ and $f_y=-\dfrac bc$, so the area factor is
 \[
     \sqrt{1+\frac{a^2}{c^2}+\frac{b^2}{c^2}}
     =\frac{\sqrt{a^2+b^2+c^2}}{|c|}=\frac1{|c|}.
@@ -42,29 +42,43 @@ Multiplication by $|c|$ gives the desired identity. \qedhere
 \begin{problem}{7.34}
 A spherical cap of height $h$ on a sphere of radius $R$ has area $2\pi Rh$, a result due to Archimedes. Without evaluating any further surface integrals, show that every spherical zone of height $h$ has the same surface area (Figure 7.35).
 \begin{center}
-\begin{tikzpicture}[>=Stealth,scale=1.05]
+\begin{tikzpicture}[>=Stealth,scale=1.03,font=\small]
+    % Orthographic view from 10 degrees above the equatorial plane.
     \def\R{1.65}
-    \foreach \lo/\hi in {-1.65/-1.25,-0.30/0.10,0.85/1.25}{
-        \pgfmathsetmacro{\lr}{sqrt(max(0,\R*\R-\lo*\lo))}
-        \pgfmathsetmacro{\hr}{sqrt(max(0,\R*\R-\hi*\hi))}
-        \pgfmathsetmacro{\la}{asin(\lo/\R)}
-        \pgfmathsetmacro{\ha}{asin(\hi/\R)}
+    \def\viewangle{10}
+    \pgfmathsetmacro{\vc}{cos(\viewangle)}
+    \pgfmathsetmacro{\vs}{sin(\viewangle)}
+    \foreach \lo/\hi in {-1.45/-1.05,-0.20/0.20,0.85/1.25}{
+        \pgfmathsetmacro{\lr}{sqrt(\R*\R-\lo*\lo)}
+        \pgfmathsetmacro{\hr}{sqrt(\R*\R-\hi*\hi)}
+        \pgfmathsetmacro{\lt}{asin(-\lo*tan(\viewangle)/\lr)}
+        \pgfmathsetmacro{\ht}{asin(-\hi*tan(\viewangle)/\hr)}
+        \pgfmathsetmacro{\la}{asin(\lo/(\R*\vc))}
+        \pgfmathsetmacro{\ha}{asin(\hi/(\R*\vc))}
+        % Connect the visible latitude arcs by the two silhouette arcs.
         \path[fill=gray!20]
-            plot[domain=180:360,samples=30] ({\lr*cos(\x)},{\lo+0.18*\lr*sin(\x)})
-            plot[domain=\la:\ha,samples=20] ({\R*cos(\x)},{\R*sin(\x)})
-            plot[domain=360:180,samples=30] ({\hr*cos(\x)},{\hi+0.18*\hr*sin(\x)})
-            plot[domain={180-\ha}:{180-\la},samples=20] ({\R*cos(\x)},{\R*sin(\x)}) --cycle;
+            plot[domain={180-\lt}:\lt,samples=45] ({\lr*cos(\x)},{\lo*\vc-\lr*\vs*sin(\x)})
+            -- plot[domain=\la:\ha,samples=20] ({\R*cos(\x)},{\R*sin(\x)})
+            -- plot[domain=\ht:{180-\ht},samples=45] ({\hr*cos(\x)},{\hi*\vc-\hr*\vs*sin(\x)})
+            -- plot[domain={180-\ha}:{180-\la},samples=20] ({\R*cos(\x)},{\R*sin(\x)}) -- cycle;
+    }
+    \foreach \z in {-1.45,-1.05,-0.20,0.20,0.85,1.25}{
+        \pgfmathsetmacro{\rr}{sqrt(\R*\R-\z*\z)}
+        \pgfmathsetmacro{\ta}{asin(-\z*tan(\viewangle)/\rr)}
+        \draw[densely dashed,gray] plot[domain={180-\ta}:{360+\ta},samples=45]
+            ({\rr*cos(\x)},{\z*\vc-\rr*\vs*sin(\x)});
+        \draw plot[domain=\ta:{180-\ta},samples=45]
+            ({\rr*cos(\x)},{\z*\vc-\rr*\vs*sin(\x)});
     }
     \draw (0,0) circle (\R);
-    \foreach \z in {-1.25,-0.30,0.10,0.85,1.25}{
-        \pgfmathsetmacro{\rr}{sqrt(\R*\R-\z*\z)}
-        \pgfmathsetmacro{\er}{0.18*\rr}
-        \draw[densely dashed] (\rr,\z) arc[start angle=0,end angle=180,x radius=\rr cm,y radius=\er cm];
-        \draw (-\rr,\z) arc[start angle=180,end angle=360,x radius=\rr cm,y radius=\er cm];
-    }
-    \foreach \lo/\hi in {-1.65/-1.25,-0.30/0.10,0.85/1.25}{
-        \draw[gray] (1.7,\lo)--(2.3,\lo) (1.7,\hi)--(2.3,\hi);
-        \draw[<->] (2.15,\lo)--(2.15,\hi) node[midway,right] {$h$};
+    \foreach \lo/\hi in {-1.45/-1.05,-0.20/0.20,0.85/1.25}{
+        \pgfmathsetmacro{\ly}{\lo/\vc}
+        \pgfmathsetmacro{\hy}{\hi/\vc}
+        \pgfmathsetmacro{\lx}{sqrt(\R*\R-\ly*\ly)}
+        \pgfmathsetmacro{\hx}{sqrt(\R*\R-\hy*\hy)}
+        \draw[thin,gray] ({\lx+.05},\ly)--(2.25,\ly)
+            ({\hx+.05},\hy)--(2.25,\hy);
+        \draw[<->,thin] (2.12,\ly)--(2.12,\hy) node[midway,right=2pt] {$h$};
     }
 \end{tikzpicture}
 
@@ -72,14 +86,14 @@ A spherical cap of height $h$ on a sphere of radius $R$ has area $2\pi Rh$, a re
 \end{center}
 \end{problem}
 \begin{solution}
-Measure heights downward from the top of the sphere. A zone between levels at depths $h_1$ and $h_2$, where $0\le h_1<h_2\le2R$, is the difference of two spherical caps. Its height is $h=h_2-h_1$. The area formula for caps therefore gives
+Measure heights downward from the top of the sphere. A spherical zone $S$ between levels at depths $h_1$ and $h_2$, where $0\le h_1<h_2\le2R$, is the difference of two spherical caps. Its height is $h=h_2-h_1$. Subtracting the area of the smaller cap from that of the larger cap gives
 \[
 \begin{aligned}
     \area(S)&=2\pi Rh_2-2\pi Rh_1\\
     &=2\pi R(h_2-h_1)=\boxed{2\pi Rh}.
 \end{aligned}
 \]
-The same formula applies to a cap at either pole, including the case $h_1=0$. Thus the area depends on the height of the zone, not its position on the sphere. \qedhere
+Thus the area depends only on $R$ and $h$, not on the position of the zone. \qedhere
 \end{solution}
 
 \begin{problem}{7.35}
@@ -109,7 +123,7 @@ Let $\mathbf r(u, v)=(\sqrt2\,uv, u^2, v^2)$, where $1\le u\le2$ and $1\le v\le2
         &=2\sqrt2(u^2+v^2)>0.
     \end{aligned}
     \]
-    Thus the two partial derivative vectors are linearly independent everywhere on the parameter rectangle. Moreover, $u=\sqrt y$ and $v=\sqrt z$ are uniquely determined by a point of the image. Hence $\mathbf r$ is a regular parametrization of its surface. Substitution gives $x^2=(\sqrt2\,uv)^2=2u^2v^2=2yz$, as required.
+    Thus the partial derivative vectors are linearly independent, and their components are continuous and bounded on the parameter rectangle. Moreover, $u=\sqrt y$ and $v=\sqrt z$ are uniquely determined by a point of the image. Hence $\mathbf r$ parametrizes a smooth surface by Definition 7.7. Substitution gives $x^2=(\sqrt2\,uv)^2=2u^2v^2=2yz$, as required.
     \item The surface area element is $\dd S=2\sqrt2(u^2+v^2)\,\dd u\,\dd v$. Hence
     \[
     \begin{aligned}
@@ -132,7 +146,7 @@ Let $S$ be the cylindrical surface $x^2+y^2=r^2$, $0\le z\le h$, where $r, h>0$.
 \begin{problemsubparts}
     \item Verify that a parametrization of $S$ is
     \[
-        \mathbf r(u, v)=(r\cos u, r\sin u, v),\quad 0\le u\le2\pi,\quad 0\le v\le h.
+        \mathbf r(u, v)=(r\cos u, r\sin u, v)\;(0\le u\le2\pi,\ 0\le v\le h).
     \]
     \item Use this parametrization to show that $\area(S)=2\pi rh$.
     \item Evaluate $\displaystyle\iint_S y\,\dd S$.
@@ -141,8 +155,7 @@ Let $S$ be the cylindrical surface $x^2+y^2=r^2$, $0\le z\le h$, where $r, h>0$.
 \end{problem}
 \begin{solution}
 \begin{problemsubparts}
-    \item For every parameter pair, $x^2+y^2=r^2(\cos^2u+\sin^2u)=r^2$ and $z=v\in[0, h]$. Conversely every point of the cylindrical surface admits such a polar angle $u$ and height $v$. Thus the image is exactly $S$, with only the seam repeated at $u=0, 2\pi$.
-    \item The partial derivatives and their cross product are
+    \item For every parameter pair, $x^2+y^2=r^2(\cos^2u+\sin^2u)=r^2$ and $z=v\in[0, h]$. Conversely every point of the cylindrical surface admits such a polar angle $u$ and height $v$. Thus the image is exactly $S$, and the parametrization is one to one in the interior of the parameter rectangle. The partial derivatives and their cross product are
     \[
     \begin{aligned}
         \mathbf r_u&=(-r\sin u, r\cos u, 0),\\
@@ -150,7 +163,8 @@ Let $S$ be the cylindrical surface $x^2+y^2=r^2$, $0\le z\le h$, where $r, h>0$.
         \mathbf r_u\times\mathbf r_v&=(r\cos u, r\sin u, 0).
     \end{aligned}
     \]
-    Their cross product has norm $r>0$. Therefore $\dd S=r\,\dd u\,\dd v$ and
+    The partial derivatives are continuous and bounded, and their cross product has norm $r>0$. Thus Definition 7.7 is satisfied.
+    \item By (a), $\dd S=r\,\dd u\,\dd v$, so
     \[
         \area(S)=\int_0^h\int_0^{2\pi}r\,\dd u\,\dd v=\boxed{2\pi rh}.
     \]
@@ -179,6 +193,16 @@ Find the flux of the constant vector field $\mathbf F=(2, 3, 4)$ through each of
     \newcommand{\bottomface}{\path[face] (0,0,0)--(1,0,0)--(1,2,0)--(0,2,0)--cycle;}
     \newcommand{\topface}{\path[face] (0,0,1)--(1,0,1)--(1,2,1)--(0,2,1)--cycle;}
     \newcommand{\boxaxes}{\draw[axes] (0,0,0)--(1.65,0,0) node[below] {$x$};\draw[axes] (0,0,0)--(0,2.7,0) node[right] {$y$};\draw[axes] (0,0,0)--(0,0,1.48) node[above] {$z$};\node[below right] at (1,0,0) {$1$};\node[left] at (0,0,1) {$1$};}
+    \newcommand{\boxaxesoccluded}{%
+        \draw[axes] (0,0,0)--(1.65,0,0) node[below] {$x$};
+        \draw[thin] (0,0,0)--(0,{2-0.65/1.05},0);
+        \draw[thin,densely dashed] (0,{2-0.65/1.05},0)--(0,2,0);
+        \draw[axes] (0,2,0)--(0,2.7,0) node[right] {$y$};
+        \draw[thin] (0,0,0)--(0,0,{1-0.65/1.05});
+        \draw[thin,densely dashed] (0,0,{1-0.65/1.05})--(0,0,1);
+        \draw[axes] (0,0,1)--(0,0,1.48) node[above] {$z$};
+        \node[below right] at (1,0,0) {$1$};
+        \node[left] at (0,0,1) {$1$};}
     \newcommand{\ynormalleft}{\draw[normal] (.5,0,.5)--(.5,-.65,.5) node[left] {$\mathbf n$};}
     \newcommand{\ynormalright}{\draw[normal] (.5,2,.5)--(.5,2.65,.5) node[right] {$\mathbf n$};}
     \newcommand{\znormalbottom}{\draw[normal] (.5,1,0)--(.5,1,-.65) node[below] {$\mathbf n$};}
@@ -192,13 +216,13 @@ Find the flux of the constant vector field $\mathbf F=(2, 3, 4)$ through each of
         \node[above right] at (0,2,0) {$2$};\node at (-.2,-.65,1.6) {(b)};
     \end{scope}
     \begin{scope}[shift={(-.4cm,-3.5cm)}]
-        \draw[densely dashed,gray] (1,0,0)--(1,2,0)--(1,2,1) (1,0,0)--(1,0,1);
-        \rightface\topface\boxaxes\ynormalright\znormaltop
+        \draw[densely dashed,gray,thin] (1,0,0)--(1,2,0) (1,0,0)--(1,0,1);
+        \rightface\topface\boxaxesoccluded\ynormalright\znormaltop
         \node[below] at (0,2,0) {$2$};\node at (-.2,-.65,1.6) {(c)};
     \end{scope}
     \begin{scope}[shift={(4.5cm,-3.5cm)}]
-        \bottomface\leftface\rightface\topface\boxaxes\ynormalleft\ynormalright\znormaltop\znormalbottom
-        \node[below] at (0,2,0) {$2$};\node at (-.2,-.65,1.6) {(d)};
+        \bottomface\leftface\rightface\topface\boxaxesoccluded\ynormalleft\ynormalright\znormaltop\znormalbottom
+        \node[below=2pt] at (0,2,0) {$2$};\node at (-.2,-.65,1.6) {(d)};
     \end{scope}
 \end{tikzpicture}
 
@@ -257,7 +281,9 @@ For the oriented surface $S$ in Figure 7.37, determine which of the following fl
     \path[fill=gray!20,draw] (0,0,0)--(1,0,0)--(1,0,2)--(0,0,2)--cycle;
     \path[fill=gray!20,draw] (0,3,0)--(1,3,0)--(1,3,1.3)--(0,3,1.3)--cycle;
     \draw[->] (0,0,0)--(1.65,0,0) node[below] {$x$};
-    \draw[->] (0,0,0)--(0,3.8,0) node[right] {$y$};
+    \draw (0,0,0)--(0,{3-0.8/1.3},0);
+    \draw[densely dashed] (0,{3-0.8/1.3},0)--(0,3,0);
+    \draw[->] (0,3,0)--(0,3.8,0) node[right] {$y$};
     \draw[->] (0,0,0)--(0,0,2.5) node[above] {$z$};
     \draw[->,thick] (.5,0,1)--(.5,-.6,1) node[left] {$\mathbf n$};
     \draw[->,thick] (.5,3,.7)--(.5,3.6,.7) node[right] {$\mathbf n$};
@@ -292,21 +318,24 @@ Let $S$ be the sphere of radius $R>0$ centered at the origin, and consider the i
 \]
 Show that the outward flux is $4\pi$, independent of $R$ (Figure 7.38).
 \begin{center}
-\begin{tikzpicture}[>=Stealth,scale=.85]
+\begin{tikzpicture}[>=Stealth,scale=1.02,font=\small]
     \draw (0,0) circle (1.5);
-    \draw[densely dashed] (1.5,0) arc[start angle=0,end angle=180,x radius=1.5cm,y radius=.35cm];
-    \draw (-1.5,0) arc[start angle=180,end angle=360,x radius=1.5cm,y radius=.35cm];
-    \fill (0,0) circle (1.5pt) node[below left] {$0$};
-    \draw[thin] (0,0)--(30:1.5) node[midway,above left] {$R$};
-    \foreach \a in {30,90,150,210,270,330}{\draw[->,thick] (\a:1.5)--(\a:2.12);}
-    \node[right] at (30:2.12) {$\mathbf F$};
+    \draw (0,0) circle (.90);
+    \foreach \a in {28,152,270}{
+        \draw[-{Stealth[length=3.4pt,width=3.4pt]},thick] (\a:.90)--(\a:1.40);
+        \draw[-{Stealth[length=3.4pt,width=3.4pt]},thick] (\a:1.5)--(\a:1.68);
+    }
+    \draw[thin] (0,0)--(65:1.5) node[pos=.83,left=2pt] {$R$};
+    \draw[thin] (0,0)--(-38:.90) node[midway,below=2pt] {$r$};
+    \fill (0,0) circle (1.4pt) node[below left=2pt] {$0$};
+    \node[right=2pt] at (28:1.68) {$\mathbf F$};
 \end{tikzpicture}
 
-\small Figure 7.38. An outward radial field on a sphere.
+\small Figure 7.38. Radial field on concentric spheres (section through the origin).
 \end{center}
 \end{problem}
 \begin{solution}
-At every point of the sphere, $\|\mathbf x\|=R$ and the outward unit normal is $\mathbf n=\mathbf x/R$. Thus the field points in the normal direction and its normal component is
+At every point of the sphere, $\|\mathbf x\|=R$ and the outward unit normal is $\mathbf n=\dfrac{\mathbf x}{R}$. Thus the field points in the normal direction and its normal component is
 \[
     \mathbf F(\mathbf x)\cdot\mathbf n=\frac{\mathbf x\cdot\mathbf x}{R^4}=\frac1{R^2}.
 \]
@@ -399,7 +428,7 @@ On $C_2$, $x=0$, $-1\le y\le1$, and the outward normal is $(-1, 0)$. Hence
 \[
     \int_{C_2}\mathbf F\cdot\mathbf n\,\dd s=\int_{-1}^1(-1)\,\dd y=-2.
 \]
-The total outward flux is $4/15$. Independently, $\nabla\cdot\mathbf F=2xy^2$. The region has horizontal sections $0\le x\le\sqrt{1-y^2}$ for $-1\le y\le1$, so
+The total outward flux is $\dfrac4{15}$. Independently, $\nabla\cdot\mathbf F=2xy^2$. The region has horizontal sections $0\le x\le\sqrt{1-y^2}$ for $-1\le y\le1$, so
 \[
 \begin{aligned}
     \iint_D\nabla\cdot\mathbf F\,\dd A
@@ -407,7 +436,7 @@ The total outward flux is $4/15$. Independently, $\nabla\cdot\mathbf F=2xy^2$. T
     &=\int_{-1}^1(y^2-y^4)\,\dd y=\frac4{15}.
 \end{aligned}
 \]
-Both sides equal $\boxed{4/15}$, verifying the theorem. \qedhere
+Both sides equal $\boxed{\dfrac4{15}}$, verifying the theorem. \qedhere
 \end{solution}
 
 \begin{problem}{8.6}
@@ -420,10 +449,17 @@ Let $\mathbf F(x, y)=(-y, x)$, and let $D$ be the quarter disk $x^2+y^2\le1$, $x
     \draw[->] (0,-.18)--(0,1.3) node[above] {$y$};
     \node at (.33,.36) {$D$};\node[below] at (1,0) {$1$};\node[left] at (0,1) {$1$};
     \begin{scope}[shift={(2.4,0)}]
-        \draw[->] (-.25,0)--(1.75,0) node[right] {$x$};
-        \draw[->] (0,-.2)--(0,1.3) node[above] {$y$};
-        \path[fill=gray!20,draw] (.25,.38) .. controls (.03,.72) and (.48,1.08) .. (.88,.9) .. controls (1.3,1.05) and (1.62,.71) .. (1.45,.42) .. controls (1.16,.16) and (.79,.52) .. (.55,.24) .. controls (.35,.14) and (.3,.24) .. (.25,.38)--cycle;
-        \node at (.86,.63) {$R$};
+        \path[fill=gray!20,draw] (-.16,.86)
+            .. controls (-.25,1.29) and (.13,1.04) .. (.46,.73)
+            .. controls (.85,.38) and (1.05,.61) .. (.70,.84)
+            .. controls (.36,1.14) and (.89,1.14) .. (1.36,1.02)
+            .. controls (1.74,.92) and (2.14,.98) .. (2.06,.81)
+            .. controls (1.87,.47) and (.83,-.33) .. (.16,-.35)
+            .. controls (-.14,-.36) and (-.12,-.22) .. (.02,-.05)
+            .. controls (.20,.18) and (-.02,.54) .. (-.16,.86)--cycle;
+        \draw[->] (-.30,0)--(2.35,0) node[right] {$x$};
+        \draw[->] (0,-.48)--(0,1.45) node[above] {$y$};
+        \node at (1.15,.65) {$R$};
     \end{scope}
 \end{tikzpicture}
 
@@ -483,16 +519,16 @@ On $C_\varepsilon$, use $\mathbf r(t)=(\varepsilon\cos t, \varepsilon\sin t)$ ($
 \begin{problem}{8.10}
 Let $\mathbf F$ be a $C^1$ vector field on an annulus $D$ in $\R^2$ whose inner boundary $C_2$ has radius $1$ and is oriented clockwise, and whose outer boundary $C_1$ has radius $3$ and is oriented counterclockwise. Suppose
 \[
-    \oint_{C_1}\mathbf F\cdot\mathbf t\,\dd s=11,\qquad
-    \oint_{C_2}\mathbf F\cdot\mathbf t\,\dd s=-9,
+    \oint_{C_1}\mathbf F\cdot\mathbf T\,\dd s=11,\qquad
+    \oint_{C_2}\mathbf F\cdot\mathbf T\,\dd s=-9,
 \]
-where $\mathbf t$ is the unit tangent in the given direction. Find the average of the scalar curl of $\mathbf F$ on $D$.
+where $\mathbf T$ is the unit tangent in the given direction. Find the average of the scalar curl of $\mathbf F$ on $D$.
 \end{problem}
 \begin{solution}
-The given directions are the positive boundary orientation of the annulus, including the clockwise inner boundary. Thus Green's Theorem gives
+Write $\mathbf F=(P, Q)$, so its scalar curl is $\operatorname{curl}\mathbf F=Q_x-P_y$. The given directions constitute the positive boundary orientation of the annulus. Thus Green's Theorem gives
 \[
     \iint_D\operatorname{curl}\mathbf F\,\dd A
-    =\oint_{C_1}\mathbf F\cdot\mathbf t\,\dd s+\oint_{C_2}\mathbf F\cdot\mathbf t\,\dd s=11-9=2.
+    =\oint_{C_1}\mathbf F\cdot\mathbf T\,\dd s+\oint_{C_2}\mathbf F\cdot\mathbf T\,\dd s=11-9=2.
 \]
 The area of the annulus is $\pi(3^2-1^2)=8\pi$. Dividing the integral by this area, the average is
 \[

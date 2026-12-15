@@ -53,16 +53,20 @@ To compute the coefficients, integrate by parts on the three intervals. Since $f
            &=\frac{8}{n^2\pi^2}\left(\sin\frac{n\pi}{4}+\sin\frac{3n\pi}{4}\right).
     \end{aligned}
 \]
-Since $\sin(3n\pi/4)=(-1)^{n+1}\sin(n\pi/4)$, the even coefficients vanish. The required displacement is
+Since $\sin(3n\pi/4)=(-1)^{n+1}\sin(n\pi/4)$, the even coefficients vanish. Hence
 \[
     \boxed{\begin{aligned}
         u(x, t)&=\frac{16}{\pi^2}\sum_{n=1}^{\infty}
         \frac{\sin\frac{(2n-1)\pi}{4}}{(2n-1)^2}
         \sin\frac{(2n-1)\pi x}{L}\cos\frac{(2n-1)\pi at}{L}\\
-        &\hspace{0.5em}(0\leq x\leq L, t\geq0).
+        &\;(0\leq x\leq L, t\geq0).
     \end{aligned}}
 \]
-At $t=0$ the sine series recovers the continuous initial displacement. The cosine time factors give zero initial velocity in the formal Fourier solution; the corners of $f$ need not admit a classical derivative of the solution at every point.
+At $t=0$, the sine series recovers $f$. By equation (28) of Section 10.7,
+\[
+    u(x, t)=\frac12(h(x-at)+h(x+at)),
+\]
+where $h$ is the odd $2L$-periodic extension of $f$. Thus the initial velocity is zero wherever $f$ is differentiable. At $x=L/4, 3L/4$, the right time derivative at $t=0$ is $-2a/L$, rather than zero. At these two points the zero initial velocity holds only in the formal Fourier sense.
 \end{solution}
 
 % Boyce Section 10.7, Problem 6(a), presented as a standalone problem.
@@ -101,10 +105,10 @@ Dividing by $ak_n$ and using $\sin((2n-1)\pi/2)=(-1)^{n-1}$ gives
     \boxed{\begin{aligned}
         u(x, t)&=\frac{8L}{a\pi^3}\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{(2n-1)^3}
         \sin\frac{(2n-1)\pi x}{L}\sin\frac{(2n-1)\pi at}{L}\\
-        &\hspace{0.5em}(0\leq x\leq L, t\geq0).
+        &\;(0\leq x\leq L, t\geq0).
     \end{aligned}}
 \]
-The time derivative at $t=0$ recovers the Fourier sine series of $g$.
+The differentiated series converges uniformly since its coefficients are $O(n^{-2})$. At $t=0$ it recovers the continuous initial velocity $g$.
 \end{solution}
 
 % Boyce Section 10.7, Problem 9(a). The final upper endpoint 1 in the
@@ -139,19 +143,19 @@ To match the initial displacement, use the odd sine modes from Problem 39 of Sec
     \begin{aligned}
         c_n&=\frac{2}{L}\int_0^L f(x)\sin(k_nx)\,\dd x\\
            &=\frac{2}{Lk_n}\left(\cos(k_n(L/2-1))-\cos(k_n(L/2+1))\right)\\
-           &=\frac{4}{Lk_n}\sin\frac{k_nL}{2}\sin(k_n).
+           &=\frac{4}{Lk_n}\sin\frac{k_nL}{2}\sin k_n.
     \end{aligned}
 \]
 Hence the formal displacement is
 \[
     \boxed{\begin{aligned}
-        u(x, t)&=\frac{4}{L}\sum_{n=1}^{\infty}\frac{\sin(k_nL/2)\sin(k_n)}{k_n}
+        u(x, t)&=\frac{4}{L}\sum_{n=1}^{\infty}\frac{\sin(k_nL/2)\sin k_n}{k_n}
         \sin(k_nx)\cos(ak_nt)\\
-        &\hspace{0.5em}(0\leq x\leq L, t\geq0),\\
+        &\;(0\leq x\leq L, t\geq0),\\
         k_n&=\frac{(2n-1)\pi}{2L}\;(n\geq1).
     \end{aligned}}
 \]
-At $t=0$, the series represents $f$ at its continuity points and takes the mean value $1/2$ at the two jumps. The discontinuous profile requires the usual Fourier-series interpretation rather than a classical solution at every point of the domain.
+At $t=0$, the series represents $f$ at its continuity points and takes the value $1/2$ at the two jumps. Let $h$ be the even reflection of $f$ about $L$, extended oddly about zero and periodically with period $4L$, with jump values set to the means of the one-sided limits. The traveling-wave form $u(x, t)=\dfrac12(h(x-at)+h(x+at))$ gives zero initial velocity away from the jumps. The initial displacement is recovered in the Fourier sense, not pointwise at the jumps.
 \end{solution}
 
 % Boyce Section 10.8, Problem 5.
@@ -176,7 +180,7 @@ For $\lambda=0$, the radial equation has the general solution $R(r)=A+B\ln r$. B
     \boxed{\begin{aligned}
         u(r, \theta)&=\frac{a_0}{2}+\sum_{n=1}^{\infty}\left(\frac{a}{r}\right)^n
         (a_n\cos(n\theta)+b_n\sin(n\theta))\\
-        &\hspace{0.5em}(r>a, 0\leq\theta<2\pi),\\
+        &\;(r>a, 0\leq\theta<2\pi),\\
         a_n&=\frac{1}{\pi}\int_0^{2\pi}f(\theta)\cos(n\theta)\,\dd\theta
         \;(n\geq0),\\
         b_n&=\frac{1}{\pi}\int_0^{2\pi}f(\theta)\sin(n\theta)\,\dd\theta
@@ -216,7 +220,7 @@ Superpose these modes. At $r=a$, the radial factors are $1$, so the coefficients
         \;(n\geq1).
     \end{aligned}}
 \]
-The sine factors vanish on the diameter, and the positive radial powers give the value $u(0)=0$. The arc data are recovered at interior continuity points. If a continuous solution at both corner points is required, the data there must agree with the zero diameter values.
+The sine factors vanish on the diameter, and the positive radial powers give a continuous extension to the origin with value $0$. The arc data are recovered at interior continuity points. If a continuous solution at both corner points is required, the data there must agree with the zero diameter values.
 \end{solution}
 
 % Boyce Section 10.8, Problem 7(a), presented as a standalone problem.
@@ -280,7 +284,7 @@ At $r=a$ their radial factors are $1$. Expanding $f$ in the Fourier sine series 
         \;(n\geq1).
     \end{aligned}}
 \]
-The powers need not be integers because the angular variable ranges over a sector, not an entire circle. The restriction $0<\alpha<2\pi$ makes the polar angle single-valued within the sector. The positive powers ensure boundedness near the vertex, and the sine series matches the arc data in the Fourier convergence sense.
+The angular interval $(0, \alpha)$ determines a single-valued polar representation, so the radial powers need not be integers. The positive powers give a continuous extension with value $0$ at the vertex, and the sine series matches the arc data in the Fourier convergence sense.
 \end{solution}
 
 % Boyce Section 10.8, Problem 11.
@@ -312,13 +316,13 @@ Let $a_n$ and $b_n$ be the cosine and sine coefficients of the boundary data $g$
     \boxed{\begin{aligned}
         u(r, \theta)&=C+a\sum_{n=1}^{\infty}\frac{1}{n}\left(\frac{r}{a}\right)^n
         (a_n\cos(n\theta)+b_n\sin(n\theta))\\
-        &\hspace{0.5em}(0\leq r<a, 0\leq\theta<2\pi, C\in\R),\\
+        &\;(0\leq r<a, 0\leq\theta<2\pi, C\in\R),\\
         a_n&=\frac{1}{\pi}\int_0^{2\pi}g(\theta)\cos(n\theta)\,\dd\theta,\\
         b_n&=\frac{1}{\pi}\int_0^{2\pi}g(\theta)\sin(n\theta)\,\dd\theta
         \;(n\geq1).
     \end{aligned}}
 \]
-The radial derivative recovers the Fourier series of $g$ at the boundary. At the origin the value is $C$. Adding a constant affects neither Laplace's equation nor the prescribed normal derivative; all nonconstant Fourier coefficients are fixed, while $C$ is arbitrary.
+The radial derivative recovers $g$ at its continuity points on the boundary and the mean of its one-sided limits at jumps, in the Fourier convergence sense. At the origin the value is $C$. Adding a constant affects neither Laplace's equation nor the prescribed normal derivative; all nonconstant Fourier coefficients are fixed, while $C$ is arbitrary.
 \end{solution}
 
 % Boyce Section 10.8, Problem 12(a), presented as a standalone problem.
@@ -351,7 +355,7 @@ Normalize $X_n(x)=\dfrac{\sinh(k_nx)}{\sinh(k_na)}$ so that $X_n(a)=1$. The cond
         k_n&=\frac{(2n-1)\pi}{2b}\;(n\geq1).
     \end{aligned}}
 \]
-The derivative of each sine factor vanishes at $y=b$, since $\cos(k_nb)=0$. At $x=a$, the series reduces to the required sine expansion of $f$ on $(0, b)$.
+The modes vanish on $x=0$ and $y=0$, and their $y$-derivatives vanish at $y=b$ because $\cos(k_nb)=0$. At $x=a$, the series reduces to the odd sine expansion of $f$, recovering the boundary data at its continuity points.
 \end{solution}
 
 % Boyce Section 10.8, Problem 13(a), presented as a standalone problem.
@@ -414,12 +418,12 @@ Superposing both types of modes and setting $y=b$ gives the Fourier cosine expan
 \[
     \boxed{\begin{aligned}
         u(x, y)&=\frac{a_0y}{2b}+\sum_{n=1}^{\infty}a_n\frac{\sinh(k_ny)}{\sinh(k_nb)}\cos(k_nx)\\
-        &\hspace{0.5em}(0<x<a, 0<y<b),\\
+        &\;(0<x<a, 0<y<b),\\
         a_n&=\frac{2}{a}\int_0^a g(x)\cos\frac{n\pi x}{a}\,\dd x\;(n\geq0),\\
         k_n&=\frac{n\pi}{a}\;(n\geq1).
     \end{aligned}}
 \]
-At $y=0$ every term vanishes; at the top the series reduces to the cosine series of $g$. The side derivatives vanish since the derivatives of the cosine factors vanish at $0$ and $a$. Unlike a pure Neumann problem, there is no arbitrary additive constant: the zero mode is determined by the mean of the top boundary data and the zero bottom value.
+At $y=0$ every term vanishes; at the top the cosine series recovers $g$ at its continuity points. The side derivatives vanish since the derivatives of the cosine factors vanish at $0$ and $a$. Unlike a pure Neumann problem, there is no arbitrary additive constant: the zero mode is determined by the mean of the top boundary data and the zero bottom value.
 \end{solution}
 
 \end{document}
