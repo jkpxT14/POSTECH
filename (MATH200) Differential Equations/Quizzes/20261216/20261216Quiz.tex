@@ -1,0 +1,425 @@
+\documentclass[11pt,oneside]{article}
+
+\pdfminorversion=7
+\usepackage{QuizStyle}
+
+\hypersetup{
+    pdftitle={20261216 Quiz for MATH200 Differential Equations},
+    pdfauthor={Jungwoo Kim},
+    pdfsubject={Quiz for MATH200 Differential Equations},
+    pdfcreator={LaTeX}
+}
+
+\begin{document}
+
+\quiztitle{20261216 Quiz}
+
+% Boyce Section 10.7, Problem 1(a), presented as a standalone problem.
+\begin{problem}{10.7.1}
+An elastic string of length $L>0$, with both ends fixed, is set in motion with zero initial velocity. Find the displacement $u(x, t)$, where the wave speed is $a>0$ and the initial displacement is
+\[
+    f(x)=\begin{cases}
+        \dfrac{4x}{L} & (0\leq x\leq L/4)\\[0.4em]
+        1 & (L/4<x<3L/4)\\[0.2em]
+        \dfrac{4(L-x)}{L} & (3L/4\leq x\leq L).
+    \end{cases}
+\]
+\end{problem}
+
+\begin{solution}
+The initial-boundary value problem is
+\[
+    \begin{aligned}
+        u_{tt}&=a^2u_{xx} &&(0<x<L, t>0),\\
+        u(0, t)&=u(L, t)=0 &&(t>0),\\
+        u(x, 0)&=f(x), \quad u_t(x, 0)=0 &&(0<x<L).
+    \end{aligned}
+\]
+Substituting $u(x, t)=X(x)T(t)$ into the wave equation gives the separated equations
+\[
+    X''+\lambda X=0, \quad X(0)=X(L)=0, \qquad T''+a^2\lambda T=0.
+\]
+As in the heat conduction problem, the spatial eigenvalues are $k_n^2$ with $k_n=\dfrac{n\pi}{L}$, and the eigenfunctions are $\sin(k_nx)$ ($n\geq1$). In contrast to the heat equation, the time equation has the general solution $T(t)=A\cos(ak_nt)+B\sin(ak_nt)$. The zero initial velocity is satisfied by choosing the cosine time factors. Superposing these modes gives the formal solution
+\[
+    u(x, t)=\sum_{n=1}^{\infty}b_n\sin(k_nx)\cos(ak_nt),
+    \qquad b_n=\frac{2}{L}\int_0^L f(x)\sin(k_nx)\,\dd x.
+\]
+To compute the coefficients, integrate by parts on the three intervals. Since $f$ is continuous and vanishes at the endpoints, the boundary terms cancel. Its derivative is $4/L$, $0$, and $-4/L$ on the respective open intervals. Hence
+\[
+    \begin{aligned}
+        b_n&=\frac{2}{Lk_n}\int_0^L f'(x)\cos(k_nx)\,\dd x\\
+           &=\frac{8}{L^2k_n}\left(\int_0^{L/4}\cos(k_nx)\,\dd x
+              -\int_{3L/4}^L\cos(k_nx)\,\dd x\right)\\
+           &=\frac{8}{n^2\pi^2}\left(\sin\frac{n\pi}{4}+\sin\frac{3n\pi}{4}\right).
+    \end{aligned}
+\]
+Since $\sin(3n\pi/4)=(-1)^{n+1}\sin(n\pi/4)$, the even coefficients vanish. The required displacement is
+\[
+    \boxed{\begin{aligned}
+        u(x, t)&=\frac{16}{\pi^2}\sum_{n=1}^{\infty}
+        \frac{\sin\frac{(2n-1)\pi}{4}}{(2n-1)^2}
+        \sin\frac{(2n-1)\pi x}{L}\cos\frac{(2n-1)\pi at}{L}\\
+        &\hspace{0.5em}(0\leq x\leq L, t\geq0).
+    \end{aligned}}
+\]
+At $t=0$ the sine series recovers the continuous initial displacement. The cosine time factors give zero initial velocity in the formal Fourier solution; the corners of $f$ need not admit a classical derivative of the solution at every point.
+\end{solution}
+
+% Boyce Section 10.7, Problem 6(a), presented as a standalone problem.
+\begin{problem}{10.7.6}
+An elastic string of length $L>0$, with both ends fixed, is set in motion from equilibrium with initial velocity
+\[
+    g(x)=\begin{cases}
+        \dfrac{2x}{L} & (0\leq x\leq L/2)\\[0.4em]
+        \dfrac{2(L-x)}{L} & (L/2<x\leq L).
+    \end{cases}
+\]
+Find the displacement $u(x, t)$ if the wave speed is $a>0$.
+\end{problem}
+
+\begin{solution}
+The wave equation and the fixed-end conditions are the same as in Problem 10.7.1, but now $u(x, 0)=0$ and $u_t(x, 0)=g(x)$. With $k_n=\dfrac{n\pi}{L}$, the general separated time factor is a linear combination of $\cos(ak_nt)$ and $\sin(ak_nt)$. The zero initial displacement is satisfied by the sine time factors, so
+\[
+    u(x, t)=\sum_{n=1}^{\infty}c_n\sin(k_nx)\sin(ak_nt).
+\]
+Differentiating formally with respect to $t$ and setting $t=0$ gives
+\[
+    u_t(x, 0)=\sum_{n=1}^{\infty}ak_nc_n\sin(k_nx).
+\]
+Thus it is $ak_nc_n$, rather than $c_n$, that must equal the Fourier sine coefficient of $g$. Using integration by parts and the continuity of $g$ at $L/2$, we obtain
+\[
+    \begin{aligned}
+        ak_nc_n&=\frac{2}{L}\int_0^L g(x)\sin(k_nx)\,\dd x\\
+        &=\frac{2}{Lk_n}\int_0^L g'(x)\cos(k_nx)\,\dd x\\
+        &=\frac{4}{L^2k_n}\left(\int_0^{L/2}\cos(k_nx)\,\dd x
+          -\int_{L/2}^L\cos(k_nx)\,\dd x\right)\\
+        &=\frac{8}{n^2\pi^2}\sin\frac{n\pi}{2}.
+    \end{aligned}
+\]
+Dividing by $ak_n$ and using $\sin((2n-1)\pi/2)=(-1)^{n-1}$ gives
+\[
+    \boxed{\begin{aligned}
+        u(x, t)&=\frac{8L}{a\pi^3}\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{(2n-1)^3}
+        \sin\frac{(2n-1)\pi x}{L}\sin\frac{(2n-1)\pi at}{L}\\
+        &\hspace{0.5em}(0\leq x\leq L, t\geq0).
+    \end{aligned}}
+\]
+The time derivative at $t=0$ recovers the Fourier sine series of $g$.
+\end{solution}
+
+% Boyce Section 10.7, Problem 9(a). The final upper endpoint 1 in the
+% printed initial profile is corrected to L, as required by the string domain.
+\begin{problem}{10.7.9}
+An elastic string of length $L>2$ is fixed at $x=0$ and free at $x=L$, so that $u(0, t)=0$ and $u_x(L, t)=0$. It is set in motion with no initial velocity from the position
+\[
+    f(x)=\begin{cases}
+        0 & (0\leq x\leq L/2-1)\\
+        1 & (L/2-1<x<L/2+1)\\
+        0 & (L/2+1\leq x\leq L).
+    \end{cases}
+\]
+Find the displacement $u(x, t)$ if the wave speed is $a>0$.
+\end{problem}
+
+\begin{solution}
+Separating $u_{tt}=a^2u_{xx}$ leads to the spatial problem
+\[
+    X''+\lambda X=0, \quad X(0)=0, \quad X'(L)=0.
+\]
+This is the same mixed eigenvalue problem as in Problem 15 of Section 10.6. Its positive eigenvalues and eigenfunctions are $\lambda_n=k_n^2$ and $\phi_n(x)=\sin(k_nx)$, where
+\[
+    k_n=\frac{(2n-1)\pi}{2L}\;(n\geq1).
+\]
+Indeed, the fixed end selects the sine factor, and the free end requires $\cos(k_nL)=0$. The time equation $T''+a^2k_n^2T=0$ and zero initial velocity select the factor $\cos(ak_nt)$. Therefore
+\[
+    u(x, t)=\sum_{n=1}^{\infty}c_n\sin(k_nx)\cos(ak_nt).
+\]
+To match the initial displacement, use the odd sine modes from Problem 39 of Section 10.4. They are obtained by reflecting $f$ evenly about $L$ and then oddly about zero, with period $4L$. The coefficients are
+\[
+    \begin{aligned}
+        c_n&=\frac{2}{L}\int_0^L f(x)\sin(k_nx)\,\dd x\\
+           &=\frac{2}{Lk_n}\left(\cos(k_n(L/2-1))-\cos(k_n(L/2+1))\right)\\
+           &=\frac{4}{Lk_n}\sin\frac{k_nL}{2}\sin(k_n).
+    \end{aligned}
+\]
+Hence the formal displacement is
+\[
+    \boxed{\begin{aligned}
+        u(x, t)&=\frac{4}{L}\sum_{n=1}^{\infty}\frac{\sin(k_nL/2)\sin(k_n)}{k_n}
+        \sin(k_nx)\cos(ak_nt)\\
+        &\hspace{0.5em}(0\leq x\leq L, t\geq0),\\
+        k_n&=\frac{(2n-1)\pi}{2L}\;(n\geq1).
+    \end{aligned}}
+\]
+At $t=0$, the series represents $f$ at its continuity points and takes the mean value $1/2$ at the two jumps. The discontinuous profile requires the usual Fourier-series interpretation rather than a classical solution at every point of the domain.
+\end{solution}
+
+% Boyce Section 10.8, Problem 5.
+\begin{problem}{10.8.5}
+Find a single-valued, bounded solution $u(r, \theta)$ of Laplace's equation outside the circle of radius $a>0$:
+\[
+    u_{rr}+\frac{1}{r}u_r+\frac{1}{r^2}u_{\theta\theta}=0
+    \;(r>a, 0<\theta<2\pi),
+\]
+subject to $u(a, \theta)=f(\theta)$ for $0\leq\theta<2\pi$.
+\end{problem}
+
+\begin{solution}
+Substitute $u(r, \theta)=R(r)\Theta(\theta)$ into the equation and separate the variables as in Section 10.8:
+\[
+    r^2R''+rR'-\lambda R=0, \qquad \Theta''+\lambda\Theta=0.
+\]
+Single-valuedness requires $\Theta$ to be $2\pi$-periodic. Thus the admissible angular eigenvalues are $\lambda_0=0$, with a constant eigenfunction, and $\lambda_n=n^2$, with eigenfunctions $\cos(n\theta)$ and $\sin(n\theta)$ ($n\geq1$).
+
+For $\lambda=0$, the radial equation has the general solution $R(r)=A+B\ln r$. Boundedness as $r\to\infty$ excludes the logarithmic term. For $\lambda=n^2>0$, the radial solution is $R(r)=Ar^n+Br^{-n}$, and boundedness at infinity excludes $r^n$. Thus, unlike the interior circular problem, we retain the negative powers. Normalize each radial factor to be $1$ at $r=a$. The boundary condition then determines the coefficients from the ordinary Fourier series of the $2\pi$-periodic extension of $f$. Consequently,
+\[
+    \boxed{\begin{aligned}
+        u(r, \theta)&=\frac{a_0}{2}+\sum_{n=1}^{\infty}\left(\frac{a}{r}\right)^n
+        (a_n\cos(n\theta)+b_n\sin(n\theta))\\
+        &\hspace{0.5em}(r>a, 0\leq\theta<2\pi),\\
+        a_n&=\frac{1}{\pi}\int_0^{2\pi}f(\theta)\cos(n\theta)\,\dd\theta
+        \;(n\geq0),\\
+        b_n&=\frac{1}{\pi}\int_0^{2\pi}f(\theta)\sin(n\theta)\,\dd\theta
+        \;(n\geq1).
+    \end{aligned}}
+\]
+The series matches the boundary data in the Fourier convergence sense. For the usual bounded, piecewise smooth boundary data, it is bounded in the exterior. In particular, $u(r, \theta)\to a_0/2$ as $r\to\infty$; the constant term is allowed because only boundedness, not decay to zero, is prescribed.
+\end{solution}
+
+% Boyce Section 10.8, Problem 6(a), presented as a standalone problem.
+\begin{problem}{10.8.6}
+Find a single-valued, bounded solution $u(r, \theta)$ of Laplace's equation in the semicircular region $0<r<a$, $0<\theta<\pi$ ($a>0$), satisfying
+\[
+    \begin{aligned}
+        u(r, 0)&=u(r, \pi)=0 &&(0\leq r<a),\\
+        u(a, \theta)&=f(\theta) &&(0\leq\theta\leq\pi).
+    \end{aligned}
+\]
+\end{problem}
+
+\begin{solution}
+With $u(r, \theta)=R(r)\Theta(\theta)$, the separated equations and angular boundary conditions are
+\[
+    \begin{gathered}
+        r^2R''+rR'-\lambda R=0, \qquad \Theta''+\lambda\Theta=0,\\
+        \Theta(0)=\Theta(\pi)=0.
+    \end{gathered}
+\]
+The angular problem is a homogeneous Dirichlet eigenvalue problem on $(0, \pi)$. Its eigenvalues are $n^2$ and its eigenfunctions are $\sin(n\theta)$ ($n\geq1$). The corresponding radial solutions have the form $Ar^n+Br^{-n}$. Boundedness near $r=0$ requires $B=0$, so the fundamental solutions may be normalized as $(r/a)^n\sin(n\theta)$.
+
+Superpose these modes. At $r=a$, the radial factors are $1$, so the coefficients are precisely those of the Fourier sine series of $f$ on $(0, \pi)$. Hence
+\[
+    \boxed{\begin{aligned}
+        u(r, \theta)&=\sum_{n=1}^{\infty}b_n\left(\frac{r}{a}\right)^n\sin(n\theta)
+        \;(0<r<a, 0<\theta<\pi),\\
+        b_n&=\frac{2}{\pi}\int_0^\pi f(\theta)\sin(n\theta)\,\dd\theta
+        \;(n\geq1).
+    \end{aligned}}
+\]
+The sine factors vanish on the diameter, and the positive radial powers give the value $u(0)=0$. The arc data are recovered at interior continuity points. If a continuous solution at both corner points is required, the data there must agree with the zero diameter values.
+\end{solution}
+
+% Boyce Section 10.8, Problem 7(a), presented as a standalone problem.
+\begin{problem}{10.8.7}
+Find a solution $u(x, y)$ of Laplace's equation in the semi-infinite strip $0<x<a$, $y>0$ ($a>0$), satisfying
+\[
+    \begin{aligned}
+        u(0, y)&=u(a, y)=0 &&(y>0),\\
+        u(x, 0)&=f(x) &&(0\leq x\leq a),
+    \end{aligned}
+\]
+and the additional condition $u(x, y)\to0$ as $y\to\infty$.
+\end{problem}
+
+\begin{solution}
+Substitution of $u(x, y)=X(x)Y(y)$ into $u_{xx}+u_{yy}=0$ gives
+\[
+    X''+\lambda X=0, \quad X(0)=X(a)=0, \qquad Y''-\lambda Y=0.
+\]
+The spatial eigenvalues are $k_n^2$, where $k_n=\dfrac{n\pi}{a}$, with eigenfunctions $\sin(k_nx)$ ($n\geq1$). For each eigenvalue, the general $Y$ is $Ae^{k_ny}+Be^{-k_ny}$. The decay condition at infinity excludes the growing exponential, leaving $Y$ proportional to $e^{-k_ny}$.
+
+The remaining boundary condition at $y=0$ requires the Fourier sine series of $f$ on $(0, a)$. Hence the solution is
+\[
+    \boxed{\begin{aligned}
+        u(x, y)&=\sum_{n=1}^{\infty}b_ne^{-n\pi y/a}\sin\frac{n\pi x}{a}
+        \;(0<x<a, y>0),\\
+        b_n&=\frac{2}{a}\int_0^a f(x)\sin\frac{n\pi x}{a}\,\dd x
+        \;(n\geq1).
+    \end{aligned}}
+\]
+For bounded, piecewise smooth boundary data, the coefficients are bounded, so the exponentially damped series converges for $y>0$ and tends uniformly to zero as $y\to\infty$. At $y=0$ the sine series recovers the prescribed data at their interior continuity points; continuous corner values require $f(0)=f(a)=0$.
+\end{solution}
+
+% Boyce Section 10.8, Problem 8.
+\begin{problem}{10.8.8}
+Find a single-valued, bounded solution $u(r, \theta)$ of Laplace's equation in the circular sector $0<r<a$, $0<\theta<\alpha$, where $a>0$ and $0<\alpha<2\pi$, satisfying
+\[
+    \begin{aligned}
+        u(r, 0)&=u(r, \alpha)=0 &&(0<r<a),\\
+        u(a, \theta)&=f(\theta) &&(0<\theta<\alpha).
+    \end{aligned}
+\]
+\end{problem}
+
+\begin{solution}
+This is the sector analogue of Problem 10.8.6. Separating in polar coordinates gives
+\[
+    \begin{gathered}
+        r^2R''+rR'-\lambda R=0, \qquad \Theta''+\lambda\Theta=0,\\
+        \Theta(0)=\Theta(\alpha)=0.
+    \end{gathered}
+\]
+The angular eigenvalue problem is now on $(0, \alpha)$, so its eigenvalues are $k_n^2$ and its eigenfunctions are $\sin(k_n\theta)$, where $k_n=\dfrac{n\pi}{\alpha}$ ($n\geq1$). The radial equation is an Euler equation with solutions $r^{k_n}$ and $r^{-k_n}$. Boundedness near the vertex excludes the negative power. Thus we retain the modes $(r/a)^{k_n}\sin(k_n\theta)$.
+
+At $r=a$ their radial factors are $1$. Expanding $f$ in the Fourier sine series on $(0, \alpha)$ gives the required solution:
+\[
+    \boxed{\begin{aligned}
+        u(r, \theta)&=\sum_{n=1}^{\infty}b_n\left(\frac{r}{a}\right)^{n\pi/\alpha}
+        \sin\frac{n\pi\theta}{\alpha}\;(0<r<a, 0<\theta<\alpha),\\
+        b_n&=\frac{2}{\alpha}\int_0^\alpha f(\theta)\sin\frac{n\pi\theta}{\alpha}\,\dd\theta
+        \;(n\geq1).
+    \end{aligned}}
+\]
+The powers need not be integers because the angular variable ranges over a sector, not an entire circle. The restriction $0<\alpha<2\pi$ makes the polar angle single-valued within the sector. The positive powers ensure boundedness near the vertex, and the sine series matches the arc data in the Fourier convergence sense.
+\end{solution}
+
+% Boyce Section 10.8, Problem 11.
+\begin{problem}{10.8.11}
+Find a solution $u(r, \theta)$ of Laplace's equation inside the circle $r=a$ ($a>0$) satisfying the Neumann boundary condition
+\[
+    u_r(a, \theta)=g(\theta)\;(0<\theta<2\pi).
+\]
+State a necessary condition on $g$ for the problem to be solvable by separation of variables, and explain why the solution is determined only up to an additive constant.
+\end{problem}
+
+\begin{solution}
+As in the interior circular Dirichlet problem of Section 10.8, single-valuedness and regularity at the origin select the constant mode and the modes $r^n\cos(n\theta)$, $r^n\sin(n\theta)$ ($n\geq1$). In particular, the logarithmic term and negative powers of $r$ are excluded. Write the formal solution in normalized form as
+\[
+    u(r, \theta)=C+\sum_{n=1}^{\infty}\left(\frac{r}{a}\right)^n
+        (A_n\cos(n\theta)+B_n\sin(n\theta)).
+\]
+Differentiating with respect to $r$ and imposing the boundary condition gives
+\[
+    g(\theta)\sim\sum_{n=1}^{\infty}\frac{n}{a}
+        (A_n\cos(n\theta)+B_n\sin(n\theta)).
+\]
+There is no constant term, because the radial derivative of $C$ is zero. Hence the mean of $g$ must vanish. As in the rectangular Neumann problem (Problem 10), the necessary compatibility condition is
+\[
+    \boxed{\int_0^{2\pi}g(\theta)\,\dd\theta=0}.
+\]
+Let $a_n$ and $b_n$ be the cosine and sine coefficients of the boundary data $g$. Comparing coefficients gives $A_n=\dfrac{a}{n}a_n$ and $B_n=\dfrac{a}{n}b_n$. If the compatibility condition holds, the separated solution is
+\[
+    \boxed{\begin{aligned}
+        u(r, \theta)&=C+a\sum_{n=1}^{\infty}\frac{1}{n}\left(\frac{r}{a}\right)^n
+        (a_n\cos(n\theta)+b_n\sin(n\theta))\\
+        &\hspace{0.5em}(0\leq r<a, 0\leq\theta<2\pi, C\in\R),\\
+        a_n&=\frac{1}{\pi}\int_0^{2\pi}g(\theta)\cos(n\theta)\,\dd\theta,\\
+        b_n&=\frac{1}{\pi}\int_0^{2\pi}g(\theta)\sin(n\theta)\,\dd\theta
+        \;(n\geq1).
+    \end{aligned}}
+\]
+The radial derivative recovers the Fourier series of $g$ at the boundary. At the origin the value is $C$. Adding a constant affects neither Laplace's equation nor the prescribed normal derivative; all nonconstant Fourier coefficients are fixed, while $C$ is arbitrary.
+\end{solution}
+
+% Boyce Section 10.8, Problem 12(a), presented as a standalone problem.
+\begin{problem}{10.8.12}
+Find a solution $u(x, y)$ of Laplace's equation in the rectangle $0<x<a$, $0<y<b$ ($a, b>0$), satisfying
+\[
+    \begin{aligned}
+        u(0, y)&=0, \quad u(a, y)=f(y) &&(0<y<b),\\
+        u(x, 0)&=0, \quad u_y(x, b)=0 &&(0\leq x\leq a).
+    \end{aligned}
+\]
+\end{problem}
+
+\begin{solution}
+Separate $u(x, y)=X(x)Y(y)$, choosing the sign of the separation constant so that the two homogeneous conditions in $y$ determine the eigenfunctions:
+\[
+    \begin{gathered}
+        Y''+\lambda Y=0, \quad Y(0)=0, \quad Y'(b)=0,\\
+        X''-\lambda X=0, \quad X(0)=0.
+    \end{gathered}
+\]
+The $Y$ problem is the mixed eigenvalue problem of Section 10.6, Problem 15. Hence $\lambda_n=k_n^2$ with $k_n=\dfrac{(2n-1)\pi}{2b}$, and $Y_n(y)=\sin(k_ny)$ ($n\geq1$). The corresponding $X$ equation has general solution $A\cosh(k_nx)+B\sinh(k_nx)$; $X(0)=0$ eliminates the hyperbolic cosine term.
+
+Normalize $X_n(x)=\dfrac{\sinh(k_nx)}{\sinh(k_na)}$ so that $X_n(a)=1$. The condition $u(a, y)=f(y)$ then determines the coefficients in an expansion using the odd sine modes (Section 10.4, Problem 39). Therefore
+\[
+    \boxed{\begin{aligned}
+        u(x, y)&=\sum_{n=1}^{\infty}c_n\frac{\sinh(k_nx)}{\sinh(k_na)}\sin(k_ny)
+        \;(0<x<a, 0<y<b),\\
+        c_n&=\frac{2}{b}\int_0^b f(y)\sin(k_ny)\,\dd y,\\
+        k_n&=\frac{(2n-1)\pi}{2b}\;(n\geq1).
+    \end{aligned}}
+\]
+The derivative of each sine factor vanishes at $y=b$, since $\cos(k_nb)=0$. At $x=a$, the series reduces to the required sine expansion of $f$ on $(0, b)$.
+\end{solution}
+
+% Boyce Section 10.8, Problem 13(a), presented as a standalone problem.
+\begin{problem}{10.8.13}
+Find a solution $u(x, y)$ of Laplace's equation in the rectangle $0<x<a$, $0<y<b$ ($a, b>0$), satisfying the mixed boundary conditions
+\[
+    \begin{aligned}
+        u(0, y)&=u(a, y)=0 &&(0<y<b),\\
+        u_y(x, 0)&=0, \quad u(x, b)=g(x) &&(0\leq x\leq a).
+    \end{aligned}
+\]
+\end{problem}
+
+\begin{solution}
+The two homogeneous conditions in $x$ determine the sine eigenfunctions. On substituting $u(x, y)=X(x)Y(y)$, we have
+\[
+    \begin{gathered}
+        X''+\lambda X=0, \quad X(0)=X(a)=0,\\
+        Y''-\lambda Y=0, \quad Y'(0)=0.
+    \end{gathered}
+\]
+Thus $\lambda_n=k_n^2$, where $k_n=\dfrac{n\pi}{a}$, and $X_n(x)=\sin(k_nx)$ ($n\geq1$). The corresponding general solution for $Y$ is $A\cosh(k_ny)+B\sinh(k_ny)$. The condition $Y'(0)=0$ gives $B=0$, so the hyperbolic cosine, rather than the hyperbolic sine, is selected.
+
+Normalize $Y_n(y)=\dfrac{\cosh(k_ny)}{\cosh(k_nb)}$. At $y=b$, this equals $1$, leaving the ordinary Fourier sine expansion of $g$ on $(0, a)$. Hence
+\[
+    \boxed{\begin{aligned}
+        u(x, y)&=\sum_{n=1}^{\infty}b_n\frac{\cosh(k_ny)}{\cosh(k_nb)}\sin(k_nx)
+        \;(0<x<a, 0<y<b),\\
+        b_n&=\frac{2}{a}\int_0^a g(x)\sin(k_nx)\,\dd x,\\
+        k_n&=\frac{n\pi}{a}\;(n\geq1).
+    \end{aligned}}
+\]
+The sine factors enforce the zero side values, while the derivatives of the hyperbolic cosine factors vanish on $y=0$. The series matches the top boundary in the Fourier convergence sense; for continuity at the upper corners, the prescribed values must agree with the zero side values.
+\end{solution}
+
+% Boyce Section 10.8, Problem 14(a), presented as a standalone problem.
+\begin{problem}{10.8.14}
+Find a solution $u(x, y)$ of Laplace's equation in the rectangle $0<x<a$, $0<y<b$ ($a, b>0$), satisfying
+\[
+    \begin{aligned}
+        u_x(0, y)&=u_x(a, y)=0 &&(0<y<b),\\
+        u(x, 0)&=0, \quad u(x, b)=g(x) &&(0\leq x\leq a).
+    \end{aligned}
+\]
+\end{problem}
+
+\begin{solution}
+Separating $u(x, y)=X(x)Y(y)$ yields
+\[
+    \begin{gathered}
+        X''+\lambda X=0, \quad X'(0)=X'(a)=0,\\
+        Y''-\lambda Y=0, \quad Y(0)=0.
+    \end{gathered}
+\]
+The insulated side conditions give the same spatial eigenvalue problem as for a bar insulated at both ends (Section 10.6). There is an eigenvalue $\lambda_0=0$ with constant eigenfunction $X_0(x)=1$, as well as the positive eigenvalues $k_n^2$ with $X_n(x)=\cos(k_nx)$ and $k_n=\dfrac{n\pi}{a}$ ($n\geq1$).
+
+For the zero mode, $Y''=0$, and $Y(0)=0$ makes $Y$ proportional to $y$. Normalize it as $Y_0(y)=y/b$. For positive eigenvalues the $Y$ equation gives a linear combination of $\cosh(k_ny)$ and $\sinh(k_ny)$. The zero bottom value selects the hyperbolic sine; normalization at $y=b$ gives $Y_n(y)=\dfrac{\sinh(k_ny)}{\sinh(k_nb)}$.
+
+Superposing both types of modes and setting $y=b$ gives the Fourier cosine expansion of $g$, including its constant term. The solution is therefore
+\[
+    \boxed{\begin{aligned}
+        u(x, y)&=\frac{a_0y}{2b}+\sum_{n=1}^{\infty}a_n\frac{\sinh(k_ny)}{\sinh(k_nb)}\cos(k_nx)\\
+        &\hspace{0.5em}(0<x<a, 0<y<b),\\
+        a_n&=\frac{2}{a}\int_0^a g(x)\cos\frac{n\pi x}{a}\,\dd x\;(n\geq0),\\
+        k_n&=\frac{n\pi}{a}\;(n\geq1).
+    \end{aligned}}
+\]
+At $y=0$ every term vanishes; at the top the series reduces to the cosine series of $g$. The side derivatives vanish since the derivatives of the cosine factors vanish at $0$ and $a$. Unlike a pure Neumann problem, there is no arbitrary additive constant: the zero mode is determined by the mean of the top boundary data and the zero bottom value.
+\end{solution}
+
+\end{document}

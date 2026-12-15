@@ -31,18 +31,18 @@ LaTeX & Reuse established environments, semantic macros, and appropriate operato
 \end{ruletable}
 
 \mlheading{Mathematical Environments}
-\noindent Choose environments by mathematical role, not merely by importance. Use ordinary prose for explanations that need no separate environment; nest environments only when the exposition warrants it. Include preparatory material only when useful. Combine related material rather than subdividing it unnecessarily.
+\noindent Choose environments by mathematical role, not merely by importance. Use ordinary prose for explanations that need no separate environment; nest environments only when the exposition warrants it. Include preparatory material only when useful: distinguish assumed knowledge, explanatory context, and material needed for later arguments. Use Recall for a local reminder. Combine related material rather than subdividing it unnecessarily.
 
 \begin{environmenttable}
 Prerequisites & Prior knowledge assumed of the reader, optionally reviewed briefly \\*
 Background & Context that helps the reader understand the subsequent discussion \\*
-Preliminaries & Definitions, notation, conventions, and results established or recalled for later use \\
+Preliminaries & Definitions, notation, conventions, and results prepared for the subsequent development \\
 \mlgroupgap
 Definition & Precise meaning of a term, object, property, or construction \\*
 Notation & Declaration of mathematical notation \\*
 Convention & Standing choice of notation, terminology, normalization, or usage \\
 \mlgroupgap
-Axiom & Fundamental premise of a mathematical system \\*
+Axiom & Fundamental statement accepted as a premise of a mathematical system \\*
 Assumption & Premise adopted for the current statement, argument, or discussion \\*
 Hypothesis & Condition assumed in a statement or argument; also the established name of certain formal assertions, including conjectures \\
 \mlgroupgap
@@ -50,7 +50,7 @@ Theorem & Principal mathematical result in context \\*
 Proposition & Mathematical result of more limited scope or emphasis \\*
 Lemma & Auxiliary result supporting another result or argument \\*
 Corollary & Mathematical result following readily from established results \\
-Conjecture & Mathematical assertion proposed to be true and not yet established or refuted \\
+Conjecture & Mathematical assertion proposed to be true but not yet proved or disproved \\
 Fact & Established statement presented without theorem-level emphasis \\*
 Observation & Property or consequence readily recognized from the context \\
 \mlgroupgap
@@ -93,33 +93,37 @@ Solution & Reasoned resolution of a mathematical task \\*
 Answer & Complete requested result without its derivation \\
 \end{environmenttable}
 
-% Keep the form instructions with the first complete set of examples.
-\Needspace{19\baselineskip}
+% Keep the form instructions with the first examples.
+\Needspace{12\baselineskip}
 \mlsubheading{Environment Forms}
-% Personal convention: Environment labels, title placement, and representative forms.
-\noindent Use the representative forms below in self-authored documents. Choose run-in or block layout by role and structure, not length alone. Number related environments consistently within their scope; include numbers and titles only when useful.
+% Personal convention: Use block forms for independent mathematical statements
+% and expository environments; use run-in forms for arguments and supplementary text.
+\noindent Use full environment labels. In a block form, place the body on the next line without extra vertical space or first-line indentation. In a run-in form, begin the body on the same line after a modest gap (normally 0.5\,em); start a new line if it begins with a display, list, or other block. Keep the prescribed typeface in either case.
 
-\noindent Use full environment labels with a terminal period, e.g. \textbf{Theorem.}, \textbf{Theorem 1.}, or \textbf{Theorem 1. Title.} Structural headings have no terminal period and may contain several environments. Follow a run-in label with a modest gap (normally 0.5\,em); start a new line if the body begins with a display, list, or other block. For claims, steps, and cases, begin the argument on the next line without extra vertical space or indentation.
+\noindent Number environments consistently within their scope; include numbers and titles only when useful. End the label (including any number) and any title with a period, e.g. \textbf{Theorem.}, \textbf{Theorem 1.}, or \textbf{Theorem 1. Title.} Structural headings have no terminal period and may contain several environments.
 
-\begin{formtable}[0.39]
-\mlrunin{\textbf{Prerequisites.}}{Differentiation and Jacobian matrices.} & Prerequisites, Background, Preliminaries. Use run-in form for a brief statement or list. \\*
-\mlblockform{\textbf{Background. Linear Maps.}}{Linear maps connect vector spaces with their coordinate representations.} & Use block form for independent exposition; add a topic title if useful. \\*
-\mlformheading{Preliminaries}\mlblockform{\textbf{Definition.}}{A \textit{basis} of a vector space is a linearly independent spanning set.} & Use a structural heading for material containing other environments. Distinguish its hierarchy from that of environment labels. \\
+\begin{formtable}[0.41]
+\mlrunin{\textbf{Prerequisites.}}{Linear transformations, matrices, and determinants.} & Prerequisites: run-in by default, especially for a list of assumed knowledge. Background and Preliminaries may also use this form for brief material. \\
+\mlblockform{\textbf{Background. Linear Algebra.}}{Matrices provide coordinate representations of linear maps.} & Background and Preliminaries: block by default for independent exposition. Prerequisites may use this form for a brief review; add a topic title if useful. \\
+\mlformheading{Preliminaries}\mlblockform{\textbf{Definition.}}{A \textit{basis} of a vector space is a linearly independent spanning set.} & Prerequisites, Background, Preliminaries may serve as structural headings when the material warrants a separate subdivision. Do not introduce a section merely to list topics. \\
 \mlgroupgap
-\mlblockform{\textbf{Definition.}}{A group is called \textit{abelian} if its operation is commutative.}\par\smallskip\mlrunin{\textbf{Definition.}}{A group is called \textit{abelian} if its operation is commutative.} & Definition, Axiom, Assumption, ordinary Hypothesis, Fact, Formula, Algorithm, Construction, Design, Example, Counterexample, Application. Use block form by default; use run-in form for a concise statement that reads naturally on the same line. Introduce meanings with Definition, not merely informal explanations. \\
-\mlblockform{\textbf{Theorem 1. Title.}}{\textit{Statement.}} & Theorem, Proposition, Lemma, Corollary, Conjecture, named Hypothesis. State the relevant hypotheses and assertion clearly; present any accompanying proof separately. \\
+\mlblockform{\textbf{Definition. Abelian Group.}}{A group is called \textit{abelian} if its operation is commutative.} & Definition, Axiom, Assumption, ordinary Hypothesis, Fact. Use a bold upright label and title, followed by an upright body on the next line, even for a short statement. Introduce meanings with Definition, not merely informal explanations. \\
+\mlblockform{\textbf{Algorithm. Euclidean Algorithm.}}{For integers $a\geq b>0$, repeatedly replace $(a, b)$ by $(b, a\bmod b)$ until $b=0$. Return $a$.} & Formula, Algorithm, Construction, Design, Example, Counterexample, Application. Use the same upright block form. Present a procedure, its rationale, or an illustrative instance according to the role of the environment. \\
 \mlgroupgap
-\mlendform{\mlrunin{\textit{Proof.}}{Argument.}}{\ordinaryqed}\par\noindent\mlrunin{\textit{Sketch.}}{Argument.} & Proof, Sketch. Use run-in labels; begin with a block when required by the argument. \\
-\mlblockform{\mlrunin{\textbf{Claim 1.}}{Assertion.}}{Argument.} & Claim. Number multiple claims locally when useful. State the assertion, then establish it; use a Proof label if it clarifies the structure. \\*
-\mlblockform{\mlrunin{\textbf{Step 1.}}{Objective.}}{Argument.} & Step. Number major stages locally, not individual calculations. State the objective, then carry it out. \\*
-\mlblockform{\mlrunin{\textbf{Case 1.}}{Condition.}}{Argument.} & Case. Number cases locally as needed. State the condition, then treat it; ensure that the cases cover all relevant possibilities. \\
+\mlblockform{\textbf{Theorem 1.}}{\textit{Every subgroup of an abelian group is abelian.}} & Theorem, Proposition, Lemma, Corollary, Conjecture, named Hypothesis. Use the same bold block heading, with an italic statement. State hypotheses and assertion clearly; present any accompanying proof separately. \\
 \mlgroupgap
-\mlrunin{\textit{Remark.}}{Text.} & Notation, Convention, Observation, Recall, Motivation, Intuition, Remark, Note, Comment, Warning, Hint, Suggestion, Idea, Strategy, Tactic. Use run-in form by default; use a block label or multiple paragraphs when the material warrants it. \\
+\mlendform{\mlrunin{\textit{Proof.}}{Commutativity is inherited by every subgroup.}}{\ordinaryqed}\par\noindent\mlrunin{\textit{Sketch.}}{Argue by induction on $n$.} & Proof, Sketch. Use italic run-in labels with upright argument text. Supply the details required by the purpose of the argument. \\
+\mlblockform{\mlrunin{\textbf{Claim 1.}}{$T$ is injective.}}{Suppose that $T(u)=T(v)$. \ldots} & Claim. State the assertion, then establish it on the next line without extra space or indentation. Use a local Proof label only when it clarifies the structure. \\*
+\mlblockform{\mlrunin{\textbf{Step 1.}}{Determine $\ker T$.}}{Let $v\in\ker T$. \ldots} & Step. State the objective, then carry it out on the next line in the same manner. Number major stages, not individual calculations. \\*
+\mlblockform{\mlrunin{\textbf{Case 1.}}{$n=1$.}}{The assertion follows from the definition.} & Case. State the condition, then treat it on the next line. Ensure that the cases cover all relevant possibilities. Number claims, steps, and cases locally when useful. \\
 \mlgroupgap
-\mlrunin{\textbf{Problem 1.}}{Statement.} & Question, Problem, Exercise, Open Problem. Use run-in form by default; use a block heading for a formal named statement or a task beginning with a block. \\*
-\mlendform{\mlrunin{\textit{Solution.}}{Argument.}}{\ordinaryqed}\par\smallskip\mlrunin{\textit{Solution.}}{Solving, we obtain}\par\noindent\hfill$\boxed{x=2}$.\hfill\llap{\ordinaryqed} & Give each problem its solution, normally immediately afterward, retaining its subparts. Box requested final answers in full, including necessary conditions, domains, ranges, and units. \\*
+\mlrunin{\textit{Notation.}}{Write $\N$ for the positive integers.}\par\noindent\mlrunin{\textit{Recall.}}{Every field is an integral domain.} & Notation, Convention, Observation, Recall, Motivation, Intuition, Remark, Note, Comment, Warning. Use italic run-in labels and upright text; use further paragraphs if needed. \\
+\mlrunin{\textit{Hint.}}{Consider the kernel of $T$.} & Hint, Suggestion, Idea, Strategy, Tactic. Use the same supplementary run-in form. \\
+\mlgroupgap
+\mlrunin{\textbf{Problem 1.}}{Solve $x^2=4$ over $\R$.} & Question, Problem, Exercise, Open Problem. Use bold upright run-in headings and upright text. See Titles and Attributions for optional parenthetical information. \\
+\mlrunin{\textit{Solution.}}{Since $(x-2)(x+2)=0$, we obtain}\par\noindent\hfill$\boxed{x=\pm2}$.\hfill\llap{\ordinaryqed} & Solution. Use an italic run-in label and upright argument. Give each problem its solution, normally immediately afterward, retaining its subparts. Box the complete requested final results, including necessary conditions, domains, ranges, and units. \\
 \mlendform{\mlrunin{\textit{Solution 1.}}{Argument.}}{\ordinaryqed}\par\noindent\mlendform{\mlrunin{\textit{Solution 2.}}{Argument.}}{\ordinaryqed} & Number solutions locally only for genuinely distinct methods, not steps or subparts. \\*
-\mlrunin{\textit{Answer.}}{$a$}\par\noindent\mlrunin{\textit{Answer.}}{(a) $a_1$, (b) $a_2$} & Give the complete final result without an additional box, matching subpart labels when applicable. Omit redundant answers after solutions. \\
+\mlrunin{\textit{Answer.}}{$x=\pm2$}\par\noindent\mlrunin{\textit{Answer.}}{(a) $a_1$, (b) $a_2$} & Answer. Use an italic run-in label and give the complete result without an additional box, matching subpart labels when applicable. Omit redundant answers after solutions. \\
 \end{formtable}
 
 \Needspace{8\baselineskip}
@@ -134,12 +138,12 @@ Answer & Complete requested result without its derivation \\
 
 % Personal convention: Parenthetical problem attributions; unparenthesized theorem titles.
 \mlsubheading{Titles and Attributions}
-\noindent Include titles, sources, names, years, and author attributions only when available and when they serve a meaningful purpose, such as identifying a well-known result or documenting a relevant origin. Omit them otherwise; use only verifiable information. A title follows the environment label and optional number, without parentheses, and ends with a period. Headings of problems, exercises, questions, and open problems instead use the following parenthetical forms when warranted.
+\noindent Include titles, sources, names, years, and author attributions only when available and when they serve a meaningful purpose, such as identifying a well-known result or documenting a relevant origin. Omit them otherwise; use only verifiable information. A topic or established title follows the environment label and optional number, without parentheses, and ends with a period. Headings of problems, exercises, questions, and open problems instead use the following parenthetical forms when warranted.
 
 \begin{formtable}
-\textbf{Problem 1. (Source, Name).} & Verified source and established mathematical name \\*
-\textbf{Problem 1. (Source).} & Verified source only \\
-\textbf{Problem 1. (Name).} & Established mathematical name only \\*
+\textbf{Problem 1. (Source, Name).} & Verified source and established mathematical name, when both are useful \\*
+\textbf{Problem 1. (Source).} & Verified source, when no name is needed or available \\
+\textbf{Problem 1. (Name).} & Established mathematical name, when no source is needed or available \\*
 \textbf{Problem 1. (Year, Author).} & Established year--author attribution when historical or mathematical origin is significant \\
 \textbf{Problem 1.} & No attribution needed \\
 \end{formtable}
