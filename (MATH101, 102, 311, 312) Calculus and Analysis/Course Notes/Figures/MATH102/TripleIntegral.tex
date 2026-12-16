@@ -1,0 +1,23 @@
+\begin{tikzpicture}[course figure,course space]
+  % D=[0,3.5]x[0,3]; g1=.45+.07 x+.04 y, g2=1.65+.13 x+.16 y.
+  \def\L#1#2{(.45+.07*(#1)+.04*(#2))}\def\H#1#2{(1.65+.13*(#1)+.16*(#2))}
+  \draw[course axis] (0,0,0)--(4.45,0,0) node[below left] {$x$};
+  \draw[course axis] (0,0,0)--(0,5.3,0) node[below right] {$y$};
+  \draw[course axis] (0,0,0)--(0,0,3.55) node[above] {$z$};
+  \path[fill=black!7,draw=black!60] (0,0,0)--(3.5,0,0)--(3.5,3,0)--(0,3,0)--cycle;
+  \draw[course guide] (0,0,0)--(0,0,{\L00}) (3.5,0,0)--(3.5,0,{\L{3.5}0}) (3.5,3,0)--(3.5,3,{\L{3.5}3}) (0,3,0)--(0,3,{\L03});
+  \path[fill=black!7,draw=black!60] (0,0,{\L00})--(3.5,0,{\L{3.5}0})--(3.5,3,{\L{3.5}3})--(0,3,{\L03})--cycle;
+  \path[fill=black!16,draw=black,line width=.65pt] (3.5,0,{\L{3.5}0})--(3.5,3,{\L{3.5}3})--(3.5,3,{\H{3.5}3})--(3.5,0,{\H{3.5}0})--cycle;
+  \path[fill=black!10,draw=black,line width=.65pt] (0,3,{\L03})--(3.5,3,{\L{3.5}3})--(3.5,3,{\H{3.5}3})--(0,3,{\H03})--cycle;
+  \path[fill=black!5,draw=black,line width=.8pt] (0,0,{\H00})--(3.5,0,{\H{3.5}0})--(3.5,3,{\H{3.5}3})--(0,3,{\H03})--cycle;
+  \draw[course guide] (0,0,{\L00})--(0,0,{\H00});
+  % Exposed vertical edge on the front face, with its exact projection.
+  \coordinate (A) at (2.1,3,{\L{2.1}3});\coordinate (B) at (2.1,3,{\H{2.1}3});
+  \draw[course guide] (2.1,3,0)--(A);\draw[line width=1.45pt] (A)--(B);
+  \node[course point] at (A) {};\node[course point] at (B) {};
+  \draw[thin] (B)--($(B)+(1.55,.55)$) node[right] {$z=g_2(x,y)$};
+  \draw[thin] (A)--($(A)+(1.55,-.3)$) node[right] {$z=g_1(x,y)$};
+  \node[below=1pt] at (2.1,3,0) {$(x, y)$};
+  \node[below left] at (3.5,2.4,0) {$D$};
+  \node at (2.65,3,1.55) {$\Omega$};
+\end{tikzpicture}

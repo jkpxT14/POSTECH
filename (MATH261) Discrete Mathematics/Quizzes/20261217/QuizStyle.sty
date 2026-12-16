@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{QuizStyle}[2026/10/06 MATH261 quiz style]
+\ProvidesPackage{QuizStyle}[2026/12/17 MATH261 quiz style]
 
 % Design follows the established MATH200 quiz document family.
 % Mathematical notation and writing follow (MATH000) Mathematical Language.
@@ -77,15 +77,37 @@
     }
     {\par\vspace{6pt}}
 
-% Ordinary solutions follow the current MATH000 convention and end with \square.
-% An optional argument numbers genuinely distinct solutions.
+% Ordinary solutions use the MATH000 square, at the end of the final line
+% or display where possible. Use \qedhere in a concluding display.
+\renewcommand{\qedsymbol}{\ensuremath{\square}}
 \newenvironment{solution}[1][]
     {%
-        \par\Needspace{3\baselineskip}\vspace{6pt}\noindent
+        \pushQED{\qed}%
+        % A solution can start immediately after a subpart's \item.
+        \if@inlabel
+        \else
+            \par\Needspace{3\baselineskip}\vspace{6pt}\noindent
+        \fi
         \ifstrempty{#1}{\textit{Solution.}}{\textit{Solution #1.}}%
         \hspace{0.5em}\ignorespaces
     }
-    {\par\nobreak\noindent\hfill$\square$\par\vspace{6pt}}
+    {\popQED\par\vspace{4pt}}
+
+% A case states its condition before the argument, without an extra gap.
+\newenvironment{case}[2]
+    {%
+        \par\Needspace{3\baselineskip}\smallskip\noindent
+        \textbf{Case #1.}\hspace{0.5em}#2\par\nobreak\noindent\ignorespaces
+    }
+    {\par}
+
+% Supplementary run-in form; retain the hints from the original problems.
+\newenvironment{hint}
+    {%
+        \par\Needspace{2\baselineskip}\smallskip\noindent
+        \textit{Hint.}\hspace{0.5em}\ignorespaces
+    }
+    {\par}
 
 % Remarks are reserved for useful mathematical context, names, or natural extensions.
 \newenvironment{remark}

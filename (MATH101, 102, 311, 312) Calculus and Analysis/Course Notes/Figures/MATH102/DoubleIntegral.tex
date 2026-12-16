@@ -1,0 +1,25 @@
+\begin{tikzpicture}[course figure,course space]
+  % f(x,y)=.9+.16x+.12y+.035xy, D=[0,4] x [0,3].
+  \def\F#1#2{(.9+.16*(#1)+.12*(#2)+.035*(#1)*(#2))}
+  \draw[course axis] (0,0,0)--(5,0,0) node[below left] {$x$};
+  \draw[course axis] (0,0,0)--(0,4.7,0) node[below right] {$y$};
+  \draw[course axis] (0,0,0)--(0,0,3) node[above] {$z$};
+  \path[fill=black!8,draw=black!65] (0,0,0)--(4,0,0)--(4,3,0)--(0,3,0)--cycle;
+  \foreach \i in {0,...,4}{\draw[course mesh] (\i,0,0)--(\i,3,0);}
+  \foreach \j in {0,...,3}{\draw[course mesh] (0,\j,0)--(4,\j,0);}
+  % A selected sample column, with the sample at the center of its base.
+  \pgfmathsetmacro{\H}{\F{2.5}{1.5}}
+  \path[fill=black!20,draw=black,line width=.55pt] (2,1,0)--(3,1,0)--(3,1,\H)--(2,1,\H)--cycle;
+  \path[fill=black!31,draw=black,line width=.55pt] (3,1,0)--(3,2,0)--(3,2,\H)--(3,1,\H)--cycle;
+  \path[fill=black!12,draw=black,line width=.55pt] (2,1,\H)--(3,1,\H)--(3,2,\H)--(2,2,\H)--cycle;
+  \path[fill=black!7,fill opacity=.45,draw=black,line width=.75pt] (0,0,{\F00})--(4,0,{\F40})--(4,3,{\F43})--(0,3,{\F03})--cycle;
+  \foreach \i in {0,...,4}{\draw[course mesh] (\i,0,{\F{\i}0})--(\i,3,{\F{\i}3});}
+  \foreach \j in {0,...,3}{\draw[course mesh] (0,\j,{\F0{\j}})--(4,\j,{\F4{\j}});}
+  \draw[course guide] (4,3,0)--(4,3,{\F43}) (0,3,0)--(0,3,{\F03}) (4,0,0)--(4,0,{\F40});
+  \node[course point] at (2.5,1.5,\H) {};
+  \draw[thin] (2.5,1.5,\H)--(2.5,3.5,2.7) node[right] {$f(\xi_{ij},\eta_{ij})$};
+  \node[above left] at (3.5,0,{\F{3.5}0}) {$z=f(x,y)$};
+  \node[below] at (3.5,2.7,0) {$D$};
+  \node[below left=1pt] at (2.5,1,0) {$\Delta x$};
+  \node[below right=2pt] at (3,1.5,0) {$\Delta y$};
+\end{tikzpicture}

@@ -1,10 +1,23 @@
-\begin{tikzpicture}[course figure,x=1cm,y=1cm]
-  % A sphere, with its equator and selected outward normals.
-  \fill[black!7] (0,0) circle[radius=1.62];
-  \draw[course curve] (0,0) circle[radius=1.62];
-  \draw[course guide] (1.62,0) arc[start angle=0,end angle=180,x radius=1.62,y radius=.55];
-  \draw[course curve,line width=.5pt] (-1.62,0) arc[start angle=180,end angle=360,x radius=1.62,y radius=.55];
-  \foreach \a in {28,85,145,210,320}{\draw[course vector] (\a:1.62)--(\a:2.15);}
-  \node[above right] at (28:2.15) {$\mathbf n$};
-  \node at (0,.56) {$\Omega$};\node[below right] at (-30:1.62) {$\partial\Omega$};
+\begin{tikzpicture}[course figure,course space]
+  % Two adjacent rectangular solids, shown separated to reveal their common face.
+  \foreach \shift/\idx in {0/1,6.4/2}{
+    \begin{scope}[xshift=\shift cm]
+      \coordinate (A) at (0,0,0);\coordinate (B) at (2.2,0,0);\coordinate (C) at (2.2,2,0);\coordinate (D) at (0,2,0);
+      \coordinate (E) at (0,0,1.8);\coordinate (F) at (2.2,0,1.8);\coordinate (G) at (2.2,2,1.8);\coordinate (H) at (0,2,1.8);
+      \path[fill=black!8,draw=black,line width=.7pt] (B)--(C)--(G)--(F)--cycle;
+      \path[fill=black!15,draw=black,line width=.7pt] (C)--(D)--(H)--(G)--cycle;
+      \path[fill=black!4,draw=black,line width=.75pt] (E)--(F)--(G)--(H)--cycle;
+      \draw[course guide] (B)--(A)--(D) (A)--(E);
+      \node[above] at (1.1,1,1.8) {$\Omega_{\idx}$};
+      \ifnum\idx=1
+        \draw[course vector] (1.1,2,.9)--(1.1,3.4,.9) node[right] {$\mathbf n_1$};
+        \node[below] at (1.1,2,0) {$\Gamma$};
+      \else
+        % n2 is the opposite direction on the matching back face.
+        \draw[course guide] (0,0,0)--(2.2,0,0)--(2.2,0,1.8)--(0,0,1.8)--cycle;
+        \draw[course vector] (1.1,0,.9)--(1.1,-1.4,.9) node[left] {$\mathbf n_2$};
+        \node[below] at (1.1,0,0) {$\Gamma$};
+      \fi
+    \end{scope}}
+  \node at (canvas cs:x=3.2cm,y=-2.3cm) {$\mathbf n_1=-\mathbf n_2$};
 \end{tikzpicture}

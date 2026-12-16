@@ -1,0 +1,14 @@
+\begin{tikzpicture}[course figure,x=1cm,y=1cm]
+  \def\r{2.3}\def\dr{.75}\def\a{30}\def\b{55}
+  \draw[course axis] (0,0)--(4.5,0) node[right] {$x$};
+  \draw[course axis] (0,0)--(0,3.7) node[above] {$y$};
+  \draw[course guide] (0,0)--(\b:3.6);
+  \draw[course curve] (0,0)--(\a:3.6);
+  \path[course slice] (\a:\r) arc[start angle=\a,end angle=\b,radius=\r] -- (\b:{\r+\dr}) arc[start angle=\b,end angle=\a,radius={\r+\dr}]--cycle;
+  \draw[course curve] (0:.8) arc[start angle=0,end angle=\a,radius=.8] node[midway,right] {$\theta$};
+  \draw[thin,<->] (\a:1.8) arc[start angle=\a,end angle=\b,radius=1.8] node[midway,below left] {$\Delta\theta$};
+  \draw[thin,<->] (\b:{\r+.02})--(\b:{\r+\dr-.02}) node[midway,above left] {$\Delta r$};
+  \node[below] at (\a:1.45) {$r$};
+  \draw[thin] (42.5:\r)--(4.0,2.4) node[right] {$r\Delta\theta$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}

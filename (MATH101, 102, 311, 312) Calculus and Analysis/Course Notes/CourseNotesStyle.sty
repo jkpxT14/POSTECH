@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{CourseNotesStyle}[2026/12/17 Calculus and Analysis course notes v3]
+\ProvidesPackage{CourseNotesStyle}[2026/12/17 Calculus and Analysis course notes v4]
 \RequirePackage[a4paper,margin=1in]{geometry}
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern,microtype}
@@ -28,7 +28,7 @@
 % Shared design with CSED490V; allow a little more leading for display-sized mathematics.
 \setlength{\parskip}{0pt}
 \setlength{\parindent}{1.5em}
-\linespread{1.065}
+\linespread{1.045}
 \raggedbottom
 \setlist[enumerate]{leftmargin=2.5em,topsep=4pt,itemsep=3pt,parsep=0pt}
 \setlist[itemize]{leftmargin=2em,topsep=4pt,itemsep=3pt,parsep=0pt}
@@ -43,8 +43,8 @@
   \addcontentsline{toc}{part}{\protect\numberline{\arabic{course}}#1}%
   \noindent{\Large\bfseries Part \arabic{course}. #1\par}%
   \nobreak\medskip}
-\newtheoremstyle{courseplain}{8pt}{8pt}{\itshape}{0pt}{\bfseries}{.}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{. #3}}
-\newtheoremstyle{coursedefinition}{8pt}{8pt}{\normalfont}{0pt}{\bfseries}{.}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{. #3}}
+\newtheoremstyle{courseplain}{7pt}{7pt}{\itshape}{0pt}{\bfseries}{.}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{. #3}}
+\newtheoremstyle{coursedefinition}{7pt}{7pt}{\normalfont}{0pt}{\bfseries}{.}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{. #3}}
 \newtheoremstyle{coursesameline}{5pt}{5pt}{\normalfont}{0pt}{\itshape}{.}{0.5em}{}
 \theoremstyle{coursedefinition}
 \newtheorem{definition}[mathitem]{Definition}
@@ -80,7 +80,16 @@
 \pgfplotsset{course plot/.style={axis lines=middle,axis line style={->,line width=.45pt},
  tick align=outside,tick label style={font=\normalsize},label style={font=\normalsize},
  legend style={draw=none,font=\normalsize},every axis plot/.append style={line width=.85pt},scaled ticks=false}}
-\newcommand{\coursefigure}[1]{\par\smallskip\noindent\makebox[\linewidth][c]{\input{#1}}\par\smallskip}
+\newsavebox{\coursefigurebox}
+\newcommand{\coursefigure}[1]{%
+  \par\smallskip\sbox{\coursefigurebox}{\input{#1}}%
+  \noindent\makebox[\linewidth][c]{\usebox{\coursefigurebox}}\par\smallskip}
+% Orthographic projection: azimuth 35 degrees, elevation 38 degrees.
+\tikzset{course space/.style={x={(-.819152cm,-.353129cm)},
+ y={(.573576cm,-.504291cm)},z={(0cm,.788011cm)}},
+ course mesh/.style={black!47,line width=.34pt},
+ course approximate/.style={black!85,densely dashed,line width=.65pt},
+ course slice/.style={fill=black!19,draw=black,line width=.7pt}}
 \newpagestyle{coursenotes}{%
   \sethead{\small\textit{(MATH101, 102, 311, 312) Calculus and Analysis}}{}{\small\textit{\currentcourse}}%
   \setfoot{}{\small\thepage}{}%

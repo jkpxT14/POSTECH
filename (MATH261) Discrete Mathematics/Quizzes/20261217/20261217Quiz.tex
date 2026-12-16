@@ -25,15 +25,15 @@ Let $G$ be the graph obtained from the complete graph $K_n$ ($n\geq2$) by removi
 \end{problem}
 
 \begin{solution}
-Let $G=K_n-e$, and let $\tau(H)$ denote the number of spanning trees of a graph $H$. By Cayley's Theorem, $\tau(K_n)=n^{n-2}$.
+Write $G=K_n-e$ with $e\in E(K_n)$. By Cayley's Theorem, $\tau(K_n)=n^{n-2}$.
 
-Every spanning tree of $K_n$ contains exactly $n-1$ edges. Count the pairs $(T, f)$, where $T$ is a spanning tree of $K_n$ and $f\in E(T)$. There are $(n-1)n^{n-2}$ such pairs. Moreover, any edge of $K_n$ can be mapped to any other edge by a permutation of the vertices. Thus every edge belongs to the same number of spanning trees. In particular, the number containing $e$ is
+Count the pairs $(T, f)$, where $T$ is a spanning tree of $K_n$ and $f\in E(T)$. Since each spanning tree has $n-1$ edges, there are $(n-1)n^{n-2}$ such pairs. By symmetry, every edge belongs to the same number of spanning trees: a permutation of the vertices mapping one edge to another induces a bijection between the spanning trees containing the respective edges. Thus the number of spanning trees containing $e$ is
 \[
     \frac{(n-1)n^{n-2}}{\binom{n}{2}}=2n^{n-3}.
 \]
-The spanning trees of $G$ are precisely those of $K_n$ that do not contain $e$. Therefore
+The spanning trees of $G$ are precisely those of $K_n$ not containing $e$. Subtracting $2n^{n-3}$ from $n^{n-2}$ gives
 \[
-    \boxed{\tau(G)=n^{n-2}-2n^{n-3}=(n-2)n^{n-3}.}
+    \boxed{\tau(G)=(n-2)n^{n-3}}.\qedhere
 \]
 \end{solution}
 
@@ -57,19 +57,19 @@ Find the chromatic number and the chromatic polynomial of the following $9$-vert
 \end{problem}
 
 \begin{solution}
-The center and any two consecutive vertices of the outer $8$-cycle form a triangle, so at least three colors are needed. Conversely, the vertices of the outer cycle can be colored alternately with two colors, and the center can be assigned a third color. Hence
+The center and any two consecutive vertices of the outer cycle form a triangle, so $\chi(G)\geq3$. Since the outer cycle $C_8$ has even length, its vertices can be colored alternately with two colors, and the center can receive a third color. Hence
 \[
-    \boxed{\chi(G)=3.}
+    \boxed{\chi(G)=3}.
 \]
-To count proper colorings with $k$ colors, first choose the color of the center in $k$ ways. Since the center is adjacent to every other vertex, the outer cycle $C_8$ must be colored using the remaining $k-1$ colors. Thus $P_G(k)=kP_{C_8}(k-1)$. By the cycle formula proved in Problem~3(b),
+To count proper colorings from a palette of $k$ labeled colors ($k\geq1$), choose the color of the center in $k$ ways. Every other vertex is adjacent to the center, so the outer cycle must be colored from the remaining $k-1$ colors. Thus $P_G(k)=kP_{C_8}(k-1)$. Using the cycle formula in Problem~3(b), we obtain
 \[
-    \boxed{P_G(k)=k\bigl((k-2)^8+(k-2)\bigr).}
+    \boxed{P_G(k)=k\bigl((k-2)^8+(k-2)\bigr)}.\qedhere
 \]
 \end{solution}
 
 \begin{problem}{3}
 \begin{problemsubparts}
-    \item Find the chromatic polynomial of $K_{n, 3}$.
+    \item Find the chromatic polynomial of $K_{n,3}$ ($n\geq1$).
     \item Let $G=C_n$ be a cycle of length $n$ ($n\geq3$). Let $P_G(k)$ denote the chromatic polynomial of $G$. Show that
     \[
         P_G(k)=(k-1)^n+(-1)^n(k-1).
@@ -77,29 +77,35 @@ To count proper colorings with $k$ colors, first choose the color of the center 
 \end{problemsubparts}
 \end{problem}
 
-\begin{solution}
 \begin{problemsubparts}
-\item Let $A$ and $B$ be the two parts of $K_{n, 3}$, with $|A|=n$ and $|B|=3$. Every vertex of $A$ is adjacent to every vertex of $B$, and no two vertices within the same part are adjacent. Count proper colorings according to the number of distinct colors used on $B$.
+\item \begin{solution}
+Let $A$ and $B$ be the parts of sizes $n$ and $3$, respectively. For an integer $k\geq3$, count proper colorings by the number of colors used on $B$. Each vertex of $A$ independently uses a color not used on $B$.
 
-\begin{itemize}[leftmargin=1.5em,itemsep=0.35em,topsep=0.4em]
-    \item \emph{One color.} There are $k$ choices for the common color of the vertices of $B$. Each vertex of $A$ then has $k-1$ choices.
-    \item \emph{Two colors.} Choose the vertex of $B$ that receives a different color from the other two, in $3$ ways. Choose the common color and the remaining color in $k(k-1)$ ways. Each vertex of $A$ then has $k-2$ choices.
-    \item \emph{Three colors.} The vertices of $B$ can be colored in $k(k-1)(k-2)$ ways. Each vertex of $A$ then has $k-3$ choices.
-\end{itemize}
-The cases are mutually exclusive and exhaustive. Adding their contributions gives
+\begin{case}{1}{Exactly one color is used on $B$.}
+Choose the common color in $k$ ways, and color each vertex of $A$ in $k-1$ ways. This gives $k(k-1)^n$ colorings.
+\end{case}
+\begin{case}{2}{Exactly two colors are used on $B$.}
+Choose the uniquely colored vertex in $3$ ways, then the repeated color and the unique color in $k(k-1)$ ways. This gives $3k(k-1)(k-2)^n$ colorings.
+\end{case}
+\begin{case}{3}{Exactly three colors are used on $B$.}
+The three vertices of $B$ can be colored in $k(k-1)(k-2)$ ways, giving $k(k-1)(k-2)(k-3)^n$ colorings in total.
+\end{case}
+Summing the three cases gives an equality at infinitely many integers $k\geq3$, hence the polynomial identity
 \[
     \boxed{\begin{aligned}
-        P_{K_{n, 3}}(k)={}&k(k-1)^n+3k(k-1)(k-2)^n\\
-        &+k(k-1)(k-2)(k-3)^n.
-    \end{aligned}}
+        P_{K_{n,3}}(k)={}&k(k-1)^n+3k(k-1)(k-2)^n\\
+        &+k(k-1)(k-2)(k-3)^n
+    \end{aligned}}.\qedhere
 \]
-The count above applies for $k\geq3$, and hence determines the chromatic polynomial.
+\end{solution}
 
-\item \emph{Deletion--contraction.} For $n=3$, the graph $C_3=K_3$ has
+\item \begin{solution}[1]
+We proceed by induction on $n$. For $n=3$, $C_3=K_3$, so
 \[
     P_{C_3}(k)=k(k-1)(k-2)=(k-1)^3-(k-1).
 \]
-Suppose the formula holds for $C_{n-1}$, where $n\geq4$. For any edge $e$ of $C_n$, deleting $e$ yields the path $P_n$, and contracting $e$ yields $C_{n-1}$. The path can be colored in $k(k-1)^{n-1}$ ways by coloring its vertices successively. By the Deletion-Contraction Lemma and the induction hypothesis,
+
+Suppose the formula holds for $C_{n-1}$ ($n\geq4$). For an edge $e$ of $C_n$, $C_n-e\cong P_n$ and $C_n/e\cong C_{n-1}$. Coloring the path successively gives $P_{P_n}(k)=k(k-1)^{n-1}$. By the Deletion-Contraction Lemma and the induction hypothesis,
 \[
     \begin{aligned}
         P_{C_n}(k)
@@ -109,10 +115,12 @@ Suppose the formula holds for $C_{n-1}$, where $n\geq4$. For any edge $e$ of $C_
     \end{aligned}
 \]
 The result follows by induction.
+\end{solution}
 
-\emph{Inclusion--exclusion.} Alternatively, for each edge $e$ of $C_n$, let $A_e$ be the set of assignments of $k$ colors to the vertices in which the endpoints of $e$ have the same color. Proper colorings are the assignments belonging to none of these sets.
+\begin{solution}[2]
+For an integer $k\geq1$, let $\Omega$ be the set of functions $V(C_n)\to\{1,2,\dots,k\}$. For each edge $e=uv$, let $A_e=\{f\in\Omega:f(u)=f(v)\}$. We count the assignments in none of the sets $A_e$.
 
-For any set $F$ of $j<n$ edges, the spanning subgraph $(V(C_n),F)$ has no cycle and has $n-j$ connected components. Requiring equal colors at the endpoints of every edge in $F$ means choosing one color independently for each component. Hence there are $k^{n-j}$ such assignments. When $F=E(C_n)$, all vertices must have the same color, giving $k$ assignments instead. By inclusion--exclusion and the binomial theorem,
+For $F\subsetneq E(C_n)$ with $|F|=j$, $(V(C_n),F)$ is a forest with $n-j$ components (each tree has one fewer edge than vertices). Assignments in all $A_e$ ($e\in F$) are constant on each component, giving $k^{n-j}$ choices. For $F=E(C_n)$ all vertices must have the same color, giving $k$ choices. By inclusion-exclusion and the binomial theorem,
 \[
     \begin{aligned}
         P_{C_n}(k)
@@ -121,11 +129,12 @@ For any set $F$ of $j<n$ edges, the spanning subgraph $(V(C_n),F)$ has no cycle 
         &=(k-1)^n+(-1)^n(k-1).
     \end{aligned}
 \]
-\end{problemsubparts}
+Thus the polynomials agree at infinitely many values and are identical.
 \end{solution}
+\end{problemsubparts}
 
 \begin{problem}{4}
-Determine the chromatic number of the following graph. (Hint: Use the Greedy Coloring Algorithm.)
+Determine the chromatic number of the following graph $X$.
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm]
     % HW6: nine vertices, seventeen edges. The curved edge SC is an edge,
@@ -155,12 +164,13 @@ Determine the chromatic number of the following graph. (Hint: Use the Greedy Col
     \node[quizlabel,anchor=north] at ([yshift=-4pt]M) {$M$};
 \end{tikzpicture}
 \end{center}
+\begin{hint}
+Use the Greedy Coloring Algorithm.
+\end{hint}
 \end{problem}
 
 \begin{solution}
-We first construct a proper $4$-coloring and then show that a proper $3$-coloring is impossible.
-
-\emph{Upper bound.} Apply the Greedy Coloring Algorithm in the order shown below, always assigning the smallest positive integer not used by a previously colored neighbor.
+We first show that $\chi(X)\leq4$. Apply the Greedy Coloring Algorithm in the order below, assigning each vertex the smallest positive integer not used by a previously colored neighbor.
 \begin{center}
 \begin{tabular}{@{}l*{9}{c}@{}}
     \toprule
@@ -170,27 +180,30 @@ We first construct a proper $4$-coloring and then show that a proper $3$-colorin
     \bottomrule
 \end{tabular}
 \end{center}
-This is a proper coloring using four colors, so $\chi(G)\leq4$.
+This yields a proper coloring with four colors.
 
-\emph{Lower bound.} Suppose the graph admits a proper $3$-coloring. The vertices $S, I, L$ form a triangle, so they must receive distinct colors, say $1, 2, 3$, respectively. Since $H$ is adjacent to $S$ and $L$, it must receive color $2$. Similarly, $M$ is adjacent to $I$ and $L$, so it must receive color $1$. But $G$ is adjacent to $M, H, L$, whose colors are $1, 2, 3$, respectively. No color is available for $G$, a contradiction. Hence $\chi(G)\geq4$.
+It remains to show that $\chi(X)\geq4$. Suppose, for a contradiction, that $X$ admits a proper $3$-coloring. Since $S$, $I$, and $L$ form a triangle, we may assume they receive colors $1$, $2$, and $3$, respectively. The vertex $H$ is adjacent to $S$ and $L$, so it must receive color $2$. Similarly, $M$ is adjacent to $I$ and $L$, so it must receive color $1$. Now $G$ is adjacent to $M$, $H$, and $L$, whose colors are $1$, $2$, and $3$, respectively. No color is available for $G$, a contradiction.
 
-Combining the bounds yields $\boxed{\chi(G)=4}$.
+Combining the bounds, we obtain $\boxed{\chi(X)=4}$.
 \end{solution}
 
 \begin{problem}{5}
-Show that if a connected graph $G$ has a vertex $v$ with $\deg_G(v)<\Delta(G)$, then $\chi(G)\leq\Delta(G)$. (Hint: Use the Greedy Coloring Algorithm.)
+Show that if a connected graph $G$ has a vertex $v$ with $\deg_G(v)<\Delta(G)$, then $\chi(G)\leq\Delta(G)$.
+\begin{hint}
+Use the Greedy Coloring Algorithm.
+\end{hint}
 \end{problem}
 
 \begin{solution}
-Let $D=\Delta(G)$ and choose $v\in V(G)$ with $\deg_G(v)<D$. Order the vertices by nonincreasing distance from $v$, breaking ties arbitrarily. In particular, $v$ is the last vertex in the order.
+Let $D=\Delta(G)$ and choose $v\in V(G)$ with $\deg_G(v)<D$. Order the vertices by nonincreasing distance from $v$, breaking ties arbitrarily. Thus $v$ is the last vertex in the order. Apply the Greedy Coloring Algorithm with the colors $1,2,\dots,D$ in this order.
 
-Apply the Greedy Coloring Algorithm in this order using $D$ colors. For any vertex $u\neq v$, a shortest path from $u$ to $v$ contains a neighbor $w$ of $u$ with
+For any $u\in V(G)\setminus\{v\}$, connectedness ensures a shortest path from $u$ to $v$. The first neighbor $w$ of $u$ on this path satisfies
 \[
-    d_G(w, v)=d_G(u, v)-1.
+    d_G(w,v)=d_G(u,v)-1.
 \]
-Such a path exists because $G$ is connected. The vertex $w$ occurs later in the order, so it is still uncolored when $u$ is colored. Consequently, at most $\deg_G(u)-1\leq D-1$ neighbors of $u$ have already been colored. At least one of the $D$ colors is therefore available.
+Thus $w$ occurs later in the order and is still uncolored when $u$ is colored. At most $\deg_G(u)-1\leq D-1$ of its neighbors are already colored, leaving at least one available color.
 
-Finally, when $v$ is colored, it has $\deg_G(v)\leq D-1$ neighbors, so at least one color is available for $v$ as well. This constructs a proper coloring of $G$ with at most $D$ colors. Thus $\chi(G)\leq\Delta(G)$.
+When $v$ is colored, its degree is at most $D-1$, so a color is available for $v$ as well. Consequently the algorithm colors every vertex properly using at most $D$ colors, and $\chi(G)\leq\Delta(G)$.
 \end{solution}
 
 \end{document}

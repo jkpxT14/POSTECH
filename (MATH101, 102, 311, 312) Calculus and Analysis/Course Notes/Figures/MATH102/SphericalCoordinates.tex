@@ -1,20 +1,21 @@
-\begin{tikzpicture}[course figure,x={(-.832cm,-.269cm)},y={(.555cm,-.403cm)},z={(0cm,.875cm)}]
-  % Orthographic axes; theta is azimuth, phi is polar angle.
-  \def\Rho{3.5}\def\Az{70}\def\Pol{54}
+\begin{tikzpicture}[course figure,course space]
+  \def\Rho{4.7}\def\Az{82}\def\Pol{44}
   \pgfmathsetmacro{\px}{\Rho*sin(\Pol)*cos(\Az)}
   \pgfmathsetmacro{\py}{\Rho*sin(\Pol)*sin(\Az)}
   \pgfmathsetmacro{\pz}{\Rho*cos(\Pol)}
   \coordinate (O) at (0,0,0);\coordinate (P) at (\px,\py,\pz);\coordinate (Q) at (\px,\py,0);
-  \draw[course axis] (-.5,0,0)--(4,0,0) node[below left] {$x$};
-  \draw[course axis] (0,-.5,0)--(0,4,0) node[below right] {$y$};
-  \draw[course axis] (0,0,-.4)--(0,0,4.1) node[above] {$z$};
-  \draw[course guide] (P)--(Q)--(O) (P)--(0,0,\pz);
-  \draw[course curve] (O)--(P) node[pos=.72,above left] {$\rho$};
-  \draw[course curve] plot[domain=0:\Az,samples=35] ({1.45*cos(\x)},{1.45*sin(\x)},0);
-  \node[below] at ({1.67*cos(\Az/2)},{1.67*sin(\Az/2)},0) {$\theta$};
-  \draw[course curve] plot[domain=0:\Pol,samples=35] ({1.25*sin(\x)*cos(\Az)},{1.25*sin(\x)*sin(\Az)},{1.25*cos(\x)});
-  \node[right] at ({1.42*sin(\Pol/2)*cos(\Az)},{1.42*sin(\Pol/2)*sin(\Az)},{1.42*cos(\Pol/2)}) {$\phi$};
-  \node[below left] at (O) {$O$};\node[course point,label=above right:{$P(x, y, z)$}] at (P) {};
-  \node[course point,label=below right:{$Q(x, y, 0)$}] at (Q) {};
-  \node[below right] at ({.65*\px},{.65*\py},0) {$r$};
+  \draw[course axis] (0,0,0)--(5.5,0,0) node[below left] {$x$};
+  \draw[course axis] (0,0,0)--(0,5.6,0) node[below right] {$y$};
+  \draw[course axis] (0,0,0)--(0,0,5.1) node[above] {$z$};
+  \path[fill=black!7] (O)--(Q)--(P)--cycle;
+  \draw[course guide] (P)--(Q) (P)--(0,0,\pz) (Q)--(\px,0,0) (Q)--(0,\py,0);
+  \draw[course curve] (O)--(Q) node[pos=.83,below left] {$r$};
+  \draw[course curve] (O)--(P) node[pos=.72,right=3pt] {$\rho$};
+  \draw[course curve] plot[domain=0:\Az,samples=45] ({2.1*cos(\x)},{2.1*sin(\x)},0);
+  \node[below] at ({2.47*cos(\Az/2)},{2.47*sin(\Az/2)},0) {$\theta$};
+  \draw[course curve] plot[domain=0:\Pol,samples=45] ({1.75*sin(\x)*cos(\Az)},{1.75*sin(\x)*sin(\Az)},{1.75*cos(\x)});
+  \node[right=1pt] at ({2.12*sin(\Pol/2)*cos(\Az)},{2.12*sin(\Pol/2)*sin(\Az)},{2.12*cos(\Pol/2)}) {$\phi$};
+  \node[above left] at (O) {$O$};\node[course point,label=above right:{$P(x, y, z)$}] at (P) {};
+  \node[course point,label=below:{$Q$}] at (Q) {};
+  \node[left] at (0,0,\pz) {$z$};
 \end{tikzpicture}

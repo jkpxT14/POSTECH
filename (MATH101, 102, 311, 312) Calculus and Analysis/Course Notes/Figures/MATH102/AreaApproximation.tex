@@ -1,19 +1,24 @@
-\begin{tikzpicture}[course figure,x=.63cm,y=.63cm]
-  % Circle of radius 2.45 centred at the origin; classify each unit square.
-  \foreach \mode/\shift/\lab in {0/0/{A_L(D,h)},1/8/{A_U(D,h)}}{
-    \begin{scope}[xshift=\shift*.63cm]
-      \foreach \i in {-3,...,2}{\foreach \j in {-3,...,2}{
-        \pgfmathsetmacro{\far}{max(abs(\i),abs(\i+1))^2+max(abs(\j),abs(\j+1))^2}
-        \pgfmathsetmacro{\near}{max(0,\i,-\i-1)^2+max(0,\j,-\j-1)^2}
-        \pgfmathtruncatemacro{\inside}{\far<2.45^2}
-        \pgfmathtruncatemacro{\meets}{\near<2.45^2}
-        \ifnum\mode=0\relax\ifnum\inside=1\relax\fill[black!20] (\i,\j) rectangle ++(1,1);\fi
-        \else\ifnum\meets=1\relax\fill[black!20] (\i,\j) rectangle ++(1,1);\fi\fi
+\begin{tikzpicture}[course figure,x=.65cm,y=.65cm]
+  % The same disk and scale, two nested square grids. Dark = inner; light = outer minus inner.
+  \foreach \h/\shift/\lab in {1/0/{h},.5/8/{h/2}}{
+    \begin{scope}[xshift=\shift*.65cm]
+      \pgfmathtruncatemacro{\N}{3/\h}
+      \pgfmathtruncatemacro{\M}{\N-1}
+      \foreach \i in {-\N,...,\M}{\foreach \j in {-\N,...,\M}{
+        \pgfmathsetmacro{\far}{\h^2*(max(abs(\i),abs(\i+1))^2+max(abs(\j),abs(\j+1))^2)}
+        \pgfmathsetmacro{\near}{\h^2*(max(0,\i,-\i-1)^2+max(0,\j,-\j-1)^2)}
+        \pgfmathtruncatemacro{\inside}{\far<=2.45^2}
+        \pgfmathtruncatemacro{\meets}{\near<=2.45^2}
+        \ifnum\meets=1\relax\fill[black!11] ({\i*\h},{\j*\h}) rectangle ++(\h,\h);\fi
+        \ifnum\inside=1\relax\fill[black!34] ({\i*\h},{\j*\h}) rectangle ++(\h,\h);\fi
       }}
-      \draw[gray!65,line width=.3pt] (-3,-3) grid (3,3);
+      \draw[black!45,line width=.28pt,step=\h] (-3,-3) grid (3,3);
       \draw[course curve] (0,0) circle[radius=2.45];
-      \node at (0,0) {$D$};
-      \node[below] at (0,-3.15) {$\lab$};
-      \draw[|<->|,thin] (-3,3.3)--(-2,3.3) node[midway,above] {$h$};
+      \node[fill=black!34,inner sep=1pt] at (0,0) {$D$};
+      \draw[|<->|,thin] (-3,3.25)--++(\h,0) node[midway,above] {$\lab$};
     \end{scope}}
+  \fill[black!34] (0,-3.7) rectangle ++(.45,.35);
+  \node[right] at (.55,-3.525) {Inner squares};
+  \fill[black!11,draw=black!45,line width=.28pt] (7.2,-3.7) rectangle ++(.45,.35);
+  \node[right] at (7.75,-3.525) {Boundary squares};
 \end{tikzpicture}

@@ -1,12 +1,18 @@
-\begin{tikzpicture}[course figure,x={(-.832cm,-.269cm)},y={(.555cm,-.403cm)},z={(0cm,.875cm)}]
-  % Upward graph z=.27(4-x^2-y^2), x^2+y^2<=4.
-  \path[course region] plot[domain=0:360,samples=100] ({2*cos(\x)},{2*sin(\x)},0)--cycle;
-  \foreach \rad in {.65,1.3}{\draw[gray!70,line width=.35pt] plot[domain=0:360,samples=70] ({\rad*cos(\x)},{\rad*sin(\x)},{.27*(4-\rad^2)});}
-  \foreach \a in {0,45,...,315}{\draw[gray!70,line width=.35pt] plot[domain=0:2,samples=30] ({\x*cos(\a)},{\x*sin(\a)},{.27*(4-\x^2)});}
-  \draw[course curve] plot[domain=0:360,samples=100] ({2*cos(\x)},{2*sin(\x)},0);
-  \foreach \a in {10,190}{\draw[course vector] plot[domain=\a:\a+38,samples=25] ({2*cos(\x)},{2*sin(\x)},0);}
-  \coordinate (P) at ({2*cos(125)},{2*sin(125)},0);
-  \draw[course vector] (P)--++({1.08*cos(125)},{1.08*sin(125)},1) node[above] {$\mathbf n$};
-  \draw[course vector] (P)--++({-.9*sin(125)},{.9*cos(125)},0) node[below] {$\mathbf T$};
-  \node[course point] at (P) {};\node at (0,0,1.27) {$S$};\node[below right] at ({2*cos(65)},{2*sin(65)},0) {$\partial S$};
+\begin{tikzpicture}[course figure,course space]
+  % Shallow paraboloid z=.14(9-x^2-y^2), disk radius 3.
+  % Maximum slope .84; use elevation 45 degrees so projected surface is one-to-one.
+  \begin{scope}[x={(-.819152cm,-.405580cm)},y={(.573576cm,-.579228cm)},z={(0cm,.707107cm)}]
+    \def\rad{3}\def\a{.14}
+    \path[fill=black!8,draw=black,line width=.85pt] plot[domain=0:360,samples=120] ({\rad*cos(\x)},{\rad*sin(\x)},0)--cycle;
+    \foreach \r in {.75,1.5,2.25}{\draw[course mesh] plot[domain=0:360,samples=80] ({\r*cos(\x)},{\r*sin(\x)},{\a*(\rad^2-\r^2)});}
+    \foreach \ang in {0,45,...,315}{\draw[course mesh] plot[domain=0:\rad,samples=35] ({\x*cos(\ang)},{\x*sin(\ang)},{\a*(\rad^2-\x^2)});}
+    \foreach \ang in {18,140}{\draw[course vector] plot[domain=\ang:\ang+30,samples=25] ({\rad*cos(\x)},{\rad*sin(\x)},0);}
+    \def\ang{225}\pgfmathsetmacro{\px}{\rad*cos(\ang)}\pgfmathsetmacro{\py}{\rad*sin(\ang)}
+    \coordinate (P) at (\px,\py,0);
+    \pgfmathsetmacro{\nn}{sqrt(1+(2*\a*\rad)^2)}
+    \draw[course vector] (P)--++({1.65*2*\a*\px/\nn},{1.65*2*\a*\py/\nn},{1.65/\nn}) node[above] {$\mathbf n$};
+    \draw[course vector] (P)--++({-1.35*sin(\ang)},{1.35*cos(\ang)},0) node[left] {$\mathbf T$};
+    \node[course point] at (P) {};\node[fill=black!8,inner sep=1pt] at (0,0,1.26) {$S$};
+    \node[below right] at ({\rad*cos(65)},{\rad*sin(65)},0) {$\partial S$};
+  \end{scope}
 \end{tikzpicture}
