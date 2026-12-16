@@ -1,17 +1,18 @@
-\begin{tikzpicture}[course figure,scale=1.03]
-  \path[fill=gray!15,even odd rule] (0,0) circle (2.0) (.25,.12) circle (.81);
-  \draw[course curve] (0,0) circle (2.0);
-  \draw[course curve] (.25,.12) circle (.81);
-  % Outer boundary: increasing angle. Inner boundary: decreasing angle.
-  \draw[->,thick] (25:2) arc[start angle=25,end angle=70,radius=2];
-  \draw[->,thick] (205:2) arc[start angle=205,end angle=250,radius=2];
-  \begin{scope}[shift={(.25,.12)}]
-    \draw[->,thick] (145:.81) arc[start angle=145,end angle=92,radius=.81];
-    \draw[->,thick] (325:.81) arc[start angle=325,end angle=272,radius=.81];
-    \draw[->,thick] (-.81,0)--(-.22,0) node[above] {$\mathbf n$};
+\begin{tikzpicture}[course figure,x=1cm,y=1cm]
+  \fill[black!9,even odd rule] (0,0) ellipse (3 and 1.75) (.35,.05) ellipse (1.05 and .72);
+  \draw[course curve,->] (0:3 and 1.75) arc[start angle=0,end angle=90,x radius=3,y radius=1.75];
+  \draw[course curve,->] (90:3 and 1.75) arc[start angle=90,end angle=180,x radius=3,y radius=1.75];
+  \draw[course curve,->] (180:3 and 1.75) arc[start angle=180,end angle=270,x radius=3,y radius=1.75];
+  \draw[course curve,->] (270:3 and 1.75) arc[start angle=270,end angle=360,x radius=3,y radius=1.75];
+  \begin{scope}[shift={(.35,.05)}]
+    \draw[course curve,->] (0:1.05 and .72) arc[start angle=0,end angle=-90,x radius=1.05,y radius=.72];
+    \draw[course curve,->] (-90:1.05 and .72) arc[start angle=-90,end angle=-180,x radius=1.05,y radius=.72];
+    \draw[course curve,->] (-180:1.05 and .72) arc[start angle=-180,end angle=-270,x radius=1.05,y radius=.72];
+    \draw[course curve,->] (-270:1.05 and .72) arc[start angle=-270,end angle=-360,x radius=1.05,y radius=.72];
+    \draw[course vector] (0,.72)--(0,.12) node[right] {$\mathbf n$};
+    \node[below] at (0,-.11) {$C_2$};
   \end{scope}
-  \draw[->,thick] (2,0)--(2.7,0) node[right] {$\mathbf n$};
-  \node at (-1.35,.85) {$D$};
-  \node[above left] at (130:2) {$C_0$};
-  \node[right] at (1.06,.12) {$C_1$};
+  \draw[course vector] (0,1.75)--(0,2.45) node[right] {$\mathbf n$};
+  \node[above left] at (-2.1,1.24) {$C_1$};
+  \node at (-1.75,0) {$D$};
 \end{tikzpicture}

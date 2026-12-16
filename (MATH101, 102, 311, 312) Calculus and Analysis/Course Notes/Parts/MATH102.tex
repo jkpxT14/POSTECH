@@ -1,581 +1,534 @@
-% Multiple integrals (Lax--Terrell, Chapter 6).
-\begin{definition}[Jordan Content]
-A rectangle (or box) in $\R^n$ is a set $B=\prod_{i=1}^n[a_i,b_i]$, with $a_i\le b_i$. Its volume is $\vol(B)=\prod_{i=1}^n(b_i-a_i)$.
-For a bounded set $D\subset\R^n$, consider the grid of dyadic cubes of side $h=2^{-k}$. Let $N_L(D,h)$ count cubes contained in $D$ and $N_U(D,h)$ count cubes meeting $D$. The lower and upper contents are
+% Multiple integrals: Lax--Terrell, Chapter 6.
+\begin{definition}[Area and Volume]
+Let $D$ be a bounded set in $\R^n$. Divide $\R^n$ into cubes of side length $h=2^{-k}$. Let $V_L(D, h)$ be the sum of the volumes of the cubes contained in $D$, and $V_U(D, h)$ the sum for the cubes meeting $D$.
+If the limits agree, their common value is the volume of $D$:
 \[
- V_L(D)=\lim_{k\to\infty}N_L(D,h)h^n,\quad
- V_U(D)=\lim_{k\to\infty}N_U(D,h)h^n.
+  \vol(D)=\lim_{k\to\infty}V_L(D, 2^{-k})
+         =\lim_{k\to\infty}V_U(D, 2^{-k}).
 \]
-If $V_L(D)=V_U(D)$, then $D$ is Jordan measurable and the common value is $\vol(D)$ (area when $n=2$). A set has Jordan content zero if $V_U(D)=0$.
+For $n=2$, this is the area of $D$, denoted by $\area(D)$.
 \end{definition}
-\begin{proposition}
-The lower approximations increase and the upper approximations decrease as the dyadic grid is refined. A bounded set $D$ is Jordan measurable if and only if $\partial D$ has Jordan content zero. Finite unions, intersections and differences of Jordan measurable sets are Jordan measurable. Volume is monotone and finitely additive on sets whose intersections have volume zero.
-\end{proposition}
 \begin{definition}[Smoothly Bounded Set]
-A smoothly bounded set in $\R^n$ is a closed bounded set whose boundary is a finite union of graphs of $C^1$ functions of $n-1$ coordinates, over smoothly bounded sets in the corresponding coordinate hyperplanes. In dimension one the base sets are finite unions of closed intervals (including degenerate intervals). Here $C^1$ on a closed domain means continuously differentiable on a neighborhood, or with continuously extending derivatives where appropriate.
+A closed bounded plane set is \emph{smoothly bounded} if its boundary is the union of finitely many graphs of $C^1$ functions of the form $y=g(x)$ or $x=g(y)$ on closed intervals.
+In $\R^3$, the boundary consists of finitely many graphs of $C^1$ functions of the form $z=g(x, y)$, $y=g(x, z)$ or $x=g(y, z)$ on smoothly bounded plane sets.
 \end{definition}
-\begin{lemma}
-For the boundary of a smoothly bounded set in $\R^n$, the number of grid cubes of side $h$ meeting the boundary is $O(h^{1-n})$ as $h\to0^+$.
-\end{lemma}
-\begin{proof}
-For a single graph, bounded first derivatives on a neighborhood of its compact parameter domain give oscillation $O(h)$ over each sufficiently small base cube. Only a bounded number of cubes above each base cube meet the graph. There are $O(h^{1-n})$ base cubes, and the boundary has finitely many graph pieces.
-\end{proof}
-\begin{corollary}
-Every smoothly bounded set is Jordan measurable; its boundary has volume zero.
-\end{corollary}
-\coursefigure{JordanContent}
-\begin{definition}[Darboux Sums and Riemann Integrability]
-Let $B$ be a box and $f:B\to\R$ bounded. A partition $P$ divides each coordinate interval into finitely many subintervals and hence divides $B$ into boxes $B_j$. Put $m_j=\inf_{B_j}f$ and $M_j=\sup_{B_j}f$. The lower and upper sums are
-\[
- L(f,P)=\sum_j m_j\vol(B_j),\quad U(f,P)=\sum_j M_j\vol(B_j).
-\]
-The lower and upper integrals are $\sup_P L(f,P)$ and $\inf_P U(f,P)$. The function is Riemann integrable if these agree, and their common value is $\int_B f\,\dd V_n$.
-For a bounded function on a Jordan measurable set $D$, use its zero extension $\widetilde f$ to a containing box $B$; define $\int_D f\,\dd V_n=\int_B\widetilde f\,\dd V_n$ when the latter exists. This definition is independent of the containing box.
-\end{definition}
-\begin{notation}
-In two and three dimensions write $\iint_D f\,\dd A$ and $\iiint_D f\,\dd V$, respectively. In Cartesian coordinates, $\dd A=\dd x\,\dd y$ and $\dd V=\dd x\,\dd y\,\dd z$; in $\R^n$, $\dd V_n=\dd x_1\cdots\dd x_n$.
-\end{notation}
-\begin{theorem}[Darboux Criterion]
-A bounded function on a box is Riemann integrable if and only if for every $\varepsilon>0$ there exists a partition $P$ such that $U(f,P)-L(f,P)<\varepsilon$.
-\end{theorem}
-\begin{definition}[Riemann Sum]
-For a partition $P$ and sample points $\boldsymbol\xi_j\in B_j$, the Riemann sum is $\sum_j f(\boldsymbol\xi_j)\vol(B_j)$. The mesh of $P$ is the maximum diameter of its boxes.
-\end{definition}
-\begin{theorem}[Riemann Sum Criterion]
-A bounded function $f$ on a box is Riemann integrable with integral $I$ if and only if all tagged Riemann sums converge to $I$ as the mesh tends to zero, independently of sample points. In particular, for an integrable function on a Jordan measurable set $D$, the sums over dyadic cubes contained in $D$ converge to its integral as $h\to0^+$.
-\end{theorem}
 \begin{theorem}
-A bounded function on a Jordan measurable set is Riemann integrable if it is continuous except on a set of Jordan content zero. In particular, a bounded function continuous on the interior of a Jordan measurable set is integrable. Changing a bounded integrand on a set of Jordan content zero does not change its integral.
+Every smoothly bounded plane set has area, and every smoothly bounded set in $\R^3$ has volume.
 \end{theorem}
-\begin{proposition}[Properties of the Integral]
-Let $f,g$ be integrable on a Jordan measurable set $D$, and let $a,b\in\R$. Then $af+bg$, $fg$, $\abs f$ are integrable, and
-\begin{align*}
- \int_D(af+bg)\,\dd V_n&=a\int_D f\,\dd V_n+b\int_D g\,\dd V_n,\\
- m\vol(D)\le \int_D f\,\dd V_n&\le M\vol(D)\quad(m\le f\le M),\\
- \abs{\int_D f\,\dd V_n}&\le\int_D\abs f\,\dd V_n.
-\end{align*}
-If $f\le g$, then $\int_D f\,\dd V_n\le\int_D g\,\dd V_n$. If $D=D_1\cup D_2$ with Jordan measurable pieces whose intersection has volume zero, the integral is the sum of the integrals over the pieces. In particular $\int_D 1\,\dd V_n=\vol(D)$.
-\end{proposition}
-\begin{theorem}[Characterization of the Integral]
-On continuous functions over compact Jordan measurable sets, the integral is uniquely determined by linearity, the lower and upper bounds above, and additivity over domain decompositions with zero-volume intersections.
-\end{theorem}
-\begin{proof}
-For any functional with these properties, decompose $D$ by a rectangular grid. On each nonempty piece $D_j$, bound the functional between $\inf_{D_j}f\,\vol(D_j)$ and $\sup_{D_j}f\,\vol(D_j)$. Both bounds converge to the integral by uniform continuity and Jordan measurability.
-\end{proof}
-\begin{definition}[Average Value]
-If $f$ is integrable on $D$ and $\vol(D)>0$, its average value is $\frac{1}{\vol(D)}\int_D f\,\dd V_n$.
-\end{definition}
-\begin{theorem}[Mean Value Theorem for Integrals]
-If $D$ is compact, connected and Jordan measurable with positive volume, and $f$ is continuous on $D$, there exists $\mathbf c\in D$ such that
-\[\int_D f\,\dd V_n=f(\mathbf c)\vol(D).\]
-\end{theorem}
-\begin{formula}[Mass and Moments]
-For a body $D$ with integrable nonnegative density $\rho$ and positive mass $M$,
+\begin{remark}
+To verify that a ball is smoothly bounded, split its boundary into graph patches on which one coordinate is bounded away from zero. A whole hemisphere need not be a $C^1$ graph up to its rim.
+\end{remark}
+\begin{definition}[Multiple Integral]
+Let $f\geq0$ be bounded on a smoothly bounded plane set $D$. For a grid square $Q$ meeting $D$, put $m_Q=\inf_{Q\cap D}f$, $M_Q=\sup_{Q\cap D}f$. The lower and upper sums are
 \[
- M=\int_D\rho\,\dd V_n,\quad \overline{\mathbf x}=\frac1M\int_D\mathbf x\rho\,\dd V_n.
+ L_h=\sum_{Q\subseteq D}m_Qh^2, \quad
+ U_h=\sum_{Q\cap D\ne\varnothing}M_Qh^2.
 \]
-For an axis $\ell$, the moment of inertia is $I_\ell=\int_D\operatorname{dist}(\mathbf x,\ell)^2\rho\,\dd V_n$. In particular, in $\R^3$, $I_z=\iiint_D(x^2+y^2)\rho\,\dd V$. For a lamina use area density and $\dd A$. Constant density gives the geometric centroid.
+If their limits as $h=2^{-k}\to0$ agree, $f$ is \emph{Riemann integrable} on $D$, and the common value is its double integral:
+\[
+ \iint_D f\,\dd A=\lim_{k\to\infty}L_{2^{-k}}
+                 =\lim_{k\to\infty}U_{2^{-k}}.
+\]
+For signed $f$, define its integral as the difference of the integrals of $f_+=\max(f, 0)$ and $f_-=\max(-f, 0)$ when both exist. Triple integrals are defined analogously with cubes of volume $h^3$.
+\end{definition}
+\begin{theorem}[Riemann Sums]
+A continuous function on a smoothly bounded set is integrable. For a bounded integrable function on a smoothly bounded plane set,
+\[
+ \iint_D f\,\dd A=\lim_{k\to\infty}\sum_{Q\subseteq D}f(\mathbf{p}_Q)h^2
+ \;(h=2^{-k}),
+\]
+where $\mathbf{p}_Q\in Q$ is an arbitrary sample point. In three dimensions, use $h^3$ in place of $h^2$.
+\end{theorem}
+\begin{formula}[Riemann Sum on a Rectangle]
+For $D=[a, b]\times[c, d]$, divide the two intervals into $m$ and $n$ equal parts, respectively. Write
+\[
+ \Delta x=\frac{b-a}{m}, \quad \Delta y=\frac{d-c}{n}, \quad
+ x_i=a+i\Delta x, \quad y_j=c+j\Delta y.
+\]
+The upper-right sample points give the sum
+\[
+ \sum_{i=1}^{m}\sum_{j=1}^{n}f(x_i, y_j)\Delta x\Delta y.
+\]
+For continuous $f$, its limit as $m, n\to\infty$ is $\displaystyle\iint_D f\,\dd A$.
+\end{formula}
+\begin{proposition}[Properties of Multiple Integrals]
+Let $f$ and $g$ be integrable on $D$, and $a, b\in\R$. Then
+\begin{align*}
+ \iint_D(af+bg)\,\dd A&=a\iint_D f\,\dd A+b\iint_D g\,\dd A, \\
+ \iint_D f\,\dd A&\leq\iint_D g\,\dd A\;(f\leq g), \\
+ \left|\iint_D f\,\dd A\right|&\leq\iint_D |f|\,\dd A.
+\end{align*}
+If $D=D_1\cup D_2$ and the smoothly bounded regions overlap only on their boundaries, then
+\[
+ \iint_D f\,\dd A=\iint_{D_1}f\,\dd A+\iint_{D_2}f\,\dd A.
+\]
+In particular, if $m\leq f\leq M$, then
+\[
+ m\area(D)\leq\iint_D f\,\dd A\leq M\area(D).
+\]
+The corresponding properties hold for triple integrals.
+\end{proposition}
+\begin{formula}[Area, Volume, and Average Value]
+For a plane region $D$ and a solid region $\Omega$,
+\[
+ \area(D)=\iint_D1\,\dd A, \quad \vol(\Omega)=\iiint_\Omega1\,\dd V.
+\]
+If $\Omega$ lies between $z=g(x, y)$ and $z=h(x, y)$ over $D$, with $g\leq h$, then
+\[
+ \vol(\Omega)=\iint_D(h-g)\,\dd A.
+\]
+For regions of positive area or volume, the average values of $f$ are
+\[
+ \frac{1}{\area(D)}\iint_D f\,\dd A,
+ \quad \frac{1}{\vol(\Omega)}\iiint_\Omega f\,\dd V.
+\]
+If $f$ is continuous and the region is connected, the average is attained at some point of the region.
 \end{formula}
 
-% Iterated integrals and changes of variables.
+% Iterated integrals and coordinate transformations.
 \begin{definition}[Simple Regions]
-A vertically simple plane region has the form
-\[D=\{(x,y)\in\R^2\mid a\le x\le b,\ g_1(x)\le y\le g_2(x)\},\]
-where $g_1,g_2$ are continuous and $g_1\le g_2$. A horizontally simple region has the analogous form with $x$ and $y$ interchanged. A $z$-simple solid has the form $D=\{(x,y,z)\mid (x,y)\in E,\ h_1(x,y)\le z\le h_2(x,y)\}$ with continuous bounds and Jordan measurable base $E$; define $x$- and $y$-simple solids analogously.
+A plane region is \emph{$y$-simple} if it has the form
+\[
+ D=\{(x, y)\mid a\leq x\leq b, \ g_1(x)\leq y\leq g_2(x)\},
+\]
+and \emph{$x$-simple} if it has the form
+\[
+ D=\{(x, y)\mid c\leq y\leq d, \ h_1(y)\leq x\leq h_2(y)\},
+\]
+where the bounding functions are continuous.
 \end{definition}
-\coursefigure{SimpleRegions}
+\coursefigure{Figures/MATH102/SimpleRegions.tex}
 \begin{theorem}[Fubini's Theorem]
-Let $f$ be continuous on a vertically simple region $D$ as above. Then
-\[\iint_D f(x,y)\,\dd A=\int_a^b\left(\int_{g_1(x)}^{g_2(x)} f(x,y)\,\dd y\right)\dd x.\]
-On a horizontally simple region use the analogous formula with the variables interchanged. On a rectangle both orders are valid. For a $z$-simple solid,
-\[\iiint_D f\,\dd V=\iint_E\left(\int_{h_1(x,y)}^{h_2(x,y)}f(x,y,z)\,\dd z\right)\dd A.\]
-More generally, on a product of boxes a Riemann integrable function may be integrated by iteration whenever the inner integrals exist for every outer point; the resulting outer function is integrable. For continuous functions on boxes, any order is valid.
+Let $f$ be continuous on a smoothly bounded region $D$. If $D$ is $y$-simple, then
+\[
+ \iint_D f\,\dd A=\int_a^b\int_{g_1(x)}^{g_2(x)}f(x, y)\,\dd y\,\dd x.
+\]
+If $D$ is $x$-simple, then
+\[
+ \iint_D f\,\dd A=\int_c^d\int_{h_1(y)}^{h_2(y)}f(x, y)\,\dd x\,\dd y.
+\]
+In particular, for a rectangle $D=[a, b]\times[c, d]$, either order of integration gives the same double integral.
 \end{theorem}
 \begin{corollary}
-If $f_i$ is integrable on $[a_i,b_i]$, then
-\[\int_{\prod_{i=1}^n[a_i,b_i]}\prod_{i=1}^n f_i(x_i)\,\dd V_n=\prod_{i=1}^n\int_{a_i}^{b_i}f_i(x_i)\,\dd x_i.\]
-\end{corollary}
-\begin{remark}
-For a region not simple in the desired integration direction, decompose it into finitely many simple regions whenever possible. When reversing the integration order, determine the same region using the new outer variable and solve for the inner bounds. Bounds for an inner integral may depend on outer variables, not on the inner variable itself.
-\end{remark}
-\begin{counterexample}[Converse of Fubini's Theorem]
-On $[0,1]^2$, let $f(x,y)=1$ if both coordinates are rational and have the same reduced positive denominator, and $f(x,y)=0$ otherwise. For each fixed coordinate, the other-variable section is nonzero at only finitely many points, so both iterated integrals are zero. Yet each nondegenerate rectangle contains points with $f=0$ and $f=1$ (choose rational coordinates with a common sufficiently large prime denominator). Every lower sum is zero and every upper sum is one; $f$ is not Riemann integrable.
-\end{counterexample}
-\begin{definition}[Smooth Change of Variables]
-A smooth change of variables is an injective $C^1$ map $\mathbf F:U\to\R^n$, where $U\subset\R^n$ is open and $D\mathbf F$ is invertible at every point of $U$. The Jacobian matrix and determinant are
+For continuous $f$ on $[a, b]$ and $g$ on $[c, d]$,
 \[
- \mathbf J_{\mathbf F}=D\mathbf F=\left(\frac{\partial F_i}{\partial u_j}\right)_{i,j=1}^n,
- \qquad \det(\mathbf J_{\mathbf F}).
+ \iint_{[a, b]\times[c, d]} f(x)g(y)\,\dd A
+ =\left(\int_a^b f(x)\,\dd x\right)
+  \left(\int_c^d g(y)\,\dd y\right).
 \]
-The absolute determinant is the local volume magnification factor.
+\end{corollary}
+\begin{proof}
+The Riemann sum factors as
+\[
+ \sum_{i=1}^{m}\sum_{j=1}^{n} f(x_i)g(y_j)\Delta x\Delta y
+ =\left(\sum_{i=1}^{m}f(x_i)\Delta x\right)
+  \left(\sum_{j=1}^{n}g(y_j)\Delta y\right).
+\]
+Take the limit as $m, n\to\infty$.
+\end{proof}
+\begin{remark}
+When neither description of $D$ is simple, split $D$ into simple regions. When reversing integration order, describe the same region using the other coordinate as the outer variable.
+\end{remark}
+\begin{definition}[Jacobian]
+For a $C^1$ map $\mathbf F(u, v)=(x(u, v), y(u, v))$, its Jacobian matrix and determinant are
+\[
+ \mathbf J_{\mathbf F}(u, v)=
+ \begin{pmatrix}x_u&x_v\\y_u&y_v\end{pmatrix},
+ \quad \det(\mathbf J_{\mathbf F}(u, v))=x_uy_v-x_vy_u.
+\]
+For a $C^1$ map $\mathbf F$ between open subsets of $\R^n$, the $(i, j)$-entry of $\mathbf J_{\mathbf F}$ is $\displaystyle\frac{\partial F_i}{\partial u_j}$.
 \end{definition}
 \begin{theorem}[Change of Variables Theorem]
-Let $\mathbf F:U\to\R^n$ be a smooth change of variables, let $C\subset U$ be compact and Jordan measurable, and let $D=\mathbf F(C)$. If $f$ is continuous on $D$, then
-\[\int_D f(\mathbf x)\,\dd V_n=\int_C f(\mathbf F(\mathbf u))\abs{\det(\mathbf J_{\mathbf F}(\mathbf u))}\,\dd V_n(\mathbf u).\]
-The same formula applies when the map is regular and one-to-one on the interior and the exceptional boundary sets have content zero, provided the map and transformed integrand extend continuously to the compact parameter region (or the corresponding improper integrals converge).
+Let $D$ and $E$ be smoothly bounded regions, and let $\mathbf F\colon E\to D$ be a $C^1$ change of variables mapping $E$ onto $D$, bijective on their interiors, with nonzero Jacobian determinant there. For continuous $f$ on $D$,
+\[
+ \iint_D f(x, y)\,\dd A
+ =\iint_E f(\mathbf F(u, v))\abs{\det(\mathbf J_{\mathbf F}(u, v))}\,\dd u\,\dd v.
+\]
+The analogous formula holds in three and higher dimensions, using the corresponding Jacobian determinant.
 \end{theorem}
-\coursefigure{ChangeOfVariables}
-\begin{corollary}[Affine Transformations]
-For $\mathbf F(\mathbf u)=\mathbf A\mathbf u+\mathbf b$ with $\mathbf A$ invertible, the volume factor is $\abs{\det\mathbf A}$. In particular, rigid motions preserve volume and a dilation by $c\ne0$ multiplies volume by $\abs c^n$.
-\end{corollary}
-\begin{proposition}[Symmetry]
-If $\mathbf F$ is a smooth change of variables mapping $D$ onto itself and $\abs{\det\mathbf J_{\mathbf F}}=1$, then $\int_D f\,\dd V_n=\int_D f\circ\mathbf F\,\dd V_n$. Thus an integrand odd under a reflection preserving $D$ has integral zero; an even integrand has twice its integral over either half. Coordinate permutations preserving $D$ preserve the integral under the corresponding permutation of the integrand.
-\end{proposition}
+\coursefigure{Figures/MATH102/ChangeOfVariables.tex}
+\begin{remark}
+The absolute value of the determinant is essential. Boundary seams and coordinate singularities of the usual polar, cylindrical, and spherical parametrizations do not affect the integral; the interiors can be partitioned into nonsingular, one-to-one coordinate patches, with omitted sets of zero area or volume.
+\end{remark}
 \begin{formula}[Polar Coordinates]
 \[
- x=r\cos\theta,\quad y=r\sin\theta,\quad r\ge0,
- \qquad \det\mathbf J_{\mathbf F}=r,\quad \dd A=r\,\dd r\,\dd\theta.
+ (x, y)=(r\cos\theta, r\sin\theta), \quad
+ r\geq0, \quad 0\leq\theta<2\pi.
 \]
-For an angular interval of length at most $2\pi$ and radial bounds $a(\theta)\le r\le b(\theta)$, integrate $f(r\cos\theta,r\sin\theta)r$ with respect to $r$, then $\theta$.
-\end{formula}
-\begin{formula}[Cylindrical Coordinates]
 \[
- (x,y,z)=(r\cos\theta,r\sin\theta,z),\quad
- \det\mathbf J_{\mathbf F}=r,\quad \dd V=r\,\dd r\,\dd\theta\,\dd z.
+ \det(\mathbf J_{\mathbf F}(r, \theta))=r,
+ \quad \dd A=r\,\dd r\,\dd\theta.
 \]
-Here $r\ge0$ and the angular range is chosen without overlapping interiors.
-\end{formula}
-\begin{formula}[Spherical Coordinates]
-\begin{gather*}
- x=\rho\sin\phi\cos\theta,\quad y=\rho\sin\phi\sin\theta,\quad z=\rho\cos\phi,\\
- \rho\ge0,\quad 0\le\theta<2\pi,\quad 0\le\phi\le\pi,\\
- \det\mathbf J_{\mathbf F}=-\rho^2\sin\phi,\quad
- \dd V=\rho^2\sin\phi\,\dd\rho\,\dd\theta\,\dd\phi.
-\end{gather*}
-The determinant above corresponds to the coordinate order $(\rho,\theta,\phi)$. The volume factor is its absolute value.
-\end{formula}
-\coursefigure{SphericalCoordinates}
-\begin{corollary}[Radial Integrals]
-For an integrable radial function $g(\norm{\mathbf x})$ on an annulus or spherical shell $a\le\norm{\mathbf x}\le b$,
+If $D$ is given by $\alpha\leq\theta\leq\beta$ and $r_1(\theta)\leq r\leq r_2(\theta)$, within one revolution, then
 \[
- \iint_D g(r)\,\dd A=2\pi\int_a^b g(r)r\,\dd r,\quad
- \iiint_D g(r)\,\dd V=4\pi\int_a^b g(r)r^2\,\dd r.
+ \iint_D f\,\dd A=\int_\alpha^\beta\int_{r_1(\theta)}^{r_2(\theta)}
+ f(r\cos\theta, r\sin\theta)r\,\dd r\,\dd\theta.
 \]
-In particular, the disk and ball of radius $R$ have area $\pi R^2$ and volume $4\pi R^3/3$. An ellipsoid with semiaxes $a,b,c>0$ has volume $4\pi abc/3$.
-\end{corollary}
-\begin{theorem}[Differentiation under the Integral Sign]
-Let $D$ be compact and Jordan measurable and $f$ continuous on $D\times[a,b]$. Then $I(t)=\int_D f(\mathbf x,t)\,\dd V_n$ is continuous. If $\partial f/\partial t$ is also continuous there, then
-\[I'(t)=\int_D\frac{\partial f}{\partial t}(\mathbf x,t)\,\dd V_n\quad(a<t<b).\]
-\end{theorem}
-
-% Improper multiple integrals (Chapter 6.5).
+\end{formula}
 \begin{definition}[Improper Integral]
-For a possibly unbounded region $D$, let $(D_k)$ be an increasing exhaustion by compact Jordan measurable subsets of $D$, with every compact subset of $D$ eventually contained in some $D_k$. For a nonnegative continuous function $f$ on $D$, define
-\[\int_D f\,\dd V_n=\lim_{k\to\infty}\int_{D_k} f\,\dd V_n\]
-when this limit is finite; the extended value $+\infty$ is allowed for comparison. For a closed unbounded region, one may take $D_k=D\cap\{\norm{\mathbf x}\le k\}$ when these sets are Jordan measurable. For singular integrands remove neighborhoods of the singular set as well as truncating at infinity. Boundary sets of content zero may be omitted when the integrals over the remaining region exist.
-\end{definition}
-\begin{theorem}
-For nonnegative continuous functions the improper integral is independent of the chosen exhaustion satisfying the stated containment condition. If $0\le f\le g$ and $g$ is integrable, then $f$ is integrable and its integral does not exceed that of $g$.
-\end{theorem}
-\begin{proof}
-Each integral over a member of one exhaustion is bounded by an integral over some member of the other. Taking suprema gives equality, possibly $+\infty$. Comparison follows from the same monotonicity.
-\end{proof}
-\begin{definition}[Absolute Integrability]
-A signed continuous function $f$ is integrable over an improper region if $\int_D\abs f\,\dd V_n<\infty$. Write $f^+=\max(f,0)$ and $f^-=\max(-f,0)$. Then
-\[f=f^+-f^-,\quad \abs f=f^++f^-,\quad \int_D f=\int_D f^+-\int_D f^-\]
-where the integrals use $\dd V_n$.
-\end{definition}
-\begin{theorem}
-Absolute integrability implies that the integrals over all such exhaustions converge to the same finite limit. Linearity, comparison, additivity and the absolute-value bound extend to absolutely integrable functions. Change of variables and iterated integration extend to nonnegative continuous or absolutely integrable functions under the usual local regularity conditions, with the integrals interpreted improperly; for nonnegative functions the result may be infinite. In using iterated improper integrals, inner integrals need only exist almost everywhere, and exceptional sets of content zero in the outer variables may be ignored when the outer integral exists.
-\end{theorem}
-\begin{proof}
-Both $f^+$ and $f^-$ are bounded by $\abs f$ and thus have finite, exhaustion-independent integrals. Subtraction gives the result.
-\end{proof}
-\begin{formula}[Radial Convergence Tests]
-In $\R^n$ ($n=2,3$), the integral of $\norm{\mathbf x}^{-p}$ over $0<\norm{\mathbf x}\le1$ is finite exactly when $p<n$; over $\norm{\mathbf x}\ge1$ it is finite exactly when $p>n$. This follows from the radial factor $r^{n-1}$ and the one-variable $p$-test. At $p=n$ the divergence is logarithmic.
-\end{formula}
-\begin{counterexample}[Dependence on Truncation]
-For $f(x,y)=xy$ on $\R^2$, integrals over symmetric squares vanish, while integrals over $[-k,2k]^2$ equal $9k^4/4$. Hence convergence along a particular symmetric exhaustion (a principal value) does not imply improper integrability.
-\end{counterexample}
-\begin{formula}[Gaussian Integral]
-\[\int_{-\infty}^{\infty}e^{-x^2}\,\dd x=\sqrt\pi.\]
-\end{formula}
-\begin{proof}
-The integrand is nonnegative, and by polar coordinates and product integration,
-\[\left(\int_{-\infty}^{\infty}e^{-x^2}\,\dd x\right)^2=\iint_{\R^2}e^{-(x^2+y^2)}\,\dd A=2\pi\int_0^\infty e^{-r^2}r\,\dd r=\pi.\qedhere\]
-\end{proof}
-\begin{definition}[Probability Density Function]
-A nonnegative integrable function $p$ on $\R^n$ with $\int_{\R^n}p\,\dd V_n=1$ is a probability density function. The probability of a Jordan measurable region $D$ is $\int_D p\,\dd V_n$, with improper integration when necessary.
-\end{definition}
-
-% Curves and line integrals (Chapter 7.1).
-\begin{definition}[Parametrized Curve]
-A parametrized curve in $\R^n$ is a continuous map $\mathbf r:[a,b]\to\R^n$. It is regular (smooth) if $\mathbf r$ is $C^1$ and $\mathbf r'(t)\ne\mathbf0$ on $[a,b]$. It is piecewise smooth if the interval can be divided into finitely many subintervals on which it is regular. The curve is closed if $\mathbf r(a)=\mathbf r(b)$, and simple if it is injective except possibly for the equality of the two endpoints of a closed curve.
-An oriented curve has a specified direction of traversal. For a regular parametrization this is the direction of increasing $t$. The reverse curve $-C$ is parametrized by $\mathbf r(a+b-t)$.
-\end{definition}
-\begin{definition}[Arc Length]
-The length of a piecewise smooth curve $C$ is
-\[L(C)=\int_C\dd s=\int_a^b\norm{\mathbf r'(t)}\,\dd t,\qquad \dd s=\norm{\mathbf r'(t)}\,\dd t.\]
-The integral is taken piecewise when necessary. The arc-length parameter measured from $\mathbf r(a)$ is $s(t)=\int_a^t\norm{\mathbf r'(u)}\,\dd u$.
-\end{definition}
-\begin{formula}[Lengths of Graphs and Polar Curves]
-For the graph $y=g(x)$ ($a\le x\le b$) and for the polar curve $r=g(\theta)$ ($\alpha\le\theta\le\beta$), respectively,
+Let $D$ be unbounded and $D_R=D\cap\{\mathbf x\mid\norm{\mathbf x}\leq R\}$, with bounded integrals defined on $D_R$. For nonnegative continuous $f$, define
 \[
- L=\int_a^b\sqrt{1+g'(x)^2}\,\dd x,\qquad
- L=\int_\alpha^\beta\sqrt{g(\theta)^2+g'(\theta)^2}\,\dd\theta.
+ \iint_D f\,\dd A=\lim_{R\to\infty}\iint_{D_R} f\,\dd A
 \]
-A line segment from $\mathbf a$ to $\mathbf b$ is parametrized by $\mathbf r(t)=\mathbf a+t(\mathbf b-\mathbf a)$ ($0\le t\le1$), with length $\norm{\mathbf b-\mathbf a}$.
+when the limit is finite. For signed $f$, require $\displaystyle\iint_D |f|\,\dd A<\infty$ and integrate the positive and negative parts separately.
+\end{definition}
+\begin{proposition}
+For nonnegative functions, comparison with an integrable majorant implies integrability. For absolutely integrable functions, the improper integral is independent of the increasing bounded exhaustion of the region (with the bounded integrals defined). Convergence along only one symmetric truncation does not establish absolute integrability.
+\end{proposition}
+\begin{formula}[Gaussian Integral]
+\[
+ \int_{-\infty}^{\infty}e^{-x^2}\,\dd x=\sqrt{\pi}.
+\]
 \end{formula}
-\begin{definition}[Unit Tangent and Line Element]
-For a regular curve the unit tangent in the direction of traversal and the vector line element are
-\[\mathbf T=\frac{\mathbf r'}{\norm{\mathbf r'}},\qquad \dd\mathbf r=\mathbf T\,\dd s=\mathbf r'(t)\,\dd t.\]
-With arc length as parameter, $\dd\mathbf r/\dd s=\mathbf T$ and $\norm{\dd\mathbf r/\dd s}=1$.
+\begin{proof}
+Let $I=\displaystyle\int_{-\infty}^{\infty}e^{-x^2}\,\dd x$, which converges by comparison with $e^{-|x|}$ for $|x|\geq1$. By separation on rectangles and polar coordinates,
+\[
+ I^2=\iint_{\R^2}e^{-(x^2+y^2)}\,\dd A
+ =\int_0^{2\pi}\int_0^\infty e^{-r^2}r\,\dd r\,\dd\theta=\pi.
+\]
+Since $I>0$, the result follows.
+\end{proof}
+\begin{formula}[Triple Integrals]
+For $\Omega=\{(x, y, z)\mid (x, y)\in D, \ g_1(x, y)\leq z\leq g_2(x, y)\}$ and continuous $f$,
+\[
+ \iiint_\Omega f\,\dd V=\iint_D\left(\int_{g_1(x, y)}^{g_2(x, y)} f(x, y, z)\,\dd z\right)\dd A.
+\]
+Other orders are obtained by choosing the corresponding inner variable and projection. On a rectangular box, any of the six orders is valid.
+\end{formula}
+\begin{formula}[Cylindrical and Spherical Coordinates]
+In cylindrical coordinates,
+\[
+ (x, y, z)=(r\cos\theta, r\sin\theta, z), \quad
+ \dd V=r\,\dd r\,\dd\theta\,\dd z.
+\]
+In spherical coordinates,
+\[
+ \begin{pmatrix}x\\y\\z\end{pmatrix}
+ =\begin{pmatrix}\rho\sin\phi\cos\theta\\\rho\sin\phi\sin\theta\\\rho\cos\phi\end{pmatrix}
+ \;(\rho\geq0, \ 0\leq\theta<2\pi, \ 0\leq\phi\leq\pi).
+\]
+The Jacobian determinant and volume element are
+\[
+ \det(\mathbf J_{\mathbf F}(\rho, \theta, \phi))=-\rho^2\sin\phi,
+ \quad \dd V=\rho^2\sin\phi\,\dd\rho\,\dd\theta\,\dd\phi.
+\]
+\end{formula}
+\coursefigure{Figures/MATH102/SphericalCoordinates.tex}
+\begin{proposition}[Symmetry]
+If a region is invariant under reflection in a coordinate plane (or a coordinate axis in $\R^2$), the integral of an integrable function odd in the reflected coordinate is zero. For a region invariant under interchange of two coordinates, interchanging those coordinates in the integrand leaves the integral unchanged.
+\end{proposition}
+\begin{formula}[Mass and Center of Mass]
+For nonnegative density $\sigma$ on a solid $\Omega$, the mass and center of mass are
+\[
+ M=\iiint_\Omega\sigma\,\dd V,
+ \quad \overline{\mathbf x}=\frac{1}{M}\iiint_\Omega\mathbf x\sigma\,\dd V\;(M>0).
+\]
+For a lamina, use $\dd A$; for a wire, use $\dd s$. Vector integrals are evaluated componentwise.
+\end{formula}
+\begin{theorem}[Differentiation under the Integral Sign]
+Let $D$ be smoothly bounded and suppose $f$ and $\displaystyle\frac{\partial f}{\partial t}$ are continuous on $D\times[a, b]$. Then for $a<t<b$,
+\[
+ \frac{\dd}{\dd t}\iint_D f(\mathbf x, t)\,\dd A
+ =\iint_D\frac{\partial f}{\partial t}(\mathbf x, t)\,\dd A.
+\]
+The same rule holds for triple integrals over a fixed smoothly bounded solid.
+\end{theorem}
+
+% Line integrals: Lax--Terrell, Chapter 7.
+\begin{definition}[Smooth Curve and Arc Length]
+A \emph{smooth curve} is parametrized by a $C^1$ map $\mathbf r\colon[a, b]\to\R^n$ with $\mathbf r'(t)\ne\mathbf 0$ on the interior. A piecewise smooth curve consists of finitely many smooth pieces. Its orientation is the direction of increasing parameter.
+The arc length element and unit tangent are
+\[
+ \dd s=\norm{\mathbf r'(t)}\,\dd t,
+ \quad \mathbf T=\frac{\mathbf r'(t)}{\norm{\mathbf r'(t)}}.
+\]
+Thus $\dd\mathbf r=\mathbf T\,\dd s=\mathbf r'(t)\,\dd t$. The length is $\displaystyle L(C)=\int_a^b\norm{\mathbf r'(t)}\,\dd t$.
+For a graph $y=g(x)$, this becomes
+\[
+ L(C)=\int_a^b\sqrt{1+g'(x)^2}\,\dd x.
+\]
 \end{definition}
 \begin{definition}[Scalar Line Integral]
-For a continuous scalar function $f$ on a piecewise smooth curve $C$ parametrized by $\mathbf r$,
-\[\int_C f\,\dd s=\int_a^b f(\mathbf r(t))\norm{\mathbf r'(t)}\,\dd t.\]
-If $L(C)>0$, the average of $f$ along $C$ is $\frac{1}{L(C)}\int_C f\,\dd s$. For a wire with linear mass density $\rho$, its mass is $M=\int_C\rho\,\dd s$ and its center of mass is $\overline{\mathbf x}=\frac1M\int_C\mathbf r\rho\,\dd s$ ($M>0$).
+For continuous $f$ on a piecewise smooth curve $C$ parametrized by $\mathbf r(t)$, $a\leq t\leq b$, its scalar line integral is
+\[
+ \int_C f\,\dd s=\int_a^b f(\mathbf r(t))\norm{\mathbf r'(t)}\,\dd t.
+\]
 \end{definition}
 \begin{definition}[Tangential Line Integral]
-For a continuous vector field $\mathbf F$ on an oriented piecewise smooth curve $C$,
-\[\int_C\mathbf F\cdot\dd\mathbf r=\int_C\mathbf F\cdot\mathbf T\,\dd s=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,\dd t.\]
-In Cartesian coordinates this is $\int_C\sum_{i=1}^n F_i\,\dd x_i$; in $\R^3$ for $\mathbf F=(P,Q,R)$ it is $\int_C(P\,\dd x+Q\,\dd y+R\,\dd z)$. The integral represents work when $\mathbf F$ is a force field. For a closed curve, the integral is called circulation, written $\oint_C\mathbf F\cdot\dd\mathbf r$.
+For a continuous vector field $\mathbf F$ along an oriented piecewise smooth curve $C$,
+\[
+ \int_C\mathbf F\cdot\dd\mathbf r
+ =\int_C\mathbf F\cdot\mathbf T\,\dd s
+ =\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,\dd t.
+\]
+If $\mathbf F=(P, Q, R)$, this is also written as
+\[
+ \int_C(P\,\dd x+Q\,\dd y+R\,\dd z).
+\]
+For a force field, the tangential line integral gives work. For a closed curve it gives circulation, denoted by $\displaystyle\oint_C\mathbf F\cdot\dd\mathbf r$.
 \end{definition}
 \begin{definition}[Flux across a Plane Curve]
-For a regular plane curve with $\mathbf T=(T_1,T_2)$, the two continuous unit normals are
-\[\mathbf n_L=(-T_2,T_1),\qquad \mathbf n_R=(T_2,-T_1).\]
-The flux of $\mathbf F=(P,Q)$ across $C$ in the direction of a chosen unit normal $\mathbf n$ is $\int_C\mathbf F\cdot\mathbf n\,\dd s$. For the left and right normals, respectively,
+Let $\mathbf n$ be a chosen continuous unit normal on the smooth pieces of $C$. The flux of $\mathbf F$ across $C$ is
 \[
- \int_C\mathbf F\cdot\mathbf n_L\,\dd s=\int_C(-P\,\dd y+Q\,\dd x),\quad
- \int_C\mathbf F\cdot\mathbf n_R\,\dd s=\int_C(P\,\dd y-Q\,\dd x).
+ \int_C\mathbf F\cdot\mathbf n\,\dd s.
 \]
-For a counterclockwise simple closed curve the right normal points outward.
+For $\mathbf r(t)=(x(t), y(t))$, the right-hand unit normal is
+\[
+ \mathbf n=\frac{(y'(t), -x'(t))}{\norm{\mathbf r'(t)}}.
+\]
+With this choice and $\mathbf F=(P, Q)$, the flux equals
+\[
+ \int_C(P\,\dd y-Q\,\dd x).
+\]
 \end{definition}
-\coursefigure{CurveOrientation}
-\begin{proposition}[Reparametrization and Orientation]
-Let $\mathbf r$ and $\mathbf q=\mathbf r\circ h$ be regular parametrizations related by a $C^1$ bijection $h$ between parameter intervals with nonzero derivative. Then their scalar line integrals agree. Their tangential line integrals agree if $h'>0$ and have opposite signs if $h'<0$. In particular,
-\[\int_{-C}f\,\dd s=\int_C f\,\dd s,\qquad \int_{-C}\mathbf F\cdot\dd\mathbf r=-\int_C\mathbf F\cdot\dd\mathbf r.\]
-A flux integral with a fixed geometric normal is unchanged by reversal of traversal. Reversing the chosen normal changes its sign.
+\coursefigure{Figures/MATH102/CurveOrientation.tex}
+\begin{proposition}[Orientation and Reparametrization]
+Line integrals are unchanged by regular reparametrizations preserving their geometric path, traversal multiplicity, and relevant orientation. Write $-C$ for the reverse of $C$. Then
+\[
+ \int_{-C}f\,\dd s=\int_C f\,\dd s,
+ \quad \int_{-C}\mathbf F\cdot\dd\mathbf r=-\int_C\mathbf F\cdot\dd\mathbf r.
+\]
+Flux across a plane curve is unchanged by reversing traversal if the chosen normal field is kept fixed, and changes sign if the normal is reversed. Integrals are additive over consecutive pieces.
 \end{proposition}
-\begin{proof}
-Since $\mathbf q'=\mathbf r'(h)h'$, the scalar integrand contains $\abs{h'}$, whereas the tangential integrand contains $h'$. The one-variable change of variables yields the stated invariance and signs. For a fixed normal apply scalar invariance to $\mathbf F\cdot\mathbf n$.
-\end{proof}
-\begin{remark}
-Line integrals are additive under concatenation and linear in the integrand. The geometric image of a curve alone does not specify a tangential integral: direction and multiplicity of traversal matter. A scalar integral also counts repeated traversals. For a fixed normal, flux is not the same as the flux with the right normal of a reversed parametrization.
-\end{remark}
-\begin{proposition}
-If $\norm{\mathbf F}\le M$ on a curve of length $L$, then $\abs{\int_C\mathbf F\cdot\dd\mathbf r}\le ML$. The analogous bound holds for flux and scalar line integrals. If $\mathbf F$ is constant, the tangential integral from $\mathbf a$ to $\mathbf b$ equals $\mathbf F\cdot(\mathbf b-\mathbf a)$. For a constant field across an oriented line segment with fixed normal, the flux is $L\mathbf F\cdot\mathbf n$.
-\end{proposition}
-
-% Conservative vector fields (Chapter 7.2).
-\begin{definition}[Conservative Vector Field and Potential Function]
-A continuous vector field $\mathbf F:U\to\R^n$ on an open set $U\subset\R^n$ is conservative if there exists a scalar function $g:U\to\R$ such that $\mathbf F=\nabla g$. Such a function $g$ is called a potential function for $\mathbf F$.
+\begin{definition}[Conservative Vector Field]
+A vector field $\mathbf F$ on an open set $U$ is \emph{conservative} if there is a differentiable scalar function $f\colon U\to\R$ such that
+\[
+ \mathbf F=\nabla f.
+\]
+The function $f$ is called a \emph{potential function} of $\mathbf F$.
 \end{definition}
 \begin{theorem}[Fundamental Theorem of Line Integrals]
-Let $\mathbf F=\nabla g$ with $g\in C^1(U)$. If $C$ is a piecewise smooth curve in $U$ from $\mathbf a$ to $\mathbf b$, then
-\[\int_C\mathbf F\cdot\dd\mathbf r=g(\mathbf b)-g(\mathbf a).\]
-\end{theorem}
-\begin{proof}
-On each smooth piece, the chain rule gives $(g\circ\mathbf r)'(t)=\nabla g(\mathbf r(t))\cdot\mathbf r'(t)$. Integrating and summing over the pieces gives the endpoint difference.
-\end{proof}
-\begin{theorem}[Characterization of Conservative Vector Fields]\label{thm:conservative}
-Let $U\subset\R^n$ be open and connected and let $\mathbf F:U\to\R^n$ be continuous. The following are equivalent:
-\begin{enumerate}[label=(\alph*)]
-\item $\mathbf F$ is conservative.
-\item Every piecewise smooth closed curve $C$ in $U$ satisfies $\oint_C\mathbf F\cdot\dd\mathbf r=0$.
-\item The tangential integral between any two points is independent of the piecewise smooth path in $U$ joining them.
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-The fundamental theorem gives (a)$\implies$(b). If (b) holds, joining one path to the reverse of another proves (c). Assume (c), fix $\mathbf a\in U$ and define $g(\mathbf x)=\int_{\mathbf a}^{\mathbf x}\mathbf F\cdot\dd\mathbf r$, using any piecewise smooth path. An open connected subset of $\R^n$ is polygonally path-connected. For each coordinate direction $\mathbf e_i$ and sufficiently small $h$,
-\[g(\mathbf x+h\mathbf e_i)-g(\mathbf x)=\int_0^h F_i(\mathbf x+t\mathbf e_i)\,\dd t.\]
-Dividing by $h$ and taking the limit gives $\partial_i g=F_i$. Thus (a) holds.
-\end{proof}
-\begin{corollary}
-On a connected open set, any two potential functions for the same vector field differ by a constant. On a disconnected open set the constant may differ between connected components.
-\end{corollary}
-\begin{formula}[Construction of Potential Functions]
-If $\mathbf F=(P,Q,R)$ is conservative, integrate $g_x=P$ with respect to $x$ to obtain $g=\int P\,\dd x+h(y,z)$ locally. Use $g_y=Q$ and $g_z=R$ to determine the remaining function, and verify $\nabla g=\mathbf F$ on the desired domain.
-If the domain is star-shaped about $\mathbf a$ (each segment from $\mathbf a$ to a point of the domain lies in the domain), then a potential is
-\[g(\mathbf x)=\int_0^1\mathbf F(\mathbf a+t(\mathbf x-\mathbf a))\cdot(\mathbf x-\mathbf a)\,\dd t.\]
-For a general domain use any admissible path when path independence is known.
-\end{formula}
-\begin{definition}[Divergence and Curl]
-For a $C^1$ vector field $\mathbf F=(F_1,\dots,F_n)$ on an open subset of $\R^n$, the divergence is
-\[\nabla\cdot\mathbf F=\sum_{i=1}^n\partial_i F_i.\]
-For $\mathbf F=(P,Q,R)$ in $\R^3$, the curl is
-\[\nabla\times\mathbf F=(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y).\]
-For a plane field $\mathbf F=(P,Q)$, the scalar curl is $Q_x-P_y$, the $z$-component of the curl of $(P,Q,0)$. A field with zero curl is called curl-free (irrotational); a field with zero divergence is called divergence-free (solenoidal or incompressible).
-\end{definition}
-\begin{proposition}[Vector Differential Identities]
-For sufficiently differentiable scalar functions $f,g$ and vector fields $\mathbf F,\mathbf G$,
-\begin{align*}
- \nabla\cdot(f\mathbf F)&=\nabla f\cdot\mathbf F+f\nabla\cdot\mathbf F,\\
- \nabla\times(f\mathbf F)&=\nabla f\times\mathbf F+f\nabla\times\mathbf F,\\
- \nabla\cdot(\mathbf F\times\mathbf G)&=\mathbf G\cdot(\nabla\times\mathbf F)-\mathbf F\cdot(\nabla\times\mathbf G),\\
- \nabla\times(\nabla f)&=\mathbf0,\qquad \nabla\cdot(\nabla\times\mathbf F)=0,\\
- \Delta f&=\nabla\cdot(\nabla f)=\sum_{i=1}^n\partial_i^2 f.
-\end{align*}
-Here the curl and cross-product identities are in $\R^3$; the last identity defines the Laplacian. The first-order product rules require $C^1$ functions and the second-order identities hold for $C^2$ functions by equality of mixed partial derivatives.
-\end{proposition}
-\begin{corollary}
-A conservative $C^1$ field is curl-free. In $\R^n$ its Jacobian is symmetric, i.e. $\partial_jF_i=\partial_iF_j$ for all $i,j$.
-\end{corollary}
-\begin{theorem}[Potential on a Star-Shaped Domain]
-Let $U$ be an open set star-shaped about $\mathbf a$. If $\mathbf F\in C^1(U;\R^n)$ and $\partial_j F_i=\partial_i F_j$ for all $i,j$, then $\mathbf F$ is conservative on $U$.
-\end{theorem}
-\begin{proof}
-Use the segment integral formula for $g$ above. With $\mathbf v=\mathbf x-\mathbf a$, differentiation gives
-\begin{align*}
- \partial_j g(\mathbf x)&=\int_0^1\left(F_j(\mathbf a+t\mathbf v)+t\sum_i\partial_j F_i(\mathbf a+t\mathbf v)v_i\right)\dd t\\
- &=\int_0^1\frac{\dd}{\dd t}\big(tF_j(\mathbf a+t\mathbf v)\big)\,\dd t=F_j(\mathbf x).\qedhere
-\end{align*}
-\end{proof}
-\begin{counterexample}[Curl-Free Fields Need Not Be Conservative]
-On $\R^2\setminus\{\mathbf0\}$, let
-\[\mathbf F(x,y)=\frac{1}{x^2+y^2}(-y,x).\]
-Its scalar curl vanishes, but for every counterclockwise circle $C$ centered at the origin, $\oint_C\mathbf F\cdot\dd\mathbf r=2\pi$. Hence $\mathbf F$ has no global potential. In contrast, $\mathbf G(x,y)=(x,y)/(x^2+y^2)$ is conservative on the same domain, with potential $\ln\sqrt{x^2+y^2}$. The topology of the domain affects the sufficiency of the curl-free condition, not the necessity.
-\end{counterexample}
-\begin{formula}[Radial Fields]
-For $r=\norm{\mathbf x}>0$ in $\R^n$,
-\[\nabla r=\frac{\mathbf x}{r},\qquad \nabla(g(r))=g'(r)\frac{\mathbf x}{r}.\]
-For $\mathbf F(\mathbf x)=h(r)\mathbf x$ with $h\in C^1(0,\infty)$,
-\[\nabla\cdot\mathbf F=nh(r)+rh'(r),\qquad \mathbf F=\nabla G(r),\quad G'(r)=rh(r).\]
-In particular $\nabla\ln r=\mathbf x/r^2$, $\nabla(r^k)=kr^{k-2}\mathbf x$, and $\nabla\cdot(r^{-p}\mathbf x)=(n-p)r^{-p}$ away from the origin.
-\end{formula}
-
-% Surfaces and surface integrals (Chapter 7.3).
-\begin{definition}[Regular Parametrized Surface]
-Let $D$ be a compact smoothly bounded plane region with nonempty interior. A regular surface patch is the image $S=\mathbf r(D)$ of a $C^1$ map $\mathbf r:D\to\R^3$ that is injective on the interior of $D$ and satisfies $\mathbf r_u\times\mathbf r_v\ne\mathbf0$ there. The map is assumed $C^1$ up to the boundary; boundary seams and isolated coordinate singularities are permitted when they have surface area zero. A piecewise smooth surface is assembled from finitely many such patches with disjoint interiors and compatible boundaries.
-\end{definition}
-\begin{proposition}[Tangent Plane and Normal]
-At a regular point $\mathbf p=\mathbf r(u_0,v_0)$, the tangent plane is $\mathbf p+\operatorname{span}(\mathbf r_u,\mathbf r_v)$, equivalently
-\[(\mathbf r_u\times\mathbf r_v)\cdot(\mathbf x-\mathbf p)=0,\]
-where the derivatives are evaluated at $(u_0,v_0)$. Its two unit normals are $\pm(\mathbf r_u\times\mathbf r_v)/\norm{\mathbf r_u\times\mathbf r_v}$.
-\end{proposition}
-\begin{definition}[Surface Area]
-The surface area element and the area of a regular patch $S=\mathbf r(D)$ are
-\[\dd S=\norm{\mathbf r_u\times\mathbf r_v}\,\dd u\,\dd v,\qquad \area(S)=\iint_D\norm{\mathbf r_u\times\mathbf r_v}\,\dd u\,\dd v.\]
-For a piecewise smooth surface, sum the areas of its patches. The local area factor is also
-\[\norm{\mathbf r_u\times\mathbf r_v}=\sqrt{\norm{\mathbf r_u}^2\norm{\mathbf r_v}^2-(\mathbf r_u\cdot\mathbf r_v)^2}.\]
-\end{definition}
-\coursefigure{SurfaceElements}
-\begin{definition}[Scalar Surface Integral]
-For a continuous function $f$ on $S=\mathbf r(D)$,
-\[\iint_S f\,\dd S=\iint_D f(\mathbf r(u,v))\norm{\mathbf r_u\times\mathbf r_v}\,\dd u\,\dd v.\]
-For a piecewise smooth surface, sum over patches. For a closed surface the notation $\oiint_S$ is also used. The average value is $\frac{1}{\area(S)}\iint_S f\,\dd S$ if $\area(S)>0$. For a surface with density $\rho$, its mass is $M=\iint_S\rho\,\dd S$ and its center of mass is $\frac1M\iint_S\mathbf r\rho\,\dd S$ ($M>0$).
-\end{definition}
-\begin{definition}[Orientation of a Surface]
-A smooth surface is orientable if it admits a continuous choice of unit normal $\mathbf n$. An orientation is such a choice. For a regular patch the parametrization induces the normal $\mathbf n=(\mathbf r_u\times\mathbf r_v)/\norm{\mathbf r_u\times\mathbf r_v}$. On a piecewise smooth oriented surface the orientations agree across the patches wherever the surface is smooth and are compatible along their common edges. The boundary of a regular solid is oriented outward unless specified otherwise.
-\end{definition}
-\begin{definition}[Flux Integral]
-For an oriented surface $S$ with unit normal $\mathbf n$, define the vector surface element and flux by
-\[\dd\mathbf S=\mathbf n\,\dd S,\qquad \iint_S\mathbf F\cdot\dd\mathbf S=\iint_S\mathbf F\cdot\mathbf n\,\dd S.\]
-If the parametrization $\mathbf r$ induces the specified orientation, then
-\[\iint_S\mathbf F\cdot\mathbf n\,\dd S=\iint_D\mathbf F(\mathbf r(u,v))\cdot(\mathbf r_u\times\mathbf r_v)\,\dd u\,\dd v.\]
-If its normal is opposite to the specified normal, insert a minus sign. For a closed surface use $\oiint_S$.
-\end{definition}
-\begin{theorem}[Reparametrization of Surface Integrals]
-Suppose $\mathbf q=\mathbf r\circ\mathbf H$ relates two regular surface parametrizations by a smooth bijective change of variables $\mathbf H=(u(s,t),v(s,t))$ between the parameter interiors. Scalar surface integrals agree, and flux integrals agree when the same geometric orientation is used. For induced orientations, a positive Jacobian determinant preserves the orientation and a negative one reverses it.
-\end{theorem}
-\begin{proof}
-By the chain rule, $\mathbf q_s=\mathbf r_u u_s+\mathbf r_v v_s$ and $\mathbf q_t=\mathbf r_u u_t+\mathbf r_v v_t$. Bilinearity and antisymmetry give
-\[\mathbf q_s\times\mathbf q_t=(u_sv_t-u_tv_s)(\mathbf r_u\times\mathbf r_v)=\det(D\mathbf H)(\mathbf r_u\times\mathbf r_v).\]
-Taking norms and using the change of variables theorem proves scalar invariance. The sign of $\det(D\mathbf H)$ specifies the orientation, so the oriented formula follows as well.
-\end{proof}
-\begin{formula}[Graph Surfaces]
-Let $S$ be the graph $z=g(x,y)$ over $D$, where $g$ is $C^1$. With upward orientation,
-\begin{gather*}
- \mathbf r(x,y)=(x,y,g(x,y)),\quad \mathbf r_x\times\mathbf r_y=(-g_x,-g_y,1),\\
- \dd S=\sqrt{1+g_x^2+g_y^2}\,\dd A,\qquad \dd\mathbf S=(-g_x,-g_y,1)\,\dd A.
-\end{gather*}
-For $\mathbf F=(P,Q,R)$ the upward flux is
-\[\iint_D(-Pg_x-Qg_y+R)(x,y,g(x,y))\,\dd A,\]
-where $g_x,g_y$ are evaluated at $(x,y)$ and the field components at $(x,y,g(x,y))$. Downward orientation changes the sign. Analogous formulas hold for graphs over the other coordinate planes.
-\end{formula}
-\begin{formula}[Implicit Surfaces and Projection]
-Let $S$ lie on the regular level surface $g(x,y,z)=c$, where $\nabla g\ne\mathbf0$. Its unit normals are $\pm\nabla g/\norm{\nabla g}$. On a patch which is a graph over the $xy$-plane and satisfies $g_z\ne0$,
-\[\dd S=\frac{\norm{\nabla g}}{\abs{g_z}}\,\dd A=\frac{\dd A}{\abs{\mathbf n\cdot\mathbf k}}.\]
-For a plane with constant unit normal $(a,b,c)$ ($c\ne0$), the area of its patch over $D$ is $\area(D)/\abs c$. The corresponding projection formulas onto the other coordinate planes use $\mathbf i$ or $\mathbf j$.
-\end{formula}
-\begin{formula}[Standard Surface Parametrizations]
-For constants $R,H>0$, standard parametrizations and area factors are as follows (the angular parameter runs over an interval of length at most $2\pi$):
-\begin{align*}
- \textnormal{Plane: }&\mathbf r(u,v)=\mathbf a+u\mathbf v+v\mathbf w,
- &\dd S&=\norm{\mathbf v\times\mathbf w}\,\dd u\,\dd v.\\
- \textnormal{Cylinder: }&\mathbf r(\theta,z)=(R\cos\theta,R\sin\theta,z),
- &\dd S&=R\,\dd\theta\,\dd z.\\
- \textnormal{Cone: }&\mathbf r(\theta,z)=(kz\cos\theta,kz\sin\theta,z),
- &\dd S&=kz\sqrt{1+k^2}\,\dd\theta\,\dd z.\\
- \textnormal{Sphere: }&\mathbf r(\theta,\phi)=R(\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi),
- &\dd S&=R^2\sin\phi\,\dd\theta\,\dd\phi.
-\end{align*}
-The plane requires linearly independent $\mathbf v,\mathbf w$; for the cone $k>0$ and $0\le z\le H$; for the sphere $0\le\phi\le\pi$. The cylinder and cone have outward normals in the directions of $\mathbf r_\theta\times\mathbf r_z$; the sphere has outward normal $\mathbf r/R$ (opposite to $\mathbf r_\theta\times\mathbf r_\phi$).
-\end{formula}
-\begin{corollary}[Area of a Spherical Zone]
-A zone of a sphere of radius $R$ between the planes $z=a$ and $z=b$ ($-R\le a<b\le R$) has area $2\pi R(b-a)$. Thus a spherical cap of height $h$ has area $2\pi Rh$, and the sphere has area $4\pi R^2$.
-\end{corollary}
-\begin{proof}
-In spherical coordinates $z=R\cos\phi$ and $\dd S=R^2\sin\phi\,\dd\theta\,\dd\phi$. Integrating over the full azimuth and using $\dd z=-R\sin\phi\,\dd\phi$ gives the result.
-\end{proof}
-\begin{proposition}
-Scalar surface integrals are linear and additive over patches, independent of orientation, and satisfy $\abs{\iint_S f\,\dd S}\le\iint_S\abs f\,\dd S$. Flux is linear and additive for compatible orientations; reversing the normal reverses the sign. If $\norm{\mathbf F}\le M$ on $S$, then $\abs{\iint_S\mathbf F\cdot\mathbf n\,\dd S}\le M\area(S)$. For a planar patch with constant normal and constant field, flux equals $\area(S)\mathbf F\cdot\mathbf n$.
-\end{proposition}
-
-% Green's theorem and planar divergence theorem (Chapter 8.1).
-\begin{definition}[Regular Plane Region and Boundary Orientation]
-A regular plane region is a compact smoothly bounded region obtained as a finite union of smoothly bounded regions simple in both coordinate directions, with disjoint interiors and shared boundary arcs. Its piecewise smooth boundary is positively oriented when the region lies to the left in the direction of traversal. For a region with holes, the outer boundary is counterclockwise and the inner boundaries are clockwise. The outward unit normal is then $\mathbf n=(T_2,-T_1)$.
-\end{definition}
-\coursefigure{BoundaryOrientation}
-\begin{theorem}[Green's Theorem]\label{thm:green}
-Let $D\subset\R^2$ be a regular region with positively oriented boundary $\partial D$, and let $\mathbf F=(P,Q)$ be $C^1$ on an open neighborhood of $D$. Then
-\[\oint_{\partial D}\mathbf F\cdot\dd\mathbf r=\oint_{\partial D}(P\,\dd x+Q\,\dd y)=\iint_D(Q_x-P_y)\,\dd A.\]
-\end{theorem}
-\begin{proof}
-For a vertically simple region with lower and upper bounds $g_1,g_2$, the vertical side integrals of $P\,\dd x$ vanish, and
-\begin{align*}
- \oint_{\partial D}P\,\dd x&=\int_a^b[P(x,g_1(x))-P(x,g_2(x))]\,\dd x\\
- &=-\iint_D P_y\,\dd A.
-\end{align*}
-For a horizontally simple region the analogous identity is $\oint_{\partial D}Q\,\dd y=\iint_D Q_x\,\dd A$. Adding proves the result on regions simple in both directions. For a regular region sum over its pieces: the internal boundary integrals cancel by opposite directions, leaving the integral over $\partial D$.
-\end{proof}
-\begin{theorem}[Divergence Theorem in the Plane]\label{thm:planardiv}
-Under the assumptions of Green's Theorem, with outward unit normal $\mathbf n$,
-\[\oint_{\partial D}\mathbf F\cdot\mathbf n\,\dd s=\oint_{\partial D}(P\,\dd y-Q\,\dd x)=\iint_D\nabla\cdot\mathbf F\,\dd A.\]
-\end{theorem}
-\begin{proof}
-Apply Green's Theorem to the rotated field $(-Q,P)$, whose scalar curl is $P_x+Q_y$. Its tangential component equals $\mathbf F\cdot\mathbf n$. Conversely apply the planar divergence theorem to $(Q,-P)$ to recover Green's Theorem.
-\end{proof}
-\begin{corollary}[Area Formulas]
-For a regular plane region with positively oriented boundary,
-\[\area(D)=\oint_{\partial D}x\,\dd y=-\oint_{\partial D}y\,\dd x=\frac12\oint_{\partial D}(x\,\dd y-y\,\dd x).\]
-Equivalently, $\area(D)=\frac12\oint_{\partial D}\mathbf x\cdot\mathbf n\,\dd s$. For a positively oriented simple closed parametrized curve $\mathbf r(t)=(x(t),y(t))$,
-\[\area(D)=\frac12\int_a^b(xy'-yx')\,\dd t.\]
-For a polygon with vertices $(x_i,y_i)$ in positive cyclic order, the area is $\frac12\sum_{i=1}^m(x_i y_{i+1}-y_i x_{i+1})$, with $(x_{m+1},y_{m+1})=(x_1,y_1)$.
-\end{corollary}
-\begin{proposition}[Circulation around Singularities]
-Let $D$ be a regular plane region with finitely many disjoint interior disks $B_j$ removed, enclosing all singularities of $\mathbf F$. Suppose $\mathbf F$ is $C^1$ on a neighborhood of the remaining region, with zero scalar curl there. Then the circulation along the original positive boundary of $D$ equals the sum of the counterclockwise circulations around the circles $\partial B_j$. The analogous statement holds for outward flux if the divergence vanishes.
-\end{proposition}
-\begin{proof}
-Apply Green's Theorem or its flux form to the punctured region. The orientation of each inner boundary is opposite to its orientation as the boundary of a disk.
-\end{proof}
-\begin{corollary}
-For the angular field $\mathbf F=(-y,x)/(x^2+y^2)$, the circulation along a positively oriented piecewise smooth simple closed curve avoiding the origin is $2\pi$ if it encloses the origin and $0$ otherwise. The outward flux of the radial field $(x,y)/(x^2+y^2)$ is given by the same alternatives.
-\end{corollary}
-
-% Divergence theorem in space (Chapter 8.2).
-\begin{definition}[Regular Solid Region]
-A regular solid region is a compact solid assembled from finitely many smoothly bounded pieces with disjoint interiors, each simple in all three coordinate directions and with piecewise smooth boundary. Shared internal surfaces carry opposite outward normals in the adjacent pieces. Its exterior boundary is oriented by the outward unit normal.
-\end{definition}
-\begin{theorem}[Divergence Theorem]\label{thm:divergence}
-Let $D\subset\R^3$ be a regular solid region and let $\mathbf F$ be $C^1$ on an open neighborhood of $D$. Then
-\[\oiint_{\partial D}\mathbf F\cdot\mathbf n\,\dd S=\iiint_D\nabla\cdot\mathbf F\,\dd V,\]
-where $\mathbf n$ is the outward unit normal.
-\end{theorem}
-\begin{proof}
-For a $z$-simple solid bounded above and below by graphs $h_2,h_1$ over $E$, the vertical side contributes zero to the flux of $(0,0,R)$. By the graph formula and the fundamental theorem of calculus,
-\begin{align*}
- \oiint_{\partial D}(0,0,R)\cdot\mathbf n\,\dd S
- &=\iint_E[R(x,y,h_2)-R(x,y,h_1)]\,\dd A\\
- &=\iiint_D R_z\,\dd V.
-\end{align*}
-For an $x$- and $y$-simple solid the analogous identities hold for $(P,0,0)$ and $(0,Q,0)$. Adding proves the theorem on a piece simple in all three directions. Summing over the pieces cancels flux on shared surfaces because the outward normals there are opposite.
-\end{proof}
-\begin{corollary}[Volume Formulas]
-For a regular solid $D$ with outward normal $\mathbf n=(n_1,n_2,n_3)$,
-\begin{align*}
- \vol(D)&=\oiint_{\partial D}xn_1\,\dd S=\oiint_{\partial D}yn_2\,\dd S=\oiint_{\partial D}zn_3\,\dd S\\
- &=\frac13\oiint_{\partial D}\mathbf x\cdot\mathbf n\,\dd S.
-\end{align*}
-In particular $\oiint_{\partial D}\mathbf n\,\dd S=\mathbf0$ (apply the theorem to each constant coordinate field).
-\end{corollary}
-\begin{proposition}[Flux through an Open Surface]
-If $S$ together with a closing surface $S_0$ bounds a regular solid $D$, with outward orientations on both, and $\mathbf F$ is $C^1$ on a neighborhood of $D$, then
-\[\iint_S\mathbf F\cdot\mathbf n\,\dd S=\iiint_D\nabla\cdot\mathbf F\,\dd V-\iint_{S_0}\mathbf F\cdot\mathbf n\,\dd S.\]
-For the opposite orientation of $S$, negate the result.
-\end{proposition}
-\begin{corollary}[Local Flux Density]
-For a $C^1$ field on a neighborhood of $\mathbf a$, with $B_\varepsilon$ the ball of radius $\varepsilon$ centered at $\mathbf a$,
-\[\nabla\cdot\mathbf F(\mathbf a)=\lim_{\varepsilon\to0^+}\frac{1}{\vol(B_\varepsilon)}\oiint_{\partial B_\varepsilon}\mathbf F\cdot\mathbf n\,\dd S.\]
-The same limit holds for shrinking regular solids containing $\mathbf a$ with diameters tending to zero and positive volume. In particular the flux through $\partial B_\varepsilon$ is $O(\varepsilon^3)$ when the divergence is bounded nearby.
-\end{corollary}
-\begin{proof}
-The normalized flux equals the average of the continuous function $\nabla\cdot\mathbf F$ over the solid. The difference from its value at $\mathbf a$ is bounded by the supremum of its oscillation over the solid, which tends to zero.
-\end{proof}
-\begin{proposition}[Inverse-Square Field]\label{prop:inverse-square}
-For $\mathbf F(\mathbf x)=\mathbf x/\norm{\mathbf x}^3$ ($\mathbf x\ne\mathbf0$), $\nabla\cdot\mathbf F=0$ and the outward flux across any sphere centered at the origin is $4\pi$. More generally, for the boundary of a regular solid $D$ not meeting the origin,
+Let $f$ be $C^1$ on a neighborhood of a piecewise smooth curve $C$ from $A$ to $B$. Then
 \[
- \oiint_{\partial D}\mathbf F\cdot\mathbf n\,\dd S=
- \begin{cases}4\pi &(\mathbf0\in\operatorname{int}D),\\0 &(\mathbf0\notin D).\end{cases}
+ \int_C\nabla f\cdot\dd\mathbf r=f(B)-f(A).
 \]
-For a finite sum of fields $\sum_j q_j(\mathbf x-\mathbf a_j)/\norm{\mathbf x-\mathbf a_j}^3$, the flux is $4\pi$ times the sum of the $q_j$ for singularities inside $D$, provided none lies on $\partial D$.
-\end{proposition}
+\end{theorem}
 \begin{proof}
-The divergence follows from the radial formula. On the radius-$R$ sphere, $\mathbf F\cdot\mathbf n=R^{-2}$ and its area is $4\pi R^2$. If the origin lies inside $D$, remove a small ball about it and apply the divergence theorem to the remaining solid. The inward normal on the new inner boundary reverses the sphere flux, giving the claimed result. If the origin is outside, apply the divergence theorem directly. Linearity gives the finite-sum formula.
+By the chain rule and the Fundamental Theorem of Calculus,
+\[
+ \int_a^b\nabla f(\mathbf r(t))\cdot\mathbf r'(t)\,\dd t
+ =\int_a^b\frac{\dd}{\dd t}f(\mathbf r(t))\,\dd t
+ =f(B)-f(A).\qedhere
+\]
 \end{proof}
-\begin{definition}[Normal Derivative]
-For a differentiable scalar function $u$ and chosen unit normal $\mathbf n$, the normal derivative is $\frac{\partial u}{\partial n}=\nabla u\cdot\mathbf n$.
-\end{definition}
-\begin{theorem}[Green's Identities]
-Let $D$ be a regular solid with outward unit normal $\mathbf n$ and let $u,v$ be $C^2$ on a neighborhood of $D$. Then
+\begin{theorem}[Characterization of Conservative Vector Fields]
+Let $\mathbf F$ be continuous on an open connected set $U$. The following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+ \item $\mathbf F$ is conservative on $U$.
+ \item $\displaystyle\int_C\mathbf F\cdot\dd\mathbf r$ depends only on the endpoints of $C$.
+ \item $\displaystyle\oint_C\mathbf F\cdot\dd\mathbf r=0$ for every closed piecewise smooth curve $C$ in $U$.
+\end{enumerate}
+A potential function is given by $\displaystyle f(\mathbf x)=\int_{\mathbf a}^{\mathbf x}\mathbf F\cdot\dd\mathbf r$, with a fixed base point $\mathbf a\in U$ and any piecewise smooth path in $U$. It is unique up to an additive constant.
+\end{theorem}
+\begin{remark}
+For $\mathbf F=(P, Q, R)$, a potential satisfies $f_x=P$, $f_y=Q$, $f_z=R$. Integrate one component, including an arbitrary function of the remaining variables, and use the other components to determine that function. Always check the domain.
+\end{remark}
+\begin{recall}
+For a $C^1$ vector field $\mathbf F=(P, Q, R)$,
 \begin{align*}
- \iiint_D(v\Delta u+\nabla u\cdot\nabla v)\,\dd V&=\oiint_{\partial D}v\frac{\partial u}{\partial n}\,\dd S,\\
- \iiint_D(v\Delta u-u\Delta v)\,\dd V&=\oiint_{\partial D}\left(v\frac{\partial u}{\partial n}-u\frac{\partial v}{\partial n}\right)\dd S.
+ \nabla\cdot\mathbf F&=P_x+Q_y+R_z, \\
+ \nabla\times\mathbf F&=(R_y-Q_z, \ P_z-R_x, \ Q_x-P_y).
 \end{align*}
-The corresponding plane identities use $\dd A$ and $\dd s$.
+In the plane, $\mathbf F=(P, Q)$ has divergence $P_x+Q_y$ and scalar curl $Q_x-P_y$. For sufficiently smooth functions and fields,
+\[
+ \nabla\times\nabla f=\mathbf 0,
+ \quad \nabla\cdot(\nabla\times\mathbf F)=0,
+ \quad \nabla\cdot\nabla f=\Delta f.
+\]
+\end{recall}
+\begin{definition}[Simply Connected Set]
+An open connected set $U$ is \emph{simply connected} if every closed curve in $U$ can be continuously contracted to a point within $U$. Convex open sets and $\R^3\setminus\{\mathbf0\}$ are simply connected; the punctured plane, the complement of a line in $\R^3$, and the interior of a solid torus are not.
+\end{definition}
+\begin{theorem}
+A $C^1$ conservative vector field has zero curl. Conversely, if $\mathbf F$ is a $C^1$ vector field on an open simply connected subset of $\R^2$ or $\R^3$ and its curl vanishes throughout the domain, then $\mathbf F$ is conservative.
 \end{theorem}
-\begin{proof}
-Apply the divergence theorem to $v\nabla u$ and use $\nabla\cdot(v\nabla u)=\nabla v\cdot\nabla u+v\Delta u$. Interchange $u,v$ and subtract to obtain the second identity.
-\end{proof}
-\begin{corollary}[Energy Identity]
-Under the assumptions above,
-\[\iiint_D(u\Delta u+\norm{\nabla u}^2)\,\dd V=\oiint_{\partial D}u\frac{\partial u}{\partial n}\,\dd S.\]
-If $\Delta u=\lambda u$ in $D$ for $\lambda>0$, and either $u=0$ or $\partial u/\partial n=0$ on the entire boundary, then $u=0$ in $D$. Indeed the integral of $\lambda u^2+\norm{\nabla u}^2$ is zero. For $\lambda=0$ the same argument gives $\nabla u=\mathbf0$ and hence constancy on each connected component.
-\end{corollary}
 
-% Stokes' theorem and topology (Chapter 8.3).
-\begin{definition}[Induced Boundary Orientation]
-Let $S$ be an oriented regular surface with piecewise smooth boundary and unit normal $\mathbf n$. At a smooth boundary point let $\boldsymbol\nu$ denote the unit outward conormal: it is tangent to $S$, perpendicular to the boundary tangent, and points out of $S$. The positive boundary tangent is $\mathbf T=\mathbf n\times\boldsymbol\nu$. Equivalently, when viewed from the side of $\mathbf n$, the surface lies to the left along its positively oriented boundary. Reversing the surface orientation reverses the induced boundary orientation.
+\begin{counterexample}
+On $U=\R^2\setminus\{(0, 0)\}$, consider
+\[
+ \mathbf F(x, y)=\frac{(-y, x)}{x^2+y^2}, \quad
+ \mathbf G(x, y)=\frac{(x, y)}{x^2+y^2}.
+\]
+Both have zero scalar curl. For a counterclockwise circle $C_r$ centered at the origin,
+\[
+ \oint_{C_r}\mathbf F\cdot\dd\mathbf r=2\pi.
+\]
+Thus $\mathbf F$ is not conservative on $U$, whereas $\mathbf G=\nabla\ln\sqrt{x^2+y^2}$ is conservative there. The failure of simple connectedness does not by itself imply that a field is nonconservative.
+\end{counterexample}
+
+% Surface integrals.
+\begin{definition}[Parametrized Surface]
+A smooth surface is given by a $C^1$ parametrization $\mathbf r\colon D\to\R^3$, one-to-one on the interior of the plane parameter region $D$, with
+\[
+ \mathbf r_u\times\mathbf r_v\ne\mathbf 0
+\]
+on the interior of $D$. The vectors $\mathbf r_u$ and $\mathbf r_v$ span the tangent plane. A piecewise smooth surface consists of finitely many such patches.
 \end{definition}
-\coursefigure{SurfaceOrientation}
-\begin{theorem}[Stokes' Theorem]\label{thm:stokes}
-Let $S$ be a compact oriented piecewise smooth surface in $\R^3$ with piecewise smooth boundary $\partial S$ and regular parameter regions. If $\mathbf F$ is $C^1$ on an open neighborhood of $S$, then
-\[\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S=\oint_{\partial S}\mathbf F\cdot\dd\mathbf r,\]
-where the boundary has its induced orientation. If $\partial S$ has several components, the boundary integral is their oriented sum; for a closed surface it is zero.
+\begin{formula}[Tangent Plane and Unit Normal]
+At $\mathbf p=\mathbf r(u_0, v_0)$, a normal vector is $\mathbf N=\mathbf r_u\times\mathbf r_v$ evaluated at $(u_0, v_0)$. The tangent plane and the two unit normals are
+\[
+ \mathbf N\cdot(\mathbf x-\mathbf p)=0,
+ \quad \mathbf n=\pm\frac{\mathbf r_u\times\mathbf r_v}{\norm{\mathbf r_u\times\mathbf r_v}}.
+\]
+For a regular level surface $g(x, y, z)=c$, one may use $\mathbf N=\nabla g$ when $\nabla g\ne\mathbf 0$.
+\end{formula}
+\begin{definition}[Surface Area and Scalar Surface Integral]
+The surface area element of $S$ is
+\[
+ \dd S=\norm{\mathbf r_u\times\mathbf r_v}\,\dd u\,\dd v.
+\]
+For a continuous scalar function $f$ on $S$,
+\[
+ \iint_S f\,\dd S=\iint_D f(\mathbf r(u, v))\norm{\mathbf r_u\times\mathbf r_v}\,\dd u\,\dd v.
+\]
+In particular, $\displaystyle\area(S)=\iint_S1\,\dd S$.
+\end{definition}
+\coursefigure{Figures/MATH102/SurfaceElements.tex}
+\begin{definition}[Oriented Surface and Flux]
+A surface is \emph{orientable} if a continuous unit normal can be chosen (consistently across smooth patches). An \emph{oriented surface} has such a choice $\mathbf n$. Its oriented surface element is $\dd\mathbf S=\mathbf n\,\dd S$.
+For a continuous vector field $\mathbf F$ on $S$, the flux is
+\[
+ \iint_S\mathbf F\cdot\mathbf n\,\dd S=\iint_S\mathbf F\cdot\dd\mathbf S.
+\]
+If $\mathbf r_u\times\mathbf r_v$ agrees with the orientation,
+\[
+ \iint_S\mathbf F\cdot\mathbf n\,\dd S
+ =\iint_D\mathbf F(\mathbf r(u, v))\cdot(\mathbf r_u\times\mathbf r_v)\,\dd u\,\dd v.
+\]
+Use the negative of the cross product if the orientations disagree.
+\end{definition}
+\begin{formula}[Graph of a Function]
+For $S$ given by $z=g(x, y)$ over $D$, an upward oriented surface element is
+\[
+ \dd\mathbf S=(-g_x, -g_y, 1)\,\dd A,
+ \quad \dd S=\sqrt{1+g_x^2+g_y^2}\,\dd A.
+\]
+Consequently, for $\mathbf F=(P, Q, R)$, the upward flux is
+\[
+ \iint_D(-Pg_x-Qg_y+R)(x, y, g(x, y))\,\dd A,
+\]
+where $g_x, g_y$ are evaluated at $(x, y)$. For graphs over the other coordinate planes use the corresponding cross product and check the normal direction.
+\end{formula}
+\begin{formula}[Sphere and Cylinder]
+For a sphere of radius $a$ centered at the origin,
+\[
+ \mathbf r(\theta, \phi)=(a\sin\phi\cos\theta, a\sin\phi\sin\theta, a\cos\phi),
+ \quad \dd S=a^2\sin\phi\,\dd\theta\,\dd\phi.
+\]
+For the lateral surface of a circular cylinder of radius $a$,
+\[
+ \mathbf r(\theta, z)=(a\cos\theta, a\sin\theta, z),
+ \quad \dd S=a\,\dd\theta\,\dd z.
+\]
+A spherical zone between two parallel planes separated by distance $h$ has area $2\pi ah$; this follows by integrating $a^2\sin\phi$ and using $z=a\cos\phi$.
+\end{formula}
+\begin{proposition}
+Scalar surface integrals are independent of regular reparametrizations, and flux integrals are independent of regular orientation-preserving reparametrizations. Reversing the chosen normal reverses the flux, not the scalar surface integral.
+\end{proposition}
+
+% Integral theorems: Lax--Terrell, Chapter 8.
+\begin{definition}[Regular Region and Positive Boundary Orientation]
+A smoothly bounded plane region is \emph{regular} if it is a finite union of smoothly bounded regions that are both $x$-simple and $y$-simple, with disjoint interiors. In space, use regions that are simple in all three coordinate directions.
+The positive orientation of the plane boundary $\partial D$ is the traversal with $D$ on the left: counterclockwise on outer boundaries and clockwise on boundaries of holes. The outward unit normal is on the right of the unit tangent.
+\end{definition}
+\coursefigure{Figures/MATH102/BoundaryOrientation.tex}
+\begin{theorem}[Green's Theorem and the Plane Divergence Theorem]
+Let $D$ be a regular plane region with positively oriented boundary, and let $\mathbf F=(P, Q)$ be $C^1$ on a neighborhood of $D$. Then
+\[
+ \oint_{\partial D}(P\,\dd x+Q\,\dd y)
+ =\iint_D(Q_x-P_y)\,\dd A.
+\]
+For the outward unit normal $\mathbf n$,
+\[
+ \oint_{\partial D}\mathbf F\cdot\mathbf n\,\dd s
+ =\iint_D\nabla\cdot\mathbf F\,\dd A.
+\]
+Equivalently, $\displaystyle\oint_{\partial D}(P\,\dd y-Q\,\dd x)=\iint_D(P_x+Q_y)\,\dd A$.
 \end{theorem}
 \begin{proof}
-First take a single $C^2$ regular patch $\mathbf r(u,v)$ inducing the specified orientation. Set $A=\mathbf F(\mathbf r)\cdot\mathbf r_u$ and $B=\mathbf F(\mathbf r)\cdot\mathbf r_v$. The chain rule and equality of mixed derivatives give
-\[B_u-A_v=(\nabla\times\mathbf F)(\mathbf r)\cdot(\mathbf r_u\times\mathbf r_v).\]
-The boundary line integral equals $\oint_{\partial D}(A\,\dd u+B\,\dd v)$, and Green's Theorem on the parameter region proves the formula. Summing over compatible patches cancels internal boundary integrals. The general $C^1$ version is stated without its additional approximation argument.
+For a region simple in both directions, integration with respect to $y$ gives
+\[
+ \iint_D P_y\,\dd A
+ =\int_a^b(P(x, g_2(x))-P(x, g_1(x)))\,\dd x
+ =-\oint_{\partial D}P\,\dd x.
+\]
+Similarly, $\displaystyle\iint_D Q_x\,\dd A=\oint_{\partial D}Q\,\dd y$. Adding proves the circulation formula. For regular regions, shared boundary integrals cancel. Applying the result to $(-Q, P)$ gives the flux form.\renewcommand{\qedsymbol}{\majorqed}
 \end{proof}
-\begin{corollary}[Surface Replacement]
-If two oriented surfaces $S_1,S_2$ have the same induced boundary and $\mathbf F$ is $C^1$ on a neighborhood of each, then
-\[\iint_{S_1}(\nabla\times\mathbf F)\cdot\mathbf n_1\,\dd S=\iint_{S_2}(\nabla\times\mathbf F)\cdot\mathbf n_2\,\dd S.\]
-Thus a curl flux may be evaluated using any admissible spanning surface with the same oriented boundary. No extension of $\mathbf F$ through the intervening volume is required for this argument.
+\begin{corollary}[Area Formula]
+For a regular plane region with positively oriented boundary,
+\[
+ \area(D)=\oint_{\partial D}x\,\dd y=-\oint_{\partial D}y\,\dd x
+ =\frac12\oint_{\partial D}(x\,\dd y-y\,\dd x).
+\]
 \end{corollary}
-\begin{corollary}
-For any closed oriented piecewise smooth surface $S$ and $C^1$ field $\mathbf F$ on a neighborhood of $S$,
-\[\oiint_S(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S=0.\]
-If $S=\partial D$ and $\mathbf F$ is $C^2$ on a neighborhood of $D$, this also follows from the divergence theorem and $\nabla\cdot(\nabla\times\mathbf F)=0$. In contrast to that proof, Stokes' Theorem does not require $\mathbf F$ to be defined throughout $D$.
-\end{corollary}
-\begin{definition}[Vector Potential]
-A vector field $\mathbf F$ is a vector potential for $\mathbf G$ on $U\subset\R^3$ if $\mathbf G=\nabla\times\mathbf F$ on $U$.
-\end{definition}
-\begin{proposition}
-If a $C^1$ field $\mathbf G$ has a $C^2$ vector potential on $U$, then $\nabla\cdot\mathbf G=0$. If it has a $C^1$ vector potential, its flux through every closed oriented piecewise smooth surface contained in $U$ is zero. Adding a gradient $\nabla g$ ($g\in C^2$) to a vector potential leaves the curl unchanged.
-\end{proposition}
-\begin{counterexample}[Divergence-Free Fields Need Not Have Vector Potentials]
-The inverse-square field $\mathbf G=\mathbf x/\norm{\mathbf x}^3$ on $\R^3\setminus\{\mathbf0\}$ is divergence-free, but has no global $C^1$ vector potential there. Its flux through the unit sphere is $4\pi$, contradicting the preceding necessary condition. In particular, even simple connectedness of a three-dimensional domain does not suffice for existence of a vector potential for every divergence-free field.
-\end{counterexample}
-\begin{definition}[Simply Connected Domain]
-An open connected set $U\subset\R^n$ is simply connected if every continuous closed path in $U$ can be continuously contracted to a point within $U$. In particular, a convex or star-shaped open set is simply connected.
-\end{definition}
 \begin{remark}
-The punctured plane $\R^2\setminus\{\mathbf0\}$ and $\R^3$ with a line removed are not simply connected. The punctured space $\R^3\setminus\{\mathbf0\}$ is simply connected. A solid torus has a noncontractible loop around its central hole, so its interior is not simply connected. A ball, or the region strictly between two concentric spheres in $\R^3$, is simply connected.
+Green's Theorem requires the field to be $C^1$ throughout the enclosed region, not just on its boundary. If the field is singular at an interior point, remove a small disk about that point and apply the theorem to the remaining region, with the appropriate inner-boundary orientation.
+For the field $\displaystyle\mathbf F=\frac{(-y, x)}{x^2+y^2}$, the counterclockwise circulation along a simple closed curve is $2\pi$ if it encloses the origin and $0$ otherwise, provided it avoids the origin and is piecewise smooth with regular interior.
 \end{remark}
-\begin{theorem}[Curl-Free Fields on Simply Connected Domains]
-Let $U$ be open and simply connected in $\R^2$ or $\R^3$. If a $C^1$ vector field $\mathbf F$ has zero curl on $U$, then it is conservative. Thus on such a domain, conservativeness, path independence, zero circulation on every piecewise smooth closed path, and zero curl are equivalent.
+\begin{theorem}[Divergence Theorem]
+Let $\Omega$ be a regular solid region and let $\mathbf F$ be a $C^1$ vector field on a neighborhood of $\Omega$. With $\mathbf n$ the outward unit normal,
+\[
+ \oiint_{\partial\Omega}\mathbf F\cdot\mathbf n\,\dd S
+ =\iiint_\Omega\nabla\cdot\mathbf F\,\dd V.
+\]
 \end{theorem}
-\begin{remark}
-The sufficiency follows from the vanishing of the circulation on contractible loops, using Green's or Stokes' Theorem locally along a contraction, and the characterization of conservative fields (Theorem~\ref{thm:conservative}). Simple connectedness is a sufficient domain condition; it is not a necessary condition for a particular field to be conservative.
-\end{remark}
-\begin{proposition}[Local Circulation Density]
-Let $\mathbf F$ be $C^1$ near $\mathbf a\in\R^3$ and let $D_\varepsilon$ be a planar disk of radius $\varepsilon$ centered at $\mathbf a$ with fixed unit normal $\mathbf n$. Then
-\[ (\nabla\times\mathbf F)(\mathbf a)\cdot\mathbf n=\lim_{\varepsilon\to0^+}\frac{1}{\pi\varepsilon^2}\oint_{\partial D_\varepsilon}\mathbf F\cdot\dd\mathbf r.\]
-This is the normalized surface integral of the normal component of the curl, by Stokes' Theorem and continuity.
-\end{proposition}
-\begin{corollary}[Differentiation of Flux]
-Let $S$ be a fixed compact oriented piecewise smooth surface and let $\mathbf B(\mathbf x,t)$ have continuous time derivative on $S\times[a,b]$. Then
-\[\frac{\dd}{\dd t}\iint_S\mathbf B\cdot\mathbf n\,\dd S=\iint_S\frac{\partial\mathbf B}{\partial t}\cdot\mathbf n\,\dd S\quad(a<t<b).\]
-If $\partial\mathbf B/\partial t=-\nabla\times\mathbf E$ with $\mathbf E$ a $C^1$ spatial field near $S$, the right side equals $-\oint_{\partial S}\mathbf E\cdot\dd\mathbf r$ (Faraday's law in integral form). The boundary orientation is induced by $S$.
+\begin{corollary}
+For a regular solid region $\Omega$,
+\[
+ \vol(\Omega)=\frac13\oiint_{\partial\Omega}\mathbf x\cdot\mathbf n\,\dd S.
+\]
+If $\nabla\cdot\mathbf F=0$ on a neighborhood of $\Omega$, its total outward flux is zero.
 \end{corollary}
+\begin{remark}
+To compute flux through an open surface $S$, add a convenient surface $S_0$ so that together they form the boundary of a solid. For outward orientations,
+\[
+ \iint_S\mathbf F\cdot\mathbf n\,\dd S
+ =\iiint_\Omega\nabla\cdot\mathbf F\,\dd V
+ -\iint_{S_0}\mathbf F\cdot\mathbf n\,\dd S.
+\]
+Check whether the requested orientation on $S$ is outward or inward.
+\end{remark}
+\begin{formula}[Inverse-Square Field]
+For $\displaystyle\mathbf F(\mathbf x)=\frac{\mathbf x-\mathbf a}{\norm{\mathbf x-\mathbf a}^3}$, one has $\nabla\cdot\mathbf F=0$ away from $\mathbf a$. For a regular solid $\Omega$ with $\mathbf a\notin\partial\Omega$,
+\[
+ \oiint_{\partial\Omega}\mathbf F\cdot\mathbf n\,\dd S
+ =\begin{cases}4\pi & (\mathbf a\in\operatorname{int}\Omega), \\0 & (\mathbf a\notin\Omega).\end{cases}
+\]
+\end{formula}
+\begin{proof}
+On a sphere of radius $r$ centered at $\mathbf a$, $\mathbf F\cdot\mathbf n=r^{-2}$ and the area is $4\pi r^2$. If $\mathbf a$ is inside $\Omega$, remove this small ball and apply the Divergence Theorem; its inner boundary contributes $-4\pi$. If $\mathbf a$ is outside, apply the theorem directly.
+\end{proof}
+\begin{formula}[Green's First Identity]
+For $u, v\in C^2$ on a neighborhood of a regular solid $\Omega$,
+\[
+ \nabla\cdot(v\nabla u)=v\Delta u+\nabla v\cdot\nabla u.
+\]
+Hence the Divergence Theorem gives
+\[
+ \iiint_\Omega(v\Delta u+\nabla v\cdot\nabla u)\,\dd V
+ =\oiint_{\partial\Omega}v\nabla u\cdot\mathbf n\,\dd S.
+\]
+\end{formula}
+\Needspace{16\baselineskip}
+\begin{definition}[Induced Boundary Orientation]
+For an oriented surface $S$, the induced positive direction along $\partial S$ follows the right-hand rule: viewed locally from the side toward which $\mathbf n$ points, the surface lies on the left as one traverses its boundary.
+\end{definition}
+\coursefigure{Figures/MATH102/SurfaceOrientation.tex}
+\begin{theorem}[Stokes' Theorem]
+Let $S$ be a piecewise smooth oriented surface with piecewise smooth boundary, parametrized by regular plane regions, and let $\mathbf F$ be $C^1$ on a neighborhood of $S$. For the induced boundary orientation,
+\[
+ \oint_{\partial S}\mathbf F\cdot\dd\mathbf r
+ =\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S.
+\]
+\end{theorem}
+\begin{corollary}[Surface Independence]
+If two oriented surfaces $S_1, S_2$ have the same oriented boundary and Stokes' Theorem applies to $\mathbf F$ on both, then
+\[
+ \iint_{S_1}(\nabla\times\mathbf F)\cdot\mathbf n_1\,\dd S
+ =\iint_{S_2}(\nabla\times\mathbf F)\cdot\mathbf n_2\,\dd S.
+\]
+For a closed oriented surface $S$, the flux of $\nabla\times\mathbf F$ is zero whenever Stokes' Theorem applies.
+\end{corollary}
+\begin{remark}
+Choose a simple spanning surface in the domain of the field. If $\mathbf G=\nabla\times\mathbf F$, then $\mathbf F$ is a \emph{vector potential} of $\mathbf G$.
+\end{remark}

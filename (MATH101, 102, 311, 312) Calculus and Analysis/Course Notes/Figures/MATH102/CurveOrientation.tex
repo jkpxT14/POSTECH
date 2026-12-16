@@ -1,14 +1,17 @@
-\begin{tikzpicture}[course figure,x=1.25cm,y=1.25cm]
-  % y=.20x^2+.25; tangent and normals at x=1.5.
-  \draw[course curve,course direction] plot[domain=.05:3.5,samples=60] (\x,{.2*\x^2+.25});
-  \node[left] at (.05,.2505) {$A$};
-  \node[right] at (3.5,2.7) {$B$};
-  \coordinate (P) at (1.5,.7);
-  \pgfmathsetmacro{\tx}{1/sqrt(1+.6^2)}
-  \pgfmathsetmacro{\ty}{.6/sqrt(1+.6^2)}
-  \fill (P) circle[radius=1.2pt];
-  \draw[->,thick] (P)--++(\tx,\ty) node[right] {$\mathbf T$};
-  \draw[->,thick] (P)--++(-\ty,\tx) node[above left] {$\mathbf n_L$};
-  \draw[->,thick] (P)--++(\ty,-\tx) node[below right] {$\mathbf n_R$};
-  \node[above left] at (2.65,1.65) {$C$};
+\begin{tikzpicture}[course figure,x=1cm,y=1cm]
+  \draw[course axis] (0,0)--(8.8,0) node[right] {$x$};
+  \draw[course axis] (0,0)--(0,3.4) node[above] {$y$};
+  \node[below left] at (0,0) {$O$};
+  % y = .45 + .25(x-1) + .034(x-1)^2, so at x=4 the tangent slope is .454.
+  \draw[course curve,postaction={decorate},decoration={markings,mark=at position .83 with {\arrow{Latex}}}] plot[domain=1:7.8,samples=80] (\x,{.45+.25*(\x-1)+.034*(\x-1)^2});
+  \coordinate (P) at (4,1.506);
+  \pgfmathsetmacro{\ux}{1/sqrt(1+.454^2)}
+  \pgfmathsetmacro{\uy}{.454/sqrt(1+.454^2)}
+  \draw[course vector] (P)--++({1.35*\ux},{1.35*\uy}) node[above] {$\mathbf T$};
+  \draw[course vector] (P)--++({1.12*\uy},{-1.12*\ux}) node[right] {$\mathbf n$};
+  \draw[line width=.45pt] ($(P)+({.22*\ux},{.22*\uy})$)--($(P)+({.22*(\ux+\uy)},{.22*(\uy-\ux)})$)--($(P)+({.22*\uy},{-.22*\ux})$);
+  \node[course point,label=above left:{$\mathbf r(t)$}] at (P) {};
+  \node[below right] at (1,.45) {$A$};
+  \node[above left] at (7.8,{.45+.25*6.8+.034*6.8^2}) {$B$};
+  \node[above] at (6.15,2.82) {$C$};
 \end{tikzpicture}
