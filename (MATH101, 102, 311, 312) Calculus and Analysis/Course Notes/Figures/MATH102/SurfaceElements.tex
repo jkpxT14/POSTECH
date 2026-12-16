@@ -1,0 +1,23 @@
+\begin{tikzpicture}[course figure,x={(.866cm,-.25cm)},y={(-.5cm,-.433cm)},z={(0cm,.866cm)},scale=1.65]
+  % Graph r(u,v)=(u,v,.12u^2+.10v^2). Orthographic projection.
+  \path[fill=gray!12] plot[domain=0:2,samples=28] (\x,0,{.12*\x^2})
+    --plot[domain=0:2,samples=28] (2,\x,{.48+.10*\x^2})
+    --plot[domain=2:0,samples=28] (\x,2,{.12*\x^2+.4})
+    --plot[domain=2:0,samples=28] (0,\x,{.10*\x^2})--cycle;
+  \foreach \v in {0,.5,1,1.5,2}{
+    \draw[gray!70,thin] plot[domain=0:2,samples=30] (\x,\v,{.12*\x^2+.10*\v^2});
+    \draw[gray!70,thin] plot[domain=0:2,samples=30] (\v,\x,{.12*\v^2+.10*\x^2});
+  }
+  \foreach \v in {0,2}{
+    \draw[course curve] plot[domain=0:2,samples=30] (\x,\v,{.12*\x^2+.10*\v^2});
+    \draw[course curve] plot[domain=0:2,samples=30] (\v,\x,{.12*\v^2+.10*\x^2});
+  }
+  \coordinate (P) at (1,1,.22);
+  % Partial derivatives (1,0,.24),(0,1,.2); normal (-.24,-.2,1).
+  \path[fill=gray!38,draw=black,thin] (P)--++(.63,0,.1512)--++(0,.63,.126)--++(-.63,0,-.1512)--cycle;
+  \draw[->,thick] (P)--++(.94,0,.2256) node[right] {$\mathbf r_u$};
+  \draw[->,thick] (P)--++(0,.94,.188) node[left] {$\mathbf r_v$};
+  \draw[->,thick] (P)--++(-.24,-.2,1) node[above] {$\mathbf r_u\times\mathbf r_v$};
+  \fill (P) circle[radius=1.1pt] node[above right=1pt] {$\mathbf r(u,v)$};
+  \node[right] at (2,0,.48) {$S$};
+\end{tikzpicture}

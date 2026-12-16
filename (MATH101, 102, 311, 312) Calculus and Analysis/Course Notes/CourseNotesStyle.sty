@@ -1,0 +1,63 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{CourseNotesStyle}[2026/12/16 Calculus and Analysis course notes]
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern,microtype}
+\RequirePackage[a4paper,margin=1in]{geometry}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools,esint}
+\RequirePackage{enumitem,needspace,xcolor,etoolbox,fancyhdr}
+\RequirePackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\pgfplotsset{compat=1.18}
+\RequirePackage[hidelinks]{hyperref}
+\definecolor{POSTECH}{HTML}{A61955}
+\newcommand{\PohangUniversityOfScienceAndTechnology}{\textcolor{POSTECH}{Pohang University of Science and Technology}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\ordinaryqed}{\ensuremath{\square}}
+\newcommand{\majorqed}{\ensuremath{\blacksquare}}
+\newcommand{\exceptionalqed}{\textup{Q.E.D.}}
+\renewcommand{\qedsymbol}{\ordinaryqed}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt}
+\setlist{nosep,leftmargin=*}
+\setlength{\headheight}{14pt}
+\newcounter{course}
+\newcounter{mathitem}[course]
+\renewcommand{\themathitem}{\arabic{course}.\arabic{mathitem}}
+\providecommand{\theHmathitem}{}
+\renewcommand{\theHmathitem}{\arabic{course}.\arabic{mathitem}}
+\newcommand{\emptycoursepart}[1]{\par\addvspace{6pt}\refstepcounter{course}\addcontentsline{toc}{section}{\protect\numberline{\arabic{course}}#1}\noindent{\Large\bfseries\arabic{course}.\enspace #1\par}}
+\newcommand{\coursepart}[1]{\par\addvspace{15pt}\Needspace{4\baselineskip}\refstepcounter{course}\markboth{#1}{#1}\addcontentsline{toc}{section}{\protect\numberline{\arabic{course}}#1}\noindent{\Large\bfseries\arabic{course}.\enspace #1\par}\nobreak\medskip}
+\newtheoremstyle{cnplain}{6pt}{6pt}{\itshape}{}{\bfseries}{.}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{. #3}}
+\newtheoremstyle{cndefinition}{6pt}{6pt}{}{}{\bfseries}{.}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{. #3}}
+\newtheoremstyle{cnrunin}{4pt}{4pt}{}{}{\itshape}{.}{0.5em}{}
+\theoremstyle{cndefinition}
+\newtheorem{definition}[mathitem]{Definition}
+\newtheorem{formula}[mathitem]{Formula}
+\newtheorem{fact}[mathitem]{Fact}
+\newtheorem{counterexample}[mathitem]{Counterexample}
+\newtheorem{example}[mathitem]{Example}
+\theoremstyle{cnplain}
+\newtheorem{theorem}[mathitem]{Theorem}
+\newtheorem{proposition}[mathitem]{Proposition}
+\newtheorem{lemma}[mathitem]{Lemma}
+\newtheorem{corollary}[mathitem]{Corollary}
+\theoremstyle{cnrunin}
+\newtheorem*{remark}{Remark}
+\newtheorem*{recall}{Recall}
+\newtheorem*{notation}{Notation}
+\newtheorem*{convention}{Convention}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Calculus and Analysis}
+\fancyhead[R]{\small\nouppercase{\rightmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\tikzset{course figure/.style={font=\small,line cap=round,line join=round,>=Stealth},course axis/.style={->,thin},course curve/.style={line width=.65pt},course hidden/.style={densely dashed,gray,thin},course region/.style={fill=gray!15,draw=black,line width=.65pt},course direction/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth}}}}}
+\pgfplotsset{course plot/.style={axis lines=middle,axis line style={->},tick style={black},font=\small,legend style={draw=none},samples=100}}
+\newcommand{\coursefigure}[1]{\par\smallskip\noindent\makebox[\linewidth][c]{\input{Figures/MATH102/#1.tex}}\par\smallskip}

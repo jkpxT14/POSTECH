@@ -1,0 +1,30 @@
+\begin{tikzpicture}[course figure,x=3.0cm,y=3.0cm]
+  % The same region is described using vertical and horizontal sections.
+  \foreach \shift in {0cm,5.55cm}{
+    \begin{scope}[xshift=\shift]
+      \path[fill=gray!15] (0,0)--(1,1) plot[domain=1:0,samples=60] (\x,{\x^2})--cycle;
+      \draw[course axis] (-.09,0)--(1.22,0) node[right] {$x$};
+      \draw[course axis] (0,-.09)--(0,1.22) node[above] {$y$};
+      \draw[course curve] (0,0)--(1,1);
+      \draw[course curve] plot[domain=0:1,samples=60] (\x,{\x^2});
+      \draw[course hidden] (1,0)--(1,1)--(0,1);
+      \node[below left] at (0,0) {$0$};
+      \node[below] at (1,0) {$1$};
+      \node[left] at (0,1) {$1$};
+    \end{scope}
+  }
+  \draw[very thick] (.60,.36)--(.60,.60);
+  \draw[course hidden] (.60,0)--(.60,.36);
+  \node[below] at (.60,0) {$x$};
+  \node[above left] at (.42,.42) {$y=x$};
+  \node[below right] at (.77,.5929) {$y=x^2$};
+  \node[below] at (.50,-.25) {Vertical section};
+  \begin{scope}[xshift=5.55cm]
+    \draw[very thick] (.45,.45)--({sqrt(.45)},.45);
+    \draw[course hidden] (0,.45)--(.45,.45);
+    \node[left] at (0,.45) {$y$};
+    \node[above left] at (.42,.42) {$x=y$};
+    \node[below right] at (.79,.6241) {$x=\sqrt y$};
+    \node[below] at (.50,-.25) {Horizontal section};
+  \end{scope}
+\end{tikzpicture}

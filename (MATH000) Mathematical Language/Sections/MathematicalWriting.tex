@@ -31,7 +31,7 @@ LaTeX & Reuse established environments, semantic macros, and appropriate operato
 \end{ruletable}
 
 \mlheading{Mathematical Environments}
-\noindent Choose environments by mathematical role, not merely by importance. Use ordinary prose for explanations that need no separate environment; nest environments only when the exposition warrants it. Include preparatory material only when useful: distinguish assumed knowledge, explanatory context, and material needed for later arguments. Use Recall for a local reminder. Combine related material rather than subdividing it unnecessarily.
+\noindent Choose environments by mathematical role, not merely by importance. Use ordinary prose when a separate environment is unnecessary; nest environments only when the exposition warrants it. Distinguish assumed knowledge, explanatory context, preparatory material, and local reminders. Combine related material rather than subdividing it unnecessarily.
 
 \begin{environmenttable}
 Prerequisites & Prior knowledge assumed of the reader, optionally reviewed briefly \\*
@@ -44,7 +44,7 @@ Convention & Standing choice of notation, terminology, normalization, or usage \
 \mlgroupgap
 Axiom & Fundamental statement accepted as a premise of a mathematical system \\*
 Assumption & Premise adopted for the current statement, argument, or discussion \\*
-Hypothesis & Condition assumed in a statement or argument; also the established name of certain formal assertions, including conjectures \\
+Hypothesis & Condition assumed in a statement or argument; retain established names of formal assertions called hypotheses \\
 \mlgroupgap
 Theorem & Principal mathematical result in context \\*
 Proposition & Mathematical result of more limited scope or emphasis \\*
@@ -60,7 +60,7 @@ Claim & Local assertion requiring establishment within a larger argument \\*
 Step & Major stage of a proof, solution, or construction requiring explicit separation \\*
 Case & Part of an argument treating a distinct condition or possibility \\
 \mlgroupgap
-Formula & Distinguished expression or relation, e.g. an identity or recurrence \\
+Formula & Expression or relation presented independently for reference or use \\
 Algorithm & Explicit step-by-step procedure for a mathematical or computational task \\
 Construction & Specification of how an object is built to meet stated requirements \\*
 Design & Rationale for structural choices and the roles of individual components \\
@@ -98,32 +98,33 @@ Answer & Complete requested result without its derivation \\
 \mlsubheading{Environment Forms}
 % Personal convention: Use block forms for independent mathematical statements
 % and expository environments; use run-in forms for arguments and supplementary text.
-\noindent Use full environment labels. In a block form, place the body on the next line without extra vertical space or first-line indentation. In a run-in form, begin the body on the same line after a modest gap (normally 0.5\,em); start a new line if it begins with a display, list, or other block. Keep the prescribed typeface in either case.
+% Personal preference: Use general form specimens rather than particular mathematical examples.
+\noindent Use full environment labels and the forms below. In a block form, place the body on the next line without extra vertical space or first-line indentation. In a run-in form, begin the body on the same line after a modest gap (normally 0.5\,em); start a new line if it begins with a display, list, or other block. Keep the prescribed typeface in either case.
 
 \noindent Number environments consistently within their scope; include numbers and titles only when useful. End the label (including any number) and any title with a period, e.g. \textbf{Theorem.}, \textbf{Theorem 1.}, or \textbf{Theorem 1. Title.} Structural headings have no terminal period and may contain several environments.
 
 \begin{formtable}[0.41]
-\mlrunin{\textbf{Prerequisites.}}{Linear transformations, matrices, and determinants.} & Prerequisites: run-in by default, especially for a list of assumed knowledge. Background and Preliminaries may also use this form for brief material. \\
-\mlblockform{\textbf{Background. Linear Algebra.}}{Matrices provide coordinate representations of linear maps.} & Background and Preliminaries: block by default for independent exposition. Prerequisites may use this form for a brief review; add a topic title if useful. \\
-\mlformheading{Preliminaries}\mlblockform{\textbf{Definition.}}{A \textit{basis} of a vector space is a linearly independent spanning set.} & Prerequisites, Background, Preliminaries may serve as structural headings when the material warrants a separate subdivision. Do not introduce a section merely to list topics. \\
+\mlrunin{\textbf{Prerequisites.}}{Topic 1, Topic 2, \ldots} & Prerequisites: run-in by default, especially for a list of assumed knowledge. Background and Preliminaries may also use this form for brief material. \\
+\mlblockform{\textbf{Background. Title.}}{Text.} & Background and Preliminaries: block by default for independent exposition. Prerequisites may use this form for a brief review; add a topic title if useful. \\
+\mlformheading{Preliminaries}\mlblockform{\textbf{Definition.}}{Statement.}\par\smallskip\noindent\mlblockform{\textbf{Lemma.}}{\textit{Statement.}} & Prerequisites, Background, Preliminaries may serve as structural headings when the material warrants a separate subdivision. Do not introduce a section merely to list topics. \\
 \mlgroupgap
-\mlblockform{\textbf{Definition. Abelian Group.}}{A group is called \textit{abelian} if its operation is commutative.} & Definition, Axiom, Assumption, ordinary Hypothesis, Fact. Use a bold upright label and title, followed by an upright body on the next line, even for a short statement. Introduce meanings with Definition, not merely informal explanations. \\
-\mlblockform{\textbf{Algorithm. Euclidean Algorithm.}}{For integers $a\geq b>0$, repeatedly replace $(a, b)$ by $(b, a\bmod b)$ until $b=0$. Return $a$.} & Formula, Algorithm, Construction, Design, Example, Counterexample, Application. Use the same upright block form. Present a procedure, its rationale, or an illustrative instance according to the role of the environment. \\
+\mlblockform{\textbf{Definition 1. Title.}}{Statement.} & Definition, Axiom, Assumption, ordinary Hypothesis, Fact. Use a bold upright label and title, followed by an upright body on the next line, even for a short statement. Introduce meanings with Definition, not merely informal explanations. \\
+\mlblockform{\textbf{Algorithm. Title.}}{Procedure.} & Formula, Algorithm, Construction, Design, Example, Counterexample, Application. Use the same upright block form. Present a procedure, its rationale, or an illustrative instance according to the role of the environment. \\
 \mlgroupgap
-\mlblockform{\textbf{Theorem 1.}}{\textit{Every subgroup of an abelian group is abelian.}} & Theorem, Proposition, Lemma, Corollary, Conjecture, named Hypothesis. Use the same bold block heading, with an italic statement. State hypotheses and assertion clearly; present any accompanying proof separately. \\
+\mlblockform{\textbf{Theorem 1. Title.}}{\textit{Statement.}} & Theorem, Proposition, Lemma, Corollary, Conjecture, named Hypothesis. Use the same bold block heading, with an italic statement. State hypotheses and assertion clearly; present any accompanying proof separately. \\
 \mlgroupgap
-\mlendform{\mlrunin{\textit{Proof.}}{Commutativity is inherited by every subgroup.}}{\ordinaryqed}\par\noindent\mlrunin{\textit{Sketch.}}{Argue by induction on $n$.} & Proof, Sketch. Use italic run-in labels with upright argument text. Supply the details required by the purpose of the argument. \\
-\mlblockform{\mlrunin{\textbf{Claim 1.}}{$T$ is injective.}}{Suppose that $T(u)=T(v)$. \ldots} & Claim. State the assertion, then establish it on the next line without extra space or indentation. Use a local Proof label only when it clarifies the structure. \\*
-\mlblockform{\mlrunin{\textbf{Step 1.}}{Determine $\ker T$.}}{Let $v\in\ker T$. \ldots} & Step. State the objective, then carry it out on the next line in the same manner. Number major stages, not individual calculations. \\*
-\mlblockform{\mlrunin{\textbf{Case 1.}}{$n=1$.}}{The assertion follows from the definition.} & Case. State the condition, then treat it on the next line. Ensure that the cases cover all relevant possibilities. Number claims, steps, and cases locally when useful. \\
+\mlendform{\mlrunin{\textit{Proof.}}{Argument.}}{\ordinaryqed}\par\noindent\mlrunin{\textit{Sketch.}}{Argument.} & Proof, Sketch. Use italic run-in labels with upright argument text. Supply the details required by the purpose of the argument. \\
+\mlblockform{\mlrunin{\textbf{Claim 1.}}{Assertion.}}{Argument.} & Claim. State the assertion, then establish it on the next line without extra space or indentation. Use a local Proof label only when it clarifies the structure. \\*
+\mlblockform{\mlrunin{\textbf{Step 1.}}{Objective.}}{Argument.} & Step. State the objective, then carry it out on the next line in the same manner. Number major stages, not individual calculations. \\*
+\mlblockform{\mlrunin{\textbf{Case 1.}}{Condition.}}{Argument.} & Case. State the condition, then treat it on the next line. Ensure that the cases cover all relevant possibilities. Number claims, steps, and cases locally when useful. \\
 \mlgroupgap
-\mlrunin{\textit{Notation.}}{Write $\N$ for the positive integers.}\par\noindent\mlrunin{\textit{Recall.}}{Every field is an integral domain.} & Notation, Convention, Observation, Recall, Motivation, Intuition, Remark, Note, Comment, Warning. Use italic run-in labels and upright text; use further paragraphs if needed. \\
-\mlrunin{\textit{Hint.}}{Consider the kernel of $T$.} & Hint, Suggestion, Idea, Strategy, Tactic. Use the same supplementary run-in form. \\
+\mlrunin{\textit{Remark.}}{Text.} & Notation, Convention, Observation, Recall, Motivation, Intuition, Remark, Note, Comment, Warning. Use italic run-in labels and upright text; use further paragraphs if needed. \\
+\mlrunin{\textit{Hint.}}{Text.} & Hint, Suggestion, Idea, Strategy, Tactic. Use the same supplementary run-in form. \\
 \mlgroupgap
-\mlrunin{\textbf{Problem 1.}}{Solve $x^2=4$ over $\R$.} & Question, Problem, Exercise, Open Problem. Use bold upright run-in headings and upright text. See Titles and Attributions for optional parenthetical information. \\
-\mlrunin{\textit{Solution.}}{Since $(x-2)(x+2)=0$, we obtain}\par\noindent\hfill$\boxed{x=\pm2}$.\hfill\llap{\ordinaryqed} & Solution. Use an italic run-in label and upright argument. Give each problem its solution, normally immediately afterward, retaining its subparts. Box the complete requested final results, including necessary conditions, domains, ranges, and units. \\
+\mlrunin{\textbf{Problem 1.}}{Statement.} & Question, Problem, Exercise, Open Problem. Use bold upright run-in headings and upright text. See Titles and Attributions for optional parenthetical information. \\
+\mlrunin{\textit{Solution.}}{Argument.}\par\noindent\hfill$\boxed{\text{Result}}$.\hfill\llap{\ordinaryqed} & Solution. Use an italic run-in label and upright argument. Give each problem its solution, normally immediately afterward, retaining its subparts. Box the complete requested final results, including necessary conditions, domains, ranges, and units. \\
 \mlendform{\mlrunin{\textit{Solution 1.}}{Argument.}}{\ordinaryqed}\par\noindent\mlendform{\mlrunin{\textit{Solution 2.}}{Argument.}}{\ordinaryqed} & Number solutions locally only for genuinely distinct methods, not steps or subparts. \\*
-\mlrunin{\textit{Answer.}}{$x=\pm2$}\par\noindent\mlrunin{\textit{Answer.}}{(a) $a_1$, (b) $a_2$} & Answer. Use an italic run-in label and give the complete result without an additional box, matching subpart labels when applicable. Omit redundant answers after solutions. \\
+\mlrunin{\textit{Answer.}}{Result.}\par\noindent\mlrunin{\textit{Answer.}}{(a) Result, (b) Result.} & Answer. Use an italic run-in label and give the complete result without an additional box, matching subpart labels when applicable. Omit redundant answers after solutions. \\
 \end{formtable}
 
 \Needspace{8\baselineskip}
@@ -138,7 +139,7 @@ Answer & Complete requested result without its derivation \\
 
 % Personal convention: Parenthetical problem attributions; unparenthesized theorem titles.
 \mlsubheading{Titles and Attributions}
-\noindent Include titles, sources, names, years, and author attributions only when available and when they serve a meaningful purpose, such as identifying a well-known result or documenting a relevant origin. Omit them otherwise; use only verifiable information. A topic or established title follows the environment label and optional number, without parentheses, and ends with a period. Headings of problems, exercises, questions, and open problems instead use the following parenthetical forms when warranted.
+\noindent Include titles, sources, names, years, and author attributions only when available and when they serve a meaningful purpose, such as identifying a well-known result or documenting a relevant origin. Omit them otherwise; use only verifiable information. Where useful, a topic or established title follows the environment label and optional number, without parentheses, and ends with a period. Headings of problems, exercises, questions, and open problems instead use the following parenthetical forms when warranted.
 
 \begin{formtable}
 \textbf{Problem 1. (Source, Name).} & Verified source and established mathematical name, when both are useful \\*

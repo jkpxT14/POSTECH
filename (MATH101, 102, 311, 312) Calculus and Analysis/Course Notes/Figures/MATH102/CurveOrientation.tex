@@ -1,0 +1,14 @@
+\begin{tikzpicture}[course figure,x=1.25cm,y=1.25cm]
+  % y=.20x^2+.25; tangent and normals at x=1.5.
+  \draw[course curve,course direction] plot[domain=.05:3.5,samples=60] (\x,{.2*\x^2+.25});
+  \node[left] at (.05,.2505) {$A$};
+  \node[right] at (3.5,2.7) {$B$};
+  \coordinate (P) at (1.5,.7);
+  \pgfmathsetmacro{\tx}{1/sqrt(1+.6^2)}
+  \pgfmathsetmacro{\ty}{.6/sqrt(1+.6^2)}
+  \fill (P) circle[radius=1.2pt];
+  \draw[->,thick] (P)--++(\tx,\ty) node[right] {$\mathbf T$};
+  \draw[->,thick] (P)--++(-\ty,\tx) node[above left] {$\mathbf n_L$};
+  \draw[->,thick] (P)--++(\ty,-\tx) node[below right] {$\mathbf n_R$};
+  \node[above left] at (2.65,1.65) {$C$};
+\end{tikzpicture}
