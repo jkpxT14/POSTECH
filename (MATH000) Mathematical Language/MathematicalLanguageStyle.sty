@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{MathematicalLanguageStyle}[2026/12/15 MATH000 document style]
+\ProvidesPackage{MathematicalLanguageStyle}[2026/12/17 MATH000 document style]
 
 % Mathematical Language style and canonical notation
 % (MATH000) Mathematical Language - Notation and Conventions
@@ -303,7 +303,8 @@
 \newenvironment{formtable}[1][0.43]{\ml@table{#1}{Form}{Use}}{\end{longtable}}
 
 % Generic environment forms: match the adopted run-in spacing and block layout.
-\newcommand{\mlrunin}[2]{#1\nobreak\hspace{0.5em}#2}
+% Ordinary interword space, without leaving a label at the end of a line.
+\newcommand{\mlrunin}[2]{#1\nobreak\ #2}
 \newcommand{\mlblockform}[2]{#1\par\nobreak\noindent#2}
 % Structural heading in a form specimen: the actual local-heading hierarchy.
 \newcommand{\mlformheading}[1]{{\large\bfseries #1\par}\nobreak\smallskip\noindent}
@@ -383,8 +384,10 @@
 \newpagestyle{mathlanguageopening}{\ml@runningstyle{\bottitlemarks}}
 \pagestyle{mathlanguage}
 
-\setlist[itemize]{leftmargin=1.4em,itemsep=0.15em,topsep=0.25em}
-\setlist[enumerate]{leftmargin=1.6em,itemsep=0.15em,topsep=0.25em}
+% Size list margins from the labels; use the current font's normal word space.
+% These compact list defaults belong to this reference document, not all documents.
+\setlist[itemize,enumerate]{labelindent=0pt,leftmargin=*,labelsep=\fontdimen2\font,
+  align=right,itemsep=0.15em,topsep=0.25em}
 
 \hypersetup{
   pdftitle={Mathematical Language: Notation and Conventions},
