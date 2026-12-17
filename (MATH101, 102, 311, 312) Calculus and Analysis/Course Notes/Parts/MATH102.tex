@@ -1,11 +1,12 @@
 % Multiple integrals: Lax--Terrell, Chapter 6.
 
 \begin{definition}[Area and Volume]
-Let $D\subseteq\R^2$ be bounded. For a square grid of mesh $h=2^{-k}$, let $A_L(D, h)$ and $A_U(D, h)$ be the total areas of the squares contained in $D$ and those meeting $D$, respectively. If
+For a bounded set $D\subseteq\R^2$, let $A_L(D, h)$ and $A_U(D, h)$ denote the total areas of the grid squares of side $h=2^{-k}$ contained in $D$ and meeting $D$, respectively. The common limit
 \[
- \lim_{k\to\infty}A_L(D, 2^{-k})=\lim_{k\to\infty}A_U(D, 2^{-k}),
+ \area(D)=\lim_{k\to\infty}A_L(D, 2^{-k})
+ =\lim_{k\to\infty}A_U(D, 2^{-k}),
 \]
-then $D$ has \emph{area}, denoted by $\area(D)$, equal to this common limit. Replacing squares by cubes gives the definition of \emph{volume} in $\R^3$.
+if it exists, is the \emph{area} of $D$. Replacing squares by cubes defines \emph{volume} in $\R^3$.
 \end{definition}
 
 \coursefigure{Figures/MATH102/AreaApproximation.tex}
@@ -20,28 +21,35 @@ Every smoothly bounded plane set has area, and every smoothly bounded set in $\R
 \end{theorem}
 
 \begin{definition}[Double Integral]
-Let $f\geq0$ be bounded on a smoothly bounded plane region $D$. To approximate the volume under $z=f(x, y)$ over $D$, use columns of base area $h^2$ in the grid of mesh $h=2^{-k}$. Define
+For a bounded function $f\geq0$ on a smoothly bounded region $D\subseteq\R^2$, put
 \begin{align*}
- L_h&=h^2\sum_{Q\subseteq D}\inf_Q f,\\
- U_h&=h^2\sum_{Q\cap D\ne\varnothing}\sup_{Q\cap D} f.
+ L_h&=\sum_{Q\subseteq D}(\inf_Q f)h^2,\\
+ U_h&=\sum_{Q\cap D\ne\varnothing}(\sup_{Q\cap D} f)h^2
+ \qquad(h=2^{-k}),
 \end{align*}
-Here $Q$ ranges over the grid squares. If the two limits agree, $f$ is \emph{integrable} on $D$, and its \emph{double integral} is
+where $Q$ ranges over the grid squares. The function $f$ is \emph{integrable} if
 \[
- \iint_D f\,\dd A=\lim_{k\to\infty}L_{2^{-k}}=\lim_{k\to\infty}U_{2^{-k}}.
+ \iint_D f\,\dd A=\lim_{k\to\infty}L_{2^{-k}}
+ =\lim_{k\to\infty}U_{2^{-k}}
 \]
-For a signed function, write $f=f_+-f_-$, where $f_+=\max(f, 0)$ and $f_-=\max(-f, 0)$, and take the difference of their integrals when both exist.
+exists as a common limit. For a signed function, put
+\[
+ f_+=\max(f, 0),\quad f_-=\max(-f, 0),
+\]
+and define $\displaystyle\iint_D f\,\dd A=\iint_D f_+\,\dd A-\iint_D f_-\,\dd A$ when both terms exist.
 \end{definition}
-\coursefigure{Figures/MATH102/DoubleIntegral.tex}
 
 \begin{theorem}[Riemann Sums]
-Every bounded function continuous on the interior of a smoothly bounded plane region $D$ is integrable. If $f$ is integrable on $D$, then, for arbitrary sample points $\mathbf p_Q\in Q$,
+A bounded function continuous on the interior of a smoothly bounded region $D$ is integrable. For integrable $f$,
 \[
- \iint_D f\,\dd A=\lim_{k\to\infty}\sum_{Q\subseteq D}f(\mathbf p_Q)h^2\;(h=2^{-k}),
+ \iint_D f\,\dd A=\lim_{k\to\infty}\sum_{Q\subseteq D} f(\mathbf p_Q)h^2
+ \;(h=2^{-k},\ \mathbf p_Q\in Q).
 \]
+For $f\geq0$, the sum lies between $L_h$ and $U_h$.
 \end{theorem}
 
 \begin{formula}[Riemann Sums on a Rectangle]
-For $D=[a, b]\times[c, d]$, put
+Let $D=[a, b]\times[c, d]$ and
 \begin{align*}
  \Delta x&=\frac{b-a}{m}, & x_i&=a+i\Delta x,\\
  \Delta y&=\frac{d-c}{n}, & y_j&=c+j\Delta y.
@@ -52,6 +60,7 @@ For continuous $f$ and any sample point $(\xi_{ij}, \eta_{ij})$ in the $(i, j)$t
 \]
 In particular, the upper-right corner is $(x_i, y_j)$.
 \end{formula}
+\coursefigure{Figures/MATH102/DoubleIntegral.tex}
 
 \begin{proposition}[Properties of Multiple Integrals]
 Let $f$ and $g$ be integrable on $D$, and $a, b\in\R$. Then
@@ -81,6 +90,18 @@ If the solid $\Omega$ lies between the continuous graphs $z=g(x, y)$ and $z=h(x,
 \]
 \end{formula}
 
+\begin{proposition}[Symmetry]
+Let $D\subseteq\R^2$ be symmetric about the $y$-axis, $D_+=D\cap\{(x, y)\mid x\geq0\}$, and $f$ integrable on $D$. Then
+\begin{align*}
+ f(-x, y)=-f(x, y)&\implies\iint_D f\,\dd A=0,\\
+ f(-x, y)=f(x, y)&\implies\iint_D f\,\dd A=2\iint_{D_+} f\,\dd A.
+\end{align*}
+Analogous identities hold in space and for other coordinate reflections. If $D$ is invariant under interchanging $x$ and $y$, then
+\[
+ \iint_D f(x, y)\,\dd A=\iint_D f(y, x)\,\dd A.
+\]
+\end{proposition}
+
 \begin{definition}[Simple Regions]
 A plane region is \emph{$y$-simple} if it has the form
 \[
@@ -96,15 +117,14 @@ where the bounding functions are continuous.
 \coursefigure{Figures/MATH102/SimpleRegions.tex}
 
 \begin{theorem}[Fubini's Theorem]
-Let $f$ be continuous on a smoothly bounded region $D$. If $D$ is $y$-simple, then
-\[
- \iint_D f\,\dd A=\int_a^b\int_{g_1(x)}^{g_2(x)}f(x, y)\,\dd y\,\dd x.
-\]
-If $D$ is $x$-simple, then
-\[
- \iint_D f\,\dd A=\int_c^d\int_{h_1(y)}^{h_2(y)}f(x, y)\,\dd x\,\dd y.
-\]
-In particular, for a rectangle $D=[a, b]\times[c, d]$, either order of integration gives the same double integral.
+Let $f$ be continuous on a smoothly bounded region $D$. With the bounds in the preceding definition,
+\begin{align*}
+ \iint_D f\,\dd A&=\int_a^b\int_{g_1(x)}^{g_2(x)} f(x, y)\,\dd y\,\dd x
+ \quad(D\text{ is }y\text{-simple}),\\
+ \iint_D f\,\dd A&=\int_c^d\int_{h_1(y)}^{h_2(y)} f(x, y)\,\dd x\,\dd y
+ \quad(D\text{ is }x\text{-simple}).
+\end{align*}
+For a rectangle, both orders give the same integral.
 \end{theorem}
 
 \begin{corollary}
@@ -126,25 +146,26 @@ The Riemann sum factors as
 Take the limit as $m, n\to\infty$.
 \end{proof}
 \begin{remark}
-When neither description of $D$ is simple, split $D$ into simple regions. When reversing integration order, describe the same region using the other coordinate as the outer variable.
+If necessary, partition $D$ into simple regions. Reversing the order of integration requires a new description of the same region.
 \end{remark}
 
 \begin{definition}[Smooth Change of Variables]
-A \emph{smooth change of variables} is a one-to-one $C^1$ map $\mathbf F\colon U\to\R^n$ on an open set $U\subseteq\R^n$ with $\det(\mathbf J_{\mathbf F}(\mathbf u))\ne0$ for all $\mathbf u\in U$.
-For $\mathbf F=(F_1, \dots, F_n)$, the \emph{Jacobian matrix} is
+For a $C^1$ map $\mathbf F=(F_1, \dots, F_n)\colon U\to\R^n$ on an open set $U\subseteq\R^n$, its \emph{Jacobian matrix} is
 \[
  \mathbf J_{\mathbf F}(\mathbf u)=D\mathbf F(\mathbf u)
  =\left(\frac{\partial F_i}{\partial u_j}(\mathbf u)\right)_{i,j=1}^{n}.
 \]
-In particular, for $\mathbf F(u, v)=(x(u, v), y(u, v))$,
-\begin{align*}
- \mathbf J_{\mathbf F}(u, v)&=\begin{pmatrix}x_u&x_v\\y_u&y_v\end{pmatrix},\\
- \det(\mathbf J_{\mathbf F}(u, v))&=x_uy_v-x_vy_u.
-\end{align*}
-A small rectangle is mapped approximately to the parallelogram spanned by $\mathbf F_u\Delta u$ and $\mathbf F_v\Delta v$, evaluated at its base point. Thus its image has area
+It is a \emph{smooth change of variables} if $\mathbf F$ is one-to-one and $\det(\mathbf J_{\mathbf F}(\mathbf u))\ne0$ ($\mathbf u\in U$).
+For $\mathbf F(u, v)=(x(u, v), y(u, v))$,
 \[
- \Delta A\approx\abs*{\det(\mathbf J_{\mathbf F}(u, v))}\,\Delta u\,\Delta v.
+ \mathbf J_{\mathbf F}(u, v)=\begin{pmatrix}x_u & x_v\\y_u & y_v\end{pmatrix},
+ \quad \det(\mathbf J_{\mathbf F}(u, v))=x_uy_v-x_vy_u.
 \]
+Local linear approximation gives
+\begin{align*}
+ \Delta\mathbf x&\approx\mathbf J_{\mathbf F}(\mathbf u)\Delta\mathbf u,\\
+ \Delta A&\approx\abs*{\det(\mathbf J_{\mathbf F}(u, v))}\,\Delta u\,\Delta v.
+\end{align*}
 \end{definition}
 
 \coursefigure{Figures/MATH102/ChangeOfVariables.tex}
@@ -161,7 +182,7 @@ In differential notation,
 \end{theorem}
 
 \begin{remark}
-The absolute determinant gives unsigned area or volume. Coordinate maps singular at seams, the origin, or poles may be used by taking limits over nonsingular subregions; the omitted sets have zero area or volume.
+The absolute determinant gives unsigned area. For the coordinate maps below, omit singular seams, axes or poles and take limits over nonsingular subregions.
 \end{remark}
 
 \begin{formula}[Polar Coordinates]
@@ -199,24 +220,22 @@ Let $f, g$ be continuous on an unbounded region $D$.
 For integrable $f$, the integral is independent of the choice of increasing smoothly bounded regions exhausting $D$. Convergence along a symmetric exhaustion alone does not imply integrability: for example, $f(x, y)=x$ on $\R^2$ has zero integral over each centered disk but is not absolutely integrable.
 \end{proposition}
 
-\begin{theorem}[Gaussian Integral]
+\begin{formula}[Gaussian Integral]
 \[
- \int_{-\infty}^{\infty}e^{-x^2}\,\dd x=\sqrt{\pi}.
+ I=\int_{-\infty}^{\infty}e^{-x^2}\,\dd x=\sqrt{\pi}.
 \]
-\end{theorem}
-\begin{proof}
-Let $I=\displaystyle\int_{-\infty}^{\infty}e^{-x^2}\,\dd x$, which converges by comparison with $e^{-|x|}$ for $|x|\geq1$. By separation on rectangles and polar coordinates,
+The integral converges by comparison with $e^{-|x|}$ ($|x|\geq1$). By separation of variables and polar coordinates,
 \[
  I^2=\iint_{\R^2}e^{-(x^2+y^2)}\,\dd A
- =\int_0^{2\pi}\int_0^\infty e^{-r^2}r\,\dd r\,\dd\theta=\pi.
+ =2\pi\int_0^\infty e^{-r^2}r\,\dd r=\pi.
 \]
-Since $I>0$, the result follows.
-\end{proof}
+\end{formula}
 
 \begin{definition}[Triple Integrals]
-For a smoothly bounded solid $\Omega\subseteq\R^3$, triple integrals are defined as for double integrals, using cubes of volume $h^3$. For continuous $f$,
+For a smoothly bounded solid $\Omega\subseteq\R^3$, replace squares by cubes of volume $h^3$ in the definition of the integral. For continuous $f$,
 \[
- \iiint_\Omega f\,\dd V=\lim_{k\to\infty}\sum_{Q\subseteq\Omega}f(\mathbf p_Q)h^3\;(h=2^{-k}).
+ \iiint_\Omega f\,\dd V=\lim_{k\to\infty}\sum_{Q\subseteq\Omega}f(\mathbf p_Q)h^3
+ \;(h=2^{-k},\ \mathbf p_Q\in Q).
 \]
 In particular, $\displaystyle\vol(\Omega)=\iiint_\Omega 1\,\dd V$.
 \end{definition}
@@ -235,34 +254,31 @@ Other orders follow by choosing the corresponding inner variable and projection.
 \coursefigure{Figures/MATH102/TripleIntegral.tex}
 
 \begin{definition}[Average Value]
-The \emph{average value} of an integrable function $f$ on a region of positive area or volume is
+For an integrable function $f$, its \emph{average value} on a region of positive area or volume is
 \[
- \frac{1}{\area(D)}\iint_D f\,\dd A,\qquad
- \frac{1}{\vol(\Omega)}\iiint_\Omega f\,\dd V,
+ \overline f=\frac{\displaystyle\iint_D f\,\dd A}{\area(D)},
+ \qquad \overline f=\frac{\displaystyle\iiint_\Omega f\,\dd V}{\vol(\Omega)},
 \]
 respectively.
 \end{definition}
 \begin{theorem}[Mean Value Theorem for Integrals]
-If $f$ is continuous on a smoothly bounded connected region of positive area or volume, then its average value equals $f(\mathbf p)$ for some point $\mathbf p$ in that region. In particular,
-\[
- \iint_D f\,\dd A=f(\mathbf p)\area(D).
-\]
+If $f$ is continuous on a smoothly bounded connected region of positive area or volume, then $\overline f=f(\mathbf p)$ for some point $\mathbf p$ in the region.
 \end{theorem}
 \begin{theorem}[Change of Variables in Space]
 Let $\mathbf F$ be a smooth change of variables mapping a smoothly bounded solid $E$ onto a smoothly bounded solid $\Omega$ and $\partial E$ onto $\partial\Omega$. If $f$ is continuous on $\Omega$, then
 \[
- \iiint_\Omega f\,\dd V=\iiint_E f(\mathbf F(u, v, w))\left|\det(\mathbf J_{\mathbf F}(u, v, w))\right|\,\dd u\,\dd v\,\dd w.
+ \iiint_\Omega f\,\dd V=\iiint_E f(\mathbf F(u, v, w))\abs*{\det(\mathbf J_{\mathbf F}(u, v, w))}\,\dd u\,\dd v\,\dd w.
 \]
 \end{theorem}
 
 \begin{formula}[Cylindrical and Spherical Coordinates]
-In cylindrical coordinates $(r, \theta, z)$, with $r\geq0$ and $0\leq\theta<2\pi$,
+Cylindrical coordinates $(r, \theta, z)$ ($r\geq0$, $0\leq\theta<2\pi$):
 \[
  \begin{pmatrix}x\\y\\z\end{pmatrix}
- =\begin{pmatrix}r\cos\theta\\r\sin\theta\\z\end{pmatrix},\qquad
- \dd V=r\,\dd r\,\dd\theta\,\dd z.
+ =\begin{pmatrix}r\cos\theta\\r\sin\theta\\z\end{pmatrix},
+ \qquad \dd V=r\,\dd r\,\dd\theta\,\dd z.
 \]
-In spherical coordinates $(\rho, \theta, \phi)$, with $\rho\geq0$, $0\leq\theta<2\pi$, and $0\leq\phi\leq\pi$,
+Spherical coordinates $(\rho, \theta, \phi)$ ($\rho\geq0$, $0\leq\theta<2\pi$, $0\leq\phi\leq\pi$):
 \[
  \begin{pmatrix}x\\y\\z\end{pmatrix}
  =\begin{pmatrix}\rho\sin\phi\cos\theta\\\rho\sin\phi\sin\theta\\\rho\cos\phi\end{pmatrix}.
@@ -271,20 +287,12 @@ In spherical coordinates $(\rho, \theta, \phi)$, with $\rho\geq0$, $0\leq\theta<
  \det(\mathbf J_{\mathbf F}(\rho, \theta, \phi))&=-\rho^2\sin\phi,\\
  \dd V&=\rho^2\sin\phi\,\dd\rho\,\dd\theta\,\dd\phi.
 \end{align*}
-The cylindrical radius is $r=\rho\sin\phi$, and $z=\rho\cos\phi$.
+Here $r=\rho\sin\phi$, $z=\rho\cos\phi$, and $\rho=\sqrt{x^2+y^2+z^2}$.
 \end{formula}
 
 \coursefigure{Figures/MATH102/SphericalCoordinates.tex}
 
-\begin{proposition}[Symmetry]
-Let $D\subseteq\R^2$ be symmetric about the $y$-axis and let $f$ be integrable on $D$. Put $D_+=D\cap\{(x, y)\mid x\geq0\}$. Then
-\begin{align*}
- f(-x, y)=-f(x, y)&\implies\iint_D f\,\dd A=0,\\
- f(-x, y)=f(x, y)&\implies\iint_D f\,\dd A=2\iint_{D_+}f\,\dd A.
-\end{align*}
-Analogous results hold for reflection in other coordinate axes or planes. Interchanging coordinates in the integrand leaves the integral unchanged if the region is invariant under the same interchange.
-\end{proposition}
-
+\Needspace{7\baselineskip}
 \begin{formula}[Mass and Center of Mass]
 For a smoothly bounded solid $\Omega$ with continuous density $\sigma\geq0$, its mass $M$ and center of mass $\overline{\mathbf x}$ are
 \begin{align*}
@@ -295,31 +303,29 @@ For a lamina, replace $\dd V$ by $\dd A$ and use the surface mass density. Vecto
 \end{formula}
 
 \begin{theorem}[Differentiation under the Integral Sign]
-Let $D$ be smoothly bounded and suppose $f$ and $\displaystyle\frac{\partial f}{\partial t}$ are continuous on $D\times[a, b]$. Then for $a<t<b$,
+Let $D\subseteq\R^2$ be smoothly bounded and $f$ continuous on $D\times[a, b]$. Then $\displaystyle I(t)=\iint_D f(\mathbf x, t)\,\dd A$ is continuous on $[a, b]$. If $\displaystyle\frac{\partial f}{\partial t}$ is also continuous there, then
 \[
- \frac{\dd}{\dd t}\iint_D f(\mathbf x, t)\,\dd A
- =\iint_D\frac{\partial f}{\partial t}(\mathbf x, t)\,\dd A.
+ I'(t)=\iint_D\frac{\partial f}{\partial t}(\mathbf x, t)\,\dd A
+ \;(a<t<b).
 \]
-The same rule holds for triple integrals over a fixed smoothly bounded solid.
+The corresponding result holds for triple integrals over a fixed smoothly bounded solid.
 \end{theorem}
 
 % Line and surface integrals: Lax--Terrell, Chapter 7.
 
 \begin{definition}[Smooth Curve and Arc Length]
-A \emph{smooth curve} $C$ is given by a $C^1$ parametrization $\mathbf r\colon[a, b]\to\R^n$ with $\mathbf r'(t)\ne\mathbf0$ on $(a, b)$. A \emph{piecewise smooth curve} is a continuous joining of finitely many smooth curves.
-At a regular point, the unit tangent and line elements are
+A \emph{smooth curve} $C$ is given by a $C^1$ parametrization $\mathbf r\colon[a, b]\to\R^n$ with $\mathbf r'(t)\ne\mathbf0$ ($a<t<b$). A \emph{piecewise smooth curve} consists of finitely many such pieces.
+Increasing $t$ determines the orientation. From $\Delta\mathbf r\approx\mathbf r'(t)\Delta t$, the unit tangent and line elements are
+\begin{align*}
+ \mathbf T&=\frac{\mathbf r'(t)}{\norm{\mathbf r'(t)}},\\
+ \dd s&=\norm{\mathbf r'(t)}\,\dd t,\\
+ \dd\mathbf r&=\mathbf T\,\dd s=\mathbf r'(t)\,\dd t.
+\end{align*}
+The length of $C$ is
 \[
- \mathbf T=\frac{\mathbf r'(t)}{\norm{\mathbf r'(t)}},\qquad
- \dd s=\norm{\mathbf r'(t)}\,\dd t,
+ L(C)=\int_C\dd s=\int_a^b\norm{\mathbf r'(t)}\,\dd t.
 \]
-\[
- \dd\mathbf r=\mathbf T\,\dd s=\mathbf r'(t)\,\dd t.
-\]
-The direction of increasing $t$ determines the orientation. The length is
-\[
- L(C)=\int_a^b\|\mathbf r'(t)\|\,\dd t.
-\]
-For the graph $y=g(x)$ on $[a, b]$, this becomes
+For $y=g(x)$ ($a\leq x\leq b$), take $\mathbf r(x)=(x, g(x))$:
 \[
  L(C)=\int_a^b\sqrt{1+g'(x)^2}\,\dd x.
 \]
@@ -347,26 +353,34 @@ For a force field, this gives \emph{work}. For a closed curve it gives \emph{cir
 \end{definition}
 
 \begin{definition}[Flux across a Plane Curve]
-Let $\mathbf F=(P, Q)$ be continuous along a piecewise smooth plane curve $C$, and let $\mathbf n$ be a chosen unit normal field, continuous on each smooth piece. The \emph{flux} across $C$ is $\displaystyle\int_C\mathbf F\cdot\mathbf n\,\dd s$.
+Let $\mathbf F=(P, Q)$ be continuous along a piecewise smooth plane curve $C$ with chosen piecewise continuous unit normal $\mathbf n$. The \emph{flux} across $C$ is
+\[
+ \int_C\mathbf F\cdot\mathbf n\,\dd s.
+\]
 For the right-hand normal of $\mathbf r(t)=(x(t), y(t))$,
 \[
- \mathbf n=\frac{(y'(t), -x'(t))}{\|\mathbf r'(t)\|},
+ \mathbf n=(T_2, -T_1)=\frac{(y'(t), -x'(t))}{\norm{\mathbf r'(t)}}.
 \]
-so that
+Hence
 \[
- \int_C\mathbf F\cdot\mathbf n\,\dd s=\int_C(P\,\dd y-Q\,\dd x).
+ \int_C\mathbf F\cdot\mathbf n\,\dd s
+ =\int_C(P\,\dd y-Q\,\dd x).
 \]
 \end{definition}
 
 \coursefigure{Figures/MATH102/CurveOrientation.tex}
 
 \begin{proposition}[Orientation and Reparametrization]
-Line integrals are invariant under regular orientation-preserving reparametrization. If $-C$ denotes reversal of traversal, then
+Line integrals are additive over successive pieces and invariant under regular orientation-preserving reparametrization. Let $-C$ denote reversal of traversal. Then
 \begin{align*}
- \int_{-C}f\,\dd s&=\int_C f\,\dd s,\\
+ \int_{-C} f\,\dd s&=\int_C f\,\dd s,\\
  \int_{-C}\mathbf F\cdot\dd\mathbf r&=-\int_C\mathbf F\cdot\dd\mathbf r.
 \end{align*}
-Reversing the chosen normal reverses the flux. Reversing traversal with the normal held fixed leaves the flux unchanged; if the normal is defined as the right-hand normal of the traversal, it reverses as well. Integrals are additive over consecutive pieces.
+Flux is independent of traversal with $\mathbf n$ fixed; reversing $\mathbf n$ gives
+\[
+ \int_C\mathbf F\cdot(-\mathbf n)\,\dd s=-\int_C\mathbf F\cdot\mathbf n\,\dd s.
+\]
+The right-hand normal reverses when traversal is reversed.
 \end{proposition}
 
 \begin{definition}[Conservative Vector Field]
@@ -406,16 +420,17 @@ Under these conditions, for a fixed $\mathbf a\in U$, a potential is
 \]
 where the integral is along any piecewise smooth path in $U$. The potential is unique up to an additive constant.
 \end{theorem}
-\begin{proof}
-(a) implies (b) by the Fundamental Theorem of Line Integrals, and (b) implies (c) by comparison with a constant path. If (c) holds, any two paths with the same endpoints give a closed path by reversing one of them, so (b) holds. Define $f$ by the displayed path integral. For small $h$, path independence gives
-\[
- f(\mathbf x+h\mathbf e_i)-f(\mathbf x)=\int_0^h F_i(\mathbf x+t\mathbf e_i)\,\dd t,
-\]
-where $\mathbf e_i$ is the $i$th standard basis vector. By continuity, $\displaystyle\frac{\partial f}{\partial x_i}(\mathbf x)=F_i(\mathbf x)$, proving (a). Two potentials differ by a function of zero gradient, hence by a constant on $U$.
-\end{proof}
 
 \begin{remark}
-For $\mathbf F=(P, Q, R)$, a potential satisfies $f_x=P$, $f_y=Q$, $f_z=R$. Integrate one component, including an arbitrary function of the remaining variables, and use the other components to determine that function. Always check the domain.
+For $\mathbf F=(P, Q, R)$, solve
+\[
+ f_x=P,\quad f_y=Q,\quad f_z=R.
+\]
+Locally, integrating $P$ in $x$ gives
+\[
+ f(x, y, z)=\int P(x, y, z)\,\dd x+g(y, z).
+\]
+Use the other two equations to determine $g$ and verify the potential on $U$.
 \end{remark}
 \begin{recall}
 For a $C^1$ vector field $\mathbf F=(P, Q, R)$,
@@ -475,7 +490,11 @@ For a level surface $g(x, y, z)=c$, take $\mathbf N=\nabla g(\mathbf p)$ if $g$ 
 \end{formula}
 
 \begin{definition}[Surface Area and Scalar Surface Integral]
-A small rectangle in the parameter plane maps approximately to a parallelogram spanned by $\mathbf r_u\Delta u$ and $\mathbf r_v\Delta v$. Its area is $\norm{\mathbf r_u\times\mathbf r_v}\Delta u\Delta v$. Thus the \emph{surface area element} is
+Local linear approximation by the tangent parallelogram gives
+\[
+ \Delta S\approx\norm{\mathbf r_u\times\mathbf r_v}\,\Delta u\,\Delta v.
+\]
+The \emph{surface area element} is
 \[
  \dd S=\norm{\mathbf r_u\times\mathbf r_v}\,\dd u\,\dd v.
 \]
@@ -515,19 +534,21 @@ In particular, $\dd A=|\mathbf n\cdot\mathbf k|\,\dd S$. For a continuous vector
 For graphs over other coordinate planes, use the corresponding cross product.
 \end{formula}
 
-\begin{example}[Sphere and Cylinder]
-For the sphere of radius $a>0$ centered at the origin, with $0\leq\theta\leq2\pi$ and $0\leq\phi\leq\pi$,
+\begin{formula}[Sphere and Cylinder]
+For the sphere of radius $a>0$ centered at the origin,
 \begin{align*}
  \mathbf r(\theta, \phi)&=(a\sin\phi\cos\theta, a\sin\phi\sin\theta, a\cos\phi),\\
- \dd S&=a^2\sin\phi\,\dd\theta\,\dd\phi.
+ \dd S&=a^2\sin\phi\,\dd\theta\,\dd\phi,\\
+ \mathbf n&=\frac{\mathbf r}{a}\quad\text{(outward)}.
 \end{align*}
-Since $z=a\cos\phi$, the area of a spherical zone between heights $z_1$ and $z_2$ ($-a\leq z_1\leq z_2\leq a$) is $2\pi a(z_2-z_1)$.
-For the lateral surface of a circular cylinder of radius $a$, with $0\leq\theta\leq2\pi$ and $z_1\leq z\leq z_2$,
+Here $0\leq\theta\leq2\pi$, $0\leq\phi\leq\pi$; $\area(S)=4\pi a^2$. For a circular cylinder of radius $a$,
 \begin{align*}
  \mathbf r(\theta, z)&=(a\cos\theta, a\sin\theta, z),\\
- \dd S&=a\,\dd\theta\,\dd z.
+ \dd S&=a\,\dd\theta\,\dd z,\\
+ \mathbf n&=(\cos\theta, \sin\theta, 0)\quad\text{(outward)}.
 \end{align*}
-\end{example}
+Here $0\leq\theta\leq2\pi$, $z_1\leq z\leq z_2$.
+\end{formula}
 
 \begin{proposition}
 Scalar surface integrals are independent of regular reparametrizations, and flux integrals are independent of regular orientation-preserving reparametrizations. Reversing the chosen normal reverses the flux, not the scalar surface integral.
@@ -554,15 +575,12 @@ Equivalently, with positive boundary orientation,
 \end{theorem}
 
 \begin{proof}
-For a region simple in both directions, integration first in $x$ gives
+On a region simple in both directions, Fubini's Theorem and the Fundamental Theorem of Calculus give
 \[
- \iint_D P_x\,\dd A=\oint_{\partial D}P\,\dd y.
+ \iint_D P_x\,\dd A=\oint_{\partial D}P\,\dd y,
+ \qquad \iint_D Q_y\,\dd A=-\oint_{\partial D}Q\,\dd x.
 \]
-Similarly, integration first in $y$ gives
-\[
- \iint_D Q_y\,\dd A=-\oint_{\partial D}Q\,\dd x.
-\]
-Adding yields the flux formula. For a regular region, the integrals on shared boundaries cancel.\renewcommand{\qedsymbol}{\majorqed}
+Add the identities. For a regular region, integrals on common boundaries cancel.
 \end{proof}
 \begin{theorem}[Green's Theorem]
 Under the same hypotheses, with $\partial D$ positively oriented,
@@ -601,16 +619,9 @@ Let $\Omega$ be a regular solid region and let $\mathbf F$ be $C^1$ on a neighbo
 \end{theorem}
 
 \coursefigure{Figures/MATH102/DivergenceTheorem.tex}
-
-\begin{sketch}
-For a solid simple in all three directions, write $\mathbf F=(P, Q, R)$. If $D$ is the projection onto the $xy$-plane and $g_1\leq z\leq g_2$, then
-\[
- \iiint_\Omega R_z\,\dd V
- =\iint_D(R(x, y, g_2)-R(x, y, g_1))\,\dd A
- =\oiint_{\partial\Omega}R\mathbf k\cdot\mathbf n\,\dd S.
-\]
-Similarly for $P_x$ and $Q_y$. Add the three identities. Fluxes on common faces cancel when the solid is split into simple regions.
-\end{sketch}
+\begin{remark}
+On partitioning $\Omega$, fluxes across common faces cancel because the outward normals are opposite.
+\end{remark}
 
 \begin{corollary}
 Under the hypotheses of the Divergence Theorem,
@@ -637,7 +648,7 @@ Check whether the requested orientation on $S$ is outward or inward.
 For $\displaystyle\mathbf F(\mathbf x)=\frac{\mathbf x-\mathbf a}{\norm*{\mathbf x-\mathbf a}^3}$, one has $\nabla\cdot\mathbf F=0$ away from $\mathbf a$. For a regular solid $\Omega$ with $\mathbf a\notin\partial\Omega$,
 \[
  \oiint_{\partial\Omega}\mathbf F\cdot\mathbf n\,\dd S
- =\begin{cases}4\pi & (\mathbf a\in\operatorname{int}\Omega), \\0 & (\mathbf a\notin\Omega).\end{cases}
+ =\begin{cases}4\pi & (\mathbf a\in\operatorname{int}\Omega),\\ 0 & (\mathbf a\notin\Omega).\end{cases}
 \]
 \end{formula}
 
@@ -669,15 +680,10 @@ Let $S\subseteq\R^3$ be a piecewise smooth oriented surface with piecewise smoot
  \oint_{\partial S}\mathbf F\cdot\dd\mathbf r=\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,\dd S.
 \]
 \end{theorem}
-\begin{sketch}
-In the $C^2$ parametrized case, choose $\mathbf r(u, v)$ compatible with the orientation. The chain rule gives
-\[
- \frac{\partial}{\partial u}(\mathbf F(\mathbf r)\cdot\mathbf r_v)
- -\frac{\partial}{\partial v}(\mathbf F(\mathbf r)\cdot\mathbf r_u)
- =(\nabla\times\mathbf F)(\mathbf r)\cdot(\mathbf r_u\times\mathbf r_v).
-\]
-Apply Green's Theorem in the parameter region. The boundary integrals on common edges cancel when the patches are joined.
-\end{sketch}
+
+\begin{remark}
+For an upward-oriented plane region, Stokes' Theorem reduces to Green's Theorem. In a partition of an oriented surface, the induced directions on common edges are opposite, so their line integrals cancel.
+\end{remark}
 
 \begin{corollary}[Surface Independence]
 If two oriented surfaces $S_1, S_2$ have the same oriented boundary and Stokes' Theorem applies to $\mathbf F$ on both, then
@@ -695,6 +701,6 @@ An open connected set $U$ is \emph{simply connected} if every closed curve in $U
 \begin{theorem}
 Let $\mathbf F$ be a $C^1$ vector field on an open simply connected set $U\subseteq\R^n$ ($n=2$ or $3$). If its curl vanishes on $U$, then $\mathbf F$ is conservative on $U$.
 \end{theorem}
-\begin{sketch}
-By Stokes' Theorem (Green's Theorem in the plane), the circulation of a curl-free field is unchanged under a piecewise smooth contraction of a closed path within $U$. Simple connectedness permits such a contraction to a point. Hence every closed path has zero circulation, and the characterization of conservative fields applies.
-\end{sketch}
+\begin{remark}
+In $\R^3$, every simple piecewise smooth closed curve in a simply connected open set bounds a piecewise smooth surface in the set (a result used without proof). Thus a curl-free field satisfies $\displaystyle\oint_C\mathbf F\cdot\dd\mathbf r=0$ by Stokes' Theorem. The planar result follows from Green's Theorem.
+\end{remark}

@@ -1,32 +1,46 @@
 \begin{tikzpicture}[course figure]
-  % One base point (u0,v0)=(0,0), one rectangle, one parametrization.
-  \def\du{1.35}\def\dv{1.12}
-  \def\Z#1#2{(.18*(#1)+.12*(#2)+.23*(#1)^2+.16*(#2)^2)}
-  \begin{scope}[x=1cm,y=1cm]
-    \draw[course axis] (-1.35,0)--(2.35,0) node[right] {$u$};
-    \draw[course axis] (0,-1.2)--(0,2.1) node[above] {$v$};
-    \draw[course region] (-1,-.85) rectangle (1.85,1.65);
-    \draw[course slice] (0,0) rectangle (\du,\dv);
+  % One rectangle and its exact image under r(u,v)=(u,v,g(u,v)).
+  \def\du{1.25}\def\dv{1.15}
+  \def\Z#1#2{(.12*(#1)+.10*(#2)+.24*(#1)^2+.19*(#2)^2)}
+  \begin{scope}[x=1.1cm,y=1.1cm]
+    \draw[course axis] (-1.35,0)--(2.15,0) node[right] {$u$};
+    \draw[course axis] (0,-1.12)--(0,1.95) node[above] {$v$};
+    \path[course region] (-1,-.85) rectangle (1.8,1.6);
+    \draw[course guide] (-1.24,0)--(1.8,0) (0,-.85)--(0,1.6);
+    \path[course slice] (0,0) rectangle (\du,\dv);
     \node[course point] at (0,0) {};
     \node[below left=1pt] at (0,0) {$(u_0, v_0)$};
-    \node[below] at ({\du/2},0) {$\Delta u$};\node[left] at (0,{\dv/2}) {$\Delta v$};
-    \node at (-.62,1.28) {$D$};
+    \node[below] at ({\du/2},0) {$\Delta u$};
+    \node[left] at (0,{\dv/2}) {$\Delta v$};
+    \node at (-.60,1.24) {$D$};
   \end{scope}
-  \draw[course vector] (2.85,.85)--(4.25,.85) node[midway,above] {$\mathbf r$};
-  \begin{scope}[shift={(8.6,.6)},scale=1.42,
+  \draw[course vector] (3.15,.9)--(4.65,.9) node[midway,above] {$\mathbf r$};
+  \begin{scope}[shift={(8.8,.35)},scale=1.65,
     x={(-.819152cm,-.439385cm)},y={(.573576cm,-.627507cm)},z={(0cm,.642788cm)}]
-    % Graph r(u,v)=(u,v,Z(u,v)).  Fill mapped quadrilaterals, not a flat ellipse.
-    \path[fill=black!7,draw=black,line width=.75pt] plot[domain=-1:1.85,samples=45] (\x,-.85,{\Z\x{-.85}})--plot[domain=-.85:1.65,samples=45] (1.85,\x,{\Z{1.85}\x})--plot[domain=1.85:-1,samples=45] (\x,1.65,{\Z\x{1.65}})--plot[domain=1.65:-.85,samples=45] (-1,\x,{\Z{-1}\x})--cycle;
-    \foreach \u in {-.5,0,.7,1.35}{\draw[course mesh] plot[domain=-.85:1.65,samples=35] (\u,\x,{\Z\u\x});}
-    \foreach \v in {-.4,0,.56,1.12}{\draw[course mesh] plot[domain=-1:1.85,samples=35] (\x,\v,{\Z\x\v});}
-    \path[fill=black!24,draw=black,line width=.7pt] plot[domain=0:\du,samples=35] (\x,0,{\Z\x0})--plot[domain=0:\dv,samples=35] (\du,\x,{\Z\du\x})--plot[domain=\du:0,samples=35] (\x,\dv,{\Z\x\dv})--plot[domain=\dv:0,samples=35] (0,\x,{\Z0\x})--cycle;
-    \coordinate (P) at (0,0,0);\coordinate (U) at (\du,0,{.18*\du});\coordinate (V) at (0,\dv,{.12*\dv});\coordinate (W) at (\du,\dv,{.18*\du+.12*\dv});
+    \path[fill=black!6,draw=black,line width=.8pt]
+      plot[domain=-1:1.8,samples=50] (\x,-.85,{\Z\x{-.85}})--
+      plot[domain=-.85:1.6,samples=50] (1.8,\x,{\Z{1.8}\x})--
+      plot[domain=1.8:-1,samples=50] (\x,1.6,{\Z\x{1.6}})--
+      plot[domain=1.6:-.85,samples=50] (-1,\x,{\Z{-1}\x})--cycle;
+    \foreach \u in {-.5,0,.65,1.25}{\draw[course mesh] plot[domain=-.85:1.6,samples=35] (\u,\x,{\Z\u\x});}
+    \foreach \v in {-.4,0,.55,1.15}{\draw[course mesh] plot[domain=-1:1.8,samples=35] (\x,\v,{\Z\x\v});}
+    \path[fill=black!20,draw=black,line width=.8pt]
+      plot[domain=0:\du,samples=45] (\x,0,{\Z\x0})--
+      plot[domain=0:\dv,samples=45] (\du,\x,{\Z\du\x})--
+      plot[domain=\du:0,samples=45] (\x,\dv,{\Z\x\dv})--
+      plot[domain=\dv:0,samples=45] (0,\x,{\Z0\x})--cycle;
+    \coordinate (P) at (0,0,0);
+    \coordinate (U) at (\du,0,{.12*\du});
+    \coordinate (V) at (0,\dv,{.10*\dv});
+    \coordinate (W) at (\du,\dv,{.12*\du+.10*\dv});
     \draw[course approximate] (P)--(U)--(W)--(V)--cycle;
-    \draw[course vector] (P)--(U) node[below left=1pt] {$\mathbf r_u\Delta u$};
-    \draw[course vector] (P)--(V) node[below right=1pt] {$\mathbf r_v\Delta v$};
-    \pgfmathsetmacro{\nn}{sqrt(1+.18^2+.12^2)}
-    \draw[course vector] (P)--({-1.65*.18/\nn},{-1.65*.12/\nn},{1.65/\nn}) node[above] {$\mathbf n$};
+    \draw[course vector] (P)--(U);
+    \draw[thin] (U)--($(U)+(canvas cs:x=-.65cm,y=-.52cm)$) node[below left] {$\mathbf r_u\Delta u$};
+    \draw[course vector] (P)--(V);
+    \draw[thin] (V)--($(V)+(canvas cs:x=.60cm,y=-.48cm)$) node[below right] {$\mathbf r_v\Delta v$};
+    \pgfmathsetmacro{\nn}{sqrt(1+.12^2+.10^2)}
+    \draw[course vector] (P)--({-1.55*.12/\nn},{-1.55*.10/\nn},{1.55/\nn}) node[above] {$\mathbf n$};
     \node[course point] at (P) {};
-    \node[above left] at (1.85,-.85,{\Z{1.85}{-.85}}) {$S$};
+    \node[above left] at (1.8,-.85,{\Z{1.8}{-.85}}) {$S$};
   \end{scope}
 \end{tikzpicture}

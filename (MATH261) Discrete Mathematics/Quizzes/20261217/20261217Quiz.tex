@@ -1,12 +1,12 @@
-\documentclass[11pt,oneside]{article}
+\documentclass[11pt, oneside]{article}
 
 \pdfminorversion=7
 \usepackage{QuizStyle}
 \usepackage{tikz}
 \tikzset{
-    quizvertex/.style={circle,fill=black,inner sep=1.9pt},
+    quizvertex/.style={circle, fill=black, inner sep=1.9pt},
     quizedge/.style={line width=0.58pt},
-    quizlabel/.style={font=\small,inner sep=1pt}
+    quizlabel/.style={font=\small, inner sep=1pt}
 }
 
 \hypersetup{
@@ -21,106 +21,109 @@
 \quiztitle{20261217 Quiz}
 
 \begin{problem}{1}
-Let $G$ be the graph obtained from the complete graph $K_n$ ($n\geq2$) by removing an edge. Find the number of spanning trees of $G$.
+Let $G=K_n-e$, where $n\geq2$ and $e\in E(K_n)$. Find the number of spanning trees of $G$.
 \end{problem}
 
 \begin{solution}
-Write $G=K_n-e$ with $e\in E(K_n)$. By Cayley's Theorem, $\tau(K_n)=n^{n-2}$.
+Let $\tau(H)$ denote the number of spanning trees of a graph $H$. By Cayley's Theorem, $\tau(K_n)=n^{n-2}$. Count the pairs $(T, f)$, where $T$ is a spanning tree of $K_n$ and $f\in E(T)$.
 
-Count the pairs $(T, f)$, where $T$ is a spanning tree of $K_n$ and $f\in E(T)$. Since each spanning tree has $n-1$ edges, there are $(n-1)n^{n-2}$ such pairs. By symmetry, every edge belongs to the same number of spanning trees: a permutation of the vertices mapping one edge to another induces a bijection between the spanning trees containing the respective edges. Thus the number of spanning trees containing $e$ is
+Counting by spanning trees gives $(n-1)n^{n-2}$ pairs, since each tree has $n-1$ edges. By symmetry, every edge belongs to the same number $t$ of spanning trees: a permutation of the vertices taking one edge to another induces a bijection between the corresponding sets of trees. Counting by edges and equating the two counts gives
 \[
-    \frac{(n-1)n^{n-2}}{\binom{n}{2}}=2n^{n-3}.
+    \binom{n}{2}t=(n-1)n^{n-2},
 \]
-The spanning trees of $G$ are precisely those of $K_n$ not containing $e$. Subtracting $2n^{n-3}$ from $n^{n-2}$ gives
+so $t=2n^{n-3}$. The spanning trees of $G$ are precisely those of $K_n$ that do not contain $e$, so $\tau(G)=n^{n-2}-t$. Hence
 \[
     \boxed{\tau(G)=(n-2)n^{n-3}}.\qedhere
 \]
 \end{solution}
 
 \begin{problem}{2}
-Find the chromatic number and the chromatic polynomial of the following $9$-vertex wheel graph $G$.
+Find the chromatic number $\chi(G)$ and the chromatic polynomial $P_G(k)$ of the following $9$-vertex wheel graph $G$.
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{tikzpicture}[x=1cm, y=1cm]
     % A regular octagon with horizontal top and bottom sides, as in HW6.
-    \coordinate (o) at (0,0);
-    \foreach \i in {0,...,7}{
+    \coordinate (o) at (0, 0);
+    \foreach \i in {0, ..., 7}{
         \coordinate (r\i) at ({22.5+45*\i}:1.33);
     }
-    \foreach \i [evaluate=\i as \j using {int(mod(\i+1,8))}] in {0,...,7}{
+    \foreach \i [evaluate=\i as \j using {int(mod(\i+1, 8))}] in {0, ..., 7}{
         \draw[quizedge] (r\i)--(r\j);
         \draw[quizedge] (o)--(r\i);
     }
-    \foreach \i in {0,...,7}{\node[quizvertex] at (r\i) {};}
+    \foreach \i in {0, ..., 7}{\node[quizvertex] at (r\i) {};}
     \node[quizvertex] at (o) {};
 \end{tikzpicture}
 \end{center}
 \end{problem}
 
 \begin{solution}
-The center and any two consecutive vertices of the outer cycle form a triangle, so $\chi(G)\geq3$. Since the outer cycle $C_8$ has even length, its vertices can be colored alternately with two colors, and the center can receive a third color. Hence
+The outer cycle is $C_8$, and the central vertex is adjacent to every vertex of the cycle. The center therefore needs a color not used on the cycle, so $\chi(G)=1+\chi(C_8)$. Since $\chi(C_8)=2$, we have
 \[
     \boxed{\chi(G)=3}.
 \]
-To count proper colorings from a palette of $k$ labeled colors ($k\geq1$), choose the color of the center in $k$ ways. Every other vertex is adjacent to the center, so the outer cycle must be colored from the remaining $k-1$ colors. Thus $P_G(k)=kP_{C_8}(k-1)$. Using the cycle formula in Problem~3(b), we obtain
+The same observation gives the chromatic polynomial. With $k$ available colors ($k\geq2$), there are $k$ choices for the center and $P_{C_8}(k-1)$ ways to color the outer cycle for each choice. Thus $P_G(k)=kP_{C_8}(k-1)$ as a polynomial identity. Using the formula in Problem~3.2, we obtain
 \[
     \boxed{P_G(k)=k\bigl((k-2)^8+(k-2)\bigr)}.\qedhere
 \]
 \end{solution}
 
-\begin{problem}{3}
-\begin{problemsubparts}
-    \item Find the chromatic polynomial of $K_{n,3}$ ($n\geq1$).
-    \item Let $G=C_n$ be a cycle of length $n$ ($n\geq3$). Let $P_G(k)$ denote the chromatic polynomial of $G$. Show that
-    \[
-        P_G(k)=(k-1)^n+(-1)^n(k-1).
-    \]
-\end{problemsubparts}
+\begin{problem}{3.1}
+Find the chromatic polynomial $P_{K_{n, 3}}(k)$ ($n\geq1$).
 \end{problem}
 
-\begin{problemsubparts}
-\item \begin{solution}
-Let $A$ and $B$ be the parts of sizes $n$ and $3$, respectively. For an integer $k\geq3$, count proper colorings by the number of colors used on $B$. Each vertex of $A$ independently uses a color not used on $B$.
+\begin{solution}
+Let $A$ and $B$ be the parts of sizes $n$ and $3$, respectively. For an integer $k\geq3$, count proper colorings according to the number of distinct colors used on $B$. Each vertex of $A$ can independently receive any color not used on $B$.
 
 \begin{case}{1}{Exactly one color is used on $B$.}
-Choose the common color in $k$ ways, and color each vertex of $A$ in $k-1$ ways. This gives $k(k-1)^n$ colorings.
+There are $k$ choices for the common color and $k-1$ choices for each vertex of $A$, giving $k(k-1)^n$ colorings.
 \end{case}
 \begin{case}{2}{Exactly two colors are used on $B$.}
-Choose the uniquely colored vertex in $3$ ways, then the repeated color and the unique color in $k(k-1)$ ways. This gives $3k(k-1)(k-2)^n$ colorings.
+Choose the uniquely colored vertex of $B$ in $3$ ways, its color in $k$ ways, and the common color of the other two vertices in $k-1$ ways. Each vertex of $A$ then has $k-2$ choices, giving $3k(k-1)(k-2)^n$ colorings.
 \end{case}
 \begin{case}{3}{Exactly three colors are used on $B$.}
-The three vertices of $B$ can be colored in $k(k-1)(k-2)$ ways, giving $k(k-1)(k-2)(k-3)^n$ colorings in total.
+There are $k(k-1)(k-2)$ ways to color $B$ and $k-3$ choices for each vertex of $A$, giving $k(k-1)(k-2)(k-3)^n$ colorings.
 \end{case}
-Summing the three cases gives an equality at infinitely many integers $k\geq3$, hence the polynomial identity
+Adding the three counts gives, for all integers $k\geq3$ and hence as polynomials,
 \[
     \boxed{\begin{aligned}
-        P_{K_{n,3}}(k)={}&k(k-1)^n+3k(k-1)(k-2)^n\\
+        P_{K_{n, 3}}(k)={}&k(k-1)^n+3k(k-1)(k-2)^n\\
         &+k(k-1)(k-2)(k-3)^n
     \end{aligned}}.\qedhere
 \]
 \end{solution}
 
-\item \begin{solution}[1]
-We proceed by induction on $n$. For $n=3$, $C_3=K_3$, so
+\begin{problem}{3.2}
+Show that the chromatic polynomial of $C_n$ is
+\[
+    P_{C_n}(k)=(k-1)^n+(-1)^n(k-1)\;(n\geq3).
+\]
+\end{problem}
+
+\begin{solution}[1]
+We proceed by induction on $n$. For $n=3$, $C_3\cong K_3$, so
 \[
     P_{C_3}(k)=k(k-1)(k-2)=(k-1)^3-(k-1).
 \]
-
-Suppose the formula holds for $C_{n-1}$ ($n\geq4$). For an edge $e$ of $C_n$, $C_n-e\cong P_n$ and $C_n/e\cong C_{n-1}$. Coloring the path successively gives $P_{P_n}(k)=k(k-1)^{n-1}$. By the Deletion-Contraction Lemma and the induction hypothesis,
-\[
-    \begin{aligned}
-        P_{C_n}(k)
-        &=P_{C_n-e}(k)-P_{C_n/e}(k)\\
-        &=k(k-1)^{n-1}-\bigl((k-1)^{n-1}+(-1)^{n-1}(k-1)\bigr)\\
-        &=(k-1)^n+(-1)^n(k-1).
-    \end{aligned}
-\]
-The result follows by induction.
+Suppose the formula holds for $n-1$ ($n\geq4$). Choose an edge $e$ of $C_n$. Then $C_n-e\cong P_n$ and $C_n/e\cong C_{n-1}$. By the Deletion-Contraction Lemma, the path formula $P_{P_n}(k)=k(k-1)^{n-1}$, and the induction hypothesis,
+\begin{align*}
+    P_{C_n}(k)
+    &=P_{C_n-e}(k)-P_{C_n/e}(k)\\
+    &=k(k-1)^{n-1}-P_{C_{n-1}}(k)\\
+    &=k(k-1)^{n-1}-\bigl((k-1)^{n-1}+(-1)^{n-1}(k-1)\bigr)\\
+    &=(k-1)^n+(-1)^n(k-1).\qedhere
+\end{align*}
 \end{solution}
 
 \begin{solution}[2]
-For an integer $k\geq1$, let $\Omega$ be the set of functions $V(C_n)\to\{1,2,\dots,k\}$. For each edge $e=uv$, let $A_e=\{f\in\Omega:f(u)=f(v)\}$. We count the assignments in none of the sets $A_e$.
-
-For $F\subsetneq E(C_n)$ with $|F|=j$, $(V(C_n),F)$ is a forest with $n-j$ components (each tree has one fewer edge than vertices). Assignments in all $A_e$ ($e\in F$) are constant on each component, giving $k^{n-j}$ choices. For $F=E(C_n)$ all vertices must have the same color, giving $k$ choices. By inclusion-exclusion and the binomial theorem,
+For an integer $k\geq1$, let $\Omega=[k]^{V(C_n)}$ be the set of all color assignments. For each edge $e=uv$, let $A_e=\{f\in\Omega\mid f(u)=f(v)\}$. The proper colorings are exactly the assignments in none of the sets $A_e$, so
+\[
+    P_{C_n}(k)=\left|\Omega\setminus\bigcup_{e\in E(C_n)}A_e\right|.
+\]
+For $F\subsetneq E(C_n)$ with $|F|=j$, the graph $(V(C_n), F)$ is a forest with $n-j$ components, since each tree has one fewer edge than vertices. The assignments in all $A_e$ ($e\in F$) are exactly those constant on each component. Hence
+\[
+    \left|\bigcap_{e\in F}A_e\right|=k^{n-j}.
+\]
+Here the empty intersection is $\Omega$. For $F=E(C_n)$, all vertices must have the same color, so the intersection has cardinality $k$. By the Inclusion--Exclusion Principle and the binomial theorem,
 \[
     \begin{aligned}
         P_{C_n}(k)
@@ -129,39 +132,38 @@ For $F\subsetneq E(C_n)$ with $|F|=j$, $(V(C_n),F)$ is a forest with $n-j$ compo
         &=(k-1)^n+(-1)^n(k-1).
     \end{aligned}
 \]
-Thus the polynomials agree at infinitely many values and are identical.
+Since this holds for every positive integer $k$, it is a polynomial identity.
 \end{solution}
-\end{problemsubparts}
 
 \begin{problem}{4}
-Determine the chromatic number of the following graph $X$.
+Determine the chromatic number $\chi(X)$ of the following graph $X$.
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{tikzpicture}[x=1cm, y=1cm]
     % HW6: nine vertices, seventeen edges. The curved edge SC is an edge,
     % and intersections of other edges are not additional vertices.
-    \coordinate (S) at (0,2.70);
-    \coordinate (H) at (1.55,2.70);
-    \coordinate (P) at (3.10,2.70);
-    \coordinate (C) at (4.65,2.70);
-    \coordinate (I) at (0,1.15);
-    \coordinate (L) at (1.55,1.15);
-    \coordinate (G) at (3.10,1.15);
-    \coordinate (A) at (4.65,1.15);
-    \coordinate (M) at (3.10,-0.40);
-    \draw[quizedge] (S) to[out=33,in=147] (C);
-    \foreach \u/\v in {S/H,S/I,S/L,H/L,H/G,H/A,P/L,P/G,C/A,I/L,I/M,L/G,L/M,G/A,G/M,A/M}{
+    \coordinate (S) at (0, 2.70);
+    \coordinate (H) at (1.55, 2.70);
+    \coordinate (P) at (3.10, 2.70);
+    \coordinate (C) at (4.65, 2.70);
+    \coordinate (I) at (0, 1.15);
+    \coordinate (L) at (1.55, 1.15);
+    \coordinate (G) at (3.10, 1.15);
+    \coordinate (A) at (4.65, 1.15);
+    \coordinate (M) at (3.10, -0.40);
+    \draw[quizedge] (S) to[out=33, in=147] (C);
+    \foreach \u/\v in {S/H, S/I, S/L, H/L, H/G, H/A, P/L, P/G, C/A, I/L, I/M, L/G, L/M, G/A, G/M, A/M}{
         \draw[quizedge] (\u)--(\v);
     }
-    \foreach \v in {S,H,P,C,I,L,G,A,M}{\node[quizvertex] at (\v) {};}
-    \node[quizlabel,anchor=east] at ([xshift=-4pt]S) {$S$};
-    \node[quizlabel,anchor=south] at ([yshift=4pt]H) {$H$};
-    \node[quizlabel,anchor=south] at ([yshift=4pt]P) {$P$};
-    \node[quizlabel,anchor=west] at ([xshift=4pt]C) {$C$};
-    \node[quizlabel,anchor=east] at ([xshift=-4pt]I) {$I$};
-    \node[quizlabel,anchor=north east] at ([xshift=-3pt,yshift=-3pt]L) {$L$};
-    \node[quizlabel,anchor=north west] at ([xshift=3pt,yshift=-3pt]G) {$G$};
-    \node[quizlabel,anchor=west] at ([xshift=4pt]A) {$A$};
-    \node[quizlabel,anchor=north] at ([yshift=-4pt]M) {$M$};
+    \foreach \v in {S, H, P, C, I, L, G, A, M}{\node[quizvertex] at (\v) {};}
+    \node[quizlabel, anchor=east] at ([xshift=-4pt]S) {$S$};
+    \node[quizlabel, anchor=south] at ([yshift=4pt]H) {$H$};
+    \node[quizlabel, anchor=south] at ([yshift=4pt]P) {$P$};
+    \node[quizlabel, anchor=west] at ([xshift=4pt]C) {$C$};
+    \node[quizlabel, anchor=east] at ([xshift=-4pt]I) {$I$};
+    \node[quizlabel, anchor=north east] at ([xshift=-3pt, yshift=-3pt]L) {$L$};
+    \node[quizlabel, anchor=north west] at ([xshift=3pt, yshift=-3pt]G) {$G$};
+    \node[quizlabel, anchor=west] at ([xshift=4pt]A) {$A$};
+    \node[quizlabel, anchor=north] at ([yshift=-4pt]M) {$M$};
 \end{tikzpicture}
 \end{center}
 \begin{hint}
@@ -170,40 +172,58 @@ Use the Greedy Coloring Algorithm.
 \end{problem}
 
 \begin{solution}
-We first show that $\chi(X)\leq4$. Apply the Greedy Coloring Algorithm in the order below, assigning each vertex the smallest positive integer not used by a previously colored neighbor.
+The vertices $S$, $I$, $M$, $G$, and $H$, in this order, form a $5$-cycle, and $L$ is adjacent to all five. Thus $X$ contains the wheel shown below. Since $\chi(C_5)=3$ and $L$ needs an additional color, $\chi(X)\geq4$.
+
+To show the reverse inequality, apply the Greedy Coloring Algorithm in the vertex order given in the table, always choosing the smallest available positive integer.
 \begin{center}
-\begin{tabular}{@{}l*{9}{c}@{}}
-    \toprule
-    Vertex & $S$ & $I$ & $L$ & $H$ & $M$ & $G$ & $A$ & $P$ & $C$ \\
-    \midrule
-    Color  & $1$ & $2$ & $3$ & $2$ & $1$ & $4$ & $3$ & $1$ & $2$ \\
-    \bottomrule
-\end{tabular}
+    \begin{minipage}[c]{0.29\linewidth}
+        \centering
+        \begin{tikzpicture}
+            \coordinate (L) at (0, 0);
+            \foreach \v/\a in {S/90, I/162, M/234, G/306, H/18}{
+                \coordinate (\v) at (\a:1.08);
+                \draw[quizedge] (L)--(\v);
+            }
+            \draw[quizedge] (S)--(I)--(M)--(G)--(H)--cycle;
+            \foreach \v/\a in {S/90, I/162, M/234, G/306, H/18}{
+                \node[quizvertex] at (\v) {};
+                \node[quizlabel] at (\a:1.36) {$\v$};
+            }
+            \node[quizvertex] at (L) {};
+            \node[quizlabel] at (270:0.40) {$L$};
+        \end{tikzpicture}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{0.67\linewidth}
+        \centering
+        \begin{tabular}{@{}l*{9}{c}@{}}
+            \toprule
+            Vertex & $S$ & $I$ & $M$ & $G$ & $H$ & $L$ & $A$ & $P$ & $C$ \\
+            \midrule
+            Color  & $1$ & $2$ & $1$ & $2$ & $3$ & $4$ & $4$ & $1$ & $2$ \\
+            \bottomrule
+        \end{tabular}
+    \end{minipage}
 \end{center}
-This yields a proper coloring with four colors.
-
-It remains to show that $\chi(X)\geq4$. Suppose, for a contradiction, that $X$ admits a proper $3$-coloring. Since $S$, $I$, and $L$ form a triangle, we may assume they receive colors $1$, $2$, and $3$, respectively. The vertex $H$ is adjacent to $S$ and $L$, so it must receive color $2$. Similarly, $M$ is adjacent to $I$ and $L$, so it must receive color $1$. Now $G$ is adjacent to $M$, $H$, and $L$, whose colors are $1$, $2$, and $3$, respectively. No color is available for $G$, a contradiction.
-
-Combining the bounds, we obtain $\boxed{\chi(X)=4}$.
+The table gives a proper coloring with four colors, so $\chi(X)\leq4$. Combining the bounds yields
+\[
+    \boxed{\chi(X)=4}.\qedhere
+\]
 \end{solution}
 
 \begin{problem}{5}
-Show that if a connected graph $G$ has a vertex $v$ with $\deg_G(v)<\Delta(G)$, then $\chi(G)\leq\Delta(G)$.
+Show that if a finite connected graph $G$ has a vertex $v$ with $\deg_G(v)<\Delta(G)$, then $\chi(G)\leq\Delta(G)$.
 \begin{hint}
 Use the Greedy Coloring Algorithm.
 \end{hint}
 \end{problem}
 
 \begin{solution}
-Let $D=\Delta(G)$ and choose $v\in V(G)$ with $\deg_G(v)<D$. Order the vertices by nonincreasing distance from $v$, breaking ties arbitrarily. Thus $v$ is the last vertex in the order. Apply the Greedy Coloring Algorithm with the colors $1,2,\dots,D$ in this order.
+Choose a vertex $v$ with $\deg_G(v)<\Delta(G)$. Order the vertices by nonincreasing distance from $v$, breaking ties arbitrarily, and apply the Greedy Coloring Algorithm in this order with $\Delta(G)$ available colors.
 
-For any $u\in V(G)\setminus\{v\}$, connectedness ensures a shortest path from $u$ to $v$. The first neighbor $w$ of $u$ on this path satisfies
-\[
-    d_G(w,v)=d_G(u,v)-1.
-\]
-Thus $w$ occurs later in the order and is still uncolored when $u$ is colored. At most $\deg_G(u)-1\leq D-1$ of its neighbors are already colored, leaving at least one available color.
+Since $G$ is connected, every vertex $u\ne v$ has a neighbor closer to $v$ (take the next vertex on a shortest path from $u$ to $v$). This neighbor is still uncolored when $u$ is colored. Thus at most $\deg_G(u)-1\leq\Delta(G)-1$ of its neighbors have already been colored, leaving at least one available color.
 
-When $v$ is colored, its degree is at most $D-1$, so a color is available for $v$ as well. Consequently the algorithm colors every vertex properly using at most $D$ colors, and $\chi(G)\leq\Delta(G)$.
+The last vertex $v$ also has an available color, since $\deg_G(v)<\Delta(G)$. Hence the algorithm gives a proper coloring using at most $\Delta(G)$ colors, so $\chi(G)\leq\Delta(G)$.
 \end{solution}
 
 \end{document}

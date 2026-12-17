@@ -4,15 +4,15 @@
   \begin{scope}[x={(-.819152cm,-.405580cm)},y={(.573576cm,-.579228cm)},z={(0cm,.707107cm)}]
     \def\rad{3}\def\a{.14}
     \path[fill=black!8,draw=black,line width=.85pt] plot[domain=0:360,samples=120] ({\rad*cos(\x)},{\rad*sin(\x)},0)--cycle;
-    \foreach \r in {.75,1.5,2.25}{\draw[course mesh] plot[domain=0:360,samples=80] ({\r*cos(\x)},{\r*sin(\x)},{\a*(\rad^2-\r^2)});}
-    \foreach \ang in {0,45,...,315}{\draw[course mesh] plot[domain=0:\rad,samples=35] ({\x*cos(\ang)},{\x*sin(\ang)},{\a*(\rad^2-\x^2)});}
+    \foreach \r in {1,2}{\draw[course mesh] plot[domain=0:360,samples=80] ({\r*cos(\x)},{\r*sin(\x)},{\a*(\rad^2-\r^2)});}
+    \foreach \ang in {0,60,...,300}{\draw[course mesh] plot[domain=0:\rad,samples=35] ({\x*cos(\ang)},{\x*sin(\ang)},{\a*(\rad^2-\x^2)});}
     \foreach \ang in {18,140}{\draw[course vector] plot[domain=\ang:\ang+30,samples=25] ({\rad*cos(\x)},{\rad*sin(\x)},0);}
-    \def\ang{225}\pgfmathsetmacro{\px}{\rad*cos(\ang)}\pgfmathsetmacro{\py}{\rad*sin(\ang)}
+    \def\ang{195}\pgfmathsetmacro{\px}{\rad*cos(\ang)}\pgfmathsetmacro{\py}{\rad*sin(\ang)}
     \coordinate (P) at (\px,\py,0);
     \pgfmathsetmacro{\nn}{sqrt(1+(2*\a*\rad)^2)}
-    \draw[course vector] (P)--++({1.65*2*\a*\px/\nn},{1.65*2*\a*\py/\nn},{1.65/\nn}) node[above] {$\mathbf n$};
-    \draw[course vector] (P)--++({-1.35*sin(\ang)},{1.35*cos(\ang)},0) node[left] {$\mathbf T$};
+    \draw[course vector] (P)--++({1.65*2*\a*\px/\nn},{1.65*2*\a*\py/\nn},{1.65/\nn}) node[above right] {$\mathbf n$};
+    \draw[course vector] (P)--++({-1.35*sin(\ang)},{1.35*cos(\ang)},0) node[above left] {$\mathbf T$};
     \node[course point] at (P) {};\node[fill=black!8,inner sep=1pt] at (0,0,1.26) {$S$};
-    \node[below right] at ({\rad*cos(65)},{\rad*sin(65)},0) {$\partial S$};
+    \node[below left] at ({\rad*cos(25)},{\rad*sin(25)},0) {$\partial S$};
   \end{scope}
 \end{tikzpicture}

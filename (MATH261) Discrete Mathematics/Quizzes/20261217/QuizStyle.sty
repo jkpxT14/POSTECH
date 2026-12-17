@@ -63,8 +63,8 @@
 
 % Same-line Problem style from the established MATH200 quiz documents.
 \newcommand{\problemheading}[1]{%
-    \par\Needspace{4\baselineskip}\vspace{6pt}\noindent
-    \textbf{Problem #1.}\hspace{0.5em}\ignorespaces
+    \par\Needspace{4\baselineskip}\addvspace{6pt}\noindent
+    \textbf{Problem #1.}\nobreak\ \ignorespaces
 }
 
 \newenvironment{problem}[2][]
@@ -75,7 +75,7 @@
             \problemheading{#2.\ (#1)}%
         \fi
     }
-    {\par\vspace{6pt}}
+    {\par\addvspace{6pt}}
 
 % Ordinary solutions use the MATH000 square, at the end of the final line
 % or display where possible. Use \qedhere in a concluding display.
@@ -83,21 +83,17 @@
 \newenvironment{solution}[1][]
     {%
         \pushQED{\qed}%
-        % A solution can start immediately after a subpart's \item.
-        \if@inlabel
-        \else
-            \par\Needspace{3\baselineskip}\vspace{6pt}\noindent
-        \fi
+        \par\Needspace{3\baselineskip}\addvspace{6pt}\noindent
         \ifstrempty{#1}{\textit{Solution.}}{\textit{Solution #1.}}%
-        \hspace{0.5em}\ignorespaces
+        \nobreak\ \ignorespaces
     }
-    {\popQED\par\vspace{4pt}}
+    {\popQED\par\addvspace{4pt}}
 
 % A case states its condition before the argument, without an extra gap.
 \newenvironment{case}[2]
     {%
         \par\Needspace{3\baselineskip}\smallskip\noindent
-        \textbf{Case #1.}\hspace{0.5em}#2\par\nobreak\noindent\ignorespaces
+        \textbf{Case #1.}\nobreak\ #2\par\nobreak\noindent\ignorespaces
     }
     {\par}
 
@@ -105,7 +101,7 @@
 \newenvironment{hint}
     {%
         \par\Needspace{2\baselineskip}\smallskip\noindent
-        \textit{Hint.}\hspace{0.5em}\ignorespaces
+        \textit{Hint.}\nobreak\ \ignorespaces
     }
     {\par}
 
@@ -113,33 +109,35 @@
 \newenvironment{remark}
     {%
         \par\Needspace{3\baselineskip}\vspace{4pt}\noindent
-        \textit{Remark.}\hspace{0.5em}\ignorespaces
+        \textit{Remark.}\nobreak\ \ignorespaces
     }
-    {\par\vspace{6pt}}
+    {\par\addvspace{6pt}}
 
 
 \newlist{problemchoices}{enumerate}{1}
 \setlist[problemchoices]{
     label=(\arabic*),
-    leftmargin=2.5em,
-    labelsep=0.6em,
+    labelindent=0pt,
+    leftmargin=*,
+    labelsep=\fontdimen2\font,
     itemsep=0.15em,
     topsep=0.4em,
     parsep=0pt,
     partopsep=0pt,
-    align=left
+    align=right
 }
 
 \newlist{problemsubparts}{enumerate}{1}
 \setlist[problemsubparts]{
     label=(\alph*),
-    leftmargin=2.5em,
-    labelsep=0.6em,
+    labelindent=0pt,
+    leftmargin=*,
+    labelsep=\fontdimen2\font,
     itemsep=0.3em,
     topsep=0.4em,
     parsep=0pt,
     partopsep=0pt,
-    align=left
+    align=right
 }
 
 % Canonical notation following current MATH000.
