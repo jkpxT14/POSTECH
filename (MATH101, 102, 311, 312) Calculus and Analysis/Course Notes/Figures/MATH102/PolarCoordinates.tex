@@ -1,14 +1,20 @@
-\begin{tikzpicture}[course figure,x=1cm,y=1cm]
-  \def\r{2.3}\def\dr{.75}\def\a{30}\def\b{55}
-  \draw[course axis] (0,0)--(4.5,0) node[right] {$x$};
-  \draw[course axis] (0,0)--(0,3.7) node[above] {$y$};
-  \draw[course guide] (0,0)--(\b:3.6);
-  \draw[course curve] (0,0)--(\a:3.6);
-  \path[course slice] (\a:\r) arc[start angle=\a,end angle=\b,radius=\r] -- (\b:{\r+\dr}) arc[start angle=\b,end angle=\a,radius={\r+\dr}]--cycle;
-  \draw[course curve] (0:.8) arc[start angle=0,end angle=\a,radius=.8] node[midway,right] {$\theta$};
-  \draw[thin,<->] (\a:1.8) arc[start angle=\a,end angle=\b,radius=1.8] node[midway,below left] {$\Delta\theta$};
-  \draw[thin,<->] (\b:{\r+.02})--(\b:{\r+\dr-.02}) node[midway,above left] {$\Delta r$};
-  \node[below] at (\a:1.45) {$r$};
-  \draw[thin] (42.5:\r)--(4.0,2.4) node[right] {$r\Delta\theta$};
+\begin{tikzpicture}[course figure,scale=1.15]
+  \def\rad{2.6}\def\outer{3.4}\def\a{27}\def\b{50}
+  \draw[course axis] (0,0)--(5.2,0) node[right] {$x$};
+  \draw[course axis] (0,0)--(0,4.0) node[above] {$y$};
+  \draw[course guide] (0,0)--(\b:4.05);
+  \draw[course curve] (0,0)--(\a:4.05);
+  \path[course slice] (\a:\rad) arc[start angle=\a,end angle=\b,radius=\rad]
+    -- (\b:\outer) arc[start angle=\b,end angle=\a,radius=\outer]--cycle;
+  \draw[course curve] (0:1.10) arc[start angle=0,end angle=\a,radius=1.10];
+  \node at (13.5:1.43) {$\theta$};
+  \draw[thin,<->] (\a:1.8) arc[start angle=\a,end angle=\b,radius=1.8];
+  \node[above left] at (38.5:1.77) {$\Delta\theta$};
+  \node[below right] at (\a:1.9) {$r$};
+  \draw[thin] (\b:\rad)--++(140:.43);
+  \draw[thin] (\b:\outer)--++(140:.43);
+  \draw[thin,<->] ($(\b:\rad)+(140:.36)$)--($(\b:\outer)+(140:.36)$)
+    node[midway,above left] {$\Delta r$};
+  \draw[thin] (30:\rad)--(3.85,1.05) node[right] {$r\Delta\theta$};
   \node[below left] at (0,0) {$O$};
 \end{tikzpicture}

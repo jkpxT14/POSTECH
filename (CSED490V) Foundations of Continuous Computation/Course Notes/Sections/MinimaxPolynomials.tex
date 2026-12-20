@@ -25,7 +25,7 @@ so this minimax polynomial is unique.
 Let $a<b$, $f\in C([a, b])$ and $n\in\Nzero$. Then there exists a minimax polynomial $p_n^*\in P_n$ of $f$.
 \end{theorem}
 \begin{proof}
-Put $C=2\|f\|_\infty+1$ and $K=\{p\in P_n\mid\|p\|_\infty\le C\}$. The set $K$ is compact, since $P_n$ is finite-dimensional. The objective is continuous:
+Put $C=2\|f\|_\infty+1$ and $K=\{p\in P_n\mid\|p\|_\infty\le C\}$. The set $K$ is closed and bounded in the finite-dimensional space $P_n$, hence compact. The objective is continuous:
 \[
  |\|f-p\|_\infty-\|f-q\|_\infty|\le\|p-q\|_\infty.
 \]
@@ -70,7 +70,11 @@ Conversely, suppose there are not $n+2$ alternating extrema. Put
 \]
 Their union, in increasing order, consists of at most $n+1$ successive sign blocks (otherwise selecting one extremum from each of the first $n+2$ gives an alternating set). Opposite-sign blocks are separated by open gaps, since the disjoint compact sets have positive distance when both are nonempty. Choose one point in each separating gap. The product $h$ of the corresponding linear factors, with suitable overall sign, belongs to $P_n$ and has the sign of $r$ on $A_+\cup A_-$ (use a constant if there is only one block).
 
-By compactness and continuity, there is a relative neighborhood $U$ of the extremal set on which $rh>0$, $|r|>E_0/2$, and $|h|\ge c>0$. For sufficiently small $t>0$, $r-th$ keeps the sign of $r$ on $U$, so $|r-th|\le E_0-tc<E_0$ there. On the compact complement $X\setminus U$, $|r|$ is bounded strictly below $E_0$; choose $t$ smaller if necessary to preserve that bound for $|r-th|$. Thus $\|f-(p+th)\|_{\infty, X}<E_0$, contradicting optimality.
+Choose $c>0$ smaller than every value of $|h|$ on the compact extremal set. By continuity,
+\[
+ U=\{x\in X\mid r(x)h(x)>0,\ |r(x)|>E_0/2,\ |h(x)|>c\}
+\]
+contains every extremum. For sufficiently small $t>0$, $r-th$ keeps the sign of $r$ on $U$, so $|r-th|\le E_0-tc<E_0$ there. On the compact complement $X\setminus U$, $|r|$ is bounded strictly below $E_0$; choose $t$ smaller if necessary to preserve that bound for $|r-th|$. Thus $\|f-(p+th)\|_{\infty, X}<E_0$, contradicting optimality.
 \end{proof}
 
 \begin{example}[Alternating Sets]
@@ -122,14 +126,17 @@ Let $a<b$, $f\in C([a, b])$, $n\in\Nzero$. For $X\subseteq[a, b]$ with $|X|=n+2$
 \[
  \err_f^n(X)\le\err_f^n([a, b]),
 \]
-and equality is attainable. If equality holds, the minimax polynomials over $X$ and $[a, b]$ coincide.
+and equality is attainable. If equality holds, the minimax polynomials over $X$ and $[a,b]$ coincide. Equivalently,
+\[
+ \err_f^n([a,b])=\max_{\substack{X\subseteq[a,b]\\|X|=n+2}}\err_f^n(X).
+\]
 \end{theorem}
 \begin{proof}
 Restrict $p_n^*$ to $X$ to get the inequality. Choose an alternating set $X^*$ for $f-p_n^*$; then $p_n^*$ is optimal over $X^*$ by alternation, with the same error as on the interval. If equality holds for $X$, $p_n^*$ has error over $X$ at most $\err_f^n(X)$ and is its unique minimizer.
 \end{proof}
 
 \begin{algorithm}[Remez Exchange Algorithm]
-Let $f\in C([a, b])$, $a<b$, $n\in\Nzero$. Initialize $X=\{x_0<\cdots<x_{n+1}\}\subseteq[a, b]$ (e.g. equally spaced points). Repeat:
+Let $f\in C([a, b])$, $a<b$, $n\in\Nzero$. Initialize $X\gets\{x_0<\cdots<x_{n+1}\}\subseteq[a, b]$ (e.g. equally spaced points). Repeat:
 \begin{enumerate}[label=(\arabic*)]
  \item Solve the finite-set system for $\hat p\in P_n$ and $E$.
  \item Choose $\eta\in\argmax_{x\in[a, b]}|f(x)-\hat p(x)|$. If $|f(\eta)-\hat p(\eta)|=|E|$, return $\hat p$.

@@ -13,7 +13,7 @@ Fix $E, M\in\N$ with $E\ge2$. A bit string has a sign bit $s$, $E$ exponent bits
 \]
 The map $\gamma_{E, M}\colon\{0, 1\}^{1+E+M}\to\R\cup\{-\infty, +\infty, \mathrm{NaN}\}$ is defined by
 \[
- \gamma_{E, M}(s, e_1, \ldots, e_E, m_1, \ldots, m_M)=
+ \gamma_{E, M}(se_1\cdots e_E m_1\cdots m_M)=
  \begin{cases}
  (-1)^s2^{k-b_E}(1+t) & (1\le k\le2^E-2)\\
  (-1)^s2^{1-b_E}t & (k=0)\\
@@ -66,7 +66,7 @@ Fix \emph{round to nearest, ties to even} throughout the notes. The map $\rnd_{E
  +\infty & (x\ge K_{E, M}).
  \end{cases}
 \]
-The nearest value minimizes $|x-y|$ over $y\in\mathbb F_{E, M}$. At equal distances choose the value with an even least significant stored significand bit; a tie near zero rounds to zero. The choice is unique.
+For $|x|<K_{E,M}$, $\rnd_{E,M}(x)\in\argmin_{y\in\mathbb F_{E,M}}|x-y|$. At equal distances choose the value with an even least significant stored significand bit; a tie near zero rounds to zero. The choice is unique.
 \end{definition}
 Other rounding modes include rounding upward, downward, and to odd. For $M=2$, the two midpoints below round to the neighboring values with even last fraction bits.
 \begin{center}
@@ -101,7 +101,7 @@ Define
  a\otimes b&=\rnd_{E, M}(ab), & a\odiv b&=\rnd_{E, M}\left(\dfrac ab\right).
  \end{aligned}
 \]
-Secondary notations are $\odot$ for multiplication and $\oslash$ for division. Fused multiply-add rounds only once:
+Fused multiply-add rounds only once:
 \[
  \fma(a, b, c)=\rnd_{E, M}(ab+c).
 \]

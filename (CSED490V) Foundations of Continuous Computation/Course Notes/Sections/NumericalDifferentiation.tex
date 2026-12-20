@@ -1,0 +1,49 @@
+\section{Numerical Differentiation}\label{sec:NumericalDifferentiation}
+Numerical differentiation uses function evaluations alone (black-box method); symbolic and automatic differentiation use the chain rule and require access to the computation.
+
+\begin{definition}[Forward and Central Differences]
+For a scalar $f$ and $h\ne0$, the forward and central approximations to $f'(x)$ are respectively
+\[
+ \frac{f(x+h)-f(x)}h, \qquad \frac{f(x+h)-f(x-h)}{2h}.
+\]
+\end{definition}
+
+\begin{proposition}[Truncation Errors]
+If $f\in C^2$ near $x$, the forward difference has absolute error $O(|h|)$ as $h\to0$. If $f\in C^3$ there, the central difference has absolute error $O(h^2)$.
+\end{proposition}
+\begin{proof}
+Taylor's theorem gives $f(x+h)=f(x)+f'(x)h+\dfrac12f''(\xi)h^2$ for $\xi$ between $x$ and $x+h$. Divide by $h$; $f''$ is locally bounded. For the central difference, expand $f(x\pm h)$ to second order about $x$. The constant and quadratic terms cancel; the remainders are $O(|h|^3)$ by local boundedness of $f'''$. Division by $2h$ gives the claim.
+\end{proof}
+
+\begin{proposition}[Rounding Errors in Numerical Differentiation]
+Suppose $f$ is locally bounded near $x$ and $\hat f$ approximates $f$ within $u$ ULPs at each evaluation, for a fixed $u$. Assume normal function values, no overflow or underflow, and exact evaluation of arguments and difference quotient arithmetic in this estimate. Both quotients using $\hat f$ incur absolute error $O(\varepsilon/|h|)$ compared with their exact-function counterparts.
+\end{proposition}
+\begin{proof}
+Write $\hat f(t)=f(t)(1+\delta_t)$ with $|\delta_t|\le2u\varepsilon$ by Section~\ref{sec:FloatingPointErrors}. For the forward difference,
+\[
+ \left|\frac{\hat f(x+h)-\hat f(x)}h-\frac{f(x+h)-f(x)}h\right|\le\frac{2u\varepsilon(|f(x+h)|+|f(x)|)}{|h|}.
+\]
+For the central difference replace the second evaluation by $x-h$ and the denominator by $2h$. Local boundedness gives the stated order, with constants depending on $u$ and a local bound for $|f|$. Argument and arithmetic rounding require additional analysis in an implementation.
+\end{proof}
+Consequently the two total absolute-error models are
+\[
+ O(|h|)+O\left(\frac{\varepsilon}{|h|}\right), \qquad O(h^2)+O\left(\frac{\varepsilon}{|h|}\right).
+\]
+A smaller $h$ reduces truncation error but magnifies evaluation errors. Balancing the terms suggests $|h|$ of order $\varepsilon^{1/2}$ and $\varepsilon^{1/3}$, respectively, when the leading constants are positive and fixed.
+\begin{figure}[!htbp]
+ \centering\input{Figures/NumericalDifferentiationErrors.tex}
+ \caption{Illustrative error models for forward and central differences; the curves use unit leading constants and $\varepsilon=10^{-12}$, not measured errors.}
+\end{figure}
+Higher-order formulas are possible. Combining central differences at $h$ and $2h$ gives
+\[
+ \frac{-f(x+2h)+8f(x+h)-8f(x-h)+f(x-2h)}{12h}=f'(x)+O(h^4)
+\]
+if $f$ has five continuous derivatives near $x$. Taylor expansion through degree four shows cancellation of the constant, second, third and fourth terms, while the coefficient of $f'(x)$ is $12h$.
+
+For $\mathbf F\colon\R^n\to\R^m$, the columns of the Jacobian are approximated using standard basis vectors. The forward and central formulas for column $i$ are
+\[
+ \frac{\mathbf F(\mathbf x+h\mathbf e_i)-\mathbf F(\mathbf x)}h,
+\qquad \frac{\mathbf F(\mathbf x+h\mathbf e_i)-\mathbf F(\mathbf x-h\mathbf e_i)}{2h}.
+\]
+Forward differences use $n+1$ evaluations in total (sharing $\mathbf F(\mathbf x)$); central differences use $2n$.
+

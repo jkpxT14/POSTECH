@@ -1,0 +1,55 @@
+\section{Symbolic Differentiation}\label{sec:SymbolicDifferentiation}
+Symbolic differentiation produces an expression for the derivative, exact under exact arithmetic.
+
+\begin{definition}[Symbolic Derivative]
+Let $\operatorname{Expr}$ have grammar
+\[
+ e::=c\mid x_i\mid e+e\mid e\times e, \quad c\in\R, \ 1\le i\le N.
+\]
+The real semantics $\llbracket e\rrbracket_{\mathrm r}$ is defined on $\R^N$ by exact arithmetic, as in Section~\ref{sec:AutomaticErrorAnalysis}. For $1\le i\le N$, define $\deriv_i\colon\operatorname{Expr}\to\operatorname{Expr}$ recursively:
+\[
+ \begin{aligned}
+ \deriv_i(c)&=0, \\
+ \deriv_i(x_j)&=\delta_{ij}, \\
+ \deriv_i(e_1+e_2)&=\deriv_i(e_1)+\deriv_i(e_2), \\
+ \deriv_i(e_1\times e_2)&=\deriv_i(e_1)\times e_2+e_1\times\deriv_i(e_2).
+ \end{aligned}
+\]
+The Kronecker delta denotes a constant expression.
+\end{definition}
+
+\begin{theorem}[Correctness of Symbolic Differentiation]
+\[
+ \llbracket\deriv_i(e)\rrbracket_{\mathrm r}(\mathbf a)=\frac{\partial\llbracket e\rrbracket_{\mathrm r}}{\partial x_i}(\mathbf a)
+ \; (e\in\operatorname{Expr}, 1\le i\le N, \mathbf a\in\R^N).
+\]
+\end{theorem}
+\begin{proof}
+Induct on the syntax tree. Constants and projections satisfy the first two rules. For addition and multiplication apply the sum and product rules to the induction hypotheses. All expressions in this grammar are differentiable everywhere.
+\end{proof}
+Thus the total derivative of a scalar expression is the row
+\[
+ D\llbracket e\rrbracket_{\mathrm r}(\mathbf a)=
+ \begin{pmatrix}
+ \llbracket\deriv_1(e)\rrbracket_{\mathrm r}(\mathbf a)&\cdots&
+ \llbracket\deriv_N(e)\rrbracket_{\mathrm r}(\mathbf a)
+ \end{pmatrix}.
+\]
+For a vector-valued function, apply the transformation to each output expression.
+
+\begin{example}[Expression Growth]
+Let $e=e_1\times(e_2\times(\cdots\times e_N))$ with each $e_i$ a fixed-size expression in $x_1$. Write $e'_i=\deriv_1(e_i)$. The product rule yields
+\[
+ e'=e'_1(e_2\cdots e_N)+e_1(e'_2(e_3\cdots e_N)+\cdots).
+\]
+Can the derivative always be evaluated at cost proportional to evaluation of $e$? Without sharing, suffix products of lengths $1, \dots, N-1$ are duplicated. The derivative tree and its evaluation cost can be $\Theta(N^2)$ even though the original tree has size $\Theta(N)$. The redundancy arises from repeated evaluation of identical subexpressions.
+\end{example}
+
+\begin{definition}[Computation Graph]
+A computation graph $G$ is a directed acyclic graph, equivalently a straight-line program, with inputs $x_1, \dots, x_N$, intermediate scalar variables $v_1, \dots, v_K$, and outputs $y_1, \dots, y_M$. In topological order, each non-input node is a constant or a primitive operation applied to previously available variables. Outputs may reference inputs or intermediate nodes. Each intermediate value is computed once and reused. The graph denotes a function $\mathbf F\colon D\to\R^M$, where $D\subseteq\R^N$ is the domain on which all operations are defined. Its evaluation size $|G|$ counts inputs, output references, primitive nodes and operand occurrences. For bounded arity, this is proportional to the number of nodes and output references.
+\end{definition}
+For the nested product, compute $v_i=e_i$ first, then the suffix products in reverse order starting with $v_{N-1}v_N$. Shared suffixes can be reused. A graph representation also enables the chain-rule algorithms in Section~\ref{sec:AutomaticDifferentiation}.
+\begin{figure}[!htbp]
+ \centering\input{Figures/ComputationGraph.tex}
+ \caption{A straight-line computation of a nested product of three subexpressions. Each intermediate node is evaluated only once.}
+\end{figure}

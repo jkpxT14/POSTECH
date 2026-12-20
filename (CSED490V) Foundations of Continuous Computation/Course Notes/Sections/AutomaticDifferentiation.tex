@@ -1,55 +1,56 @@
 \section{Automatic Differentiation}\label{sec:AutomaticDifferentiation}
-Let $G$ be a computation graph for $\mathbf F\colon D\to\R^M$ ($D\subseteq\R^N$), and fix an interior point $\mathbf a\in D$. Assume differentiable primitives at the evaluated operands and exact arithmetic. To compute $\partial_i F_j(\mathbf a)$, propagate the effect of changing $x_i$ forward or the sensitivity of $y_j$ backward. Both apply the chain rule while sharing intermediate values. For fixed input $i$, the tangent is $\dot v_k=\dfrac{\partial v_k}{\partial x_i}$ at $\mathbf a$. For fixed output $j$, the reverse adjoint $\bar v_k$ accumulates the sensitivity of $y_j$ to node $v_k$ along every path. General seeds take linear combinations of these sensitivities.
+Let $G$ be a computation graph for $\mathbf F\colon D\to\R^M$ ($D\subseteq\R^N$), and fix an interior point $\mathbf a\in D$. Assume differentiable primitives at the evaluated operands and exact arithmetic. To compute $\dfrac{\partial F_j}{\partial x_i}(\mathbf a)$, propagate the effect of changing $x_i$ forward or the sensitivity of $y_j$ backward. Both apply the chain rule while sharing intermediate values. For fixed input $i$, the tangent is $\dot v_k=\dfrac{\partial v_k}{\partial x_i}$ at $\mathbf a$. For fixed output $j$, the reverse adjoint $\bar v_k$ accumulates the sensitivity of $y_j$ to node $v_k$ along every path. General seeds take linear combinations of these sensitivities. At scalar nodes, $\dot v_k,\bar v_k\in\R$.
 
-\begin{definition}[Jacobian-Vector Product]
-For $\mathbf F$ differentiable at $\mathbf a$, define
+\begin{definition}[Jacobian-Vector and Vector-Jacobian Products]
+For $\mathbf F\colon D\to\R^M$ differentiable at an interior point $\mathbf a\in D\subseteq\R^N$, define
 \[
  \begin{aligned}
- \JVP(\mathbf F, \mathbf a)&\colon\R^N\to\R^M, \\
- \dot{\mathbf a}&\mapsto D\mathbf F(\mathbf a)\dot{\mathbf a}.
+ \JVP(\mathbf F,\mathbf a,\dot{\mathbf a})&\coloneqq D\mathbf F(\mathbf a)\dot{\mathbf a},\\
+ \VJP(\mathbf F,\mathbf a,\bar{\mathbf b}^{\mathrm T})&\coloneqq\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a).
  \end{aligned}
 \]
-This maps input tangents to output tangents.
+Here $\dot{\mathbf a}\in\R^N$, $\bar{\mathbf b}\in\R^M$. The JVP is an $M$-dimensional column vector; the VJP is a row with $N$ entries. With $\mathbf F$ and $\mathbf a$ fixed, each product is linear in its third argument. Each primitive must supply the local JVP or VJP for the respective mode.
 \end{definition}
 
 \begin{algorithm}[Forward-Mode Automatic Differentiation]
-For a seed $\dot{\mathbf a}$, initialize $x_i=a_i$, $\dot x_i=\dot a_i$. Visit primitives in topological order. For $v_k=f_k(v_{k_1}, \dots, v_{k_s})$, compute its value and
+For a seed $\dot{\mathbf a}$, initialize $x_i\gets a_i$, $\dot x_i\gets\dot a_i$. Visit primitives in topological order. For $v_k=f_k(v_{k_1}, \dots, v_{k_s})$, compute its value and
 \[
- \dot v_k=\sum_{t=1}^s\partial_t f_k(v_{k_1}, \dots, v_{k_s})\dot v_{k_t}.
+ \dot v_k\gets\sum_{t=1}^s\partial_t f_k(v_{k_1}, \dots, v_{k_s})\dot v_{k_t}.
 \]
-Constants have zero tangent. Return output tangents. Equivalently, apply the local JVP to the column of operand tangents: \[
- \JVP(f_k, (v_{k_1}, \dots, v_{k_s}))\begin{pmatrix}\dot v_{k_1}\\\vdots\\\dot v_{k_s}\end{pmatrix}.
+Equivalently, let
+\[
+ \mathbf z_k=\begin{pmatrix}v_{k_1}&\cdots&v_{k_s}\end{pmatrix}^{\mathrm T},
+ \qquad
+ \dot{\mathbf z}_k=\begin{pmatrix}\dot v_{k_1}&\cdots&\dot v_{k_s}\end{pmatrix}^{\mathrm T}.
 \]
+Then $\dot v_k\gets\JVP(f_k,\mathbf z_k,\dot{\mathbf z}_k)$.
+Set constant tangents to zero and return the column $\dot{\mathbf y}$.
 \end{algorithm}
 
 \begin{theorem}[Correctness of Forward Mode]
-The output tangent is $D\mathbf F(\mathbf a)\dot{\mathbf a}$. The seed $\dot{\mathbf a}=\mathbf e_i$ gives column $i$ of the Jacobian.
+The output tangent is $D\mathbf F(\mathbf a)\dot{\mathbf a}$. The seed $\dot{\mathbf a}=\mathbf e_i$ gives column $i$ of the Jacobian, with $\dot x_{i'}=\delta_{ii'}$ initially.
 \end{theorem}
 \begin{proof}
 Consider $\mathbf x(t)=\mathbf a+t\dot{\mathbf a}$. Induct in topological order. Input tangents equal $x_i'(0)$ and constants have derivative zero. The chain rule for $v_k(t)=f_k(v_{k_1}(t), \dots, v_{k_s}(t))$ gives the recurrence, so each tangent equals $v_k'(0)$. At the outputs this is the claimed directional derivative.
 \end{proof}
 
-\begin{definition}[Vector-Jacobian Product]
-For $\mathbf F$ differentiable at $\mathbf a$, define
-\[
- \begin{aligned}
- \VJP(\mathbf F, \mathbf a)&\colon M_{1\times M}(\R)\to M_{1\times N}(\R), \\
- \bar{\mathbf b}^{\mathrm T}&\mapsto\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a).
- \end{aligned}
-\]
-This maps output cotangents to input cotangents, represented by rows. Each primitive must provide the local JVP or VJP for the respective mode.
-\end{definition}
-
 \begin{algorithm}[Reverse-Mode Automatic Differentiation]
-Evaluate the graph at $\mathbf a$, retaining the operands needed for derivatives. Initialize every adjoint to zero and add $\bar b_j$ to the adjoint of the node referenced by $y_j$. Visit primitives in reverse topological order. For $v_k=f_k(v_{k_1}, \dots, v_{k_s})$, perform
+Evaluate the graph at $\mathbf a$, retaining the operands needed for derivatives. Initialize every adjoint by $\bar v\gets0$. For each output reference $y_j$, add $\bar b_j$ to its referenced node's adjoint (including repeated references). Visit primitives in reverse topological order. For $v_k=f_k(v_{k_1}, \dots, v_{k_s})$, perform
 \[
  \bar v_{k_t}\gets\bar v_{k_t}+\bar v_k\partial_t f_k(v_{k_1}, \dots, v_{k_s})\; (t=1, \dots, s).
 \]
-Add each occurrence separately when an operand is repeated. This is a local VJP followed by accumulation. Return the input adjoints as a row. A scalar-output instance is backpropagation.
+Add each occurrence separately when an operand is repeated. Equivalently, with the same operand column $\mathbf z_k$, compute
+\[
+ \begin{aligned}
+ \begin{pmatrix}c_1&\cdots&c_s\end{pmatrix}&\gets\VJP(f_k,\mathbf z_k,\bar v_k),\\
+ \bar v_{k_t}&\gets\bar v_{k_t}+c_t\;(t=1,\dots,s).
+ \end{aligned}
+\]
+Here the scalar $\bar v_k$ serves as a $1\times1$ row seed. Return $\bar{\mathbf x}^{\mathrm T}$. A scalar-output instance is backpropagation.
 \end{algorithm}
 
 \begin{theorem}[Correctness of Reverse Mode]
-The returned row is $\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)$. The seed $\bar{\mathbf b}=\mathbf e_j$ gives row $j$ of the Jacobian.
+The returned row is $\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)$. The seed $\bar{\mathbf b}^{\mathrm T}=\mathbf e_j^{\mathrm T}$ gives row $j$ of the Jacobian, with $\bar y_{j'}=\delta_{jj'}$ initially (before accumulation at referenced nodes).
 \end{theorem}
 \begin{proof}
 For any input direction, the first variation of the seeded scalar output is $\displaystyle\sum_j\bar b_j\dot y_j$. Replace output references with node tangents. In reverse topological order, substitute
@@ -64,7 +65,7 @@ Equality for all $\dot{\mathbf a}$ proves the row identity.
 \end{proof}
 
 \begin{example}[Forward and Reverse Propagation]
-Let $v_1=x_1x_2$, $v_2=\exp(v_1)$, $y=v_2+v_1$. Forward mode gives
+For $f(\mathbf x)=\exp(x_1x_2)+x_1x_2$, let $v_1=x_1x_2$, $v_2=\exp(v_1)$, $y=v_2+v_1$. Forward mode gives
 \[
  \begin{aligned}
  \dot v_1&=x_2\dot x_1+x_1\dot x_2, \\
@@ -72,11 +73,19 @@ Let $v_1=x_1x_2$, $v_2=\exp(v_1)$, $y=v_2+v_1$. Forward mode gives
  \dot y&=\dot v_2+\dot v_1.
  \end{aligned}
 \]
-Reverse mode with $\bar y=1$ gives $\bar v_2=1$, $\bar v_1=1+v_2\bar v_2=1+v_2$, then $\bar x_1=(1+v_2)x_2$, $\bar x_2=(1+v_2)x_1$. Both yield the same derivative without duplicating $v_1$.
+Reverse mode with $\bar y=1$ gives
+\[
+ \begin{aligned}
+ \bar v_2&=1,\\
+ \bar v_1&=1+v_2\bar v_2=1+v_2,\\
+ \bar{\mathbf x}^{\mathrm T}&=\begin{pmatrix}(1+v_2)x_2&(1+v_2)x_1\end{pmatrix}.
+ \end{aligned}
+\]
+Both yield the same derivative without duplicating $v_1$.
 \end{example}
 \begin{figure}[!htbp]
  \centering\input{Figures/AutomaticDifferentiation.tex}
- \caption{Forward tangents and reverse adjoints on the same graph. Reverse mode adds contributions from both uses of $v_1$.}
+ \caption{Forward propagation computes JVPs; reverse propagation computes VJPs and accumulates contributions from both uses of $v_1$. Edge labels are local partial derivatives.}
 \end{figure}
 
 \begin{theorem}[Time Complexity]
@@ -92,9 +101,9 @@ Forward mode can merge primal evaluation and tangent propagation; it needs no se
 \toprule
 Method & Accuracy & Full Jacobian time & Saved primal tape\\\midrule
 Numerical & Approximate & $\Theta(N|G|)$ & None\\
-Symbolic & Exact & Expression-dependent & None required\\
+Symbolic & Exact & Can be $\Omega(N|G|^2)$ & None required\\
 Forward AD & Exact & $\Theta(N|G|)$ & None required\\
 Reverse AD & Exact & $\Theta(M|G|)$ & $O(|G|)$\\\bottomrule
 \end{tabular}
 \end{center}
-Unshared symbolic expressions may require quadratic work even for one derivative, as in Section~\ref{sec:ClassicalDifferentiation}; sharing and simplification change the cost. ``Exact'' refers to exact arithmetic. Numerical differentiation is easy to implement and useful for checking derivatives. Forward AD is favorable with few inputs; reverse AD with few outputs (e.g. scalar losses in machine learning). AD composes linear approximations by the chain rule and is implemented in PyTorch, TensorFlow and JAX.
+For the unshared, unsimplified derivative of a product of $N$ inputs, the product rule can generate $\Theta(N^2)$ expression size per input derivative ($|G|=\Theta(N)$), hence $\Theta(N|G|^2)$ total. Sharing and simplification change the cost (Section~\ref{sec:SymbolicDifferentiation}). ``Exact'' refers to exact arithmetic. Numerical differentiation is easy to implement and useful for checking derivatives. Forward AD is favorable with few inputs; reverse AD with few outputs (e.g. scalar losses in machine learning). AD composes linear approximations by the chain rule and is implemented in PyTorch, TensorFlow and JAX.

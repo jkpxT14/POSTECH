@@ -8,7 +8,7 @@ Deterministic quadrature uses regularity of the integrand, whereas Monte Carlo i
 \begin{algorithm}[Quadrature Method]
 For $m\in\N$, divide $\Omega$ into $N=m^d$ congruent closed cubes $Q_i$ with pairwise disjoint interiors and side length $1/m$. Let $\boldsymbol\xi_i$ be the center of $Q_i$. Use
 \[
- I_N^{\mathrm q}=\sum_{i=1}^N f(\boldsymbol\xi_i)\operatorname{vol}(Q_i)=\frac1N\sum_{i=1}^N f(\boldsymbol\xi_i).
+ I_N^{\mathrm Q}=\sum_{i=1}^N f(\boldsymbol\xi_i)\operatorname{vol}(Q_i)=\frac1N\sum_{i=1}^N f(\boldsymbol\xi_i).
 \]
 For Riemann-integrable $f$, these midpoint sums converge as $m\to\infty$. The lecture's quantitative error bound assumes $f\in C^1(\Omega)$, with continuous derivatives up to the boundary.
 \end{algorithm}
@@ -16,7 +16,7 @@ For Riemann-integrable $f$, these midpoint sums converge as $m\to\infty$. The le
 \begin{proposition}[Quadrature Error Bound]
 Under that $C^1$ assumption,
 \[
- |I-I_N^{\mathrm q}|\le\frac{\sqrt d}{2N^{1/d}}\max_{\mathbf x\in\Omega}\|\nabla f(\mathbf x)\|_2.
+ |I-I_N^{\mathrm Q}|\le\frac{\sqrt d}{2N^{1/d}}\max_{\mathbf x\in\Omega}\|\nabla f(\mathbf x)\|_2.
 \]
 \end{proposition}
 \begin{proof}
@@ -31,7 +31,7 @@ For fixed $d$ and gradient bound, a sufficient number of cubes for absolute erro
 \begin{algorithm}[Monte Carlo Integration]
 Let $(\mathbf X_i)_{i\in\N}$ be i.i.d. with $\mathbf X_i\sim\Unif(\Omega)$. Use the first $N$ samples:
 \[
- I_N=\frac1N\sum_{i=1}^N f(\mathbf X_i).
+ I_N^{\mathrm{MC}}=\frac1N\sum_{i=1}^N f(\mathbf X_i).
 \]
 \end{algorithm}
 Draw $d$ independent $\Unif(0, 1)$ coordinates per vector. Since $\Omega$ has unit volume, $\Exp(f(\mathbf X_i))=I$. For $f\in L^2(\Omega)$, define
@@ -40,19 +40,34 @@ Draw $d$ independent $\Unif(0, 1)$ coordinates per vector. Since $\Omega$ has un
 \]
 
 \begin{theorem}[Monte Carlo Convergence and Error]
-For $f\in L^1(\Omega)$, $I_N\xrightarrow{\mathrm{a.s.}}I$. If moreover $f\in L^2(\Omega)$, then
+For $f\in L^1(\Omega)$, $I_N^{\mathrm{MC}}\xrightarrow{\mathrm{a.s.}}I$. If moreover $f\in L^2(\Omega)$, then
 \[
- \Exp(|I_N-I|^2)=\frac{\Var(f)}N.
+ \Exp(|I_N^{\mathrm{MC}}-I|^2)=\frac{\Var(f)}N.
 \]
 \end{theorem}
 \begin{proof}
-The variables $f(\mathbf X_i)$ are i.i.d. and integrable, so the strong law of large numbers yields almost-sure convergence. For $f\in L^2(\Omega)$, $\Exp(I_N)=I$ and independence eliminates cross terms:
+The variables $f(\mathbf X_i)$ are i.i.d. and integrable, so the strong law of large numbers yields almost-sure convergence. For $f\in L^2(\Omega)$, $\Exp(I_N^{\mathrm{MC}})=I$ and independence eliminates cross terms:
 \[
- \Exp(|I_N-I|^2)=\Var(I_N)=\frac1{N^2}\sum_{i=1}^N\Var(f(\mathbf X_i))=\frac{\Var(f)}N.\qedhere
+ \Exp(|I_N^{\mathrm{MC}}-I|^2)=\Var(I_N^{\mathrm{MC}})=\frac1{N^2}\sum_{i=1}^N\Var(f(\mathbf X_i))=\frac{\Var(f)}N.\qedhere
 \]
 \end{proof}
 For $f\in L^2(\Omega)$ and $\eta>0$, Chebyshev's inequality gives
 \[
- \Prob(|I_N-I|\ge\eta)\le\frac{\Var(f)}{N\eta^2}.
+ \Prob(|I_N^{\mathrm{MC}}-I|\ge\eta)\le\frac{\Var(f)}{N\eta^2}.
 \]
 For failure probability at most $\alpha\in(0, 1)$, it suffices to take $N\ge\max\{1, \lceil\Var(f)/(\alpha\eta^2)\rceil\}$. Thus the sufficient sample size is $O(\eta^{-2})$ for fixed variance and confidence. The exponent is independent of dimension, though variance, sample generation and evaluation cost may depend on $d$. For large $d$, this is an advantage when those quantities are controlled.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Quadrature & Monte Carlo \\
+\midrule
+Approximation & $I_N^{\mathrm Q}$ & $I_N^{\mathrm{MC}}$ \\
+Error measure & Absolute error bound & Root mean square error \\
+Rate & $O(N^{-1/d})$ & $O(N^{-1/2})$ \\
+Sufficient $N$ for error $\eta$ & $O(\eta^{-d})$ & $O(\eta^{-2})$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The rates use the respective regularity and variance assumptions above; the Monte Carlo sample-size bound for a probability guarantee is for fixed confidence.

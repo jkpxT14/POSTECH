@@ -5,16 +5,6 @@ Fix a format $(E, M)$ as in Section~\ref{sec:FloatingPointArithmetic}. Write $\m
 A real $x$ is in the \emph{normal range} if $2^{e_{\min}}\le|x|\le\max\mathbb F$, and in the \emph{subnormal range} if $|x|<2^{e_{\min}}$. Inputs with $\max\mathbb F<|x|<K_{E, M}$ still round to finite values. The subnormal range includes zero; a subnormal number is a nonzero representable value in that range.
 \end{definition}
 
-\begin{definition}[Absolute and Relative Errors]
-For $x, \hat{x}\in\R$,
-\[
- \begin{aligned}
- \err_{\mathrm{abs}}(\hat{x}, x)&\coloneqq|\hat{x}-x|, \\
- \err_{\mathrm{rel}}(\hat{x}, x)&\coloneqq\frac{|\hat{x}-x|}{|x|}\; (x\ne0).
- \end{aligned}
-\]
-\end{definition}
-
 \begin{definition}[Unit in the Last Place]
 The \emph{unit in the last place} is $\ulp\colon\R\to(0, \infty)$, where
 \[
@@ -23,20 +13,28 @@ The \emph{unit in the last place} is $\ulp\colon\R\to(0, \infty)$, where
  2^{e_{\min}-M} & (|x|<2^{e_{\min}}).
  \end{cases}
 \]
-For $\hat{x}\in\R$, set
-\[
- \err_{\mathrm{ulp}}(\hat{x}, x)\coloneqq\frac{|\hat{x}-x|}{\ulp(x)}.
-\]
-Within a representable binade, $\ulp(x)$ is the spacing of successive floats, and ULP error measures distance in those units. Outside the finite range the same formula defines a spacing scale, not actual adjacent finite values. Absolute error can be large for large $|x|$, and relative error can be large near zero.
+Within a representable binade, $\ulp(x)$ is the spacing of successive floats. Outside the finite range it is a spacing scale, not an actual gap between finite values.
 The \emph{unit roundoff} (called machine epsilon in the lectures) is
 \[
- \varepsilon\coloneqq\frac12\ulp(1)=2^{-M-1}.
+ \varepsilon\coloneqq\frac12\ulp(1)=2^{-M-1},\qquad \varepsilon_{\mathrm{mach}}\coloneqq\ulp(1)=2^{-M}.
 \]
 \end{definition}
 \begin{figure}[!htbp]
  \centering\input{Figures/UnitInTheLastPlace.tex}
  \caption{For $M=2$, the spacing doubles when the exponent increases by one.}
 \end{figure}
+
+\begin{definition}[Absolute, Relative, and ULP Errors]
+For an approximation $\hat x\in\R$ to $x\in\R$, define
+\[
+ \begin{aligned}
+ \err_{\mathrm{abs}}(\hat x,x)&\coloneqq|\hat x-x|,\\
+ \err_{\mathrm{rel}}(\hat x,x)&\coloneqq\frac{|\hat x-x|}{|x|}\;(x\ne0),\\
+ \err_{\mathrm{ulp}}(\hat x,x)&\coloneqq\frac{|\hat x-x|}{\ulp(x)}.
+ \end{aligned}
+\]
+\end{definition}
+Absolute error may be large for large $|x|$; relative error may be large near zero. ULP error measures error on the local spacing scale.
 
 \begin{proposition}[Relative and ULP Errors]
 For $x\ne0$ and $\hat{x}\in\R$,
@@ -239,12 +237,12 @@ Let
 \]
 assuming $e_{\min}+M+3\le e_{\max}$ so such a threshold exists. Define
 \[
- m(a, b)=\begin{cases}
+ f(a, b)=\begin{cases}
  (a\oplus b)\odiv2 & (\max\{|a|, |b|\}<C)\\
  (a\odiv2)\oplus(b\odiv2) & (\max\{|a|, |b|\}\ge C).
  \end{cases}
 \]
-Then $m(a, b)=\rnd\left(\dfrac{a+b}{2}\right)$ ($a, b\in\mathbb F$).
+Then $f(a, b)=\rnd\left(\dfrac{a+b}{2}\right)$ ($a, b\in\mathbb F$).
 \end{theorem}
 \begin{proof}
 If both magnitudes are below $C\le2^{e_{\max}}$, their sum cannot exceed $\max\mathbb F$ in magnitude, since the largest float strictly below $2^{e_{\max}}$ is $(1-2^{-M-1})2^{e_{\max}}$. Thus the first formula is correctly rounded by the preceding example. Otherwise $\max(|a|, |b|)\ge C\ge2^{e_{\min}+M+3}$, so the second formula is correctly rounded. Neither selected branch overflows.

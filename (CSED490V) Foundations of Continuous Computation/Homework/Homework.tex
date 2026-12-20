@@ -91,6 +91,7 @@ In this problem, ``computable'' means Borel-computable.
        |x_m-\sqrt{k}|<k2^{-m}<2^{-n},
     \]
     proving the Borel computability of $\sqrt{k}$.
+\qedhere
 \end{problemsubparts}
 \end{solution}
 
@@ -221,14 +222,9 @@ correct order under the promise $x\ne y$.
     name $\alpha$ were arbitrary, this proves computability of
     $\exp\colon\R\to\R$.
 
-    \item The accompanying \code{Codes/Problem1.3.ipynb} implements the preceding
-    algorithm as \code{creal\_exp(x)}. It first obtains the integer
-    bound $B$ from \code{x(0)}; it then chooses $m$ using (3),
-    chooses $d$ using (4), and evaluates $P_d(\alpha(m))$ using an exact
-    rational recurrence for its terms. The returned \code{CReal}
-    computes this approximation afresh at each requested precision $n$.
-    Thus its correctness and termination follow from part~(a),
-    for every valid input approximation sequence.
+    \item See \code{Codes/Problem1.3.ipynb} for the implementation of \code{creal\_exp}.
+    It chooses $B$, $m$, and $d$ as in (a), then evaluates $P_d(\alpha(m))$ by a rational recurrence. The returned \code{CReal} performs this computation for each requested precision $n$.
+\qedhere
 \end{problemsubparts}
 \end{solution}
 
@@ -322,6 +318,7 @@ covered in class and in Problem~1.5.
     of $\tfrac12$ the algorithm chooses at $x_0$.
     Therefore $g$ is not Turing-computable as a function in the stated
     sense.
+\qedhere
 \end{problemsubparts}
 \end{solution}
 
@@ -337,50 +334,20 @@ $|x-a|<2^{-m}$ implies $|f(x)-f(a)|<2^{-n}$ for all $x\in\R$.
 \end{problem}
 
 \begin{solution}
-Let $\A$ be an oracle algorithm computing $f$. Fix an arbitrary
-$a\in\R$ and $n\in\N$. For every $i\in\Nzero$, choose a rational
-number $\alpha(i)$ with
+Let $\A$ be an oracle algorithm computing $f$. Fix $a\in\R$ and $n\in\N$, and choose a rational name $\alpha$ of $a$ satisfying
+$|\alpha(i)-a|<2^{-(i+2)}$ for every $i\in\Nzero$.
+Run $\A(\alpha,n+1)$, and let $q$ be its output. Since the computation terminates, there is an $m\in\N$ larger than every oracle index queried.
+If $|x-a|<2^{-m}$, then at every queried index $i$,
 \[
-       |\alpha(i)-a|<2^{-(i+2)}.
+ |\alpha(i)-x|\le|\alpha(i)-a|+|a-x|
+ <2^{-(i+2)}+2^{-m}<2^{-i}.
 \]
-Such rationals exist by density of $\Q$ in $\R$, even if $a$ is not
-computable. In particular $\alpha$ is a valid rational name of $a$.
-Run $\A$ on this name at precision $n+2$. By computability it halts
-with a rational result $q$ satisfying
+Hence there is a rational name $\beta$ of $x$ agreeing with $\alpha$ at every queried index (at other indices, choose any valid rational approximation).
+The two computations are identical, so $\A(\beta,n+1)=q$. Therefore
 \[
-      |q-f(a)|<2^{-(n+2)}.
+ |f(x)-f(a)|\le |f(x)-q|+|q-f(a)|<2^{-n}.
 \]
-Let $I\subseteq\Nzero$ be the finite set of oracle indices queried
-in this run. For each $i\in I$, the quantity
-$2^{-i}-|\alpha(i)-a|$ is strictly positive. Consequently, there
-exists $\delta>0$ such that
-\[
-     |x-a|<\delta
-     \quad\Longrightarrow\quad
-     |\alpha(i)-x|<2^{-i}\quad(i\in I).
-\]
-Explicitly, take
-$\delta\coloneqq\min_{i\in I}(2^{-i}-|\alpha(i)-a|)$
-when $I\ne\varnothing$, and $\delta\coloneqq1$ otherwise.
-
-For any $x\in\R$ with $|x-a|<\delta$, construct a rational name
-$\beta$ of $x$ by setting $\beta(i)=\alpha(i)$ for $i\in I$
-and choosing, for each $i\notin I$, any rational $\beta(i)$
-within $2^{-i}$ of $x$.
-This construction need not be uniformly computable: the definition
-requires $\A$ to work for every valid name.
-The names $\alpha$ and $\beta$ give identical answers to every
-query made in the first computation, so $\A(\beta, n+2)=q$.
-It follows that
-\begin{align*}
- |f(x)-f(a)|
-  &\le |f(x)-q|+|q-f(a)|\\
-  &<2^{-(n+2)}+2^{-(n+2)}=2^{-(n+1)}<2^{-n}.
-\end{align*}
-Choose $m\in\N$ with $2^{-m}<\delta$. Then
-$|x-a|<2^{-m}$ implies the required estimate for every
-$x\in\R$. Since $a$ and $n$ were arbitrary, $f$ is continuous
-on $\R$.
+Since $a$ and $n$ were arbitrary, $f$ is continuous.
 \end{solution}
 
 \par\medskip
@@ -391,13 +358,6 @@ the unit roundoff of $\mathbb F$, and
 $e_{\min}\coloneqq-2^{E-1}+2$ be the minimum exponent of $\mathbb F$.
 Let $\overline{\mathbb F}\coloneqq\mathbb F\cup\{-\infty, +\infty,
 \mathrm{NaN}\}$. Assume $E, M\ge3$. Write $e_{\max}=2^{E-1}-1$, $\Delta_{\min}=2^{e_{\min}-M}$ and $F_{\max}=\max\mathbb F$. Rounding is to nearest, ties to even.
-% The printed assignment uses \mathbb F with an overbar for the extended set.
-% Its Problem 2.1(a) evaluates gamma^{-1} at +infinity although its
-% displayed domain is finite F; the proof explains the intended extension.
-% The source assignment uses the secondary rounded-division symbol
-% \oslash throughout. The document uses the CN v15 PRIMARY symbol \odiv
-% in both the problem transcription and the solutions; only notation changes.
-% CN v15 identifies \mathbb F_{E, M}, \overline{\mathbb F}_{E, M}.
 
 \begin{problem}{2.1}
 This problem studies interesting properties of floating-point numbers and
@@ -550,6 +510,7 @@ It follows that
 $(u-h/2)^2<t<(u+h/2)^2$, hence
 $u-h/2<\sqrt t<u+h/2$. Therefore
 $\rnd(\sqrt t)=u=|x|$, as required.
+\qedhere
 \end{problemsubparts}
 \end{solution}
 
@@ -661,6 +622,7 @@ $|\rnd(u/2)|\le F_{\max}/2$; indeed $F_{\max}/2$ is
 representable and fixes itself under rounding. Hence the exact
 sum of the two halved operands has magnitude at most $F_{\max}$.
 No operation in $\hat m'$ can overflow.
+\qedhere
 \end{problemsubparts}
 \end{solution}
 
@@ -691,11 +653,6 @@ You may ignore all $\varepsilon^2$ terms as $O(\varepsilon^2)$.
 \]
 \end{problemsubparts}
 \end{problem}
-% Solutions to Problem 2.3(a),(b) intentionally withheld: (a) is impossible
-% for n=1 because |delta_1|<0 is required; (b) is false even for
-% nonzero s, e.g. (x1, x2)=(1, 1+2^{-M}) yields relative error 1 under
-% appropriately wide normal exponent ranges. Also s=0 makes the ratio
-% undefined. Do not silently amend the professor's statements.
 
 \begin{problem}{2.4}
 This problem studies an accurate method for computing the sum of floats,
@@ -883,8 +840,7 @@ $e_a=e_{\max}$ and finite $s\le F_{\max}<2a$.
 In both cases Sterbenz gives $s-a\in\mathbb F$.
 
 Finally suppose $b\ge0$ and $e_a=e_b=e$. Set
-$h\coloneqq2^{e-M}$. The integer-significand lemma in the
-Course Notes shows that $a, b$ are integer multiples of $h$
+$h\coloneqq2^{e-M}$. The integer-significand lemma shows that $a, b$ are integer multiples of $h$
 and $0\le b\le2^{e+1}-h$, including when $e=e_{\min}$
 and one or both operands are subnormal. The exact sum obeys
 $0<a+b<2^{e+2}$. Nearest rounding in this range has error
@@ -900,9 +856,6 @@ $2^{e+1}$ itself allowed only when within the finite range).
 If $e=e_{\max}$, the same-sign case cannot yield a finite
 rounded sum; thus there is no exception at the largest
 exponent. We conclude $s-a\in\mathbb F$ in every case.
-% The old proof wrongly excluded -b>2a when e_a>=e_b;
-% this is possible for subnormals, e.g. a=Delta, b=-3Delta.
-% Those cases are handled above using Hauser's theorem.
 
 \item Choose
 \[
@@ -918,16 +871,9 @@ The predecessor of $1$ is $1-2^{-M-1}$, and $a\le2^{-M-2}$. Thus $1-a$ rounds to
  \qquad r=b\ominus b'=0.
 \]
 Therefore $s+r=1\ne1+\Delta_{\min}=a+b$.
+\qedhere
 \end{problemsubparts}
 \end{solution}
-% Problem 2.5(c) is intentionally stated without a solution. For example,
-% For M>2^E-2, the required exponent sum exceeds e_max, and any
-% qualifying product overflows; E=3, M=7 is one explicit obstruction.
-% For M<=2^E-2 the statement HAS examples, e.g. write
-% t=e_min+M-1, u=floor(t/2), v=t-u and take
-% a=2^u(1+2^{-M}), b=2^v(1+2^{-M}): residual = Delta_min/2.
-% Nevertheless 5(c) has no solution here by the agreed rule: the
-% original unrestricted parameter claim is not uniformly feasible.
 
 \begin{problem}{2.6}
 This problem studies automatic analyses for bounding the range and
@@ -999,15 +945,7 @@ Use $\sqrt a-\sqrt b=(a-b)/(\sqrt a+\sqrt b)$ for $a, b>0$.
 \end{problem}
 
 \begin{solution}
-As in the latest CN, fix $\Sigma$ and abbreviate
-$\range(e, \Sigma)$ to $\range(e)$.
-Similarly, abbreviate $\err(e, \Sigma)$ to $\err(e)$. The original assignment's error operator is denoted by $\err$ here, as in the CN.
-All intervals below enclose floating-point semantics; part (b) uses
-the additional real-semantics hypothesis stated in the problem.
-Since the float semantics is defined on $\mathbb F^n$, the
-quantification over the real box $\Sigma$ is understood on
-$\Sigma\cap\mathbb F^n$, exactly as in the CN's admissible
-valuation set. This does not change the assignment's written box.
+Fix $\Sigma$ and abbreviate $\range(e,\Sigma)$ and $\err(e,\Sigma)$ to $\range(e)$ and $\err(e)$, respectively. All valuations are in $\Sigma\cap\mathbb F^n$.
 \begin{problemsubparts}
 \item Let
 $\range(e_i)=[a_i, b_i]$ and define
@@ -1026,8 +964,8 @@ Set
 Indeed, if $u_i=\llbracket e_i\rrbracket(\sigma)$, then
 $u_i\in[a_i, b_i]$. The ordinary real product of two numbers in
 these intervals belongs to $[L, U]$ (the extrema of a bilinear
-function on a rectangle occur at its corners). The CN
-monotonicity theorem therefore gives
+function on a rectangle occur at its corners). The
+monotonicity of rounding therefore gives
 $\rnd(L)\le\rnd(u_1u_2)\le\rnd(U)$, as required.
 
 For the square root, write $\range(e_1)=[a, b]$
@@ -1049,22 +987,21 @@ $U_i\coloneqq\max\{|a_i|, |b_i|\}$.
 For multiplication, define
 \[
  \boxed{\err(e_1\times e_2)
- \coloneqq U_1E_2+U_2E_1+E_1E_2
+ \coloneqq U_1E_2+U_2E_1
  +\tfrac12\ulp(U_1U_2).}
  \tag{3}
 \]
 To justify it, write $u_i=\llbracket e_i\rrbracket(\sigma)$
 and $v_i=\llbracket e_i\rrbracket_{\mathrm r}(\sigma)$.
-Then $|u_i|\le U_i$ and $|u_i-v_i|\le E_i$, so
-$|v_i|\le U_i+E_i$. Therefore
+Then $|u_i|,|v_i|\le U_i$ by the additional hypothesis, and $|u_i-v_i|\le E_i$. Therefore
 \[
  \begin{aligned}
  |u_1u_2-v_1v_2|
  &\le |u_1||u_2-v_2|+|u_1-v_1||v_2|\\
- &\le U_1E_2+E_1(U_2+E_2).
+ &\le U_1E_2+U_2E_1.
  \end{aligned}
 \]
-The real product has $|u_1u_2|\le U_1U_2$; by the CN
+The real product has $|u_1u_2|\le U_1U_2$; by the
 rounding bound,
 $|\rnd(u_1u_2)-u_1u_2|\le\tfrac12\ulp(U_1U_2)$.
 The triangle inequality proves (3).
@@ -1072,8 +1009,12 @@ The triangle inequality proves (3).
 For the square root, let $\range(e_1)=[a, b]$
 and $b\ge0$. One sound definition is
 \[
- \boxed{\err(\sqrt{e_1})
- \coloneqq\sqrt{E_1}+\tfrac12\ulp(\sqrt b).}
+ H\coloneqq\begin{cases}
+ \min\{\sqrt{E_1},E_1/(2\sqrt a)\}&(a>0),\\
+ \sqrt{E_1}&(a\le0),
+ \end{cases}
+ \qquad
+ \boxed{\err(\sqrt{e_1})\coloneqq H+\tfrac12\ulp(\sqrt b).}
  \tag{4}
 \]
 Indeed, $u=\llbracket e_1\rrbracket(\sigma)\in[0, b]$,
@@ -1085,15 +1026,15 @@ For $u, v\ge0$ with $u+v>0$,
  =\frac{|u-v|}{\sqrt u+\sqrt v}
  \le\sqrt{|u-v|}\le\sqrt{E_1};
 \]
-If $u=v=0$, the desired inequality holds directly; if exactly one is zero, the displayed estimate is an equality. The rounding of $\sqrt u$ contributes at most
+If $u=v=0$, the estimate holds directly. If $a>0$, then $u,v\ge a$, so the denominator is at least $2\sqrt a$. Thus $|\sqrt u-\sqrt v|\le H$. The rounding of $\sqrt u$ contributes at most
 $\tfrac12\ulp(\sqrt u)\le\tfrac12\ulp(\sqrt b)$,
 which proves (4). Both (3) and (4) are conservative rather than
 necessarily sharp.
 
-\item The provided \code{Codes/Problem2.6.ipynb} implements (1)--(4) by recursion
+\item The notebook implements (1), (2), and conservative error bounds by recursion
 over the expression tree, in addition to the given constant, variable,
 negation, and addition cases. The binary64 range functions use actual
-floating-point operations for endpoints; the error function converts
+floating-point operations for endpoints; the error function (which does not assume that real semantics lies in the computed range) retains the extra term $E_1E_2$ in the product bound, uses $\sqrt{E_1}$ in the square-root bound, and converts
 those endpoints exactly to rationals and forms all bounds with rational
 arithmetic. The notebook refines the provided \code{sqrt\_rational()} helper:
 integer square roots now give a certified \emph{rational upper
@@ -1128,10 +1069,10 @@ method has a smaller upper bound in each case because it requires
 fewer separately rounded products and handles accumulated terms
 within one nested expression. The separate power construction adds
 rounding errors and independently propagated interval widths.
+\qedhere
 \end{problemsubparts}
 \end{solution}
 
-% Homework 3: the following conventions apply to Problems 3.1--3.5.
 \par\medskip
 For Problems 3.1--3.5, let $C([a, b])$ denote the continuous real-valued functions on $[a, b]$ ($a<b$), and put $\|g\|_\infty=\displaystyle\max_{x\in[a, b]}|g(x)|$. Let $P_n$ be the space of real polynomials of degree at most $n$ ($n\in\Nzero$). For $f\in C([a, b])$, denote its minimax polynomial in $P_n$ by $p_n^*$.
 
@@ -1195,6 +1136,7 @@ Express $\alpha, \beta$ in terms of $a, b, c$ and $f$. The existence and uniquen
  \boxed{\alpha=\frac{f(b)-f(a)}{b-a}, \quad
  \beta=\frac{f(c)+f(a)+\alpha(c-a)}{2}.}
 \]
+\qedhere
 \end{problemsubparts}
 \end{solution}
 
@@ -1214,6 +1156,7 @@ Show that $p_2^*(x)=(\cos c)x$.
 \begin{problemsubparts}
 \item If $p=p_n^*$, then $q(x)=-p(-x)$ lies in $P_n$ and $\|f-q\|_\infty=\|f-p\|_\infty$ by oddness of $f$ and symmetry of the interval. Uniqueness implies $p=q$. An odd constant is zero, and an odd polynomial in $P_{2n}$ lies in $P_{2n-1}$. Hence the optimum over $P_{2n}$ is attainable in $P_{2n-1}$, and uniqueness gives the claimed equality.
 \item Put $p(x)=x\cos c$ and $r(x)=\sin x-p(x)$. On $[0, 1]$, $r'(x)=\cos x-\cos c$ is positive on $[0, c)$ and negative on $(c, 1]$. Since $r(0)=0$, $r(c)>0$. The defining equation for $c$ gives $r(1)=-r(c)$. By oddness, $|r(x)|\le r(c)$ on $[-1, 1]$, and $-1, -c, c, 1$ form an alternating set with residuals $r(c), -r(c), r(c), -r(c)$. The Alternation Theorem for $P_2$ proves $p=p_2^*$.
+\qedhere
 \end{problemsubparts}
 \end{solution}
 
@@ -1233,7 +1176,7 @@ In the homogeneous system, $E\ne0$ forces $n+1$ distinct roots of $p\in P_n$, a 
  0\le\|f-p\|_{\infty, G}-\err_f^n(G)
  \le\|f-p\|_{\infty, G}-\err_f^n(X).
 \]
-Thus stop when the last difference is at most $\Delta$. The finite-set error strictly increases at every nonterminal exchange (Remez Error Bounds in the CN); as there are finitely many reference sets, the exact grid algorithm terminates. In the numerical implementation, the minimum absolute reference residual is used as a lower estimate when the signs alternate, and arithmetic stagnation is reported rather than claimed as convergence.
+Thus stop when the last difference is at most $\Delta$. The finite-set error strictly increases at every nonterminal exchange (Remez Error Bounds); as there are finitely many reference sets, the exact grid algorithm terminates. In the numerical implementation, the minimum absolute reference residual is used as a lower estimate when the signs alternate, and arithmetic stagnation is reported rather than claimed as convergence.
 \item With $\Delta=10^{-12}$, the notebook computes the following grid errors for the minimax and Taylor approximations to $\sin$ on $[-1, 1]$.
 \[
 \begin{array}{@{}rcc@{}}
@@ -1248,6 +1191,7 @@ Thus stop when the last difference is at most $\Delta$. The finite-set error str
 \end{array}
 \]
 The coefficients and residual plots are recorded in the notebook. The alternating extrema explain optimality in the limit of the exact exchange method. The computed errors and stopping criterion concern the finite grid and working precision, not a certified continuous maximum. Problem 3.3 explains the agreement between consecutive odd and even degrees.
+\qedhere
 \end{problemsubparts}
 \end{solution}
 
@@ -1261,12 +1205,17 @@ By oddness it suffices to approximate $\sinh a$ for $a=|x|$. For $0<a<1$, evalua
 \]
 For larger finite inputs below the overflow cutoff, choose $k$ by rounding $a\otimes\rnd(1/\ln2)$ to an integer. Reduce the argument using Cody--Waite splitting:
 \[
- C_{\mathrm h}=0.6875, \quad C_{\mathrm l}=\rnd(\ln2-C_{\mathrm h}),
+ \hat C_{\mathrm{hi}}=0.6875, \quad \hat C_{\mathrm{lo}}=\rnd(\ln2-\hat C_{\mathrm{hi}}),
 \]
 \[
- \hat r=(a\ominus(C_{\mathrm h}\otimes k))\ominus(C_{\mathrm l}\otimes k).
+ \hat r=(a\ominus(\hat C_{\mathrm{hi}}\otimes k))\ominus(\hat C_{\mathrm{lo}}\otimes k).
 \]
-The high part has few significant bits, making $C_{\mathrm h}k$ exact for the relevant integers. Evaluate the degree-five Taylor approximation to $\exp$ at $\hat r$ and $-\hat r$, then reconstruct using
+The high part has few significant bits, making $\hat C_{\mathrm{hi}}k$ exact for the relevant integers. Share the even and odd terms of the degree-five Taylor polynomial:
+\[
+ E(r)=r^2\left(\frac1{2!}+\frac{r^2}{4!}\right),\qquad
+ O(r)=r+r^3\left(\frac1{3!}+\frac{r^2}{5!}\right).
+\]
+Use $1+E(\hat r)\pm O(\hat r)$ to approximate $e^{\pm\hat r}$, then reconstruct using
 \[
  \sinh a=2^{k-1}e^r-2^{-k-1}e^{-r}, \qquad r=a-k\ln2.
 \]
@@ -1277,10 +1226,68 @@ The implementation uses only the prescribed operations and constants; the cutoff
 \begin{array}{@{}rc@{}}
 \toprule
 \text{Float distance}&\text{Number of inputs}\\\midrule
-0&61, 750\\1&1, 740\\\bottomrule
+0&61, 684\\1&1, 806\\\bottomrule
 \end{array}
 \]
-The maximum floating-point and integer operation counts are 31 and 9, respectively. All 63, 490 tested inputs (including signed zeros and infinities, excluding NaNs) have distance at most one. The distance here is the evaluator's number of representable steps between two floats, not the real-valued ULP-error ratio.
+The maximum floating-point and integer operation counts are 23 and 9, respectively. All 63, 490 tested inputs (including signed zeros and infinities, excluding NaNs) have distance at most one. The distance here is the evaluator's number of representable steps between two floats, not the real-valued ULP-error ratio.
+\end{solution}
+
+
+\begin{problem}{3.6}
+This problem studies a table-based method for computing $\exp$.
+Let $M\in\N$ with $M>0$, and $C\coloneqq(\ln 2)/2^M$.
+For $x\in\R$, let
+\[
+ k\coloneqq\operatorname{round}(x/C),\qquad r\coloneqq x-Ck,
+\]
+where $\operatorname{round}(t)$ denotes the nearest integer to $t\in\R$.
+Write $k=2^M i+j$ for $i,j\in\Z$ with $0\le j<2^M$.
+Assume all operations are exact over the reals unless otherwise stated.
+\begin{problemsubparts}
+\item Show that $\exp(x)=2^i2^{j/2^M}\exp(r)$ and $|r|\le C/2$.
+Based on this, write pseudocode for approximating $\exp(x)$ using a precomputed table $T$ with $2^M$ entries and the minimax polynomial $P$ for $\exp$ over $[-C/2,C/2]$ of degree at most $D$, where $D\in\N$ is given. Define $T$, and describe the range reduction and reconstruction steps.
+\item Consider the setup of (a). Suppose that we instead use $C\coloneqq1/2^M$. Express $\exp(x)$ in terms of $i,j,r$ as in (a). Explain briefly why the choice $C\coloneqq(\ln2)/2^M$ is preferable for efficient reconstruction in floating-point arithmetic.
+\item Consider the setup of (a). Suppose that we use the Taylor polynomial $p_D$ of degree $D$ at $0$ instead of a minimax polynomial. Show that $|\exp(r)-p_D(r)|\le 1/2^{M(D+1)}$ for every possible $r$.
+If we increase $M$ to $\alpha M$ ($\alpha\in\N$, $\alpha>1$), what is the smallest degree $D'$ that does not increase the above error bound? Express $D'+1$ in terms of $D+1$ and $\alpha$.
+\begin{hint}Use $\exp(r)-p_D(r)=\exp(\xi)r^{D+1}/(D+1)!$ for some $\xi$ with $|\xi|\le|r|$, and use $\ln2\le1$.\end{hint}
+\end{problemsubparts}
+\end{problem}
+\begin{solution}
+\begin{problemsubparts}
+\item Since $x=Ck+r=(i+j/2^M)\ln2+r$,
+\[
+ \exp(x)=2^i2^{j/2^M}\exp(r),\qquad
+ |r|=C|x/C-k|\le C/2.
+\]
+Precompute $T[j]\coloneqq2^{j/2^M}$ ($j=0,\dots,2^M-1$) and the coefficients of $P$. The algorithm is
+\[
+ \begin{aligned}
+ k&\gets\operatorname{round}(x/C),\quad r\gets x-Ck,\\
+ i&\gets\lfloor k/2^M\rfloor,\quad j\gets k-2^Mi,\\
+ &\text{return }2^i T[j]P(r).
+ \end{aligned}
+\]
+The first two lines reduce the argument to $[-C/2,C/2]$; the last reconstructs the approximation.
+\item For $C=1/2^M$, we have $x=i+j/2^M+r$, so
+\[
+ \exp(x)=e^i e^{j/2^M}\exp(r).
+\]
+With the original choice, multiplication by $2^i$ can be implemented by adjusting the binary exponent (subject to the representable range and subnormal rounding), whereas the factor $e^i$ generally requires an additional approximation.
+\item Taylor's theorem gives, for some $|\xi|\le|r|$,
+\[
+ |e^r-p_D(r)|=\frac{e^\xi |r|^{D+1}}{(D+1)!}
+ \le\frac{2(2^{-M-1})^{D+1}}{(D+1)!}
+ \le 2^{-M(D+1)}.
+\]
+Here $|r|\le C/2\le2^{-M-1}$ and $e^{|r|}<2$.
+The new bound is no larger exactly when
+$\alpha M(D'+1)\ge M(D+1)$. Thus the smallest nonnegative degree satisfies
+\[
+ \boxed{D'+1=\left\lceil\frac{D+1}{\alpha}\right\rceil.}
+\]
+If the new degree is required to be positive, take the maximum of this expression and $2$.
+\qedhere
+\end{problemsubparts}
 \end{solution}
 
 \begin{problem}{4.1}
@@ -1312,7 +1319,7 @@ This problem studies forward-mode and reverse-mode automatic differentiation. It
 \end{problem}
 \begin{solution}
 \begin{problemsubparts}
-\item For a scalar primitive $f$, the local JVP is $Df(\mathbf x)\dot{\mathbf x}$, and the VJP with scalar seed $\bar y$ is $\bar yDf(\mathbf x)$. Thus the respective rules for identity, addition, multiplication and square root are
+\item For a scalar primitive $f$, $\operatorname{JVP}(f,\mathbf x,\dot{\mathbf x})=Df(\mathbf x)\dot{\mathbf x}$ and $\operatorname{VJP}(f,\mathbf x,\bar y)=\bar yDf(\mathbf x)$. Thus the respective rules for identity, addition, multiplication and square root are
 \[
 \begin{array}{@{}lll@{}}
 \toprule
@@ -1325,11 +1332,12 @@ x_1x_2&x_2\dot x_1+x_1\dot x_2&(\bar y x_2\ \bar y x_1)\\
 \]
 The square-root rule applies at differentiable inputs $x>0$. For softmax $\mathbf s(\mathbf x)$, $s_i=e^{x_i}/\sum_j e^{x_j}$ and
 \[
- \partial_j s_i=s_i(\delta_{ij}-s_j), \qquad D\mathbf s=\operatorname{diag}(\mathbf s)-\mathbf s\mathbf s^{\mathrm T}.
+ \frac{\partial s_i}{\partial x_j}=s_i(\delta_{ij}-s_j), \qquad D\mathbf s=\operatorname{diag}(\mathbf s)-\mathbf s\mathbf s^{\mathrm T}.
 \]
 The symmetric Jacobian gives the same coordinate formula for a tangent or a cotangent seed $\mathbf w$: $s_i(w_i-\mathbf s^{\mathrm T}\mathbf w)$. The notebook evaluates this in linear time without constructing the matrix.
 \item First version the assigned variables, preserving each operand value before overwriting it. Seed the differentiated input with tangent $1$ and other inputs with $0$. For each primal assignment, append its local JVP with the corresponding primal values and tangents. Return the tangent of \code{RET}. Induction over the assignments using the Chain Rule proves correctness.
 \item Evaluate the versioned primal program, initialize all adjoints to zero except the return value, which has adjoint $1$. Traverse the assignments in reverse order. Each local VJP gives contributions to its operands; add each occurrence separately, including repeated operands. After processing all assignments, the adjoint of the differentiated input is the desired partial derivative by reverse-mode correctness. All generated variables use fresh names beginning with \code{D}. The notebook retains the supplied program representation and interpreter; its transformations concern primal programs and differentiable inputs.
+\qedhere
 \end{problemsubparts}
 \end{solution}
 
@@ -1340,7 +1348,7 @@ This problem studies the cheap gradient principle and its application. A straigh
 \]
 where $\circ_k\in\{+,-, \times,/\}$, and each operand is a real constant, an input $x_i$, or a variable $v_j$ with $j<k$. Such $P$ uses $L$ operations and computes $v_L$; more generally it computes $r$ if $r$ is the value of some $v_k$. Assume no division by zero occurs.
 \begin{problemsubparts}
-\item Let $f\colon\R^n\to\R$. Suppose $P$ uses $L$ operations and computes $f(\mathbf x)$, where $\mathbf x=(x_1, \dots, x_n)^{\mathrm T}$ denotes the coordinate column vector. Show that a straight-line program with the same inputs uses at most $5L$ operations and computes $f(\mathbf x), \partial_1f(\mathbf x), \dots, \partial_nf(\mathbf x)$.
+\item Let $f\colon\R^n\to\R$. Suppose $P$ uses $L$ operations and computes $f(\mathbf x)$, where $\mathbf x=(x_1, \dots, x_n)$ denotes the coordinate column vector. Show that a straight-line program with the same inputs uses at most $5L$ operations and computes $f(\mathbf x), \partial_1f(\mathbf x), \dots, \partial_nf(\mathbf x)$.
 \begin{hint}Use reverse-mode AD. For $v_k=a_k/b_k$, the local partial derivatives are $1/b_k$ and $-v_k/b_k$.\end{hint}
 \item Let $n\ge2$ and $\mathbf X=(x_{ij})\in\R^{n\times n}$. Suppose $P$ uses $L$ operations and computes $\det\mathbf X$. Show that a straight-line program with the same inputs uses at most $5L+n^2$ operations and computes all entries of $\mathbf X^{-1}$ whenever $\det\mathbf X\ne0$.
 \begin{hint}Let $\mathbf C=(C_{ij})$, where $C_{ij}=(-1)^{i+j}\det\mathbf X^{(ij)}$ and $\mathbf X^{(ij)}$ is obtained by deleting row $i$ and column $j$. You may use $\det\mathbf X=\displaystyle\sum_{j=1}^n x_{ij}C_{ij}$ and $\mathbf X^{-1}=\mathbf C^{\mathrm T}/\det\mathbf X$ when $\det\mathbf X\ne0$.\end{hint}
@@ -1360,12 +1368,13 @@ where $\circ_k\in\{+,-, \times,/\}$, and each operand is a real constant, an inp
 /&t=d/b, \ \bar a\gets\bar a+t, \ \bar b\gets\bar b-tv&4\\\bottomrule
 \end{array}
 \]
-The division rule reuses the already computed quotient $v$. When operands coincide, the updates are performed successively. The Chain Rule gives the input adjoints $\partial_i f$. Each update can be emitted as a new straight-line assignment (the old adjoint is a constant or a previously computed value). The first reverse step at the output has $d=1$ and zero prior adjoints, so it uses at most three operations: for division compute $t=1/b$, use $t$ directly for the first contribution, and compute $0-tv$ for the second; addition, subtraction and multiplication use at most two. If both operands are the same, the division case needs at most three operations using $t-tv$. This saves at least one operation relative to $4L$, which permits an explicit $0+0$ assignment for any input whose derivative was never assigned. If the output is an earlier node, omit the irrelevant reverse suffix and use the same argument. Thus at most $L+4L=5L$ operations suffice, including explicit zero outputs.
+The division rule reuses the already computed quotient $v$. When operands coincide, the updates are performed successively. The Chain Rule gives the input adjoints $\partial_i f$. Each update can be emitted as a new straight-line assignment (the old adjoint is a constant or a previously computed value). The first reverse step at the output has $d=1$ and zero prior adjoints, so it uses at most three operations: for division compute $t=1/b$, use $t$ directly for the first contribution, and compute $0-tv$ for the second; addition, subtraction and multiplication use at most two. If both operands are the same, the division case needs at most three operations using $t-tv$. This saves at least one operation relative to $4L$, which permits one shared $0+0$ assignment for the derivatives of all unused inputs. If the output is an earlier node, omit the irrelevant reverse suffix and use the same argument. Thus at most $L+4L=5L$ operations suffice, including explicit zero outputs.
 \item Fix $i, j$. Cofactor expansion in row $i$ gives $\partial(\det\mathbf X)/\partial x_{ij}=C_{ij}$, because each cofactor in that row is independent of the row entries. By (a), compute $\det\mathbf X$ and every $C_{ij}$ in at most $5L$ operations. For nonsingular $\mathbf X$,
 \[
  (\mathbf X^{-1})_{ij}=\frac{C_{ji}}{\det\mathbf X}.
 \]
 Exactly $n^2$ additional divisions suffice, giving the requested upper bound $5L+n^2$.
+\qedhere
 \end{problemsubparts}
 \end{solution}
 
@@ -1390,7 +1399,8 @@ This problem studies the Box--Muller Method. Let $U_1, U_2\sim\Unif(0, 1)$ be in
 \[
  f_{X_1, X_2}(x_1, x_2)=\frac{e^{-(x_1^2+x_2^2)/2}}{2\pi}=\phi(x_1)\phi(x_2).
 \]
-The omitted ray has Lebesgue measure zero, so the joint law factors into two independent standard normal laws.
+
+\qedhere
 \end{problemsubparts}
 \end{solution}
 
@@ -1439,6 +1449,7 @@ This is the unique global minimizer.
  =\frac{aQ(a)}{\phi(a)}\frac{\lambda^*}{a}e^{-(\lambda^*-a)^2/2}.
 \]
 By the hint, the first factor tends to $1$. The optimality equation gives $\lambda^*-a=1/\lambda^*\to0$, and $\lambda^*/a\to1$. Thus the second acceptance probability tends to $1$. The limits are $\boxed{0\text{ and }1}$, respectively, so the optimized proposal is asymptotically far more efficient.
+\qedhere
 \end{problemsubparts}
 \end{solution}
 

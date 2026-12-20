@@ -30,7 +30,6 @@ Increasing $N$ trades storage for a smaller approximation interval. Accurate arg
  \caption{Reduction by periodicity and reflection, followed by a table lookup at the nearest grid point.}
 \end{figure}
 
-\courseheading{Floating-Point Implementations}
 Consider the exact reduction
 \[
  r=x-Ck, \quad k=\operatorname{int}(x/C),
@@ -54,16 +53,16 @@ The latter uses $|r|/\ulp(r)\le1/\varepsilon$. Cancellation amplifies product er
 \begin{algorithm}[Cody--Waite Method]
 Choose $M'\in\{0, \dots, M\}$. Store the high part with at most $M'+1$ significant binary digits and the low part in the target format:
 \[
- \hat C_{\mathrm h}=\rnd_{E, M'}(C), \quad \hat C_{\mathrm l}=\rnd_{E, M}(C-\hat C_{\mathrm h}).
+ \hat C_{\mathrm{hi}}=\rnd_{E, M'}(C), \quad \hat C_{\mathrm{lo}}=\rnd_{E, M}(C-\hat C_{\mathrm{hi}}).
 \]
 For $M'=0$, extend the format to one significant binary digit (no nonzero subnormal values); use nearest rounding with ties to the larger magnitude. Assume finite parts. Compute
 \[
- \hat r=(x\ominus(\hat C_{\mathrm h}\otimes k))\ominus(\hat C_{\mathrm l}\otimes k).
+ \hat r=(x\ominus(\hat C_{\mathrm{hi}}\otimes k))\ominus(\hat C_{\mathrm{lo}}\otimes k).
 \]
 \end{algorithm}
 If $|k|<2^{M-M'}$, its integer significand has at most $M-M'$ significant bits. The product with the high part has at most $(M'+1)+(M-M')=M+1$ significant bits. Provided its exponent range permits exact representation (including the subnormal condition), the product is exact. A zero product is exact. The first subtraction is exact whenever Sterbenz's condition holds or exactness is otherwise established.
 
-Put $d=C-\hat C_{\mathrm h}$. In the normal range, $|d|\le2^{-M'-1}|C|$. If low-part rounding and its product are normal, the low product equals $dk(1+\delta_1)(1+\delta_2)$. Assuming the first product and subtraction exact, the exact argument $r'$ of final rounding satisfies
+Put $d=C-\hat C_{\mathrm{hi}}$. In the normal range, $|d|\le2^{-M'-1}|C|$. If low-part rounding and its product are normal, the low product equals $dk(1+\delta_1)(1+\delta_2)$. Assuming the first product and subtraction exact, the exact argument $r'$ of final rounding satisfies
 \[
  |r'-r|\le|Ck|2^{-M'-1}(2\varepsilon+\varepsilon^2).
 \]
@@ -87,13 +86,13 @@ The final $1$ comes from final rounding; all exactness and normal-range assumpti
 \begin{algorithm}[Cody--Waite with Fast2Sum]
 Use the two parts above and compute
 \[
- (\hat r_{\mathrm h}, \hat r_{\mathrm l})=\fasttwosum(x\ominus(\hat C_{\mathrm h}\otimes k), -(\hat C_{\mathrm l}\otimes k)).
+ (\hat r_{\mathrm{hi}}, \hat r_{\mathrm{lo}})=\FastTwoSum(x\ominus(\hat C_{\mathrm{hi}}\otimes k), -(\hat C_{\mathrm{lo}}\otimes k)).
 \]
 Exchange the operands if necessary to satisfy the exponent ordering of Fast2Sum.
 \end{algorithm}
-Assuming the first product and subtraction exact and Fast2Sum's hypotheses satisfied, $\hat r_{\mathrm h}+\hat r_{\mathrm l}=r'$ exactly. Hence
+Assuming the first product and subtraction exact and Fast2Sum's hypotheses satisfied, $\hat r_{\mathrm{hi}}+\hat r_{\mathrm{lo}}=r'$ exactly. Hence
 \[
- \err_{\mathrm{ulp}}(\hat r_{\mathrm h}+\hat r_{\mathrm l}, r)\le\frac{|Ck|}{|r|}\frac{2+\varepsilon}{2^{M'+1}}.
+ \err_{\mathrm{ulp}}(\hat r_{\mathrm{hi}}+\hat r_{\mathrm{lo}}, r)\le\frac{|Ck|}{|r|}\frac{2+\varepsilon}{2^{M'+1}}.
 \]
 The benefit is lost if the pair is immediately rounded to one float. Subsequent evaluation must support arithmetic on pairs. Under the respective hypotheses, the leading ULP-error bounds are:
 \begin{center}

@@ -68,9 +68,9 @@ with $F(x)=0$ for $x<0$. Its quantile has no simple closed formula, but $p(0)=e^
 \end{example}
 
 \begin{algorithm}[Poisson Inversion Sampling]
-Given $\lambda>0$, draw $U\sim\Unif(0, 1)$ and initialize $k=0$, $p=e^{-\lambda}$, $s=p$. While $U>s$, perform, in order,
+Given $\lambda>0$, draw $U\sim\Unif(0, 1)$ and initialize $k\gets0$, $q\gets e^{-\lambda}$, $s\gets q$. While $U>s$, perform, in order,
 \[
- k\gets k+1, \qquad p\gets\frac{\lambda p}{k}, \qquad s\gets s+p.
+ k\gets k+1, \qquad q\gets\frac{\lambda q}{k}, \qquad s\gets s+q.
 \]
 Return $k$.
 \end{algorithm}
@@ -78,11 +78,10 @@ Return $k$.
  \centering\input{Figures/PoissonSampling.tex}
  \caption{Poisson inversion ($\lambda=2$). The cumulative sum first reaches the level $u=0.55$ at $k=2$. Each jump has size $p(k)$.}
 \end{figure}
-In exact arithmetic the invariant is $p=p(k)$, $s=F(k)$. Since $F(k)\to1$ and $U<1$ a.s., the loop terminates at the smallest $k$ with $F(k)\ge U$. This is inversion sampling. In floating-point arithmetic $p(0)$ may underflow or $s$ may stagnate below $1$; the naive loop may then fail to terminate. Ideal correctness does not guarantee accuracy or termination in finite precision.
+In exact arithmetic the invariant is $q=p(k)$, $s=F(k)$. Since $F(k)\to1$ and $U<1$ a.s., the loop terminates at the smallest $k$ with $F(k)\ge U$. This is inversion sampling. In floating-point arithmetic $p(0)$ may underflow or $s$ may stagnate below $1$; the naive loop may then fail to terminate. Ideal correctness does not guarantee accuracy or termination in finite precision.
 
 Inversion sampling is not always convenient. The normal CDF involves an integral without an elementary antiderivative, and its quantile has no elementary closed form. One may approximate the CDF and quantile by polynomials, or use transformation or rejection sampling.
 
-\courseheading{Transformation Sampling}
 Here $X\sim f$ means that $X$ has density $f$ (also for random vectors).
 \begin{figure}[!htbp]
  \centering\input{Figures/TransformationSampling.tex}
@@ -97,7 +96,7 @@ Let $\Omega\subseteq\R^n$ be open, $\mathbf X\in\Omega$ a.s. with density $p$, a
 and zero outside $\mathbf T(\Omega)$.
 \end{theorem}
 \begin{proof}
-By the inverse function theorem and injectivity, $\mathbf T$ is a $C^1$ diffeomorphism onto its open image. For Borel $A\subseteq\mathbf T(\Omega)$,
+By the inverse function theorem and injectivity, $\mathbf T^{-1}$ is continuously differentiable on the open image $\mathbf T(\Omega)$. For Borel $A\subseteq\mathbf T(\Omega)$,
 \[
  \begin{aligned}
  \Prob(\mathbf Y\in A)&=\Prob(\mathbf X\in\mathbf T^{-1}(A))\\
@@ -123,9 +122,9 @@ Draw independent $U_1, U_2\sim\Unif(0, 1)$ and return
 Then $X, Y$ are independent standard normal variables.
 \end{algorithm}
 \begin{proof}
-The transformation $\mathbf T$ maps $(0, 1)^2$ bijectively onto the plane minus the nonnegative horizontal ray (a null set). Put $r=\sqrt{-2\ln u_1}$ and $\theta=2\pi u_2$. The polar map has determinant $r$, while
+The transformation $\mathbf T$ maps $(0, 1)^2$ bijectively onto the plane minus the nonnegative horizontal ray (a null set). At the input vector $\mathbf u$, put $r=\sqrt{-2\ln u_1}$ and $\theta=2\pi u_2$. The polar map has determinant $r$, while
 \[
- \frac{\dd r}{\dd u_1}=-\frac1{u_1r}, \qquad\frac{\dd\theta}{\dd u_2}=2\pi\Rightarrow|\det D\mathbf T(u_1, u_2)|=\frac{2\pi}{u_1}.
+ \frac{\dd r}{\dd u_1}=-\frac1{u_1r}, \qquad\frac{\dd\theta}{\dd u_2}=2\pi\Rightarrow|\det D\mathbf T(\mathbf u)|=\frac{2\pi}{u_1}.
 \]
 The input density is $1$. Since $u_1=e^{-(x^2+y^2)/2}$, the output density a.e. is
 \[
@@ -163,11 +162,14 @@ Given $X=x$ with $g(x)>0$, acceptance has probability $f(x)/(cg(x))$. Thus
 \[
  \Prob(\text{accept})=\int_{\{g>0\}}g(x)\frac{f(x)}{cg(x)}\, \dd x=\frac1c.
 \]
-For Borel $S$, the joint probability of acceptance and $X\in S$ is $c^{-1}\int_S f(x)\, \dd x$. The returned $Z$ therefore satisfies
-\[
- \Prob(Z\in S)=\sum_{k=0}^\infty(1-1/c)^k\frac1c\int_S f(x)\, \dd x=\int_S f(x)\, \dd x.
-\]
 Independence gives $\Prob(N>k)=(1-1/c)^k\to0$ and $\Exp(N)=\displaystyle\sum_{k=0}^\infty\Prob(N>k)=c$.
+Let $Z$ be the returned sample. For a Borel set $S$, conditioning on the first trial gives
+\[
+ \Prob(Z\in S)=\frac1c\int_S f(x)\,\dd x+
+ \left(1-\frac1c\right)\Prob(Z\in S).
+\]
+Hence $\Prob(Z\in S)=\displaystyle\int_S f(x)\,\dd x$.
+
 \end{proof}
 
 \begin{example}[Normal Sampling with a Cauchy Proposal]
