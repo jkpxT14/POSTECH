@@ -1,0 +1,221 @@
+\section{Sampling Distributions}
+Statistical inference uses observed data to learn about a fixed population parameter. The sampling distribution describes the variation of a statistic over repeated random samples and supplies the probability model for estimation and testing.
+
+\begin{definition}[Random Sample and Statistic]
+A random sample $X_1, \dots, X_n$ consists of independent and identically distributed random variables drawn from a population. A \emph{statistic} is a function of the sample that does not involve unknown population parameters. Its distribution is called a \emph{sampling distribution}.
+\end{definition}
+\begin{notation}
+Use uppercase letters for random variables and statistics and lowercase letters for observed values. A population parameter (such as $\mu$, $\sigma^2$ or $p$) is fixed, not a statistic.
+\end{notation}
+
+\begin{definition}[Sample Statistics]
+Let $X_1, \dots, X_n$ be a random sample.
+\begin{align*}
+ \bar X&=\frac1n\sum_{i=1}^n X_i,
+ &S^2&=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2\quad(n\ge2), \\
+ S&=\sqrt{S^2},
+ &R&=X_{(n)}-X_{(1)}.
+\end{align*}
+Here $X_{(1)}\le\cdots\le X_{(n)}$ are the ordered observations. The sample median is $X_{((n+1)/2)}$ if $n$ is odd, and $(X_{(n/2)}+X_{(n/2+1)})/2$ if $n$ is even. A sample mode is an observation with greatest frequency (ties are possible).
+\end{definition}
+
+\begin{proposition}[Computational Formula and Transformation]
+For observed data,
+\[
+ s^2=\frac{\sum_{i=1}^n x_i^2-n\bar x^2}{n-1}
+ =\frac{n\sum_{i=1}^n x_i^2-(\sum_{i=1}^n x_i)^2}{n(n-1)}.
+\]
+If $y_i=ax_i+b$, then $\bar y=a\bar x+b$, $s_y^2=a^2s_x^2$, $s_y=|a|s_x$ and $r_y=|a|r_x$.
+\end{proposition}
+\begin{proof}
+Expand $\sum_i(x_i-\bar x)^2=\sum_i x_i^2-n\bar x^2$. For transformed data, $y_i-\bar y=a(x_i-\bar x)$; substitution gives the variance relation. The range scales by $|a|$.
+\end{proof}
+
+\begin{theorem}[Mean and Variance of Sample Statistics]
+For a random sample from a population with mean $\mu$ and finite variance $\sigma^2$,
+\[
+ \Exp(\bar X)=\mu, \qquad \Var(\bar X)=\frac{\sigma^2}{n}, \qquad
+ \Exp(S^2)=\sigma^2.
+\]
+\end{theorem}
+\begin{proof}
+The first two follow by linearity and independence. Using $\sum_i(X_i-\bar X)=0$,
+\[
+ \sum_{i=1}^n(X_i-\bar X)^2
+ =\sum_{i=1}^n(X_i-\mu)^2-n(\bar X-\mu)^2.
+\]
+Taking expectations gives $(n-1)\Exp(S^2)=n\sigma^2-\sigma^2$.
+In contrast, division by $n$ gives expectation $(n-1)\sigma^2/n$.
+\end{proof}
+
+\begin{theorem}[Sampling Distribution of the Sample Mean]
+If $X_1, \dots, X_n\overset{\mathrm{i.i.d.}}{\sim}\Normal(\mu, \sigma^2)$, then
+\[
+ \bar X\sim\Normal\left(\mu, \frac{\sigma^2}{n}\right), \qquad
+ Z=\frac{\bar X-\mu}{\sigma/\sqrt n}\sim\Normal(0, 1).
+\]
+For the sum, $\sum_i X_i\sim\Normal(n\mu, n\sigma^2)$.
+\end{theorem}
+
+\begin{theorem}[Central Limit Theorem]
+Let $X_1, X_2, \dots$ be i.i.d. with mean $\mu$ and variance $0<\sigma^2<\infty$. Then
+\[
+ \frac{\bar X-\mu}{\sigma/\sqrt n}\xrightarrow{\mathrm d}\Normal(0, 1).
+\]
+Thus $\Prob(\bar X\le a)\approx\Phi((a-\mu)/(\sigma/\sqrt n))$ for a sufficiently large sample.
+\end{theorem}
+\begin{remark}
+Exact normality holds for any sample size under the normal model; the CLT provides only approximate normality otherwise. A sample size of 30 is a guideline, not a universal guarantee. For a sample sum use mean $n\mu$ and standard deviation $\sigma\sqrt n$.
+\end{remark}
+
+\begin{theorem}[Difference of Independent Sample Means]
+For two independent random samples with sizes $n_1, n_2$, means $\mu_1, \mu_2$ and variances $\sigma_1^2, \sigma_2^2$,
+\[
+ \Exp(\bar X_1-\bar X_2)=\mu_1-\mu_2, \qquad
+ \Var(\bar X_1-\bar X_2)=\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}.
+\]
+For normal populations,
+\[
+ \frac{(\bar X_1-\bar X_2)-(\mu_1-\mu_2)}
+ {\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}}\sim\Normal(0, 1).
+\]
+For nonnormal populations with finite variances, this is approximately standard normal when both samples are sufficiently large.
+\end{theorem}
+
+\begin{corollary}[Sample Proportion and Normal Approximation]
+If $X\sim\Bin(n, p)$ and $\hat P=X/n$, with $q=1-p$, then
+\[
+ \Exp(X)=np, \quad\Var(X)=npq, \quad
+ \Exp(\hat P)=p, \quad\Var(\hat P)=\frac{pq}{n}.
+\]
+For sufficiently large $np$ and $nq$ (the course uses 5 as a guideline),
+\[
+ X\overset{\text{approx.}}{\sim}\Normal(np, npq), \qquad
+ \hat P\overset{\text{approx.}}{\sim}\Normal(p, pq/n)
+\]
+For integer $a, b$, use continuity correction:
+\[
+ \Prob(a\le X\le b)\approx
+ \Phi\left(\frac{b+1/2-np}{\sqrt{npq}}\right)
+ -\Phi\left(\frac{a-1/2-np}{\sqrt{npq}}\right).
+\]
+For a strict inequality first convert to inclusive integer endpoints.
+\end{corollary}
+
+\begin{remark}
+For a continuous measurement rounded to the nearest multiple of $h$, an observed value $a$ represents the interval $[a-h/2, a+h/2)$, up to endpoints of probability zero. Convert the requested rounded-data event into its unrounded interval before standardizing.
+\end{remark}
+
+\begin{definition}[Critical Values]
+Let $\phi, \Phi$ denote the standard normal density and CDF. For $0<\alpha<1$, the critical values $z_\alpha$, $\chi_\alpha^2(\nu)$, $t_\alpha(\nu)$ and $F_\alpha(\nu_1, \nu_2)$ leave probability $\alpha$ in the upper tail of the corresponding distribution.
+\[
+ z_\alpha=\Phi^{-1}(1-\alpha), \qquad
+ \Prob(Z>z_\alpha)=\alpha\quad(Z\sim\Normal(0, 1)).
+\]
+For a continuous distribution with CDF $G$ and upper-tail critical value $c_\alpha$, $G(c_\alpha)=1-\alpha$. For symmetric distributions about zero,
+\[
+ z_{1-\alpha}=-z_\alpha, \qquad t_{1-\alpha}(\nu)=-t_\alpha(\nu).
+\]
+\end{definition}
+\coursefigure{Figures/CriticalValues.tex}
+\begin{remark}
+To read a lower-tail probability from an upper-tail table, replace the tail probability by its complement. Interpolate between tabulated values if needed; this is an approximation. For asymmetric distributions, lower and upper critical values are not negatives of one another.
+\end{remark}
+
+\begin{definition}[Chi-Squared Distribution]
+If $Z_1, \dots, Z_\nu$ are independent standard normal variables, then
+\[
+ U=\sum_{i=1}^{\nu}Z_i^2\sim\chi^2_\nu.
+\]
+Its density is $f(u)=u^{\nu/2-1}e^{-u/2}/(2^{\nu/2}\Gamma(\nu/2))$ ($u>0$), zero otherwise. In particular, $\Exp(U)=\nu$ and $\Var(U)=2\nu$.
+\end{definition}
+
+\begin{theorem}[Sampling Distribution of the Sample Variance]
+Let $X_1, \dots, X_n$ be i.i.d. $\Normal(\mu, \sigma^2)$ with $n\ge2$. Then
+\[
+ U=\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1},
+ \qquad \bar X\text{ and } S^2\text{ are independent}.
+\]
+In particular, $\Var(S^2)=2\sigma^4/(n-1)$, by scaling the variance $2(n-1)$ of $U$. Consequently,
+\[
+ \Prob(S^2>c)=\Prob\left(U>\frac{(n-1)c}{\sigma^2}\right),
+ \qquad
+ c=\frac{\sigma^2}{n-1}\chi^2_\alpha(n-1)
+\]
+when the desired upper-tail probability is $\alpha$.
+\end{theorem}
+\begin{remark}
+The standardized observations satisfy $\sum_i((X_i-\mu)/\sigma)^2\sim\chi_n^2$. Replacing $\mu$ by $\bar X$ leaves $n-1$ degrees of freedom since $\sum_i(X_i-\bar X)=0$. Independence of the mean and residuals under normality is essential.
+\end{remark}
+
+\begin{theorem}[Student's $t$ Distribution]
+If $Z\sim\Normal(0, 1)$ and $U\sim\chi^2_\nu$ are independent, then
+\[
+ T=\frac{Z}{\sqrt{U/\nu}}\sim t_\nu.
+\]
+Its density is
+\[
+ f(t)=\frac{\Gamma((\nu+1)/2)}{\sqrt{\nu\pi}\Gamma(\nu/2)}
+ \left(1+\frac{t^2}{\nu}\right)^{-(\nu+1)/2}\quad(t\in\R).
+\]
+The distribution is symmetric about zero, has heavier tails than the standard normal, and converges to the standard normal as $\nu\to\infty$.
+\end{theorem}
+
+\begin{corollary}[Student Statistic]
+For a random sample from $\Normal(\mu, \sigma^2)$ with unknown variance,
+\[
+ T=\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}.
+\]
+Indeed, $T=Z/\sqrt{U/(n-1)}$ with the independent normal and chi-squared variables from the preceding results. With nonnormal data the studentized sample mean is approximately standard normal for sufficiently large samples, not exactly $t$.
+\end{corollary}
+
+\begin{theorem}[$F$ Distribution]
+If $U_1\sim\chi^2_{\nu_1}$ and $U_2\sim\chi^2_{\nu_2}$ are independent, then
+\[
+ F=\frac{U_1/\nu_1}{U_2/\nu_2}\sim F_{\nu_1, \nu_2}.
+\]
+Its density, for $f>0$, is
+\[
+ g(f)=\frac{\Gamma((\nu_1+\nu_2)/2)}
+ {\Gamma(\nu_1/2)\Gamma(\nu_2/2)}
+ \left(\frac{\nu_1}{\nu_2}\right)^{\nu_1/2}
+ \frac{f^{\nu_1/2-1}}{(1+\nu_1 f/\nu_2)^{(\nu_1+\nu_2)/2}}.
+\]
+It is zero for $f\le0$. The numerator and denominator degrees of freedom must stay in their stated order.
+\end{theorem}
+
+\begin{proposition}[Reciprocal Relation]
+If $F\sim F_{\nu_1, \nu_2}$, then $1/F\sim F_{\nu_2, \nu_1}$. In particular,
+\[
+ F_{1-\alpha}(\nu_1, \nu_2)=\frac{1}{F_\alpha(\nu_2, \nu_1)}.
+\]
+Also, if $T\sim t_\nu$, then $T^2\sim F_{1, \nu}$.
+\end{proposition}
+\begin{proof}
+The reciprocal interchanges independent numerator and denominator variables. For the critical value, $\Prob(F<c)=\Prob(1/F>1/c)$; apply the upper-tail definition. Squaring the defining ratio for $T$ gives the $F$ ratio since $Z^2\sim\chi^2_1$.
+\end{proof}
+
+\begin{corollary}[Ratio of Independent Sample Variances]
+For independent normal samples,
+\[
+ \frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}
+ =\frac{S_1^2/S_2^2}{\sigma_1^2/\sigma_2^2}\sim F_{n_1-1, n_2-1}.
+\]
+Only when $\sigma_1^2=\sigma_2^2$ does the unscaled ratio $S_1^2/S_2^2$ have this distribution.
+\end{corollary}
+
+\begin{formula}[Sampling Distributions at a Glance]
+The following table assumes independent random samples from normal populations. The first two standardized means also admit CLT approximations in large nonnormal samples.
+\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}L{.27\linewidth}Y L{.22\linewidth}@{}}
+\toprule
+Setting & Statistic & Distribution\\
+\midrule
+Known variance & $\displaystyle\frac{\bar X-\mu}{\sigma/\sqrt n}$ & $\Normal(0, 1)$\\
+Known variances & $\displaystyle\frac{\bar X_1-\bar X_2-(\mu_1-\mu_2)}{\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}}$ & $\Normal(0, 1)$\\
+Unknown variance & $\displaystyle\frac{\bar X-\mu}{S/\sqrt n}$ & $t_{n-1}$\\
+Single variance & $\displaystyle\frac{(n-1)S^2}{\sigma^2}$ & $\chi^2_{n-1}$\\
+Variance ratio & $\displaystyle\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}$ & $F_{n_1-1, n_2-1}$\\
+\bottomrule
+\end{tabularx}
+\end{formula}
