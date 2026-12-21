@@ -32,9 +32,17 @@ Equivalently, one may require $b/2\le a\le2b$.
 \begin{proof}
 The inequalities imply $a, b\ge0$. The case $ab=0$ is immediate. By symmetry assume $a\ge b$; then $b\le a\le2b$. By the integer-significand lemma,
 \[
- a-b=(m_a2^{e_a-e_b}-m_b)2^{e_b-M}=m'2^{e_b-M}, \quad m'\in\Z.
+ \begin{aligned}
+ a-b&=m_a2^{e_a-M}-m_b2^{e_b-M}\\
+ &=(m_a2^{e_a-e_b}-m_b)2^{e_b-M}\\
+ &=m'2^{e_b-M}.
+ \end{aligned}
 \]
-Here $e_a\ge e_b$, and $0\le a-b\le b$ implies $0\le m'\le m_b<2^{M+1}$. The lemma yields $a-b\in\mathbb F$.
+Since $e_a\ge e_b$, the coefficient $m'=m_a2^{e_a-e_b}-m_b$ is an integer. Also $b\le a\le2b$ gives
+\[
+ 0\le a-b\le b\quad\Rightarrow\quad 0\le m'\le m_b<2^{M+1}.
+\]
+The coefficient and exponent therefore satisfy the integer-significand lemma; $a-b\in\mathbb F$, so the subtraction rounds exactly.
 \end{proof}
 Sterbenz guarantees exact subtraction of nearby represented floats, but does not prevent amplification of their pre-existing errors (Section~\ref{sec:FloatingPointErrors}).
 
@@ -66,20 +74,26 @@ After removing the trailing zeros, the integer significands have at most $M+1-j$
 For $a, b\in\mathbb F$ with $|a+b|\le\max\mathbb F$, put $s=a\oplus b$, $r=(a+b)-s$. Then $r\in\mathbb F$. If $e_a\ge e_b$, the algorithm
 \[
  \begin{aligned}
- s&=a\oplus b, \\
- b'&=s\ominus a, \\
- z&=b\ominus b'
+ s&\gets a\oplus b, \\
+ b'&\gets s\ominus a, \\
+ z&\gets b\ominus b'
  \end{aligned}\; (\FastTwoSum)
 \]
 returns $(s, z)=(a\oplus b, r)$; in particular, $a+b=s+z$ exactly.
 \end{theorem}
 \begin{proof}
-By symmetry, assume $e_a\ge e_b$ when proving representability of $r$. The result is immediate if $a=0$ or $b=0$. Since rounding is odd, assume $a>0$.
+The purpose of Fast2Sum is to recover the part lost from the rounded sum $s$. With exact arithmetic,
+\[
+ b'=s-a,\qquad z=b-b'=a+b-s=r.
+\]
+It suffices to prove that these two subtractions are exact. By symmetry, assume $e_a\ge e_b$ when proving representability of $r$. The result is immediate if $a=0$ or $b=0$. Since rounding is odd, assume $a>0$.
 
 \courseclaim{1}{$s-a\in\mathbb F$.}
-If $b<0$ and $e_a=e_b=e_{\min}$, Hauser makes the sum exact. If $b<0$ and $e_a=e_b>e_{\min}$, the magnitudes differ by a factor below two, so Sterbenz makes the sum exact. If $b<0$ and $e_a>e_b$, then $a>|b|$. For $|b|\ge a/2$, Sterbenz gives an exact sum; otherwise $a/2\in\mathbb F$ and monotonicity gives $a/2\le s\le a$, so Sterbenz makes $s-a$ representable.
+\coursecase{1}{$b<0$.}
+If $e_a=e_b=e_{\min}$, Hauser makes the sum exact. If $b<0$ and $e_a=e_b>e_{\min}$, the magnitudes differ by a factor below two, so Sterbenz makes the sum exact. If $b<0$ and $e_a>e_b$, then $a>|b|$. For $|b|\ge a/2$, Sterbenz gives an exact sum; otherwise $a/2\in\mathbb F$ and monotonicity gives $a/2\le s\le a$, so Sterbenz makes $s-a$ representable.
 
-If $b>0$ and $e_a>e_b$, then $b<a$ and $a\le s\le2a$; Sterbenz implies $s-a\in\mathbb F$. Finally, if $b>0$ and $e_a=e_b$, put $h=2^{e_a-M}$. Both inputs and $s$ are multiples of $h$. The rounding error of the sum is at most $h$, even if it crosses into the next binade. Consequently,
+\coursecase{2}{$b>0$.}
+If $e_a>e_b$, then $b<a$ and $a\le s\le2a$; Sterbenz implies $s-a\in\mathbb F$. Finally, if $b>0$ and $e_a=e_b$, put $h=2^{e_a-M}$. Both inputs and $s$ are multiples of $h$. The rounding error of the sum is at most $h$, even if it crosses into the next binade. Consequently,
 \[
  0\le s-a\le b+h\le2^{e_a+1}.
 \]
@@ -97,7 +111,7 @@ The integer-significand lemma now makes $r$ representable. Thus $z=b\ominus b'=r
 For $a, b\in\mathbb F$ with $|ab|\le\max\mathbb F$, put $s=a\otimes b$, $r=ab-s$. If $e_a+e_b\ge e_{\min}+M$, then $r\in\mathbb F$ and $r=\fma(a, b, -s)$.
 \end{theorem}
 \begin{proof}
-The case $ab=0$ is immediate. By the integer-significand lemma, $a=m_a2^{e_a-M}$ and $b=m_b2^{e_b-M}$, so
+The case $ab=0$ is immediate. Multiplication produces a product with up to $2(M+1)$ significant bits. Rounding retains at most $M+1$ bits; the discarded part is the residual $r$. We show that it fits the target format, including its smallest spacing. By the integer-significand lemma, $a=m_a2^{e_a-M}$ and $b=m_b2^{e_b-M}$, so
 \[
  ab\in h\Z, \quad h=2^{e_a+e_b-2M}\ge\Delta_{\min}.
 \]

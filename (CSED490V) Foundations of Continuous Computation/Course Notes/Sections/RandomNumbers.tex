@@ -32,11 +32,22 @@ Returning $\randpower(n)\bmod m$ instead is generally biased: if $2^n=qm+r$ with
 The algorithm $\randint(m)$ terminates almost surely with output uniform on $\{0, \dots, m-1\}$.
 \end{proposition}
 \begin{proof}
-Put $p=1-m/2^n\in[0, 1)$. The probability of $k$ initial rejections is $p^k\to0$. For $j=0, \dots, m-1$,
+Each trial generates an integer uniformly from $\{0,\dots,2^n-1\}$. A trial is rejected when its value is at least $m$, with probability
 \[
- \Prob(\randint(m)=j)=\sum_{k=0}^\infty\frac{p^k}{2^n}=\frac{1}{2^n(1-p)}=\frac1m.
+ p=\frac{2^n-m}{2^n}=1-\frac{m}{2^n}<1.
 \]
-The mean number of trials is $2^n/m<2$ (exactly $1$ if $m$ is a power of two).
+Let $T$ be the number of trials. Independence gives $\Prob(T>k)=p^k\to0$, so the algorithm terminates a.s.
+
+Fix $j\in\{0,\dots,m-1\}$. Returning $j$ on trial $k+1$ means that the first $k$ trials are rejected and the next generates $j$. These events are disjoint for different $k$. Therefore
+\[
+ \begin{aligned}
+ \Prob(\randint(m)=j)
+ &=\sum_{k=0}^\infty \Prob(T>k)\frac1{2^n}\\
+ &=\frac1{2^n}\sum_{k=0}^\infty p^k
+ =\frac1{2^n(1-p)}=\frac1m.
+ \end{aligned}
+\]
+Also $T\sim\Geom(m/2^n)$, so $\Exp(T)=\dfrac{2^n}m<2$, with equality to $1$ when $m$ is a power of two.
 \end{proof}
 
 An exact uniform real on $[0, 1]$ cannot be returned as a finite bit string representing a single real: a probability distribution on a countable set has atoms. Arbitrarily fine approximations are possible. Set

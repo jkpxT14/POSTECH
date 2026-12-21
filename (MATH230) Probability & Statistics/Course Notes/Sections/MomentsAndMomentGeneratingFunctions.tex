@@ -1,7 +1,7 @@
 \section{Moments and Moment-Generating Functions}
 
 \begin{definition}[Moments]
-For a random variable $X$ and $r\in\N$, the $r$th moment about the origin and the $r$th central moment are, when finite,
+For a random variable $X$ and $r\in\N\cup\{0\}$, the $r$th moment about the origin and the $r$th central moment are, when finite,
 \[
  \mu'_r=\Exp(X^r), \qquad \mu_r=\Exp((X-\mu)^r),
 \]
@@ -20,6 +20,7 @@ The moment-generating function (MGF) of $X$ is $M_X(t)=\Exp(e^{tX})$, wherever t
  \displaystyle\int_{\R}e^{tx}f_X(x)\, \dd x & (X\text{ continuous}).
  \end{cases}
 \]
+In particular, $M_X(0)=1$.
 \end{definition}
 
 \begin{theorem}[Generating Moments]
@@ -32,16 +33,24 @@ In particular,
  \Exp(X)=M_X'(0), \qquad \Var(X)=M_X''(0)-(M_X'(0))^2.
 \]
 \end{theorem}
-\begin{remark}
-The hypothesis permits $M_X^{(r)}(t)=\Exp(X^re^{tX})$ near zero. The Taylor expansion is
+\begin{proof}
+The finiteness hypothesis justifies differentiation under the expectation. Since
 \[
- M_X(t)=\sum_{r=0}^{\infty}\frac{\mu'_r}{r!}t^r.
+ \frac{\dd^r}{\dd t^r}e^{tX}=X^re^{tX},
 \]
-Thus the moments can also be read from the coefficients.
-\end{remark}
+we have $M_X^{(r)}(t)=\Exp(X^re^{tX})$ near zero. Set $t=0$.
+\end{proof}
+\begin{formula}[Power-Series Expansion]
+Under the same hypothesis,
+\[
+ M_X(t)=\sum_{r=0}^{\infty}\frac{\Exp(X^r)}{r!}t^r
+ =1+\mu'_1t+\frac{\mu'_2}{2!}t^2+\cdots
+\]
+near zero. The coefficient of $t^r$ is $\Exp(X^r)/r!$, not the moment itself.
+\end{formula}
 
 \begin{theorem}[Uniqueness of Moment-Generating Functions]
-If the MGFs of $X$ and $Y$ are finite and equal on an open interval containing zero, then $X$ and $Y$ have the same distribution.
+If the MGFs of $X$ and $Y$ are finite and equal on an open interval containing zero, then $X\overset{\mathrm{d}}{=}Y$. Equality in distribution does not imply equality of random variables.
 \end{theorem}
 
 \begin{proposition}[Transformation and Independent Sums]
@@ -65,7 +74,7 @@ By linearity and independence,
 
 \begin{comparison}
 \begin{formula}[Moment-Generating Functions and Moments]
-Write $q=1-p$. The geometric distribution counts trials through the first success. The gamma distribution below uses shape $\alpha$ and scale $\theta$; the exponential distribution uses rate $\lambda$.
+Write $q=1-p$. The geometric distribution counts trials through the first success. The gamma distribution below uses shape $\alpha$ and scale $\theta$.
 \par\smallskip
 \noindent\begin{tabularx}{\linewidth}{@{}L{.24\linewidth}Y L{.12\linewidth}L{.14\linewidth}@{}}
 \toprule
@@ -76,15 +85,13 @@ $\Bin(n, p)$ & $(q+pe^t)^n$, $t\in\R$ & $np$ & $npq$\\
 $\Geom(p)$, $0<p<1$ & $\displaystyle\frac{pe^t}{1-qe^t}$, $t<-\ln q$ & $\displaystyle\frac1p$ & $\displaystyle\frac{q}{p^2}$\\
 $\Poi(\lambda)$ & $e^{\lambda(e^t-1)}$, $t\in\R$ & $\lambda$ & $\lambda$\\
 $\Unif(\{1,\dots,m\})$ & $\displaystyle\frac{e^t(1-e^{mt})}{m(1-e^t)}$, $t\in\R$ & $\displaystyle\frac{m+1}{2}$ & $\displaystyle\frac{m^2-1}{12}$\\
-$\Unif(a,b)$ & $\displaystyle\frac{e^{bt}-e^{at}}{(b-a)t}$, $t\in\R$ & $\displaystyle\frac{a+b}{2}$ & $\displaystyle\frac{(b-a)^2}{12}$\\
-$\ExpDist(\lambda)$ & $\displaystyle\frac{\lambda}{\lambda-t}$, $t<\lambda$ & $\displaystyle\frac1\lambda$ & $\displaystyle\frac1{\lambda^2}$\\
 $\Gamma(\alpha,\theta)$ & $(1-\theta t)^{-\alpha}$, $t<1/\theta$ & $\alpha\theta$ & $\alpha\theta^2$\\
 $\Normal(\mu,\sigma^2)$ & $e^{\mu t+\sigma^2t^2/2}$, $t\in\R$ & $\mu$ & $\sigma^2$\\
 $\chi_\nu^2$ & $(1-2t)^{-\nu/2}$, $t<1/2$ & $\nu$ & $2\nu$\\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-Use $M_X(0)=1$ in the uniform formulas. For $p=1$, $\Geom(p)$ is constant $1$.
+Use $M_X(0)=1$ in the discrete uniform formula. For $p=1$, $\Geom(p)$ is constant $1$.
 \end{formula}
 \end{comparison}
 
@@ -94,7 +101,13 @@ By the binomial theorem,
 \[
  M_X(t)=\sum_{x=0}^n\binom nx(pe^t)^x q^{n-x}=(q+pe^t)^n.
 \]
-Differentiation gives $M_X'(0)=np$ and $M_X''(0)=np+n(n-1)p^2$, hence $\Var(X)=npq$.
+For $n\ge2$,
+\begin{align*}
+ M_X'(t)&=npe^t(q+pe^t)^{n-1},\
+ M_X''(t)&=npe^t(q+pe^t)^{n-1}
+ +n(n-1)p^2e^{2t}(q+pe^t)^{n-2}.
+\end{align*}
+Hence $M_X'(0)=np$, $M_X''(0)=np+n(n-1)p^2$, and $\Var(X)=npq$. For $n=1$ differentiate $q+pe^t$ directly.
 \courseline{Poisson}
 By the exponential series,
 \[
@@ -140,17 +153,23 @@ Substituting $u=x/\theta$ in the moment integral gives
 In particular, $\Exp(X)=\alpha\theta$ and $\Var(X)=\alpha\theta^2$. For the MGF, put $b=1/\theta-t>0$ and use the gamma integral:
 \[
  M_X(t)=\frac{1}{\Gamma(\alpha)\theta^\alpha}
- \int_0^\infty x^{\alpha-1}e^{-bx}\,\dd x
+ \underbrace{\int_0^\infty x^{\alpha-1}e^{-bx}\,\dd x}_{\Gamma(\alpha)/b^\alpha}
  =(1-\theta t)^{-\alpha}.
 \]
-The chi-squared distribution is the case $\alpha=\nu/2$, $\theta=2$; the exponential is the case $\alpha=1$, $\theta=1/\lambda$.
+The chi-squared distribution is $\Gamma(\nu/2,2)$, giving $M_X(t)=(1-2t)^{-\nu/2}$ for $t<1/2$.
 \courseline{Normal}
 For $X\sim\Normal(\mu,\sigma^2)$, complete the square:
 \[
  tx-\frac{(x-\mu)^2}{2\sigma^2}
  =-\frac{(x-\mu-\sigma^2t)^2}{2\sigma^2}+\mu t+\frac{\sigma^2t^2}{2}.
 \]
-The remaining normal density integrates to one, giving $M_X(t)=e^{\mu t+\sigma^2t^2/2}$.
+Therefore
+\[
+ M_X(t)=e^{\mu t+\sigma^2t^2/2}
+ \underbrace{\int_{\R}\frac{1}{\sigma\sqrt{2\pi}}
+ e^{-(x-\mu-\sigma^2t)^2/(2\sigma^2)}\,\dd x}_{1}.
+\]
+The integral is the total mass of a normal density with mean $\mu+\sigma^2t$.
 \end{formula}
 
 \begin{algorithm}[Determining the Distribution of a Linear Combination]
@@ -187,17 +206,27 @@ For independent random variables of the indicated common family,
  X_i\sim\Poi(\lambda_i)&\implies \sum_i X_i\sim\Poi\left(\sum_i\lambda_i\right), \\
  X_i\sim\chi^2_{\nu_i}&\implies \sum_i X_i\sim\chi^2_{\sum_i\nu_i}.
 \end{align*}
-These follow by multiplying MGFs. In particular, for independent $Z_i\sim\Normal(0, 1)$,
+These follow by multiplying MGFs.
+\end{corollary}
+
+\begin{corollary}[Sums of Squared Normal Deviations]
+If $X_i\sim\Normal(\mu_i,\sigma_i^2)$ ($i=1,\dots,n$) are independent, then
 \[
- \sum_{i=1}^{\nu} Z_i^2\sim\chi^2_\nu.
+ \sum_{i=1}^n\left(\frac{X_i-\mu_i}{\sigma_i}\right)^2\sim\chi^2_n.
 \]
-Indeed, for $Z\sim\Normal(0,1)$ and $t<1/2$,
+In particular, for an i.i.d. normal sample,
+\[
+ \frac{1}{\sigma^2}\sum_{i=1}^n(X_i-\mu)^2\sim\chi^2_n.
+\]
+\end{corollary}
+\begin{proof}
+Standardization gives independent $Z_i\sim\Normal(0,1)$. For $Z\sim\Normal(0,1)$ and $t<1/2$,
 \[
  M_{Z^2}(t)=\frac1{\sqrt{2\pi}}\int_{\R}e^{-(1-2t)z^2/2}\,\dd z
  =(1-2t)^{-1/2}.
 \]
-The product over $\nu$ independent squares is $(1-2t)^{-\nu/2}$.
-\end{corollary}
+The product over $n$ independent squares is $(1-2t)^{-n/2}$.
+\end{proof}
 
 \begin{recall}
 For random variables with finite second moments,

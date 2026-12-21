@@ -78,7 +78,13 @@ A multivalued oracle must consistently name an admissible value. No continuous s
 The function $\exp\colon\R\to\R$ is computable.
 \end{theorem}
 \begin{proof}
-First let $x\in[-\dfrac12, \dfrac12]$ with rational name $\alpha$. For $n\in\Nzero$, choose $m=d=n+3$ and put
+First let $x\in[-\dfrac12, \dfrac12]$ with rational name $\alpha$. For target precision $n$, we will choose the input precision $m$ and Taylor degree $d$ so that
+\[
+ |e^x-P_d(\hat x)|\le
+ \underbrace{|e^x-e^{\hat x}|}_{\text{approximation error}}+
+ \underbrace{|e^{\hat x}-P_d(\hat x)|}_{\text{evaluation error}}<2^{-n}.
+\]
+Choose $m=d=n+3$ and put
 \[
  \hat{x}=\alpha(m), \quad P_d(t)=\sum_{j=0}^{d}\frac{t^j}{j!}, \quad \hat{y}=P_d(\hat{x}).
 \]
@@ -124,3 +130,5 @@ Strict comparison is computable on $\{(x, y)\in\R^2\mid x\ne y\}$.
 \begin{proof}
 Query the names of $x, y$ at successive precisions until their open error intervals are disjoint. Their order determines the comparison. Since $|x-y|>0$ and the radii tend to zero, the search terminates.
 \end{proof}
+
+Computable analysis studies real analysis from the perspective of computation.

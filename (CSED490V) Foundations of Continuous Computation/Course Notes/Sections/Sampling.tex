@@ -13,14 +13,26 @@ It is finite by the limits of $F$ at the two infinities. For continuous strictly
 Let $U\sim\Unif(0, 1)$. Then $X=F^{-1}(U)$ has CDF $F$.
 \end{theorem}
 \begin{proof}
-For $u\in(0, 1)$ put $t=F^{-1}(u)$. Monotonicity gives $F(t+1/k)\ge u$ for all $k\in\N$, so $F(t)\ge u$ by right-continuity. Thus
+Fix $u\in(0,1)$ and let $t=F^{-1}(u)$. By the definition of the infimum, monotonicity and right-continuity,
 \[
- F^{-1}(u)\le x\Leftrightarrow u\le F(x).
+ F(t+1/k)\ge u\ (k\in\N)\quad\Rightarrow\quad F(t)\ge u.
 \]
-The reverse implication follows directly from the infimum. Therefore
+Consequently,
 \[
- \Prob(X\le x)=\Prob(U\le F(x))=F(x).\qedhere
+ F^{-1}(u)\le x\quad\Leftrightarrow\quad u\le F(x).
 \]
+Indeed, the forward implication follows from $F(x)\ge F(t)\ge u$; for the converse, $u\le F(x)$ makes $x$ a member of the set defining the infimum.
+
+Using this equivalence and $U\sim\Unif(0,1)$,
+\[
+ \begin{aligned}
+ F_X(x)&=\Prob(X\le x)\\
+ &=\Prob(F^{-1}(U)\le x)\\
+ &=\Prob(U\le F(x))\\
+ &=F(x).
+ \end{aligned}
+\]
+The last equality holds since $F(x)\in[0,1]$ and $\Prob(U\le t)=t$ on that interval.
 \end{proof}
 
 \begin{example}[Exponential Sampling]
@@ -59,26 +71,38 @@ The CDF in the next figure has both a jump and a flat interval. Its generalized 
  \caption{A CDF with a jump at $2$ and a flat interval from $4$ to $5$. The horizontal guide for a jump level need not intersect the graph itself.}
 \end{figure}
 
-\begin{example}[Poisson Sampling]
+\begin{algorithm}[Poisson Inversion Sampling]
 For $\lambda>0$, the Poisson PMF and CDF are
 \[
  p(k)=e^{-\lambda}\frac{\lambda^k}{k!}\; (k\in\Nzero), \qquad F(x)=\sum_{k=0}^{\lfloor x\rfloor}p(k)\; (x\ge0),
 \]
 with $F(x)=0$ for $x<0$. Its quantile has no simple closed formula, but $p(0)=e^{-\lambda}$ and $p(k)=\lambda p(k-1)/k$ ($k\ge1$).
-\end{example}
-
-\begin{algorithm}[Poisson Inversion Sampling]
-Given $\lambda>0$, draw $U\sim\Unif(0, 1)$ and initialize $k\gets0$, $q\gets e^{-\lambda}$, $s\gets q$. While $U>s$, perform, in order,
-\[
- k\gets k+1, \qquad q\gets\frac{\lambda q}{k}, \qquad s\gets s+q.
-\]
-Return $k$.
+To sample, use the recursion rather than recomputing factorials:
+\begin{enumerate}[label=(\arabic*)]
+ \item Draw $U\sim\Unif(0,1)$; initialize
+ \[
+ k\gets0,\quad q\gets e^{-\lambda},\quad s\gets q.
+ \]
+ \item While $U>s$, update in order:
+ \[
+ \begin{aligned}
+ k&\gets k+1,\\
+ q&\gets\frac{\lambda q}{k},\\
+ s&\gets s+q.
+ \end{aligned}
+ \]
+ \item Return $k$.
+\end{enumerate}
 \end{algorithm}
 \begin{figure}[!htbp]
  \centering\input{Figures/PoissonSampling.tex}
  \caption{Poisson inversion ($\lambda=2$). The cumulative sum first reaches the level $u=0.55$ at $k=2$. Each jump has size $p(k)$.}
 \end{figure}
-In exact arithmetic the invariant is $q=p(k)$, $s=F(k)$. Since $F(k)\to1$ and $U<1$ a.s., the loop terminates at the smallest $k$ with $F(k)\ge U$. This is inversion sampling. In floating-point arithmetic $p(0)$ may underflow or $s$ may stagnate below $1$; the naive loop may then fail to terminate. Ideal correctness does not guarantee accuracy or termination in finite precision.
+In exact arithmetic, the initial values satisfy $q=p(0)$ and $s=F(0)$. After increasing $k$ by one, the updates implement
+\[
+ q=\frac{\lambda}{k}p(k-1)=p(k),\qquad s=F(k-1)+p(k)=F(k).
+\]
+Thus the loop invariant is $q=p(k)$ and $s=F(k)$. Since $F(k)\to1$ and $U<1$ a.s., the loop terminates at the smallest $k$ with $F(k)\ge U$. This is inversion sampling. In floating-point arithmetic $p(0)$ may underflow or $s$ may stagnate below $1$; the naive loop may then fail to terminate. Ideal correctness does not guarantee accuracy or termination in finite precision.
 
 Inversion sampling is not always convenient. The normal CDF involves an integral without an elementary antiderivative, and its quantile has no elementary closed form. One may approximate the CDF and quantile by polynomials, or use transformation or rejection sampling.
 
@@ -123,33 +147,52 @@ Draw independent $U_1, U_2\sim\Unif(0, 1)$ and return
 Then $X, Y$ are independent standard normal variables.
 \end{algorithm}
 \begin{proof}
-The transformation $\mathbf T$ maps $(0, 1)^2$ bijectively onto the plane minus the nonnegative horizontal ray (a null set). At the input vector $\mathbf u$, put $r=\sqrt{-2\ln u_1}$ and $\theta=2\pi u_2$. The two transformations have Jacobians
+Write $\mathbf T=\mathbf S\circ\mathbf R$, where
 \[
- \begin{pmatrix}
- -1/(u_1r)&0\\0&2\pi
- \end{pmatrix},
- \qquad
- \begin{pmatrix}
- \cos\theta&-r\sin\theta\\
- \sin\theta&r\cos\theta
- \end{pmatrix}.
+ \begin{aligned}
+ \mathbf R(\mathbf u)&=
+ \begin{pmatrix}\sqrt{-2\ln u_1}\\2\pi u_2\end{pmatrix}
+ =\begin{pmatrix}r\\\theta\end{pmatrix},\\
+ \mathbf S(r,\theta)&=\begin{pmatrix}r\cos\theta\\r\sin\theta\end{pmatrix}.
+ \end{aligned}
 \]
-By the chain rule and multiplicativity of determinants,
+The first map is a continuously differentiable bijection from $(0,1)^2$ onto $(0,\infty)\times(0,2\pi)$, with inverse $u_1=e^{-r^2/2}$ and $u_2=\theta/(2\pi)$. The polar map is injective there because each image point uniquely determines its positive radius and its angle in $(0,2\pi)$. Its image is the plane with the nonnegative horizontal ray removed; the removed ray has area zero.
+
+The Jacobians and their determinants are
 \[
- |\det D\mathbf T(\mathbf u)|=r\cdot\frac{2\pi}{u_1r}=\frac{2\pi}{u_1}.
+ \begin{aligned}
+ D\mathbf R(\mathbf u)&=\begin{pmatrix}
+ -\dfrac1{u_1r}&0\\0&2\pi
+ \end{pmatrix},&
+ \det D\mathbf R(\mathbf u)&=-\frac{2\pi}{u_1r},\\
+ D\mathbf S(r,\theta)&=\begin{pmatrix}
+ \cos\theta&-r\sin\theta\\ \sin\theta&r\cos\theta
+ \end{pmatrix},&
+ \det D\mathbf S(r,\theta)&=r.
+ \end{aligned}
 \]
-The input density is $1$. Since $u_1=e^{-(x^2+y^2)/2}$, the output density a.e. is
+By the chain rule,
 \[
- q(x, y)=\frac1{2\pi}e^{-(x^2+y^2)/2}=\phi(x)\phi(y).
+ |\det D\mathbf T(\mathbf u)|=r\frac{2\pi}{u_1r}=\frac{2\pi}{u_1}>0.
 \]
-Factorization gives independence and both marginals are $\Normal(0, 1)$.
+The input density on $(0,1)^2$ is $1$ by independence. With $(x,y)$ in the image, $x^2+y^2=r^2=-2\ln u_1$; hence the change-of-variables formula gives
+\[
+ \begin{aligned}
+ q(x,y)&=\frac1{|\det D\mathbf T(\mathbf u)|}
+ =\frac{u_1}{2\pi}\\
+ &=\frac1{2\pi}e^{-(x^2+y^2)/2}
+ =\frac{e^{-x^2/2}}{\sqrt{2\pi}}
+  \frac{e^{-y^2/2}}{\sqrt{2\pi}}.
+ \end{aligned}
+\]
+The omitted ray has area zero, so the joint density equals $\phi(x)\phi(y)$ a.e. This factorization proves that $X,Y$ are independent standard normal variables.
 \end{proof}
 
 \begin{algorithm}[Rejection Sampling]
 Let $f$ be the target density, $g$ a proposal density that can be sampled, and $c\in[1, \infty)$ s.t. $f(x)\le cg(x)$ for all $x\in\R$. The lower bound on $c$ follows by integration. The algorithm $\rejection(f, g, c)$ repeats:
 \begin{enumerate}[label=(\arabic*)]
  \item Draw independent $X\sim g$ and $U\sim\Unif(0, 1)$.
- \item Set $Y=Uc g(X)$. If $Y\le f(X)$, accept and return $X$; otherwise repeat.
+ \item Compute $Y\gets Ucg(X)$. If $Y\le f(X)$, accept and return $X$; otherwise repeat.
 \end{enumerate}
 Draws in each iteration are independent of previous iterations. Points with $g(X)=0$ have probability zero and may be rejected.
 \end{algorithm}
@@ -170,22 +213,30 @@ A smaller valid $c$ improves acceptance. For a.e. domination the corresponding b
 The algorithm terminates a.s. with density $f$. The trial count $N$ satisfies $N\sim\Geom(1/c)$ and $\Exp(N)=c$.
 \end{theorem}
 \begin{proof}
-Given $X=x$ with $g(x)>0$, acceptance has probability $f(x)/(cg(x))$. Thus
+Let $A$ be acceptance in the first trial. Given $X=x$ with $g(x)>0$,
 \[
- \Prob(\text{accept})=\int_{\{g>0\}}g(x)\frac{f(x)}{cg(x)}\, \dd x=\frac1c.
+ \Prob(A\mid X=x)=\Prob\left(U\le\frac{f(x)}{cg(x)}\right)
+ =\frac{f(x)}{cg(x)}.
 \]
-Independence gives $\Prob(N>k)=(1-1/c)^k\to0$ and $\Exp(N)=\displaystyle\sum_{k=0}^\infty\Prob(N>k)=c$.
-Let $Z$ be the returned sample. Write $F_Z(z)=\Prob(Z\le z)$. Conditioning on the first trial, either it accepts a proposal at most $z$, or it rejects and the algorithm starts again independently:
+Integrating over all proposals,
+\[
+ \Prob(A)=\int_{\{g>0\}}g(x)\frac{f(x)}{cg(x)}\,\dd x
+ =\frac1c\int_\R f(x)\,\dd x=\frac1c.
+\]
+Since trials are independent, $N\sim\Geom(1/c)$. Thus $\Prob(N>k)=(1-1/c)^k\to0$, which proves a.s. termination, and $\Exp(N)=c$.
+
+Let $Z$ be the returned sample. It is either the first proposal, if accepted, or the result of an independent restart. For $z\in\R$,
 \[
  \begin{aligned}
  F_Z(z)
- &=\Prob(X\le z,\ \text{accept})+\Prob(\text{reject})F_Z(z)\\
- &=\frac1c\int_{-\infty}^z f(x)\,\dd x+
- \left(1-\frac1c\right)F_Z(z).
+ &=\Prob(X\le z,A)+\Prob(A^{\mathrm c})F_Z(z)\\
+ &=\int_{\{x\le z,\,g(x)>0\}}g(x)\frac{f(x)}{cg(x)}\,\dd x
+   +\left(1-\frac1c\right)F_Z(z)\\
+ &=\frac1c\int_{-\infty}^z f(x)\,\dd x
+   +\left(1-\frac1c\right)F_Z(z).
  \end{aligned}
 \]
-Rearranging gives $F_Z(z)=\displaystyle\int_{-\infty}^z f(x)\,\dd x$, so $Z\sim f$.
-
+Rearranging gives $F_Z(z)=\displaystyle\int_{-\infty}^z f(x)\,\dd x$. Therefore $Z\sim f$.
 \end{proof}
 
 \begin{example}[Normal Sampling with a Cauchy Proposal]

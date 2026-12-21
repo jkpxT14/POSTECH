@@ -25,15 +25,29 @@ so this minimax polynomial is unique.
 Let $a<b$, $f\in C([a, b])$ and $n\in\Nzero$. Then there exists a minimax polynomial $p_n^*\in P_n$ of $f$.
 \end{theorem}
 \begin{proof}
-Put $C=2\|f\|_\infty$ and $K=\{p\in P_n\mid\|p\|_\infty\le C\}$. The set $K$ is closed and bounded in the finite-dimensional space $P_n$, hence compact. The objective is continuous:
+For any $C>0$, consider the closed ball
 \[
- |\|f-p\|_\infty-\|f-q\|_\infty|\le\|p-q\|_\infty.
+ K_C=\{p\in P_n\mid\|p\|_\infty\le C\}.
 \]
-By the Extreme Value Theorem, some $p_n^*\in K$ minimizes the objective on $K$. Since $0\in K$, $\|f-p_n^*\|_\infty\le\|f\|_\infty$. For $q\in P_n\setminus K$,
+Since $P_n$ is finite-dimensional, $K_C$ is compact. The reverse triangle inequality
 \[
- \|f-q\|_\infty\ge\|q\|_\infty-\|f\|_\infty>C-\|f\|_\infty=\|f\|_\infty\ge\|f-p_n^*\|_\infty.
+ |\|f-p\|_\infty-\|f-q\|_\infty|\le\|p-q\|_\infty
 \]
-Thus the minimum on $K$ is global.
+shows that the objective is continuous. By the Extreme Value Theorem, there exists $p^*\in K_C$ minimizing the error on $K_C$.
+
+It remains to choose $C$ so that no polynomial outside $K_C$ improves this minimum. If $f=0$, take $p^*=0$. Otherwise choose $C=2\|f\|_\infty>0$. Since $0\in K_C$,
+\[
+ \|f-p^*\|_\infty\le\|f-0\|_\infty=\|f\|_\infty.
+\]
+On the other hand, for $q\in P_n\setminus K_C$,
+\[
+ \begin{aligned}
+ \|f-q\|_\infty
+ &\ge\|q\|_\infty-\|f\|_\infty\\
+ &>C-\|f\|_\infty=\|f\|_\infty\ge\|f-p^*\|_\infty.
+ \end{aligned}
+\]
+Thus $p^*$ minimizes the error over all of $P_n$.
 \end{proof}
 The same argument applies to any norm on $C([a, b])$, including $\|\cdot\|_p$ for $1\le p<\infty$. The restriction to $P_n$ is a finite-dimensional norm. Uniqueness depends on the norm and approximation space.
 
@@ -60,14 +74,7 @@ Let $X\subseteq[a, b]$ be compact with at least $n+2$ points, $f\in C(X)$ and $p
 \]
 iff there exists an alternating set of size $n+2$ for $f-p$ on $X$.
 \end{theorem}
-\begin{proof}[Proof of sufficiency]
-Suppose $r=f-p$ alternates at $n+2$ points, and assume $E\ne0$ (otherwise $f=p$ on $X$). If $\|f-q\|_{\infty,X}<|E|$ for some $q\in P_n$, then
-\[
- q(x_i)-p(x_i)=(-1)^iE-(f(x_i)-q(x_i))
-\]
-has sign $(-1)^iE$. By the Intermediate Value Theorem, $q-p$ has at least $n+1$ distinct roots, impossible for a nonzero polynomial of degree at most $n$.
-\end{proof}
-The necessary condition is used without proof.
+The Alternation Theorem is used without proof.
 
 \begin{example}[Alternating Sets]
 An alternating set need not be unique and may have more than $n+2$ points. For $f(x)=\cos(3\pi x)$ on $[0, 1]$, the constant minimax polynomial $0$ has four alternating extrema. A set of size $n+1$ alone is insufficient: for $n=0$, $f(x)=x$ on $[0, 1]$ and $p=0$ have an extremum at $1$, but $p=1/2$ has smaller error. For $n\ge1$, take $f(x)=\cos(n\arccos x)+2$ on $[-1, 1]$ and $p=2$; there are $n+1$ alternating extrema, yet $f\in P_n$ can be approximated exactly.
@@ -88,11 +95,21 @@ For $a<b$, $f\in C([a, b])$ and $n\in\Nzero$,
 \]
 \end{theorem}
 \begin{proof}
-Let $p, q$ attain optimal error $E_0$. If $E_0=0$, they agree on $[a, b]$. Otherwise their mean is optimal by the triangle inequality. At its $n+2$ alternating extrema,
+Let $p,q\in P_n$ both minimize the error, with common error $E_0$. If $E_0=0$, they agree on $[a,b]$. Otherwise put $r=(p+q)/2$. Since
 \[
- f(x_i)-\frac{p(x_i)+q(x_i)}2=(-1)^iE, \quad |E|=E_0.
+ \|f-r\|_\infty
+ \le\frac12\|f-p\|_\infty+\frac12\|f-q\|_\infty=E_0,
 \]
-Both residuals lie in $[-E_0, E_0]$ and their mean equals an endpoint, hence they coincide. Therefore $p-q$ has $n+2$ distinct roots and is identically zero.
+$r$ is also minimax. By the Alternation Theorem, there exist $x_0<\cdots<x_{n+1}$ with
+\[
+ \frac{(f-p)(x_i)+(f-q)(x_i)}2=(-1)^iE,
+ \quad |E|=E_0.
+\]
+Both summands lie in $[-E_0,E_0]$. Their average can equal an endpoint of this interval only when both equal that endpoint. Thus
+\[
+ (f-p)(x_i)=(f-q)(x_i)\Rightarrow p(x_i)=q(x_i).
+\]
+The polynomial $p-q\in P_n$ has $n+2$ distinct zeros. It must be identically zero, hence $p=q$.
 \end{proof}
 
 \begin{theorem}[Minimax Polynomials over Finite Sets]
@@ -124,7 +141,16 @@ and equality is attainable. If equality holds, the minimax polynomials over $X$ 
 \]
 \end{theorem}
 \begin{proof}
-Restrict $p_n^*$ to $X$ to get the inequality. Choose an alternating set $X^*$ for $f-p_n^*$; then $p_n^*$ is optimal over $X^*$ by alternation, with the same error as on the interval. If equality holds for $X$, $p_n^*$ has error over $X$ at most $\err_f^n(X)$ and is its unique minimizer.
+Let $p_n^*$ minimize the error on $[a,b]$. For any $X$ as above,
+\[
+ \err_f^n(X)\le\|f-p_n^*\|_{\infty,X}
+ \le\|f-p_n^*\|_{\infty,[a,b]}=\err_f^n([a,b]).
+\]
+By the Alternation Theorem on $[a,b]$, there exists an alternating set $X^*$ of size $n+2$ for $f-p_n^*$. On $X^*$, the same alternating residuals have magnitude $\err_f^n([a,b])$. Applying the finite-set Alternation Theorem,
+\[
+ \err_f^n(X^*)=\|f-p_n^*\|_{\infty,X^*}=\err_f^n([a,b]).
+\]
+Finally, if equality holds for a set $X$, the two inequalities in the first display must be equalities. Thus $p_n^*$ minimizes the error over $X$ as well. The finite-set minimizer is unique, so the two polynomials coincide.
 \end{proof}
 
 \begin{algorithm}[Remez Exchange Algorithm]
@@ -135,7 +161,7 @@ Let $f\in C([a, b])$, $a<b$, $n\in\Nzero$. Initialize $X\gets\{x_0<\cdots<x_{n+1
  \[
   \eta\in\argmax_{x\in[a,b]}|f(x)-\hat p(x)|.
  \]
- \item If $E=0$, replace any old point by $\eta$. Otherwise insert $\eta$ and remove $x_i$ so that the new $n+2$ residuals alternate in sign. Set $X\gets(X\setminus\{x_i\})\cup\{\eta\}$.
+ \item If $E=0$, choose any old point $x_i$ to remove. Otherwise insert $\eta$ and remove $x_i$ so that the new $n+2$ residuals alternate in sign. Set $X\gets(X\setminus\{x_i\})\cup\{\eta\}$.
 \end{enumerate}
 For positive stopping tolerance $\Delta$, step (2) may instead stop when $\|f-\hat p\|_{\infty, [a, b]}-|E|\le\Delta$. 
 \end{algorithm}
@@ -155,20 +181,14 @@ For one nonterminal exchange from $X$ to $X'$, the finite-set error strictly inc
 \]
 \end{proposition}
 \begin{proof}
-For $z_0<\cdots<z_{n+1}$ put $w_i=1/\displaystyle\prod_{j\ne i}(z_i-z_j)$. Comparing the coefficient of degree $n+1$ in Lagrange interpolation gives $\displaystyle\sum_i w_i p(z_i)=0$ ($p\in P_n$). The signs of $w_i$ alternate, so the finite-set error is
+The strict increase is used without proof, as in the lectures. For the error bound, $\hat p$ minimizes the error over $X$ and $p_n^*$ over $[a,b]$. Hence
 \[
- \frac{|\sum_i w_i f(z_i)|}{\sum_i|w_i|}.
+ \underbrace{\|f-\hat p\|_{\infty,X}}_{\text{finite-set error}}
+ \le\|f-p_n^*\|_{\infty,X}
+ \le\underbrace{\|f-p_n^*\|_{\infty,[a,b]}}_{\text{optimal error}}
+ \le\underbrace{\|f-\hat p\|_{\infty,[a,b]}}_{\text{full error}}.
 \]
-For $X'$, use $f-\hat p$ instead of $f$. The alternating residuals have magnitudes at least $|E|$, with one strictly larger, so the weighted average strictly increases. The zero-error case was handled above. For the second assertion,
-\[
- \begin{aligned}
- \err_f^n(X)=\|f-\hat p\|_{\infty,X}
- &\le \|f-p_n^*\|_{\infty,X}\\
- &\le \|f-p_n^*\|_{\infty,[a,b]}
- \le \|f-\hat p\|_{\infty,[a,b]}.
- \end{aligned}
-\]
-Subtract the middle interval error from the last term and use the first inequality.
+In particular, the optimal error lies between the finite-set and full errors. Subtracting from the full error proves the stated bounds.
 \end{proof}
 
 \begin{theorem}[Remez Convergence]

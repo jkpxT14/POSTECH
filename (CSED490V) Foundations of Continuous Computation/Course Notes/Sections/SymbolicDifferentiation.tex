@@ -25,24 +25,37 @@ The Kronecker delta denotes a constant expression.
 \]
 \end{theorem}
 \begin{proof}
-Induct on the syntax of $e$. Write $g_j=\llbracket e_j\rrbracket_{\mathrm r}$.
-For constants and variables,
+We show that differentiating the syntax and then interpreting the result gives the same function as interpreting first and then differentiating. Induct on the construction of $e$.
+
+\coursecase{1}{Constant or variable.}
+By the definitions of $\deriv_i$ and real semantics,
 \[
- \frac{\partial c}{\partial x_i}=0,
- \qquad \frac{\partial x_j}{\partial x_i}=\delta_{ij}.
+ \begin{aligned}
+ \llbracket\deriv_i(c)\rrbracket_{\mathrm r}&=0=\frac{\partial c}{\partial x_i},\\
+ \llbracket\deriv_i(x_j)\rrbracket_{\mathrm r}&=\delta_{ij}=\frac{\partial x_j}{\partial x_i}.
+ \end{aligned}
 \]
-Assume $\llbracket\deriv_i(e_j)\rrbracket_{\mathrm r}=\partial_i g_j$ for $j=1,2$. By the recursive definition and real semantics,
+For the remaining cases, write $g_j=\llbracket e_j\rrbracket_{\mathrm r}$ and assume $\llbracket\deriv_i(e_j)\rrbracket_{\mathrm r}=\dfrac{\partial g_j}{\partial x_i}$ for $j=1,2$.
+
+\coursecase{2}{Addition.}
 \[
  \begin{aligned}
  \llbracket\deriv_i(e_1+e_2)\rrbracket_{\mathrm r}
- &=\partial_i g_1+\partial_i g_2
- =\partial_i(g_1+g_2),\\
- \llbracket\deriv_i(e_1\times e_2)\rrbracket_{\mathrm r}
- &=(\partial_i g_1)g_2+g_1\partial_i g_2
- =\partial_i(g_1g_2).
+ &=\llbracket\deriv_i(e_1)+\deriv_i(e_2)\rrbracket_{\mathrm r}\\
+ &=\frac{\partial g_1}{\partial x_i}+\frac{\partial g_2}{\partial x_i}
+ =\frac{\partial(g_1+g_2)}{\partial x_i}.
  \end{aligned}
 \]
-These are the sum and product rules. All expressions in the grammar are differentiable, so induction proves the identity at every $\mathbf a\in\R^N$.
+\coursecase{3}{Multiplication.}
+\[
+ \begin{aligned}
+ \llbracket\deriv_i(e_1\times e_2)\rrbracket_{\mathrm r}
+ &=\llbracket\deriv_i(e_1)\times e_2+e_1\times\deriv_i(e_2)\rrbracket_{\mathrm r}\\
+ &=\frac{\partial g_1}{\partial x_i}g_2+g_1\frac{\partial g_2}{\partial x_i}
+ =\frac{\partial(g_1g_2)}{\partial x_i}.
+ \end{aligned}
+\]
+The last equalities are exactly the sum and product rules. The three cases cover the grammar, so induction proves the identity at every $\mathbf a\in\R^N$.
 \end{proof}
 Thus the total derivative of a scalar expression is the row
 \[
@@ -59,7 +72,16 @@ Let $e=e_1\times(e_2\times(\cdots\times e_N))$ with each $e_i$ a fixed-size expr
 \[
  e'=e'_1(e_2\cdots e_N)+e_1(e'_2(e_3\cdots e_N)+\cdots).
 \]
-Can the derivative always be evaluated at cost proportional to evaluation of $e$? Without sharing, suffix products of lengths $1, \dots, N-1$ are duplicated. The derivative tree and its evaluation cost can be $\Theta(N^2)$ even though the original tree has size $\Theta(N)$. The redundancy arises from repeated evaluation of identical subexpressions.
+Each suffix $e_{k+1}\cdots e_N$ is copied into the first term of the product rule at position $k$. In the unsimplified expression, the copied suffixes therefore contain
+\[
+ (N-1)+(N-2)+\cdots+1=\frac{N(N-1)}2
+\]
+occurrences of subexpressions, while the original product contains only $N$. Without sharing, differentiation and evaluation can thus have quadratic rather than linear cost:
+\[
+ \operatorname{cost}(e)=\Theta(N),\qquad
+ \operatorname{cost}(\deriv_1(e))=\Theta(N^2)
+\]
+for this unsimplified product tree under constant-cost leaf operations. The repeated suffix products motivate a graph representation.
 \end{example}
 
 \begin{definition}[Computation Graph]

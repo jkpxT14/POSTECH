@@ -15,29 +15,29 @@ Fail to reject $H_0$ & Correct decision & Type II error\\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-For a simple null and specified alternative $\theta$,
+For a simple null $H_0:\theta=\theta_0$ and specified alternative $\theta$,
 \[
- \alpha=\Prob_{H_0}(T\in C), \qquad
+ \alpha_{\mathrm{act}}=\Prob_{\theta_0}(T\in C), \qquad
  \beta(\theta)=\Prob_\theta(T\notin C), \qquad
  \pi(\theta)=1-\beta(\theta).
 \]
-Here $\pi(\theta)$ is the power. The significance level is an upper bound on the type I error probability; for composite nulls take the supremum over null parameter values.
+Here $\pi(\theta)$ is the power. The prescribed significance level $\alpha$ satisfies $\alpha_{\mathrm{act}}\le\alpha$. For a composite null the bound must hold at every null parameter value.
 \end{definition}
 \begin{remark}
-Failing to reject $H_0$ does not establish it. With sample size fixed, decreasing the rejection region generally reduces $\alpha$ but increases $\beta$ at a fixed alternative. A larger sample can improve both. Power and type II error must be evaluated at a specified alternative.
+Failing to reject $H_0$ does not establish it. With sample size fixed, shrinking the rejection region reduces $\alpha_{\mathrm{act}}$ but increases $\beta$ at a fixed alternative. A larger sample can improve both. Power and type II error must be evaluated at a specified alternative.
 \end{remark}
 
 \begin{formula}[Error Probabilities from a Nonrejection Region]
-If the nonrejection region for a statistic $V$ is $\ell<V<u$, then for continuous $V$ with CDF $G_\theta$,
+For continuous $V$ with CDF $G_\theta$ and nonrejection region $\ell<V<u$, compare the null and alternative probabilities:
 \[
  \begin{aligned}
- \alpha&=G_{\theta_0}(\ell)+1-G_{\theta_0}(u), \\
+ \alpha_{\mathrm{act}}&=G_{\theta_0}(\ell)+1-G_{\theta_0}(u), \\
  \beta(\theta)&=G_\theta(u)-G_\theta(\ell).
  \end{aligned}
 \]
 For a one-sided region omit the corresponding infinite endpoint. For an integer-valued $V$ and nonrejection region $\ell\le V\le u$, use instead
 \[
- \alpha=G_{\theta_0}(\ell-1)+1-G_{\theta_0}(u),\qquad
+ \alpha_{\mathrm{act}}=G_{\theta_0}(\ell-1)+1-G_{\theta_0}(u),\qquad
  \beta(\theta)=G_\theta(u)-G_\theta(\ell-1).
 \]
  If $V=\bar X$ from a normal population with known $\sigma$, substitute
@@ -49,7 +49,7 @@ For binomial counts $V=X\sim\Bin(n, p)$ use the binomial CDF at the null and tru
 
 
 \begin{definition}[$p$-Value]
-The $p$-value is the probability under $H_0$ of observing a result at least as extreme as the observed one, in the direction(s) specified by $H_1$ and the test convention. The decision is to reject $H_0$ when the $p$-value is at most $\alpha$.
+The $p$-value is the probability under $H_0$ of observing a result at least as extreme as the observed one, in the direction(s) specified by $H_1$ and the test convention. It is not the probability that $H_0$ is true. The decision is to reject $H_0$ when the $p$-value is at most $\alpha$.
 \end{definition}
 
 \begin{formula}[Tail Rules for a Continuous Test Statistic]
@@ -85,49 +85,34 @@ A two-sided test of $H_0:\theta=\theta_0$ at level $\alpha$ rejects precisely wh
 This duality requires compatible methods. For example, the usual pooled-null two-proportion test is not exactly the inverse of the unpooled Wald confidence interval.
 \end{remark}
 
-\begin{theorem}[Tests Concerning a Single Mean]
-Test $H_0:\mu=\mu_0$ from a normal random sample. The null reference distribution and observed statistic are
-\par\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}L{.27\linewidth}Y L{.24\linewidth}@{}}
-\toprule
-Variance & Observed statistic & Null distribution\\
-\midrule
-Known & $\displaystyle z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}$ & $\Normal(0, 1)$\\
-Unknown & $\displaystyle t=\frac{\bar x-\mu_0}{s/\sqrt n}$ & $t_{n-1}$\\
-\bottomrule
-\end{tabularx}
-\par\smallskip
-For large nonnormal samples with finite variance, use the normal approximation with the known $\sigma$ or the observed $s$ if unknown. Apply the tail rules according to $H_1$.
-\end{theorem}
-
-\begin{theorem}[Tests Concerning Two Independent Means]
-For $H_0:\mu_1-\mu_2=d_0$ and independent normal samples,
-\par\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}L{.26\linewidth}Y L{.25\linewidth}@{}}
-\toprule
-Variances & Observed statistic & Null distribution\\
-\midrule
-Known & $\displaystyle z=\frac{\bar x_1-\bar x_2-d_0}{\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}}$ & $\Normal(0, 1)$\\
-Unknown, equal & $\displaystyle t=\frac{\bar x_1-\bar x_2-d_0}{\spv\sqrt{1/n_1+1/n_2}}$ & $t_{n_1+n_2-2}$\\
-Unknown, unequal & $\displaystyle t=\frac{\bar x_1-\bar x_2-d_0}{\sqrt{s_1^2/n_1+s_2^2/n_2}}$ & Approx. $t_\nu$\\
-\bottomrule
-\end{tabularx}
-\par\smallskip
-Use the same pooled variance and Welch--Satterthwaite degrees of freedom as in interval estimation. For sufficiently large samples, the normal approximation with estimated standard errors can be used. Apply the tail rules to the difference in the specified order.
-\end{theorem}
-
-\begin{theorem}[Paired Mean Test]
-For independent pairs $(X_i, Y_i)$ with within-pair differences $D_i=X_i-Y_i$ i.i.d. $\Normal(\mu_D, \sigma_D^2)$, test $H_0:\mu_D=d_0$ by
+\begin{comparison}
+\begin{formula}[Tests Concerning Means]
+For normal samples, test $H_0:\theta=\theta_0$, where $\theta$ is $\mu$, $\mu_1-\mu_2$ or $\mu_D$ according to the setting. The estimate and standard error are exactly those in Formula~\ref{form:mean-ci}.
 \[
- t=\frac{\bar d-d_0}{s_D/\sqrt n}\quad\text{with null distribution }t_{n-1}.
+ \frac{\hat\theta-\theta_0}{a}\quad\text{(observed $z$ or $t$ statistic)}.
 \]
-Compute the differences first, then their sample mean and standard deviation. The corresponding confidence interval is $\bar d\pm t_{\alpha/2}(n-1)s_D/\sqrt n$. Dependence within a pair is allowed; the paired test is a one-sample test on the differences.
-\end{theorem}
+\noindent\begin{tabularx}{\linewidth}{@{}L{.26\linewidth}L{.19\linewidth}Y L{.24\linewidth}@{}}
+\toprule
+Setting (variance) & $\hat\theta$ & $a$ & Null distribution\\
+\midrule
+One mean, known & $\bar x$ & $\displaystyle\frac{\sigma}{\sqrt n}$ & $\Normal(0,1)$\\
+One mean, unknown & $\bar x$ & $\displaystyle\frac{s}{\sqrt n}$ & $t_{n-1}$\\
+\addlinespace
+Two means, known & $\bar x_1-\bar x_2$ & $\displaystyle\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}$ & $\Normal(0,1)$\\
+Unknown, equal & $\bar x_1-\bar x_2$ & $\displaystyle\spv\sqrt{\frac1{n_1}+\frac1{n_2}}$ & $t_{n_1+n_2-2}$\\
+Unknown, unequal & $\bar x_1-\bar x_2$ & $\displaystyle\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}$ & $t_\nu$ (approx.)\\
+Paired & $\bar d$ & $\displaystyle\frac{s_D}{\sqrt n}$ & $t_{n-1}$\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+For paired samples compute $d_i=x_i-y_i$ first and assume normal independent differences. Otherwise, assume independent samples. For unequal unknown variances use Formula~\ref{form:welch}. With large samples, a normal approximation with estimated standard errors is available. Apply the tail rules according to $H_1$.
+\end{formula}
+\end{comparison}
 
 \begin{theorem}[Choice of Sample Size for Testing Means]
 With known variance, suppose a departure $\delta$ from the null value is to be detected with power $1-\beta$.
 \begin{enumerate}[label=(\roman*)]
- \item One sample: let $V=\sigma^2$.
+ \item One sample: $V=\sigma^2$, $\delta=\mu-\mu_0$.
  \item Two independent samples with equal sizes $n_1=n_2=n$: let $V=\sigma_1^2+\sigma_2^2$ and $\delta=(\mu_1-\mu_2)-d_0$.
 \end{enumerate}
 The standard error is $\sqrt{V/n}$. For the one-sided test in the direction of $\delta$,
@@ -168,8 +153,9 @@ For the one-sample normal $t$ test centered at $\mu_0$, under true mean $\mu=\mu
 \]
 Indeed,
 \[
- T=\frac{\frac{\bar X-\mu}{\sigma/\sqrt n}+\frac{\delta\sqrt n}{\sigma}}
- {\sqrt{(n-1)S^2/\sigma^2\,/\,(n-1)}}.
+ Z=\frac{\bar X-\mu}{\sigma/\sqrt n},\quad
+ U=\frac{(n-1)S^2}{\sigma^2},\quad
+ T=\frac{Z+\lambda}{\sqrt{U/\nu}}.
 \]
 Its distribution is noncentral $t$, with these parameters. Calculate $\beta$ by integrating over the nonrejection region of the central $t$ test under this noncentral distribution. For the pooled two-sample test with common variance $\sigma^2$ and equal sample sizes $n$, use $\nu=2n-2$, $\lambda=\delta\sqrt{n/2}/\sigma$.
 \end{proposition}
@@ -197,17 +183,17 @@ For sufficiently large $np_0, n(1-p_0)$, use the approximate normal statistic
 Use standard normal critical values or $p$-values.
 \end{theorem}
 \begin{remark}
-The null proportion $p_0$, not the observed proportion, belongs in the test standard error. The doubled-tail convention allocates half the level to each tail; it does not assume binomial symmetry. Exact tests can have actual size smaller than the prescribed level. For inclusive tails the continuity corrections are $x+1/2$ in $\Prob(X\le x)$ and $x-1/2$ in $\Prob(X\ge x)$. When $n$ is large and $p_0$ small, the Poisson approximation $X\approxdist\Poi(np_0)$ may be used for tail probabilities.
+The null proportion $p_0$, not the observed proportion, belongs in the test standard error. The doubled-tail convention allocates half the level to each tail; it does not assume binomial symmetry. Exact tests can have actual size smaller than the prescribed level. For inclusive tails the continuity corrections are $x+1/2$ in $\Prob(X\le x)$ and $x-1/2$ in $\Prob(X\ge x)$. When $n$ is large and $p_0$ small, the Poisson approximation $X\approxdist\Poi(np_0)$ may be used for tail probabilities. If $p_0$ is close to 1, use $n-X\approxdist\Poi(n(1-p_0))$.
 \end{remark}
 
 \begin{theorem}[Test Concerning Two Proportions]
 For independent binomial samples, test $H_0:p_1=p_2$. Under the null use the pooled estimate
 \[
- \hat p=\frac{x_1+x_2}{n_1+n_2}, \qquad \hat q=1-\hat p,
+ \hat p_{\mathrm p}=\frac{x_1+x_2}{n_1+n_2}, \qquad \hat q_{\mathrm p}=1-\hat p_{\mathrm p},
 \]
 and the observed statistic
 \[
- z=\frac{\hat p_1-\hat p_2}{\sqrt{\hat p\hat q(1/n_1+1/n_2)}}.
+ z=\frac{\hat p_1-\hat p_2}{\sqrt{\hat p_{\mathrm p}\hat q_{\mathrm p}(1/n_1+1/n_2)}}.
 \]
 Its null distribution is approximately $\Normal(0, 1)$ when the four null expected counts are sufficiently large. Apply the tail rules to $p_1-p_2$.
 \end{theorem}
@@ -220,7 +206,7 @@ Its null distribution is approximately $\Normal(0, 1)$ when the four null expect
 Parameter & Wald confidence interval & Test under $H_0$\\
 \midrule
 $p$ & $\displaystyle\sqrt{\frac{\hat p(1-\hat p)}n}$ & $\displaystyle\sqrt{\frac{p_0(1-p_0)}n}$\\
-$p_1-p_2$ & $\displaystyle\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}+\frac{\hat p_2(1-\hat p_2)}{n_2}}$ & $\displaystyle\sqrt{\hat p\hat q\left(\frac1{n_1}+\frac1{n_2}\right)}$\\
+$p_1-p_2$ & $\displaystyle\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}+\frac{\hat p_2(1-\hat p_2)}{n_2}}$ & $\displaystyle\sqrt{\hat p_{\mathrm p}\hat q_{\mathrm p}\left(\frac1{n_1}+\frac1{n_2}\right)}$\\
 \bottomrule
 \end{tabularx}
 \par\smallskip
@@ -257,67 +243,71 @@ The chi-squared and $F$ tests on variances are sensitive to departures from norm
 \end{warning}
 
 \begin{definition}[Pearson Chi-Squared Statistic]
-For observed frequencies $o_1, \dots, o_k$ and expected frequencies $e_1, \dots, e_k>0$ with equal totals,
+For observed frequencies $o_1,\dots,o_k$ and positive expected frequencies $e_1,\dots,e_k$ with equal totals, the observed statistic is
 \[
- Q=\sum_{i=1}^k\frac{(o_i-e_i)^2}{e_i}.
+ q=\sum_{i=1}^k\frac{(o_i-e_i)^2}{e_i}.
 \]
-Large $Q$ indicates poor agreement. The reference chi-squared degrees of freedom depend on how the expected frequencies were obtained.
+Its random counterpart $Q$ has an approximate chi-squared reference distribution under the null. Large $q$ indicates poor agreement.
 \end{definition}
 
-\begin{theorem}[Goodness-of-Fit Test]
-For mutually exclusive and exhaustive categories $A_1, \dots, A_k$, let $H_0$ specify probabilities $p_i$ and let $n$ be the total number of independent observations. Set $e_i=np_i$. Under $H_0$,
-\[
- Q=\sum_{i=1}^k\frac{(o_i-e_i)^2}{e_i}
- \approxdist \chi^2_{k-1}.
-\]
-If $m$ parameters of a regular hypothesized model are estimated from grouped data by the appropriate fitting method, the usual adjusted degrees of freedom are $k-1-m$. For a fully specified model $m=0$. Reject when $Q>\chi^2_\alpha(\nu)$; the $p$-value is the upper-tail probability.
-\end{theorem}
-\begin{formula}[Expected Frequencies from a Distribution]
-For a discrete model, $p_i=\sum_{x\in A_i}p_X(x)$. For continuous categories $A_i=(a_i, b_i]$,
-\[
- p_i=F_X(b_i)-F_X(a_i).
-\]
-For a normal model use $F_X(x)=\Phi((x-\mu)/\sigma)$ and include the two outer tails. For a Poisson or other discrete distribution, include the remaining tail category so $\sum_i p_i=1$.
-\end{formula}
-\begin{remark}
-The course uses the guideline that expected counts should be at least 5. Combine suitably adjacent categories (or scientifically coherent categories with small expected counts) and recompute both $Q$ and the degrees of freedom after combining. For example, a fully specified normal model uses no parameter deduction even when the data are grouped.
-\end{remark}
-
-\begin{theorem}[Tests for Independence and Homogeneity]
-For an $r\times c$ contingency table let $o_{ij}$ denote the observed count, $R_i=\sum_j o_{ij}$, $C_j=\sum_i o_{ij}$ and $n=\sum_{i, j}o_{ij}$. Under the null,
-\[
- e_{ij}=\frac{R_iC_j}{n}, \qquad
- Q=\sum_{i=1}^r\sum_{j=1}^c\frac{(o_{ij}-e_{ij})^2}{e_{ij}}
- \approxdist \chi^2_{(r-1)(c-1)}.
-\]
-Reject when $Q>\chi^2_\alpha((r-1)(c-1))$, provided the expected frequencies are sufficiently large.
+\begin{theorem}[Chi-Squared Tests for Categorical Data]
+Let $n$ be the total number of independent observations. For a contingency table with $r$ rows and $c$ columns, write $R_i=\sum_j o_{ij}$ and $C_j=\sum_i o_{ij}$.
 \par\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}L{.24\linewidth}YY@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}L{.21\linewidth}Y L{.27\linewidth}L{.16\linewidth}@{}}
 \toprule
-Test & Sampling design & Null hypothesis\\
+Test & $H_0$ & Expected count & $\df$\\
 \midrule
-Independence & One random sample classified by two categorical variables & The variables are independent\\
-Homogeneity & Independent samples from several populations & The category probabilities are the same across populations\\
+Goodness of fit & Specified distribution or family & $e_i=np_i$ & $k-1-m$\\
+Independence & Two categorical variables are independent & $\displaystyle e_{ij}=\frac{R_i C_j}{n}$ & $(r-1)(c-1)$\\
+Homogeneity & Category probabilities are equal across populations & $\displaystyle e_{ij}=\frac{R_i C_j}{n}$ & $(r-1)(c-1)$\\
 \bottomrule
 \end{tabularx}
+\par\smallskip
+Here $k$ is the number of categories and $m$ is the number of parameters appropriately estimated for the grouped goodness-of-fit test ($m=0$ for a fully specified distribution). For contingency tables,
+\[
+ q=\sum_{i=1}^r\sum_{j=1}^c\frac{(o_{ij}-e_{ij})^2}{e_{ij}}.
+\]
+With sufficiently large expected counts, $Q\approxdist\chi^2_\nu$ under $H_0$, where $\nu$ is the degrees of freedom above. Reject if $q>\chi^2_\alpha(\nu)$.
 \end{theorem}
-\begin{proof}[Expected Frequencies]
-Under independence the estimated joint probability is $(R_i/n)(C_j/n)$; multiplying by $n$ gives $e_{ij}$. Under homogeneity the estimated common category probability is $C_j/n$, and the expected count in row $i$ is $R_i(C_j/n)$. The row and column constraints leave $(r-1)(c-1)$ degrees of freedom.
-\end{proof}
+\begin{remark}
+Independence classifies one sample by two variables; homogeneity compares independent samples across populations. The expected count formula is identical: under independence the estimated joint probability is $(R_i/n)(C_j/n)$, whereas under homogeneity the estimated common category probability is $C_j/n$.
+\end{remark}
 
+\begin{formula}[Expected Frequencies from a Distribution]
+For mutually exclusive, exhaustive categories $A_i$, calculate $p_i=\Prob(X\in A_i)$ under the hypothesized distribution:
+\[
+ p_i=
+ \begin{cases}
+ \displaystyle\sum_{x\in A_i}p_X(x),& X\text{ discrete},\\
+ F_X(b_i)-F_X(a_i),& X\text{ continuous},\ A_i=(a_i,b_i].
+ \end{cases}
+\]
+For a normal model, $F_X(x)=\Phi((x-\mu)/\sigma)$. Include both outer tails for continuous models and any remaining category for discrete models.
+\end{formula}
+\begin{algorithm}[Chi-Squared Test Procedure]
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+ \item Identify the sampling design and null model. Estimate its required parameters, if any.
+ \item Compute expected counts; check that the expected and observed totals are equal.
+ \item Combine categories with small expected counts where appropriate (the course guideline is at least 5); recalculate counts and degrees of freedom after combining.
+ \item Compute $q$ and $\nu$. For $Q_0\sim\chi^2_\nu$, use the upper tail: reject if $q>\chi^2_\alpha(\nu)$, or use $p$-value $=\Prob(Q_0\ge q)$.
+\end{enumerate}
+\end{algorithm}
+
+\Needspace{9\baselineskip}
 \begin{corollary}[Two-Proportion and Chi-Squared Tests]
 For a $2\times2$ table arranged by the two samples and success/failure, Pearson's statistic equals the square of the pooled two-proportion statistic:
 \[
- Q=z^2.
+ q=z^2.
 \]
-Since $\chi_1^2$ is the distribution of $Z^2$ for $Z\sim\Normal(0, 1)$, the two-sided large-sample test of equal proportions agrees with the chi-squared test of homogeneity, without continuity correction. For $k$ independent binomial samples, homogeneity of the $2\times k$ table tests $p_1=\cdots=p_k$. With $\hat p=\sum_i x_i/\sum_i n_i$, the expected success and failure counts are $n_i\hat p$ and $n_i(1-\hat p)$; the degrees of freedom are $k-1$.
+Since $\chi_1^2$ is the distribution of $Z^2$ for $Z\sim\Normal(0, 1)$, the two-sided large-sample test of equal proportions agrees with the chi-squared test of homogeneity, without continuity correction. For $k$ independent binomial samples, homogeneity of the $2\times k$ table tests $p_1=\cdots=p_k$. With $\hat p_{\mathrm p}=\sum_i x_i/\sum_i n_i$, the expected success and failure counts are $n_i\hat p_{\mathrm p}$ and $n_i(1-\hat p_{\mathrm p})$; the degrees of freedom are $k-1$.
 \end{corollary}
 
 \begin{proof}
-For two samples, the success residual in sample $i$ is $x_i-n_i\hat p$, and the failure residual is its negative. Hence
+For two samples, the success residual in sample $i$ is $x_i-n_i\hat p_{\mathrm p}$, and the failure residual is its negative. Hence
 \[
- Q=\frac{\sum_{i=1}^2 n_i(\hat p_i-\hat p)^2}{\hat p(1-\hat p)}
- =\frac{(\hat p_1-\hat p_2)^2}{\hat p(1-\hat p)(1/n_1+1/n_2)}=z^2.
+ q=\frac{\sum_{i=1}^2 n_i(\hat p_i-\hat p_{\mathrm p})^2}{\hat p_{\mathrm p}(1-\hat p_{\mathrm p})}
+ =\frac{(\hat p_1-\hat p_2)^2}{\hat p_{\mathrm p}(1-\hat p_{\mathrm p})(1/n_1+1/n_2)}=z^2.
 \]
 \end{proof}
 
@@ -327,5 +317,5 @@ For a large random sample define the ratio of two estimates of scale
  U=\frac{\sqrt{\pi/2}\, n^{-1}\sum_i|X_i-\bar X|}
  {\sqrt{n^{-1}\sum_i(X_i-\bar X)^2}}.
 \]
-Under normality the course uses $Z=(U-1)/(0.2661/\sqrt n)$ as an approximately standard normal statistic. Reject the normal model for $|z|>z_{\alpha/2}$.
+Under normality both scale estimators target $\sigma$, so their ratio is close to 1. The course uses $Z=(U-1)/(0.2661/\sqrt n)$ as an approximately standard normal statistic. Reject the normal model for $|z|>z_{\alpha/2}$.
 \end{formula}

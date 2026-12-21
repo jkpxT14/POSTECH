@@ -20,11 +20,22 @@ Under that $C^1$ assumption,
 \]
 \end{proposition}
 \begin{proof}
-Put $L=\displaystyle\max_{\mathbf z\in\Omega}\|\nabla f(\mathbf z)\|_2$. For $\mathbf x\in Q_i$, the segment from $\boldsymbol\xi_i$ to $\mathbf x$ lies in $\Omega$. The mean-value inequality gives
+Put $L=\displaystyle\max_{\mathbf z\in\Omega}\|\nabla f(\mathbf z)\|_2$. For $\mathbf x\in Q_i$, each coordinate differs from the center by at most $1/(2m)$. Thus
 \[
- |f(\mathbf x)-f(\boldsymbol\xi_i)|\le L\|\mathbf x-\boldsymbol\xi_i\|_2\le\frac{L\sqrt d}{2m}.
+ \|\mathbf x-\boldsymbol\xi_i\|_2
+ \le\sqrt{d\left(\frac1{2m}\right)^2}=\frac{\sqrt d}{2m}.
 \]
-Integrate over the cubes and sum (their overlaps have measure zero):
+The segment from $\boldsymbol\xi_i$ to $\mathbf x$ lies in $\Omega$, so the mean-value inequality gives
+\[
+ |f(\mathbf x)-f(\boldsymbol\xi_i)|
+ \le L\|\mathbf x-\boldsymbol\xi_i\|_2\le\frac{L\sqrt d}{2m}.
+\]
+Since the cubes partition $\Omega$ up to their boundaries,
+\[
+ I-I_N^{\mathrm Q}=\sum_{i=1}^N\int_{Q_i}
+ (f(\mathbf x)-f(\boldsymbol\xi_i))\,\dd\mathbf x.
+\]
+Taking absolute values and applying the pointwise bound,
 \[
  \begin{aligned}
  |I-I_N^{\mathrm Q}|
@@ -54,10 +65,24 @@ For $f\in L^1(\Omega)$, $I_N^{\mathrm{MC}}\xrightarrow{\mathrm{a.s.}}I$. If more
 \]
 \end{theorem}
 \begin{proof}
-The variables $f(\mathbf X_i)$ are i.i.d. and integrable, so the strong law of large numbers yields almost-sure convergence. For $f\in L^2(\Omega)$, $\Exp(I_N^{\mathrm{MC}})=I$ and independence eliminates cross terms:
+Because $\mathbf X_i$ has density $1$ on $\Omega$,
 \[
- \Exp(|I_N^{\mathrm{MC}}-I|^2)=\Var(I_N^{\mathrm{MC}})=\frac1{N^2}\sum_{i=1}^N\Var(f(\mathbf X_i))=\frac{\Var(f)}N.\qedhere
+ \Exp(f(\mathbf X_i))=\int_\Omega f(\mathbf x)\,\dd\mathbf x=I.
 \]
+The variables $f(\mathbf X_i)$ are i.i.d. and integrable. The strong law of large numbers yields
+\[
+ I_N^{\mathrm{MC}}=\frac1N\sum_{i=1}^N f(\mathbf X_i)\xrightarrow{\mathrm{a.s.}}I.
+\]
+If $f\in L^2(\Omega)$, then $\Exp(I_N^{\mathrm{MC}})=I$. Independence gives
+\[
+ \begin{aligned}
+ \Exp(|I_N^{\mathrm{MC}}-I|^2)
+ &=\Var(I_N^{\mathrm{MC}})\\
+ &=\frac1{N^2}\sum_{i=1}^N\Var(f(\mathbf X_i))\\
+ &=\frac1{N^2}N\Var(f)=\frac{\Var(f)}N.
+ \end{aligned}
+\]
+Thus its root mean square error is $\sqrt{\Var(f)/N}$.
 \end{proof}
 For $f\in L^2(\Omega)$ and $\eta>0$, Chebyshev's inequality gives
 \[

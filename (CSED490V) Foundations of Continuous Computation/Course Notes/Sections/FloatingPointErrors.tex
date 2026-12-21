@@ -71,7 +71,12 @@ For $2^e\le|x|<2^{e+1}$ in the normal range, nearest rounding gives
 \[
  \frac{|x-\rnd(x)|}{|x|}\le\frac{2^{e-M-1}}{2^e}=\varepsilon.
 \]
-In the subnormal range, $|x-\rnd(x)|\le2^{e_{\min}-M-1}$. Both bounds follow from rounding by at most half of $\ulp(x)$. If $\max\mathbb F<|x|<K_{E, M}$, the distance to the largest finite magnitude is also less than half a ULP, by the definition of $K_{E, M}$.
+The exact value lies between two neighboring floats separated by $2^{e-M}$. Nearest rounding chooses the closer endpoint, so its absolute error is at most half that spacing. In the subnormal range the spacing is constant, $2^{e_{\min}-M}$, so
+\[
+ |x-\rnd(x)|\le\frac12\,2^{e_{\min}-M}
+ =2^{e_{\min}}\varepsilon.
+\]
+In either range, dividing the half-spacing bound by $\ulp(x)$ gives a ULP error of at most $1/2$. If $\max\mathbb F<|x|<K_{E, M}$, the distance to the largest finite magnitude is also less than half a ULP, by the definition of $K_{E, M}$.
 \end{proof}
 
 \begin{theorem}[Error of Floating-Point Operations]
@@ -108,13 +113,15 @@ Let $a, b, c\in\mathbb F\setminus\{0\}$ and suppose $ab$, $(a\otimes b)c$, and $
 \[
  (a\otimes b)\otimes c=abc(1+\delta_1)(1+\delta_2), \quad |\delta_i|\le\varepsilon.
 \]
-Consequently,
+Subtracting the exact product and dividing by its magnitude gives
 \[
  \begin{aligned}
- \err_{\mathrm{rel}}((a\otimes b)\otimes c, abc)&\le2\varepsilon+\varepsilon^2, \\
- \err_{\mathrm{ulp}}((a\otimes b)\otimes c, abc)&\le2+\varepsilon.
+ \err_{\mathrm{rel}}((a\otimes b)\otimes c,abc)
+ &=|\delta_1+\delta_2+\delta_1\delta_2|\\
+ &\le 2\varepsilon+\varepsilon^2.
  \end{aligned}
 \]
+Using $\err_{\mathrm{ulp}}\le\err_{\mathrm{rel}}/\varepsilon$ then gives $\err_{\mathrm{ulp}}((a\otimes b)\otimes c,abc)\le2+\varepsilon$.
 The leading-order relative error is at most $2\varepsilon$.
 \end{example}
 
@@ -166,15 +173,38 @@ Assume all exact intermediate results are normal and within the finite range. Fo
 \[
  (a\otimes a)\ominus(b\otimes b)=(a^2(1+\delta_1)-b^2(1+\delta_2))(1+\delta_3).
 \]
-Its relative error is at most
+Write $r=a^2-b^2$. Expanding and subtracting the exact result,
 \[
- \left(1+\frac{a^2+b^2}{|a^2-b^2|}\right)\varepsilon+O(\varepsilon^2).
+ \begin{aligned}
+ \hat r-r
+ &=r\delta_3+(a^2\delta_1-b^2\delta_2)(1+\delta_3).
+ \end{aligned}
+\]
+Thus
+\[
+ \begin{aligned}
+ \frac{|\hat r-r|}{|r|}
+ &\le\varepsilon+\frac{a^2+b^2}{|a^2-b^2|}\varepsilon(1+\varepsilon)\\
+ &=\left(1+\frac{a^2+b^2}{|a^2-b^2|}\right)\varepsilon+O(\varepsilon^2).
+ \end{aligned}
 \]
 The factored calculation satisfies
 \[
  (a\ominus b)\otimes(a\oplus b)=(a-b)(a+b)\prod_{i=1}^3(1+\delta_i),
 \]
-with relative error at most $3\varepsilon+O(\varepsilon^2)$. For a normal exact result, the corresponding ULP bounds are $1+(a^2+b^2)/|a^2-b^2|+O(\varepsilon)$ and $3+O(\varepsilon)$. The former can be large when $|a|\approx|b|$; factoring avoids subtracting rounded squares.
+Expanding the product gives
+\[
+ \err_{\mathrm{rel}}((a\ominus b)\otimes(a\oplus b),r)
+ =\left|\prod_{i=1}^3(1+\delta_i)-1\right|
+ \le3\varepsilon+3\varepsilon^2+\varepsilon^3.
+\] For a normal exact result, dividing the relative bounds by $\varepsilon$ gives the following leading ULP bounds. The direct method can be inaccurate when $|a|\approx|b|$.
+\[
+ \begin{array}{c|c}
+ \text{Method} & \text{Leading ULP-error bound}\\ \hline
+ (a\otimes a)\ominus(b\otimes b)&1+\dfrac{a^2+b^2}{|a^2-b^2|}\\[0.5em]
+ (a\ominus b)\otimes(a\oplus b)&3
+ \end{array}
+\]
 \end{example}
 
 \begin{proposition}[An ULP Bound]

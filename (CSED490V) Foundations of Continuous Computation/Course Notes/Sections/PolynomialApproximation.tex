@@ -43,40 +43,63 @@ The approximation problem raises three questions:
 \]
 \end{theorem}
 \begin{proof}
-It suffices to consider $[0, 1]$: for $f\in C([a, b])$ define $g(t)=f(a+(b-a)t)$. If $q$ approximates $g$ within $\varepsilon$ uniformly, then $p(x)=q((x-a)/(b-a))$ approximates $f$ within $\varepsilon$.
-
-Let $f\in C([0, 1])$. Fix $x\in[0, 1]$ and $n\ge1$, and let $nX_n\sim\Bin(n,x)$. Then
+First reduce to $[0,1]$. Given $f\in C([a,b])$, let
 \[
- \Exp(X_n)=x,\qquad \Var(X_n)=\frac{x(1-x)}{n}\le\frac1{4n}.
+ g(t)=f(a+(b-a)t)\quad(t\in[0,1]).
 \]
-The Bernstein polynomial
+If $q$ approximates $g$, the polynomial $p(x)=q\left(\dfrac{x-a}{b-a}\right)$ satisfies
 \[
- f_n(x)\coloneqq\Exp(f(X_n))
- =\sum_{k=0}^n\binom nk x^k(1-x)^{n-k}f(k/n)
+ \max_{x\in[a,b]}|f(x)-p(x)|=\max_{t\in[0,1]}|g(t)-q(t)|.
 \]
-belongs to $P_n$. Its weights concentrate near $x$ as $n$ increases.
+Thus it suffices to approximate continuous functions on $[0,1]$.
 
-By uniform continuity, choose $\delta>0$ s.t.
+Let $f\in C([0,1])$, $x\in[0,1]$ and $n\ge1$. Take $Y_n(x)\sim\Bin(n,x)$ and put $X_n(x)=\frac{Y_n(x)}n$. Then
+\[
+ \Exp(X_n(x))=x,\qquad
+ \Var(X_n(x))=\frac{x(1-x)}n\le\frac1{4n}.
+\]
+The values of $X_n(x)$ concentrate near $x$ as $n$ grows. Since $f$ is continuous, this suggests approximating $f(x)=f(\Exp(X_n(x)))$ by the weighted average
+\[
+ \begin{aligned}
+ f_n(x)&\coloneqq\Exp(f(X_n(x)))\\
+ &=\sum_{k=0}^n f\left(\frac kn\right)\Prob\left(X_n(x)=\frac kn\right)\\
+ &=\sum_{k=0}^n\binom nk x^k(1-x)^{n-k}f\left(\frac kn\right).
+ \end{aligned}
+\]
+Each summand is a polynomial of degree at most $n$, so $f_n\in P_n$ (the Bernstein polynomial).
+
+Fix $\varepsilon>0$. By uniform continuity, choose a common $\delta>0$ s.t.
 \[
  |s-t|<\delta\Rightarrow |f(s)-f(t)|<\frac\varepsilon2
- \; (s,t\in[0,1]).
+ \quad(s,t\in[0,1]).
 \]
-Let $A=\{|X_n-x|<\delta\}$. On $A$ the difference is less than $\varepsilon/2$; on $A^{\mathrm c}$ it is at most $2\|f\|_\infty$. Since $\Exp(X_n)=x$, Chebyshev's inequality gives
+Split the expectation according to $A=\{|X_n(x)-x|<\delta\}$:
 \[
- \Prob(A^{\mathrm c})\le\frac{\Var(X_n)}{\delta^2}\le\frac1{4n\delta^2}.
+ |f(X_n(x))-f(x)|\le
+ \begin{cases}
+ \dfrac{\varepsilon}{2} & (A)\\
+ 2\|f\|_\infty & (A^{\mathrm c}).
+ \end{cases}
 \]
-Consequently,
+The first estimate uses uniform continuity; the second uses boundedness of $f$. By Chebyshev's inequality,
+\[
+ \Prob(A^{\mathrm c})
+ =\Prob(|X_n(x)-x|\ge\delta)
+ \le\frac{\Var(X_n(x))}{\delta^2}
+ \le\frac1{4n\delta^2}.
+\]
+Therefore
 \[
  \begin{aligned}
  |f_n(x)-f(x)|
- &\le\Exp(|f(X_n)-f(x)|)\\
+ &\le\Exp(|f(X_n(x))-f(x)|)\\
  &\le\frac\varepsilon2\Prob(A)+2\|f\|_\infty\Prob(A^{\mathrm c})\\
- &\le\frac\varepsilon2+\frac{\|f\|_\infty}{2n\delta^2}.
+ &\le\frac\varepsilon2+\frac{\|f\|_\infty}{2\delta^2n}.
  \end{aligned}
 \]
-The bound is independent of $x$. Choose $n>\|f\|_\infty/(\varepsilon\delta^2)$; then
+The right-hand side is independent of $x$, hence
 \[
- \|f-f_n\|_\infty<\varepsilon.
+ \|f-f_n\|_\infty\le\frac\varepsilon2+\frac{\|f\|_\infty}{2\delta^2n}.
 \]
-Thus $f_n\rightrightarrows f$ on $[0,1]$.
+Choose $n>\dfrac{\|f\|_\infty}{\varepsilon\delta^2}$ to obtain $\|f-f_n\|_\infty<\varepsilon$. In particular, $f_n$ converges uniformly to $f$ on $[0,1]$.
 \end{proof}

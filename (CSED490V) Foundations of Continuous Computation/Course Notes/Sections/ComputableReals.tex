@@ -51,7 +51,11 @@ For each $n\in\Nzero$, search for $m, k\in\Nzero$ s.t.
 \[
  I_m=(q_m-2^{-m}, q_m+2^{-m})\subseteq\left(\frac{k}{2^{n+1}}, \frac{k+1}{2^{n+1}}\right).
 \]
-The procedure $\operatorname{find\text{-}i}(n)$ tests $m=0, 1, 2, \dots$ in order: compute $k=\lfloor 2^{n+1}q_m\rfloor$, test $k\ge0$ and the endpoint inequalities by rational arithmetic, and return $m$ at the first success.
+The search uses only rational arithmetic:
+\begin{enumerate}[label=(\arabic*)]
+ \item For $m=0,1,2,\dots$, compute $q_m$ and $k\gets\lfloor2^{n+1}q_m\rfloor$.
+ \item If $k\ge0$ and both endpoints of $I_m$ lie within the cell endpoints (equality allowed), return $k\bmod2$; otherwise continue.
+\end{enumerate}
 
 \courseclaim{1}{The search terminates.}
 Let $k=\lfloor2^{n+1}r\rfloor$. Since $r$ is not dyadic,
@@ -93,7 +97,7 @@ The rationals are computable. For names $q_n$ of $x$ and $r_n$ of $y$,
 \[
  |(q_n\pm r_n)-(x\pm y)|<2^{1-n}.
 \]
-Choose a rational $B>0$ bounding $|x|,|y|,|q_n|,|r_n|$ for all $n$; the first approximations give such a bound. Then
+For target error $2^{-m}$ in addition or subtraction, take $n=m+1$. For multiplication, choose a rational $B>0$ bounding $|x|,|y|,|q_n|,|r_n|$ for all $n$; the first approximations give such a bound. Then
 \[
  \begin{aligned}
  |q_nr_n-xy|
@@ -116,9 +120,7 @@ Choose $k$ satisfying both $2^{-k}\le L/2$ and $2\cdot2^{-k}/L^2\le2^{-m}$. Thes
 $\forall p\in\Rc[X]\setminus\{0\}, \forall r\in\R, p(r)=0\Rightarrow r\in\Rc$.
 Consequently, $\Rc$ is real closed (Rice, 1954), not algebraically closed. In particular, every real algebraic number is computable, and every real $n$th root of an element of $\Rc$ is computable ($n\in\N$).
 \end{proposition}
-\begin{proof}
-Let $r$ be a real root. A rational $r$ is already computable. Otherwise replace $p$ by $p/\gcd(p,p\prime)$, computed over $\Rc$ by polynomial division. This removes repeated factors, so $r$ is a simple root. Fix rational endpoints of an isolating interval on which the polynomial takes opposite signs. At every rational midpoint in this interval the value is computable by field closure and nonzero, since $r$ is irrational and is the only root in the interval. Refine its approximation until the sign is known, then bisect the sign-changing interval. The lengths halve, giving rational approximations at any prescribed precision. This proves existence for each fixed root, not uniform root isolation from arbitrary names.
-\end{proof}
+This result is used without proof, as in the lectures.
 
 \begin{proposition}[Computability of $\pi$ and $e$]
 The real numbers $\pi$ and $e$ are computable (Turing, 1936).

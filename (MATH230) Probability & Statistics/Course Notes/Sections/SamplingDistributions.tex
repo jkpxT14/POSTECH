@@ -3,9 +3,12 @@
 \begin{definition}[Population, Sample and Statistic]
 A population is the collection of observations of interest; a sample is a collection drawn from it. A population model describes the common distribution of its observations.
 
-A random sample $X_1,\dots,X_n$ is an i.i.d. sample. For a common pmf or pdf $f$,
+A random sample $X_1,\dots,X_n$ is an i.i.d. sample. For independent observations with a common distribution,
 \[
- f_{\mathbf X}(x_1,\dots,x_n)=\prod_{i=1}^n f(x_i).
+ \begin{aligned}
+ p_{\mathbf X}(x_1,\dots,x_n)&=\prod_{i=1}^n p_X(x_i) &&\text{(discrete)},\
+ f_{\mathbf X}(x_1,\dots,x_n)&=\prod_{i=1}^n f_X(x_i) &&\text{(continuous)}.
+ \end{aligned}
 \]
 A statistic $T=T(X_1,\dots,X_n)$ does not depend on unknown population parameters. Its distribution is the sampling distribution.
 \end{definition}
@@ -24,7 +27,14 @@ Let $X_1, \dots, X_n$ be a random sample.
  S&=\sqrt{S^2},
  &\text{Range}&=X_{(n)}-X_{(1)}.
 \end{align*}
-Here $X_{(1)}\le\cdots\le X_{(n)}$ are the ordered observations. The sample median is $X_{((n+1)/2)}$ if $n$ is odd, and $(X_{(n/2)}+X_{(n/2+1)})/2$ if $n$ is even. A sample mode is an observation with greatest frequency (ties are possible).
+Here $X_{(1)}\le\cdots\le X_{(n)}$ are the order statistics. The sample median is
+\[
+ \tilde X=\begin{cases}
+ X_{((n+1)/2)} & (n\text{ odd}),\\
+ \displaystyle\frac{X_{(n/2)}+X_{(n/2+1)}}{2} & (n\text{ even}).
+ \end{cases}
+\]
+A sample mode is a value of greatest frequency (ties are possible). The sample standard deviation and range have the same units as the observations; variance has squared units.
 \end{definition}
 
 \begin{proposition}[Computational Formula and Transformation]
@@ -36,7 +46,17 @@ For observed data,
 If $y_i=ax_i+b$, then $\bar y=a\bar x+b$, $s_y^2=a^2s_x^2$, $s_y=|a|s_x$ and the sample range is multiplied by $|a|$.
 \end{proposition}
 \begin{proof}
-Expand $\sum_i(x_i-\bar x)^2=\sum_i x_i^2-n\bar x^2$. For transformed data, $y_i-\bar y=a(x_i-\bar x)$; substitution gives the variance relation. The range scales by $|a|$.
+Since $\sum_i x_i=n\bar x$,
+\begin{align*}
+ \sum_i(x_i-\bar x)^2
+ &=\sum_i x_i^2-2\bar x\sum_i x_i+n\bar x^2\\
+ &=\sum_i x_i^2-n\bar x^2.
+\end{align*}
+For transformed data, $\bar y=a\bar x+b$, so
+\[
+ s_y^2=\frac1{n-1}\sum_i\bigl(a(x_i-\bar x)\bigr)^2=a^2s_x^2.
+\]
+The range scales by $|a|$ because the difference of the extreme values scales by $|a|$.
 \end{proof}
 
 \begin{theorem}[Mean and Variance of Sample Statistics]
@@ -51,11 +71,15 @@ By linearity and independence,
 \[
  \Exp(\bar X)=\frac1n\sum_i\Exp(X_i)=\mu,\qquad
  \Var(\bar X)=\frac1{n^2}\sum_i\Var(X_i)=\frac{\sigma^2}{n}.
-\] Using $\sum_i(X_i-\bar X)=0$,
-\[
- \sum_{i=1}^n(X_i-\bar X)^2
- =\sum_{i=1}^n(X_i-\mu)^2-n(\bar X-\mu)^2.
 \]
+Write $X_i-\mu=(X_i-\bar X)+(\bar X-\mu)$. Since $\sum_i(X_i-\bar X)=0$,
+\begin{align*}
+ \sum_{i=1}^n(X_i-\mu)^2
+ &=\sum_{i=1}^n(X_i-\bar X)^2
+ +2(\bar X-\mu)\sum_{i=1}^n(X_i-\bar X)
+ +n(\bar X-\mu)^2\\
+ &=(n-1)S^2+n(\bar X-\mu)^2.
+\end{align*}
 Taking expectations,
 \[
  (n-1)\Exp(S^2)=n\sigma^2-n\Var(\bar X)=(n-1)\sigma^2.
@@ -75,13 +99,37 @@ For the sum, $\sum_i X_i\sim\Normal(n\mu, n\sigma^2)$.
 \begin{theorem}[Central Limit Theorem]
 Let $X_1, X_2, \dots$ be i.i.d. with mean $\mu$ and variance $0<\sigma^2<\infty$. Then
 \[
- \frac{\bar X-\mu}{\sigma/\sqrt n}\distto\Normal(0, 1).
+ \frac{\bar X-\mu}{\sigma/\sqrt n}\xrightarrow[n\to\infty]{\mathrm{d}}\Normal(0, 1).
 \]
-Thus $\Prob(\bar X\le a)\approx\Phi((a-\mu)/(\sigma/\sqrt n))$ for a sufficiently large sample.
+Equivalently, for every $z\in\R$,
+\[
+ \lim_{n\to\infty}\Prob\left(\frac{\bar X-\mu}{\sigma/\sqrt n}\le z\right)=\Phi(z).
+\]
 \end{theorem}
 \begin{remark}
-Exact normality holds for any sample size under the normal model; the CLT provides only approximate normality otherwise. A sample size of 30 is a guideline, not a universal guarantee. For a sample sum use mean $n\mu$ and standard deviation $\sigma\sqrt n$.
-\end{remark}
+Exact normality holds for any sample size under the normal model; the CLT provides only approximate normality otherwise. A sample size of 30 is a guideline, not a universal guarantee. \end{remark}
+
+\begin{comparison}
+\begin{formula}[Standardization of Sample Means and Totals]
+For i.i.d. observations with mean $\mu$ and variance $\sigma^2>0$, let $W=\sum_{i=1}^n X_i$.
+\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}L{.27\linewidth}L{.20\linewidth}Y Y@{}}
+\toprule
+Random quantity & Mean & Standard deviation & Standardized variable\\
+\midrule
+$\bar X$ & $\mu$ & $\displaystyle\frac{\sigma}{\sqrt n}$ & $\displaystyle\frac{\bar X-\mu}{\sigma/\sqrt n}$\\
+$W$ & $n\mu$ & $\sigma\sqrt n$ & $\displaystyle\frac{W-n\mu}{\sigma\sqrt n}$\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+If $V$ denotes either variable and its standardized distribution is normal (exactly or approximately), then
+\[
+ \Prob(a<V<b)=\Phi\left(\frac{b-\Exp(V)}{\sqrt{\Var(V)}}\right)
+ -\Phi\left(\frac{a-\Exp(V)}{\sqrt{\Var(V)}}\right)
+\]
+exactly or approximately, respectively. Use a single tail when there is only one bound.
+\end{formula}
+\end{comparison}
 
 \begin{theorem}[Difference of Independent Sample Means]
 For two independent random samples with sizes $n_1, n_2$, means $\mu_1, \mu_2$ and variances $\sigma_1^2, \sigma_2^2$,
@@ -114,7 +162,12 @@ For integer $a, b$, use continuity correction:
  \Phi\left(\frac{b+1/2-np}{\sqrt{npq}}\right)
  -\Phi\left(\frac{a-1/2-np}{\sqrt{npq}}\right).
 \]
-For a strict inequality first convert to inclusive integer endpoints.
+For strict inequalities first convert to inclusive integer endpoints. In particular,
+\[
+ \Prob(X\ge a)\approx1-\Phi\left(\frac{a-1/2-np}{\sqrt{npq}}\right),
+ \quad
+ \Prob(X\le b)\approx\Phi\left(\frac{b+1/2-np}{\sqrt{npq}}\right).
+\]
 \end{corollary}
 
 \begin{remark}
@@ -127,7 +180,11 @@ For independent binomial counts $X_i\sim\Bin(n_i,p_i)$ and $\hat P_i=X_i/n_i$, p
  \Exp(\hat P_1-\hat P_2)=p_1-p_2,\quad
  \Var(\hat P_1-\hat P_2)=\frac{p_1q_1}{n_1}+\frac{p_2q_2}{n_2}.
 \]
-If all four expected success and failure counts are sufficiently large, the difference standardized by these moments is approximately standard normal.
+If all four expected success and failure counts are sufficiently large,
+\[
+ \frac{(\hat P_1-\hat P_2)-(p_1-p_2)}{\sqrt{p_1q_1/n_1+p_2q_2/n_2}}
+ \approxdist\Normal(0,1).
+\]
 \end{corollary}
 
 \begin{definition}[Critical Values]
@@ -150,7 +207,11 @@ If $Z_1, \dots, Z_\nu$ are independent standard normal variables, then
 \[
  U=\sum_{i=1}^{\nu}Z_i^2\sim\chi^2_\nu.
 \]
-Its density is $f(u)=u^{\nu/2-1}e^{-u/2}/(2^{\nu/2}\Gamma(\nu/2))$ ($u>0$), zero otherwise. In particular, $\Exp(U)=\nu$ and $\Var(U)=2\nu$.
+Equivalently, $U$ has the gamma distribution with shape $\nu/2$ and scale $2$; its density is
+\[
+ f_U(u)=\frac{u^{\nu/2-1}e^{-u/2}}{2^{\nu/2}\Gamma(\nu/2)}\;(u>0),
+\]
+zero otherwise. In particular, $\Exp(U)=\nu$ and $\Var(U)=2\nu$.
 \end{definition}
 
 \begin{theorem}[Sampling Distribution of the Sample Variance]
@@ -165,12 +226,12 @@ Since $S^2=\sigma^2 U/(n-1)$,
  \Var(S^2)=\frac{\sigma^4}{(n-1)^2}\Var(U)=\frac{2\sigma^4}{n-1}.
 \]
 Consequently,
-\[
- \Prob(S^2>c)=\Prob\left(U>\frac{(n-1)c}{\sigma^2}\right),
- \qquad
- c=\frac{\sigma^2}{n-1}\chi^2_\alpha(n-1)
-\]
-when the desired upper-tail probability is $\alpha$.
+\begin{align*}
+ \Prob(a<S^2<b)&=\Prob\left(\frac{(n-1)a}{\sigma^2}<U<\frac{(n-1)b}{\sigma^2}\right),\\
+ \Prob(S^2>c)=\alpha &\iff
+ c=\frac{\sigma^2}{n-1}\chi^2_\alpha(n-1).
+\end{align*}
+For lower-tail probability $\alpha$, replace $\chi^2_\alpha$ by $\chi^2_{1-\alpha}$. To determine a bound on $S$ rather than $S^2$, take its square root.
 \end{theorem}
 \begin{sketch}
 The standardized observations satisfy $\sum_i((X_i-\mu)/\sigma)^2\sim\chi_n^2$. The decomposition
@@ -200,8 +261,22 @@ For a random sample from $\Normal(\mu, \sigma^2)$ with unknown variance,
 \[
  T=\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}.
 \]
-Indeed, $T=Z/\sqrt{U/(n-1)}$ with the independent normal and chi-squared variables from the preceding results. With nonnormal data the studentized sample mean is approximately standard normal for sufficiently large samples, not exactly $t$.
+Indeed, by normal-sample independence,
+\[
+ \frac{Z}{\sqrt{U/(n-1)}}=
+ \frac{\dfrac{\bar X-\mu}{\sigma/\sqrt n}}
+ {\sqrt{S^2/\sigma^2}}
+ =\frac{\bar X-\mu}{S/\sqrt n}.
+\]
 \end{corollary}
+
+\begin{remark}
+Two normal approximations must be distinguished.
+\begin{itemize}
+ \item Normal population: the statistic is exactly $t_{n-1}$; $t_{n-1}$ itself approaches $\Normal(0,1)$ as $n$ increases.
+ \item Nonnormal population: the CLT and consistency of $S$ give an approximate $\Normal(0,1)$ statistic for large $n$; the exact $t$ law need not hold.
+\end{itemize}
+\end{remark}
 
 \begin{theorem}[$F$ Distribution]
 If $U_1\sim\chi^2_{\nu_1}$ and $U_2\sim\chi^2_{\nu_2}$ are independent, then
@@ -235,7 +310,12 @@ For independent normal samples,
  \frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}
  =\frac{S_1^2/S_2^2}{\sigma_1^2/\sigma_2^2}\sim F_{n_1-1, n_2-1}.
 \]
-Only when $\sigma_1^2=\sigma_2^2$ does the unscaled ratio $S_1^2/S_2^2$ have this distribution.
+Only when $\sigma_1^2=\sigma_2^2$ does the unscaled ratio $S_1^2/S_2^2$ have this distribution. For $c>0$,
+\[
+ \Prob\left(\frac{S_1^2}{S_2^2}>c\right)
+ =\Prob\left(F>c\frac{\sigma_2^2}{\sigma_1^2}\right),
+ \qquad F\sim F_{n_1-1,n_2-1}.
+\]
 \end{corollary}
 
 \begin{definition}[Pooled Sample Variance]
@@ -248,7 +328,7 @@ The estimator is unbiased, since the numerator has expectation $(n_1+n_2-2)\sigm
 \end{definition}
 
 \begin{comparison}
-\begin{formula}[Sampling Distributions]
+\begin{formula}[Sampling Distributions for Means and Variances]\label{form:sampling}
 Let $d=\mu_1-\mu_2$. For the mean and variance rows, assume normal populations and independent samples, except for paired observations with normal differences $D_i=X_i-Y_i$. Large-sample mean procedures also admit normal approximations under finite positive variances.
 \par\smallskip
 \noindent\begin{tabularx}{\linewidth}{@{}L{.28\linewidth}Y L{.21\linewidth}@{}}
@@ -277,11 +357,11 @@ Under a common normal population variance, the independent variance terms satisf
 \]
 independently of both sample means. The defining ratio for Student's $t$ distribution gives the pooled statistic in the table.
 \end{proof}
-\begin{formula}[Welch--Satterthwaite Degrees of Freedom]
+\begin{formula}[Welch--Satterthwaite Degrees of Freedom]\label{form:welch}
 For independent normal samples with unknown unequal variances, the approximate degrees of freedom in the table are estimated by
 \[
- \nu=\frac{(s_1^2/n_1+s_2^2/n_2)^2}
- {(s_1^2/n_1)^2/(n_1-1)+(s_2^2/n_2)^2/(n_2-1)}.
+ \nu=\frac{\left(\dfrac{s_1^2}{n_1}+\dfrac{s_2^2}{n_2}\right)^2}
+ {\dfrac{(s_1^2/n_1)^2}{n_1-1}+\dfrac{(s_2^2/n_2)^2}{n_2-1}}.
 \]
 Round down when using an integer-degree-of-freedom table.
 \end{formula}

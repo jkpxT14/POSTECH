@@ -35,12 +35,26 @@ Write $\hat f(t)=f(t)(1+\delta_t)$ with $|\delta_t|\le2u\varepsilon$ by Section~
 \[
  \left|\frac{\hat f(x+h)-\hat f(x)}h-\frac{f(x+h)-f(x)}h\right|\le\frac{2u\varepsilon(|f(x+h)|+|f(x)|)}{|h|}.
 \]
-For the central difference replace the second evaluation by $x-h$ and the denominator by $2h$. Local boundedness gives the stated order, with constants depending on $u$ and a local bound for $|f|$. Argument and arithmetic rounding require additional analysis in an implementation.
-\end{proof}
-Consequently the two total absolute-error models are
+For the central difference, the same expansion gives
 \[
- O(|h|)+O\left(\frac{\varepsilon}{|h|}\right), \qquad O(h^2)+O\left(\frac{\varepsilon}{|h|}\right).
-\]
+ \begin{aligned}
+ &\left|\frac{\hat f(x+h)-\hat f(x-h)}{2h}-\frac{f(x+h)-f(x-h)}{2h}\right|\\
+ &\hspace{1em}\le\frac{u\varepsilon(|f(x+h)|+|f(x-h)|)}{|h|}.
+ \end{aligned}
+\] Local boundedness gives the stated order, with constants depending on $u$ and a local bound for $|f|$. Argument and arithmetic rounding require additional analysis in an implementation.
+\end{proof}
+Consequently the total error combines truncation and evaluation rounding:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Forward difference & Central difference\\
+\midrule
+Truncation & $O(|h|)$ & $O(h^2)$\\
+Rounding & $O(\varepsilon/|h|)$ & $O(\varepsilon/|h|)$\\
+Total & $O(|h|)+O(\varepsilon/|h|)$ & $O(h^2)+O(\varepsilon/|h|)$\\
+\bottomrule
+\end{tabular}
+\end{center}
 A smaller $h$ reduces truncation error but magnifies evaluation errors. Balancing the terms suggests $|h|$ of order $\varepsilon^{1/2}$ and $\varepsilon^{1/3}$, respectively, when the leading constants are positive and fixed.
 \begin{figure}[!htbp]
  \centering\input{Figures/NumericalDifferentiationErrors.tex}

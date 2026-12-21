@@ -1,111 +1,190 @@
 \section{Automatic Differentiation}\label{sec:AutomaticDifferentiation}
-Let $G$ be a computation graph for $\mathbf F\colon D\to\R^M$ ($D\subseteq\R^N$), and fix an interior point $\mathbf a\in D$. Assume differentiable primitives at the evaluated operands and exact arithmetic. To compute $\dfrac{\partial F_j}{\partial x_i}(\mathbf a)$, propagate the effect of changing $x_i$ forward or the sensitivity of $y_j$ backward. Both apply the chain rule while sharing intermediate values. For fixed input $i$, the tangent is $\dot v_k=\dfrac{\partial v_k}{\partial x_i}$ at $\mathbf a$. For fixed output $j$, the reverse adjoint $\bar v_k$ accumulates the sensitivity of $y_j$ to node $v_k$ along every path. General seeds take linear combinations of these sensitivities. At scalar nodes, $\dot v_k,\bar v_k\in\R$.
+Let $G$ compute $\mathbf F\colon D\to\R^M$ ($D\subseteq\R^N$), and evaluate it at an interior point $\mathbf a\in D$ where all primitives are differentiable. Assume exact arithmetic.
+
+For fixed $i,j$, the goal is to compute $\dfrac{\partial F_j}{\partial x_i}(\mathbf a)$. The two modes apply the chain rule in opposite directions:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Forward mode & Reverse mode\\
+\midrule
+Fixed coordinate & Input $x_i$ & Output $y_j$\\
+Node quantity & $\dot v_k=\dfrac{\partial v_k}{\partial x_i}$ & $\bar v_k=\dfrac{\partial y_j}{\partial v_k}$\\[0.6em]
+Result & Column $i$ of $D\mathbf F(\mathbf a)$ & Row $j$ of $D\mathbf F(\mathbf a)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The derivative with respect to a node value means that the node is treated as an independent intermediate input to all later operations. All paths using that value contribute. Tangents and adjoints of scalar nodes are scalars.
 
 \begin{definition}[Jacobian-Vector and Vector-Jacobian Products]
-For $\mathbf F\colon D\to\R^M$ differentiable at an interior point $\mathbf a\in D\subseteq\R^N$, define
+For $\dot{\mathbf a}\in\R^N$ and $\bar{\mathbf b}\in\R^M$, define
 \[
  \begin{aligned}
  \JVP(\mathbf F,\mathbf a,\dot{\mathbf a})&\coloneqq D\mathbf F(\mathbf a)\dot{\mathbf a},\\
  \VJP(\mathbf F,\mathbf a,\bar{\mathbf b}^{\mathrm T})&\coloneqq\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a).
  \end{aligned}
 \]
-Here $\dot{\mathbf a}\in\R^N$, $\bar{\mathbf b}\in\R^M$. The JVP is an $M$-dimensional column vector; the VJP is a row with $N$ entries. With $\mathbf F$ and $\mathbf a$ fixed, each product is linear in its third argument. Each primitive must supply the local JVP or VJP for the respective mode.
+The JVP is an $M$-entry column and the VJP an $N$-entry row. For fixed $\mathbf F,\mathbf a$, both are linear in the third argument. Choosing standard basis seeds gives the column and row computations above.
 \end{definition}
 
-\begin{algorithm}[Forward-Mode Automatic Differentiation]
-For a seed $\dot{\mathbf a}$, initialize $x_i\gets a_i$, $\dot x_i\gets\dot a_i$. Visit primitives in topological order. For $v_k=f_k(v_{k_1}, \dots, v_{k_s})$, compute its value and
+For a uniform indexing of the graph, set $v_i=x_i$ for $1\le i\le N$, and relabel the remaining nodes topologically as $v_{N+1},\dots,v_K$. A primitive node is
 \[
- \dot v_k\gets\sum_{t=1}^s\partial_t f_k(v_{k_1}, \dots, v_{k_s})\dot v_{k_t}.
-\]
-Equivalently, let
-\[
+ v_k=f_k(\mathbf z_k),\qquad
  \mathbf z_k=\begin{pmatrix}v_{k_1}&\cdots&v_{k_s}\end{pmatrix}^{\mathrm T},
- \qquad
- \dot{\mathbf z}_k=\begin{pmatrix}\dot v_{k_1}&\cdots&\dot v_{k_s}\end{pmatrix}^{\mathrm T}.
+ \quad k_t<k.
 \]
-Then $\dot v_k\gets\JVP(f_k,\mathbf z_k,\dot{\mathbf z}_k)$.
-Set constant tangents to zero and return the column $\dot{\mathbf y}$.
+A constant is a node with no operands. Each output $y_j$ references a node $v_{o_j}$; repeated references are allowed. In local partial derivatives, $\mathbf z=(z_1\;\cdots\;z_s)^{\mathrm T}$ denotes the formal input of $f_k$.
+
+\Needspace{15\baselineskip}
+\begin{algorithm}[Forward-Mode Automatic Differentiation]
+Given $\mathbf a,\dot{\mathbf a}\in\R^N$ (with $\mathbf a\in D$):
+\begin{enumerate}[label=(\arabic*)]
+ \item Initialize $v_i\gets a_i$ and $\dot v_i\gets\dot a_i$ ($i=1,\dots,N$).
+ \item For $k=N+1,\dots,K$ in order:
+ \begin{itemize}
+  \item If $v_k$ is constant, set its value and $\dot v_k\gets0$.
+  \item Otherwise compute
+  \[
+   \begin{aligned}
+   v_k&\gets f_k(\mathbf z_k),\\
+   \dot v_k&\gets\JVP(f_k,\mathbf z_k,\dot{\mathbf z}_k)
+   =\sum_{t=1}^s\frac{\partial f_k}{\partial z_t}(\mathbf z_k)\dot v_{k_t},
+   \end{aligned}
+  \]
+  where $\dot{\mathbf z}_k=(\dot v_{k_1}\;\cdots\;\dot v_{k_s})^{\mathrm T}$ is a column.
+ \end{itemize}
+ \item Return $\dot{\mathbf y}=(\dot v_{o_1}\;\cdots\;\dot v_{o_M})^{\mathrm T}$.
+\end{enumerate}
 \end{algorithm}
 
 \begin{theorem}[Correctness of Forward Mode]
-The output tangent is $D\mathbf F(\mathbf a)\dot{\mathbf a}$. The seed $\dot{\mathbf a}=\mathbf e_i$ gives column $i$ of the Jacobian, with $\dot x_{i'}=\delta_{ii'}$ initially.
+The algorithm returns $\dot{\mathbf y}=D\mathbf F(\mathbf a)\dot{\mathbf a}$. In particular, $\dot{\mathbf a}=\mathbf e_i$ gives column $i$ of the Jacobian.
 \end{theorem}
 \begin{proof}
-Consider $\mathbf x(t)=\mathbf a+t\dot{\mathbf a}$. Induct in topological order. Input tangents satisfy $x_i'(0)=\dot a_i$ and constants have derivative zero. Assuming $v_{k_t}'(0)=\dot v_{k_t}$ for every operand, the chain rule gives
-\[
- v_k'(0)=\sum_{t=1}^s\partial_t f_k(v_{k_1},\dots,v_{k_s})v_{k_t}'(0)=\dot v_k.
-\]
-Thus every tangent equals the derivative along $\mathbf x(t)$. In particular,
-\[
- \dot{\mathbf y}=\left.\frac{\dd}{\dd t}\mathbf F(\mathbf a+t\dot{\mathbf a})\right|_{t=0}
- =D\mathbf F(\mathbf a)\dot{\mathbf a}.
-\]
-\end{proof}
+Fix an input coordinate $i$ and first take $\dot{\mathbf a}=\mathbf e_i$. We show that each computed tangent is the partial derivative of its node with respect to $x_i$, evaluated at $\mathbf a$.
 
-\begin{algorithm}[Reverse-Mode Automatic Differentiation]
-Evaluate the graph at $\mathbf a$, retaining the operands needed for derivatives. Initialize every adjoint by $\bar v\gets0$. For each output reference $y_j$, add $\bar b_j$ to its referenced node's adjoint (including repeated references). Visit primitives in reverse topological order. For $v_k=f_k(v_{k_1}, \dots, v_{k_s})$, perform
+For input nodes and constant nodes, respectively,
 \[
- \bar v_{k_t}\gets\bar v_{k_t}+\bar v_k\partial_t f_k(v_{k_1}, \dots, v_{k_s})\; (t=1, \dots, s).
+ \frac{\partial x_j}{\partial x_i}=\delta_{ij}=\dot v_j,
+ \qquad \frac{\partial c}{\partial x_i}=0.
 \]
-Add each occurrence separately when an operand is repeated. Equivalently, with the same operand column $\mathbf z_k$, compute
+Assume the assertion holds at every operand of $v_k=f_k(\mathbf z_k)$. The chain rule gives
 \[
  \begin{aligned}
- \begin{pmatrix}c_1&\cdots&c_s\end{pmatrix}&\gets\VJP(f_k,\mathbf z_k,\bar v_k),\\
- \bar v_{k_t}&\gets\bar v_{k_t}+c_t\;(t=1,\dots,s).
+ \frac{\partial v_k}{\partial x_i}
+ &=\sum_{t=1}^s\frac{\partial f_k}{\partial z_t}(\mathbf z_k)
+             \frac{\partial v_{k_t}}{\partial x_i}\\
+ &=\sum_{t=1}^s\frac{\partial f_k}{\partial z_t}(\mathbf z_k)\dot v_{k_t}
+ =\dot v_k.
  \end{aligned}
 \]
-Here the scalar $\bar v_k$ serves as a $1\times1$ row seed. Return $\bar{\mathbf x}^{\mathrm T}$. A scalar-output instance is backpropagation.
+Induction in topological order proves the assertion at every node, including the outputs:
+\[
+ \dot{\mathbf y}=
+ \begin{pmatrix}
+ \dfrac{\partial F_1}{\partial x_i}(\mathbf a)\\
+ \vdots\\
+ \dfrac{\partial F_M}{\partial x_i}(\mathbf a)
+ \end{pmatrix}=D\mathbf F(\mathbf a)\mathbf e_i.
+\]
+Every local tangent update is linear in the incoming tangents. Thus for a general seed $\dot{\mathbf a}=\sum_i\dot a_i\mathbf e_i$, the returned column is $\sum_i\dot a_iD\mathbf F(\mathbf a)\mathbf e_i=D\mathbf F(\mathbf a)\dot{\mathbf a}$.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\begin{algorithm}[Reverse-Mode Automatic Differentiation]
+Given $\mathbf a\in D$ and $\bar{\mathbf b}\in\R^M$:
+\begin{enumerate}[label=(\arabic*)]
+ \item Evaluate the graph at $\mathbf a$, retaining primitive operands.
+ \item Initialize $\bar v_k\gets0$ ($k=1,\dots,K$). For $j=1,\dots,M$, set
+ \[
+  \bar v_{o_j}\gets\bar v_{o_j}+\bar b_j.
+ \]
+ \item For $k=K,\dots,N+1$ in reverse order, skip constants. At a primitive node, compute
+ \[
+  \begin{aligned}
+  (c_1\;\cdots\;c_s)&\gets\VJP(f_k,\mathbf z_k,\bar v_k)\\
+  &=\bar v_k Df_k(\mathbf z_k).
+  \end{aligned}
+ \]
+ For $t=1,\dots,s$, update
+ \[
+  \bar v_{k_t}\gets\bar v_{k_t}+c_t
+  =\bar v_{k_t}+\bar v_k\frac{\partial f_k}{\partial z_t}(\mathbf z_k).
+ \]
+ Each operand occurrence is processed separately, even if the same node appears twice.
+ \item Return $\bar{\mathbf x}^{\mathrm T}=(\bar v_1\;\cdots\;\bar v_N)$.
+\end{enumerate}
+The scalar $\bar v_k$ is the one-entry row seed of the local VJP. For a scalar output, this is backpropagation.
 \end{algorithm}
 
 \begin{theorem}[Correctness of Reverse Mode]
-The returned row is $\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)$. The seed $\bar{\mathbf b}^{\mathrm T}=\mathbf e_j^{\mathrm T}$ gives row $j$ of the Jacobian, with $\bar y_{j'}=\delta_{jj'}$ initially (before accumulation at referenced nodes).
+The algorithm returns $\bar{\mathbf x}^{\mathrm T}=\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)$. In particular, $\bar{\mathbf b}=\mathbf e_j$ gives row $j$ of the Jacobian.
 \end{theorem}
 \begin{proof}
-For any input direction, the first variation of the seeded scalar output is $\displaystyle\sum_j\bar b_j\dot y_j$. Replace output references with node tangents. In reverse topological order, substitute
+First fix an output $y_j$. Treating the node $v_k$ as an independent variable in the remaining graph, denote its sensitivity by $A_k$. By the chain rule, varying $v_k$ changes $y_j$ directly if $o_j=k$, and indirectly through every later primitive that uses $v_k$:
 \[
- \bar v_k\dot v_k=\sum_{t=1}^s\bar v_k\partial_t f_k(v_{k_1}, \dots, v_{k_s})\dot v_{k_t}.
+ A_k=\delta_{k,o_j}
+ +\sum_{\ell>k}\ \sum_{t:\,\ell_t=k}
+ A_\ell\frac{\partial f_\ell}{\partial z_t}(\mathbf z_\ell).
 \]
-Each operand tangent's coefficient increases by precisely the adjoint update. All uses of $v_k$ have been processed, so this eliminates it once and accounts for every path. After eliminating all primitives (constants have zero tangent), the original variation is $\displaystyle\sum_i\bar x_i\dot a_i$. By forward correctness,
+Here $\ell_t$ is operand $t$ of node $\ell$; the inner sum includes repeated operands. All derivatives are evaluated at the stored primal values. The formula follows by applying the chain rule to the immediate uses of $v_k$ and adding the contributions.
+
+Initially $\bar v_k=\delta_{k,o_j}$. When a later node $\ell$ is processed, its contribution
 \[
- \sum_i\bar x_i\dot a_i=\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)\dot{\mathbf a}.
+ A_\ell\frac{\partial f_\ell}{\partial z_t}(\mathbf z_\ell)
 \]
-Equality for all $\dot{\mathbf a}$ proves the row identity.
+is added to the adjoint of every operand $v_{\ell_t}$. Because every operand precedes its node, all later contributions have been added by the time $v_k$ is reached. Induction in reverse order therefore gives $\bar v_k=A_k$ at that point (and at the input nodes after the sweep).
+
+In particular, at the inputs the returned row is
+\[
+ \bar{\mathbf x}^{\mathrm T}
+ =\begin{pmatrix}
+ \dfrac{\partial F_j}{\partial x_1}(\mathbf a)&\cdots&
+ \dfrac{\partial F_j}{\partial x_N}(\mathbf a)
+ \end{pmatrix}
+ =\mathbf e_j^{\mathrm T}D\mathbf F(\mathbf a).
+\]
+A general output seed is a linear combination of standard basis seeds. The initialization and each reverse update are linear in the adjoints, so the result is $\bar{\mathbf b}^{\mathrm T}D\mathbf F(\mathbf a)$.
 \end{proof}
 
 \begin{example}[Forward and Reverse Propagation]
-For $f(\mathbf x)=\exp(x_1x_2)+x_1x_2$, let $v_1=x_1x_2$, $v_2=\exp(v_1)$, $y=v_2+v_1$. Forward mode gives
+Consider $f(\mathbf x)=\exp(x_1x_2)+x_1x_2$ at $\mathbf a=(1\;0)^{\mathrm T}$, using local labels
 \[
- \begin{aligned}
- \dot v_1&=x_2\dot x_1+x_1\dot x_2, \\
- \dot v_2&=v_2\dot v_1, \\
- \dot y&=\dot v_2+\dot v_1.
- \end{aligned}
+ v_1=x_1x_2,\quad v_2=\exp(v_1),\quad y=v_2+v_1.
 \]
-Reverse mode with $\bar y=1$ gives
-\[
- \begin{aligned}
- \bar v_2&=1,\\
- \bar v_1&=1+v_2\bar v_2=1+v_2,\\
- \bar{\mathbf x}^{\mathrm T}&=\begin{pmatrix}(1+v_2)x_2&(1+v_2)x_1\end{pmatrix}.
- \end{aligned}
-\]
-In particular,
-\[
- \dot y=(1+v_2)(x_2\dot x_1+x_1\dot x_2)
- =\bar{\mathbf x}^{\mathrm T}\dot{\mathbf x}.
-\]
-Both modes reuse $v_1$.
+The primal values are $v_1=0$, $v_2=1$, $y=1$. First compute the partial derivative with respect to $x_2$ using forward seed $\mathbf e_2$. Then compute both partial derivatives using reverse seed $1$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Forward ($\dot x_1=0$, $\dot x_2=1$) & Reverse ($\bar y=1$)\\
+\midrule
+$\dot v_1=x_2\dot x_1+x_1\dot x_2=1$ & $\bar v_2=\bar y=1$\\
+$\dot v_2=v_2\dot v_1=1$ & $\bar v_1=\bar y+v_2\bar v_2=2$\\
+$\dot y=\dot v_2+\dot v_1=2$ & $\bar x_1=x_2\bar v_1=0$\\
+ & $\bar x_2=x_1\bar v_1=2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Hence the forward result is $\dfrac{\partial f}{\partial x_2}(\mathbf a)=2$, whereas the reverse result is the entire row $Df(\mathbf a)=(0\;2)$. The two contributions to $\bar v_1$ arise from its two uses.
 \end{example}
 \begin{figure}[!htbp]
  \centering\input{Figures/AutomaticDifferentiation.tex}
- \caption{Forward propagation computes JVPs; reverse propagation computes VJPs and accumulates contributions from both uses of $v_1$. Edge labels are local partial derivatives.}
+ \caption{Forward and reverse traversal of the same graph. Edge labels give local derivatives; the reverse sweep sums both contributions to $v_1$.}
 \end{figure}
 
 \begin{theorem}[Time Complexity]
-Assume bounded arity and constant-cost evaluation and differentiation of each primitive, with explicit input and output coordinates. A full sweep in either direction costs $\Theta(|G|)$. Computing the full Jacobian by repeated standard basis seeds costs $\Theta(N|G|)$ in forward mode and $\Theta(M|G|)$ in reverse mode ($N, M\ge1$).
+Assume bounded arity and constant-cost evaluation and differentiation of each primitive. A full sweep costs $\Theta(|G|)$ in either mode. Computing the full Jacobian by standard basis seeds costs $\Theta(N|G|)$ in forward mode and $\Theta(M|G|)$ in reverse mode.
 \end{theorem}
 \begin{proof}
-One primal pass visits every primitive once. Forward mode computes one local JVP per primitive, with constant work per operand, and initializes and reads input/output coordinates. Reverse mode initializes adjoints, visits each primitive once and accumulates once per operand occurrence. The costs are $\Theta(|G|)$ for full traversals. Forward and reverse require $N$ and $M$ seeds respectively; the reverse primal pass can be reused. The counts include writing the Jacobian, since $|G|\ge\max(N, M)$. These are implementation costs, not lower bounds for every sparse-Jacobian algorithm.
+A primal evaluation computes each node once. A forward sweep computes one local JVP per primitive; a reverse sweep computes one local VJP per primitive and updates each operand occurrence once. Initialization and output extraction are linear in the numbers of inputs, nodes and output references. Thus each full sweep costs $\Theta(|G|)$.
+
+To form the whole $M\times N$ Jacobian, forward mode needs $N$ seeds (one per column); reverse mode needs $M$ seeds (one per row). The primal values can be reused for reverse mode. Therefore the total costs are
+\[
+ \begin{aligned}
+ T_{\mathrm{forward}}&=\Theta(N|G|),\\
+ T_{\mathrm{reverse}}&=\Theta(|G|)+\Theta(M|G|)=\Theta(M|G|).
+ \end{aligned}
+\]
+Since $N,M\le|G|$, writing all entries is included in these costs. The bounds concern these full sweeps, not every possible sparse-Jacobian algorithm.
 \end{proof}
 Forward mode can merge primal evaluation and tangent propagation; it needs no separate tape of old primal values, but stores live primal and tangent values until their last use. Reverse mode typically retains needed primal values and adjoints with $O(|G|)$ storage. Peak forward workspace depends on graph and schedule; it need not be constant. In the lecture comparison, memory refers to additional saved primal tape, excluding graph, live workspace and output Jacobian. Recomputation trades time for memory.
 \begin{center}

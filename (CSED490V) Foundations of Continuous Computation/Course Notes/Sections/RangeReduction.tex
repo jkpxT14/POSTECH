@@ -57,28 +57,35 @@ Choose $M'\in\{0, \dots, M\}$. Store the high part with at most $M'+1$ significa
 \]
 For $M'=0$, extend the format to one significant binary digit (no nonzero subnormal values); use nearest rounding with ties to the larger magnitude. Assume finite parts. Compute
 \[
- \hat r=(x\ominus(\hat C_{\mathrm{hi}}\otimes k))\ominus(\hat C_{\mathrm{lo}}\otimes k).
+ \hat r\gets(x\ominus(\hat C_{\mathrm{hi}}\otimes k))\ominus(\hat C_{\mathrm{lo}}\otimes k).
 \]
 \end{algorithm}
 If $|k|<2^{M-M'}$, its integer significand has at most $M-M'$ significant bits. The product with the high part has at most $(M'+1)+(M-M')=M+1$ significant bits. Provided its exponent range permits exact representation (including the subnormal condition), the product is exact. A zero product is exact. The first subtraction is exact whenever Sterbenz's condition holds or exactness is otherwise established.
 
-Put $d=C-\hat C_{\mathrm{hi}}$. In the normal range, $|d|\le2^{-M'-1}|C|$. If low-part rounding and its product are normal, the low product equals $dk(1+\delta_1)(1+\delta_2)$. Assuming the first product and subtraction exact, the exact argument $r'$ of final rounding satisfies
+Put $d=C-\hat C_{\mathrm{hi}}$. In the normal range, $|d|\le2^{-M'-1}|C|$. If low-part rounding and its product are normal, the low product equals $dk(1+\delta_1)(1+\delta_2)$. Assuming the first product and subtraction exact, the exact argument $t$ of final rounding satisfies
 \[
  \begin{aligned}
- r'-r
+ t-r
  &=x-\hat C_{\mathrm{hi}}k-dk(1+\delta_1)(1+\delta_2)-(x-Ck)\\
  &=-dk(\delta_1+\delta_2+\delta_1\delta_2),\\
- |r'-r|&\le |Ck|2^{-M'-1}(2\varepsilon+\varepsilon^2).
+ |t-r|&\le |Ck|2^{-M'-1}(2\varepsilon+\varepsilon^2).
  \end{aligned}
 \]
-If final rounding is in the normal range, $\hat r=r'(1+\delta_3)$ and
+If final rounding is in the normal range, $\hat r=t(1+\delta_3)$ with $|\delta_3|\le\varepsilon$. Separate the error before rounding from the final rounding error:
+\[
+ \begin{aligned}
+ |\hat r-r|&\le |t-r|+\varepsilon|t|\\
+ &\le (1+\varepsilon)|t-r|+\varepsilon|r|.
+ \end{aligned}
+\]
+Dividing by $\varepsilon|r|$ and using the bound for $|t-r|$ gives
 \[
  \begin{aligned}
  \err_{\mathrm{ulp}}(\hat r, r)&\le\frac{|\hat r-r|}{\varepsilon|r|}\\
  &\le\frac{|Ck|}{|r|}\frac{(2+\varepsilon)(1+\varepsilon)}{2^{M'+1}}+1.
  \end{aligned}
 \]
-For fixed $C, k, r, M'$, the leading bound is $2^{-M'}|Ck|/|r|+1+O(\varepsilon)$, smaller than for the naive method. Use absolute rounding bounds for subnormal residuals.
+For fixed $C,k,r,M'$, the leading bound is $\dfrac{2^{-M'}|Ck|}{|r|}+1+O(\varepsilon)$, which reduces the cancellation-dependent term relative to the naive method. When $|Ck|\gg|r|$, this is the dominant improvement. Use absolute rounding bounds for subnormal residuals.
 
 \begin{remark}[More Than Two Parts]
 Successively round the exact residual to obtain $C_1, C_2, C_3, \dots$ and subtract their products with $k$. If the first two products and subtractions are exact, use $d=C-C_1-C_2$. With normal reduced-precision rounding of both residuals, $|d|\le2^{-2(M'+1)}|C|$. The ULP error is bounded by
@@ -91,11 +98,11 @@ The final $1$ comes from final rounding; all exactness and normal-range assumpti
 \begin{algorithm}[Cody--Waite with Fast2Sum]
 Use the two parts above and compute
 \[
- (\hat r_{\mathrm{hi}}, \hat r_{\mathrm{lo}})=\FastTwoSum(x\ominus(\hat C_{\mathrm{hi}}\otimes k), -(\hat C_{\mathrm{lo}}\otimes k)).
+ (\hat r_{\mathrm{hi}}, \hat r_{\mathrm{lo}})\gets\FastTwoSum(x\ominus(\hat C_{\mathrm{hi}}\otimes k), -(\hat C_{\mathrm{lo}}\otimes k)).
 \]
 Exchange the operands if necessary to satisfy the exponent ordering of Fast2Sum.
 \end{algorithm}
-Assuming the first product and subtraction exact and Fast2Sum's hypotheses satisfied, $\hat r_{\mathrm{hi}}+\hat r_{\mathrm{lo}}=r'$ exactly. Hence
+Assuming the first product and subtraction exact and Fast2Sum's hypotheses satisfied, $\hat r_{\mathrm{hi}}+\hat r_{\mathrm{lo}}=t$ exactly. Hence
 \[
  \err_{\mathrm{ulp}}(\hat r_{\mathrm{hi}}+\hat r_{\mathrm{lo}}, r)\le\frac{|Ck|}{|r|}\frac{2+\varepsilon}{2^{M'+1}}.
 \]
