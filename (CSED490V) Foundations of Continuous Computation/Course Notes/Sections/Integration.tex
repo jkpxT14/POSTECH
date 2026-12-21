@@ -24,7 +24,15 @@ Put $L=\displaystyle\max_{\mathbf z\in\Omega}\|\nabla f(\mathbf z)\|_2$. For $\m
 \[
  |f(\mathbf x)-f(\boldsymbol\xi_i)|\le L\|\mathbf x-\boldsymbol\xi_i\|_2\le\frac{L\sqrt d}{2m}.
 \]
-Integrate over the cubes and sum (their overlaps have measure zero). Using $\operatorname{vol}(\Omega)=1$ and $m=N^{1/d}$ gives the bound.
+Integrate over the cubes and sum (their overlaps have measure zero):
+\[
+ \begin{aligned}
+ |I-I_N^{\mathrm Q}|
+ &\le\sum_{i=1}^N\int_{Q_i}|f(\mathbf x)-f(\boldsymbol\xi_i)|\,\dd\mathbf x\\
+ &\le\frac{L\sqrt d}{2m}\sum_{i=1}^N\operatorname{vol}(Q_i)
+ =\frac{L\sqrt d}{2N^{1/d}}.
+ \end{aligned}
+\]
 \end{proof}
 For fixed $d$ and gradient bound, a sufficient number of cubes for absolute error below $\eta>0$ is $O(\eta^{-d})$ as $\eta\to0$. This illustrates the curse of dimensionality; it is a sufficient worst-case bound for this rule, not a lower bound for every method or function.
 

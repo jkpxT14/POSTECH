@@ -184,7 +184,18 @@ Suppose $\err_{\mathrm{ulp}}(r', r)\le1$ and $\rnd(r')$ is finite. Then
 \]
 \end{proposition}
 \begin{proof}
-If $\ulp(r')\le\ulp(r)$, the triangle inequality and the half-ULP rounding bound suffice. Otherwise $r'$ crosses a power-of-two boundary in magnitude. The one-ULP assumption implies that $r'$ is strictly within half of the first spacing in the new binade, so it rounds to the boundary, no farther from $r$ than $r'$. If that boundary is beyond the finite range, $\rnd(r')$ cannot be finite.
+If $\ulp(r')\le\ulp(r)$, then
+\[
+ \begin{aligned}
+ |\rnd(r')-r|&\le|\rnd(r')-r'|+|r'-r|\\
+ &\le\tfrac12\ulp(r)+|r'-r|.
+ \end{aligned}
+\]
+Otherwise a power-of-two boundary $B$ lies between $|r|$ and $|r'|$. Put $h=\ulp(r)$. Since $|r'-r|\le h$ and $|r|<B$, we have
+\[
+ 0\le |r'|-B\le |r'|-|r|-(B-|r|)<h.
+\]
+The spacing above $B$ is at least $2h$, so $r'$ rounds to the signed boundary, closer to $r$ than $r'$ was. If that boundary is outside the finite range, this contradicts finiteness of $\rnd(r')$. Dividing by $\ulp(r)$ gives the result.
 \end{proof}
 
 \begin{example}[Stable Quadratic Roots]

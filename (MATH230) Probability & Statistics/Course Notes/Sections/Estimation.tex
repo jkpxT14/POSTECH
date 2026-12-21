@@ -1,5 +1,4 @@
 \section{Estimation}
-Point estimation produces an estimate of a parameter. Interval estimation uses the sampling distribution to quantify the uncertainty in that estimate. In both tasks, first identify the parameter, then the estimator and its distribution.
 
 \begin{definition}[Point Estimator and Estimate]
 For an unknown parameter $\theta\in\Theta$, a point estimator $\hat\Theta$ is a statistic used to estimate $\theta$. Its observed value is the estimate $\hat\theta$.
@@ -12,7 +11,7 @@ For an estimator $\hat\Theta$ of $\theta$,
  \SE(\hat\Theta)&=\sqrt{\Var_\theta(\hat\Theta)}, \\
  \MSE(\hat\Theta)&=\Exp_\theta((\hat\Theta-\theta)^2).
 \end{align*}
-An estimator is \emph{unbiased} if $\Bias(\hat\Theta)=0$ for all $\theta$. Among unbiased estimators, the one with smaller variance is more efficient at the parameter value considered.
+An estimator is \emph{unbiased} if $\Bias(\hat\Theta)=0$ for all $\theta$. Among unbiased estimators, the one with smaller variance is more efficient at the parameter value considered. A minimum-variance unbiased estimator has the smallest variance among all unbiased estimators at every parameter value.
 \end{definition}
 \begin{proposition}[Bias--Variance Decomposition]
 \[
@@ -24,21 +23,20 @@ For an unbiased estimator, its mean squared error equals its variance.
 Expand the squared difference about $\Exp_\theta(\hat\Theta)$; the expectation of the cross term is zero.
 \end{proof}
 \begin{remark}
-The sample mean, sample proportion and sample variance (with denominator $n-1$) are unbiased estimators of their corresponding population parameters. An unbiased estimator of $\sigma^2$ need not yield an unbiased estimator of $\sigma$ by taking square roots. Among linear unbiased combinations $\sum_i a_iX_i$ of i.i.d. observations with $\sum_i a_i=1$, $\bar X$ has minimum variance, since $\sum_i a_i^2\ge1/n$.
+The sample mean, sample proportion and sample variance (with denominator $n-1$) are unbiased estimators of their corresponding population parameters. An unbiased estimator of $\sigma^2$ need not yield an unbiased estimator of $\sigma$ by taking square roots. For a normal population, the sample mean is also more efficient than the sample median; the Cramér--Rao lower bound for a regular unbiased estimator of $\mu$ is $\sigma^2/n$. Among linear unbiased combinations $\sum_i a_iX_i$ of i.i.d. observations with $\sum_i a_i=1$, $\bar X$ has minimum variance, since $\sum_i a_i^2\ge1/n$.
 \end{remark}
 
 \begin{proposition}[Bias of Adjusted Proportion Estimators]
-For $X\sim\Bin(n, p)$ and constants $a, b$ with $n+b\ne0$, let $\hat P=(X+a)/(n+b)$. Then
+For $X\sim\Bin(n, p)$ and constants $a, b$ with $n+b\ne0$, let $\hat P_{a,b}=(X+a)/(n+b)$. Then
 \[
- \Exp(\hat P)=\frac{np+a}{n+b}, \quad
- \Bias(\hat P)=\frac{a-bp}{n+b}, \quad
- \Var(\hat P)=\frac{np(1-p)}{(n+b)^2}.
+ \Exp(\hat P_{a,b})=\frac{np+a}{n+b}, \quad
+ \Bias(\hat P_{a,b})=\frac{a-bp}{n+b}, \quad
+ \Var(\hat P_{a,b})=\frac{np(1-p)}{(n+b)^2}.
 \]
-Thus the bias and variance of such estimators follow directly from the binomial moments.
 \end{proposition}
 
 \begin{definition}[Maximum Likelihood Estimation]
-For observed data $\mathbf{x}=(x_1, \dots, x_n)$ and a model with PMF or PDF $f(x;\theta)$, the likelihood and log-likelihood of an independent sample are
+For observed data $\mathbf{x}=(x_1, \dots, x_n)^{\mathrm T}$ and a model with PMF or PDF $f(x;\theta)$, the likelihood and log-likelihood of an independent sample are
 \[
  L(\theta;\mathbf{x})=\prod_{i=1}^n f(x_i;\theta), \qquad
  \ell(\theta;\mathbf{x})=\ln L(\theta;\mathbf{x}).
@@ -60,7 +58,7 @@ The random counterpart, obtained by substituting $X_i$ for $x_i$, is $\hat\Theta
 \end{enumerate}
 \end{algorithm}
 
-\Needspace{12\baselineskip}
+\begin{comparison}
 \begin{formula}[Common Maximum Likelihood Estimates]
 The entries follow from the likelihood equations with the named parametrizations.
 \par\smallskip
@@ -70,22 +68,44 @@ Model & Estimate\\
 \midrule
 $\Bern(p)$ & $\hat p_{\mathrm{ML}}=\bar x$\\
 $\Bin(m, p)$, $m$ known & $\hat p_{\mathrm{ML}}=\bar x/m$\\
-$\Pois(\lambda)$ & $\hat\lambda_{\mathrm{ML}}=\bar x$\\
+$\Poi(\lambda)$ & $\hat\lambda_{\mathrm{ML}}=\bar x$\\
 $\Geom(p)$ (trials through success) & $\hat p_{\mathrm{ML}}=1/\bar x$\\
+Negative binomial, trials through $r$ successes & $\hat p_{\mathrm{ML}}=r/\bar x$\\
+$f_X(x;\theta)=\theta x^{-\theta-1}$, $x>1$, $\theta>0$ & $\displaystyle\hat\theta_{\mathrm{ML}}=\frac{n}{\sum_i\ln x_i}$\\
 Exponential, rate $\lambda$ & $\hat\lambda_{\mathrm{ML}}=1/\bar x$\\
 Exponential, scale $\theta$ & $\hat\theta_{\mathrm{ML}}=\bar x$\\
 Gamma, known shape $\alpha$ & $\hat\theta_{\mathrm{ML}}=\bar x/\alpha$ (scale), $\hat\lambda_{\mathrm{ML}}=\alpha/\bar x$ (rate)\\
-$\Normal(\mu, \sigma^2)$, $\mu$ known & $\displaystyle\hat\sigma^2_{\mathrm{ML}}=\frac1n\sum_i(x_i-\mu)^2$\\
-$\Normal(\mu, \sigma^2)$ & $\hat\mu_{\mathrm{ML}}=\bar x$, $\displaystyle\hat\sigma^2_{\mathrm{ML}}=\frac1n\sum_i(x_i-\bar x)^2$\\
-Lognormal ($\ln X\sim\Normal(\mu, \sigma^2)$) & $\displaystyle\hat\mu_{\mathrm{ML}}=\frac1n\sum_i\ln x_i$, $\displaystyle\hat\sigma^2_{\mathrm{ML}}=\frac1n\sum_i(\ln x_i-\hat\mu_{\mathrm{ML}})^2$\\
 $\Unif(0, \theta)$, $\theta>0$ & $\hat\theta_{\mathrm{ML}}=\max_i x_i$\\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-The variance estimates assume a positive variance parameter and a positive residual sum of squares. Boundary estimates are valid only if the parameter space contains them; otherwise the supremum may not be attained.
+Boundary estimates are valid only if the parameter space contains them; otherwise the supremum may not be attained.
 \end{formula}
 
-\begin{proof}[Derivation for the Normal Model]
+\end{comparison}
+\begin{formula}[Normal and Lognormal Maximum Likelihood Estimates]
+\noindent\begin{tabularx}{\linewidth}{@{}L{.33\linewidth}Y@{}}
+\toprule
+Model & Estimate\\
+\midrule
+Normal, known mean $\mu$ & $\displaystyle\hat\sigma^2_{\mathrm{ML}}=\frac1n\sum_i(x_i-\mu)^2$\\
+Normal, unknown mean & $\hat\mu_{\mathrm{ML}}=\bar x$, $\displaystyle\hat\sigma^2_{\mathrm{ML}}=\frac1n\sum_i(x_i-\bar x)^2$\\
+Lognormal ($\ln X\sim\Normal(\mu,\sigma^2)$) & $\displaystyle\hat\mu_{\mathrm{ML}}=\frac1n\sum_i\ln x_i$, $\displaystyle\hat\sigma^2_{\mathrm{ML}}=\frac1n\sum_i(\ln x_i-\hat\mu_{\mathrm{ML}})^2$\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+Assume positive residual sums of squares so that the estimates of variance are positive.
+\end{formula}
+\begin{proof}[Likelihood Calculations]
+For Bernoulli and binomial data the log-likelihood, up to terms independent of $p$, has the form $a\ln p+b\ln(1-p)$. Its score is $a/p-b/(1-p)$, giving $a/(a+b)$. For geometric and negative binomial data, $a$ is the total number of successes and $b$ the total number of failures. For Poisson data and for the density $\theta x^{-\theta-1}$, respectively,
+\[
+ \ell'(\lambda)=\frac{\sum_i x_i}{\lambda}-n, \qquad
+ \ell'(\theta)=\frac n\theta-\sum_i\ln x_i.
+\]
+For exponential and gamma data with known shape, the scale-dependent terms are $-n\alpha\ln\theta-\sum_i x_i/\theta$ (use $\alpha=1$ for exponential data).
+
+\smallskip
+\noindent\textit{Normal and lognormal models.}
 Writing $v=\sigma^2$,
 \[
  \ell(\mu, v;\mathbf{x})=-\frac n2\ln(2\pi v)-\frac{1}{2v}\sum_{i=1}^n(x_i-\mu)^2.
@@ -134,16 +154,34 @@ For a location parameter with a symmetric standardized pivot and observed estima
 The notation $a\pm b$ denotes the endpoints $[a-b, a+b]$. Each one-sided bound separately has level $1-\alpha$.
 \end{formula}
 
-\begin{theorem}[Confidence Intervals for a Single Mean]
-For $X_1, \dots, X_n$ i.i.d. $\Normal(\mu, \sigma^2)$, central confidence intervals for $\mu$ are
+\begin{definition}[Prediction and Tolerance Intervals]
+For a future observation $X_0$ independent of the original sample, a prediction interval satisfies $\Prob(L\le X_0\le U)=1-\alpha$.
+For a continuous population with CDF $F$, a tolerance interval satisfies
 \[
- \begin{array}{ll}
- \text{Known variance:}&\displaystyle\bar x\pm z_{\alpha/2}\frac{\sigma}{\sqrt n}, \\[0.65em]
- \text{Unknown variance:}&\displaystyle\bar x\pm t_{\alpha/2}(n-1)\frac{s}{\sqrt n}.
- \end{array}
+ \Prob(F(U)-F(L)\ge 1-\alpha)=1-\gamma.
 \]
-For nonnormal populations with finite variance and a sufficiently large sample, the normal approximation may be used, with $s$ replacing $\sigma$ if it is unknown. One-sided bounds use the preceding formula with $\alpha$ rather than $\alpha/2$.
+Thus $1-\alpha$ is the required population coverage, while $1-\gamma$ is the confidence in that coverage.
+\end{definition}
+
+\begin{comparison}
+\begin{theorem}[Confidence and Prediction Intervals for a Normal Population]
+Let $X_1,\dots,X_n,X_0$ be i.i.d. $\Normal(\mu,\sigma^2)$. All central intervals below have level $1-\alpha$.
+\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}L{.23\linewidth}YY@{}}
+\toprule
+Target & Known variance & Unknown variance\\
+\midrule
+Mean $\mu$ & $\displaystyle\bar x\pm z_{\alpha/2}\frac{\sigma}{\sqrt n}$ & $\displaystyle\bar x\pm t_{\alpha/2}(n-1)\frac{s}{\sqrt n}$\\
+Future $X_0$ & $\displaystyle\bar x\pm z_{\alpha/2}\sigma\sqrt{1+\frac1n}$ & $\displaystyle\bar x\pm t_{\alpha/2}(n-1)s\sqrt{1+\frac1n}$\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+For one-sided bounds use $\alpha$ instead of $\alpha/2$ and retain the corresponding endpoint. For inference on a mean with large samples, the normal approximation can be used without normality (replace $\sigma$ by $s$ if unknown).
 \end{theorem}
+\end{comparison}
+\begin{proof}
+Independence gives $X_0-\bar X\sim\Normal(0,\sigma^2(1+1/n))$. The difference is independent of $S^2$, so dividing it by $S\sqrt{1+1/n}$ yields $t_{n-1}$. The mean intervals follow from the usual sample mean pivots.
+\end{proof}
 
 \begin{theorem}[Margin of Error and Sample Size for a Mean]
 For known $\sigma$ the two-sided normal interval has half-width $e=z_{\alpha/2}\sigma/\sqrt n$, and
@@ -154,43 +192,9 @@ For known $\sigma$ the two-sided normal interval has half-width $e=z_{\alpha/2}\
 Use $z_\alpha$ for a one-sided bound with the specified margin. For an unknown variance, planning often uses a previous or pilot estimate of $\sigma$ and the normal approximation; an exact $t$-interval has random width.
 \end{theorem}
 
-\begin{definition}[Prediction and Tolerance Intervals]
-A prediction interval covers an independent future observation $X_0$ with the stated repeated-sampling probability. A tolerance interval covers at least a specified population proportion with the stated confidence. These targets differ from the fixed population mean.
-\end{definition}
-
-\begin{theorem}[Prediction and Tolerance Limits for Normal Populations]
-Let $X_0$ be independent of the sample, with the same normal distribution. Since
-\[
- X_0-\bar X\sim\Normal(0, \sigma^2(1+1/n)),
-\]
-the following two-sided intervals have different targets:
-\par\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}L{.35\linewidth}Y@{}}
-\toprule
-Target & Interval\\
-\midrule
-Mean, known variance & $\displaystyle\bar x\pm z_{\alpha/2}\frac{\sigma}{\sqrt n}$\\
-Future observation, known variance & $\displaystyle\bar x\pm z_{\alpha/2}\sigma\sqrt{1+\frac1n}$\\
-Mean, unknown variance & $\displaystyle\bar x\pm t_{\alpha/2}(n-1)\frac{s}{\sqrt n}$\\
-Future observation, unknown variance & $\displaystyle\bar x\pm t_{\alpha/2}(n-1)s\sqrt{1+\frac1n}$\\
-Population coverage, unknown variance & $\bar x\pm ks$\\
-\bottomrule
-\end{tabularx}
-\par\smallskip
-The first four are level $1-\alpha$; in the fourth, $(X_0-\bar X)/(S\sqrt{1+1/n})\sim t_{n-1}$. For a tolerance interval choose $k$ from Table A.7 using $n$, required population coverage $1-\alpha$, and confidence level $1-\gamma$. Choose the one- or two-sided part as appropriate.
-\end{theorem}
-\begin{remark}
-For one-sided prediction bounds replace $z_{\alpha/2}$ or $t_{\alpha/2}$ by the upper-tail $\alpha$ critical value and retain only the corresponding endpoint. One-sided tolerance bounds have the form $\bar x-ks$ or $\bar x+ks$, with the one-sided tolerance factor. The factor $k$ is not an ordinary normal or $t$ critical value.
-\end{remark}
-
-\begin{definition}[Pooled Sample Variance]
-For two independent samples of sizes $n_1, n_2\ge2$, the pooled sample variance and standard deviation are
-\[
- \Sp^2=\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}, \qquad
- \Sp=\sqrt{\Sp^2}.
-\]
-Pooling assumes a common population variance.
-\end{definition}
+\begin{formula}[Tolerance Limits for a Normal Population]
+For unknown mean and variance, use $[\bar x-ks,\bar x+ks]$. For one-sided limits use $\bar x-ks$ or $\bar x+ks$ with the appropriate one-sided factor. Read $k$ from Table A.7 using $n$, coverage $1-\alpha$, confidence $1-\gamma$, and the number of sides.
+\end{formula}
 
 \begin{theorem}[Confidence Intervals for the Difference of Two Means]
 Let $d=\mu_1-\mu_2$. For independent normal samples, the two-sided interval for $d$ is $\bar x_1-\bar x_2\pm c_{\alpha/2}\widehat{\SE}$, where the quantities depend on the variance assumptions:
@@ -205,16 +209,16 @@ Unknown, unequal & $\displaystyle\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}$ & $
 \bottomrule
 \end{tabularx}
 \par\smallskip
-For unknown unequal variances, use the Welch--Satterthwaite approximation
-\[
- \nu=\frac{(s_1^2/n_1+s_2^2/n_2)^2}
- {(s_1^2/n_1)^2/(n_1-1)+(s_2^2/n_2)^2/(n_2-1)}.
-\]
-Round down to an integer when using the printed $t$ table. For large samples one may instead use the normal approximation with $s_i$ replacing $\sigma_i$. One-sided bounds use $c_\alpha$.
+Use the Welch--Satterthwaite degrees of freedom from Section 2. For large samples one may use the normal approximation with $s_i$ replacing $\sigma_i$. One-sided bounds use $c_\alpha$.
 \end{theorem}
-\begin{remark}
-The pooled procedure is exact under equal normal population variances because the sum of the independent scaled sample variances is chi-squared with $n_1+n_2-2$ degrees of freedom. For paired observations, analyze the within-pair differences as a single random sample rather than using the independent-sample formulas.
-\end{remark}
+
+\begin{corollary}[Confidence Interval for a Paired Mean Difference]
+For normal within-pair differences $D_i=X_i-Y_i$, the interval for $\mu_D$ is
+\[
+ \bar d\pm t_{\alpha/2}(n-1)\frac{s_D}{\sqrt n}.
+\]
+Compute the differences before computing their sample mean and variance.
+\end{corollary}
 
 \begin{theorem}[Confidence Intervals for a Single Proportion]
 Let $X\sim\Bin(n, p)$, $\hat p=x/n$, $\hat q=1-\hat p$ and $z=z_{\alpha/2}$. The large-sample intervals are
@@ -264,30 +268,31 @@ For independent binomial samples, let $\hat p_i=x_i/n_i$ and $\hat q_i=1-\hat p_
 Each of the four expected success and failure counts should be sufficiently large (check the observed counts as a guideline). For a one-sided bound use $z_\alpha$ and the corresponding endpoint. Do not pool proportions when estimating the difference.
 \end{theorem}
 
-\begin{theorem}[Confidence Interval for a Single Variance]
-For a normal random sample of size $n$, let $\nu=n-1$. From
-\[
- \Prob\left(\chi^2_{1-\alpha/2}(\nu)\le
- \frac{\nu S^2}{\sigma^2}\le\chi^2_{\alpha/2}(\nu)\right)=1-\alpha,
-\]
-the interval for $\sigma^2$ is
-\[
- \left[\frac{\nu s^2}{\chi^2_{\alpha/2}(\nu)}, \
- \frac{\nu s^2}{\chi^2_{1-\alpha/2}(\nu)}\right].
-\]
-One-sided lower and upper bounds are $\nu s^2/\chi^2_\alpha(\nu)$ and $\nu s^2/\chi^2_{1-\alpha}(\nu)$, respectively. Take square roots of the endpoints for $\sigma$.
+\begin{comparison}
+\begin{theorem}[Confidence Intervals for Variances]
+Assume normal populations and independent samples in the two-sample case. Write $\nu=n-1$, $\nu_i=n_i-1$ and $r=s_1^2/s_2^2$.
+\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}L{.22\linewidth}YY@{}}
+\toprule
+Target & Lower endpoint & Upper endpoint\\
+\midrule
+$\sigma^2$ & $\displaystyle\frac{\nu s^2}{\chi^2_{\alpha/2}(\nu)}$ & $\displaystyle\frac{\nu s^2}{\chi^2_{1-\alpha/2}(\nu)}$\\
+$\sigma_1^2/\sigma_2^2$ & $\displaystyle\frac{r}{F_{\alpha/2}(\nu_1,\nu_2)}$ & $\displaystyle\frac{r}{F_{1-\alpha/2}(\nu_1,\nu_2)}$\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+For one-sided bounds replace $\alpha/2$ by $\alpha$ in the relevant endpoint. The upper endpoint for the ratio also equals $rF_{\alpha/2}(\nu_2,\nu_1)$. Take square roots of the endpoints for standard deviations or their ratio.
 \end{theorem}
+\end{comparison}
+\begin{proof}
+Both pivots have the form $Q=A/\theta$ for $\theta>0$: $A=\nu S^2$ or $A=S_1^2/S_2^2$. If $c_\gamma$ is the upper-tail critical value,
+\[
+ c_{1-\alpha/2}\le \frac A\theta\le c_{\alpha/2}
+ \iff \frac A{c_{\alpha/2}}\le\theta\le\frac A{c_{1-\alpha/2}}.
+\]
+Use the chi-squared and $F$ sampling laws, respectively.
+\end{proof}
 
-\begin{theorem}[Confidence Interval for the Ratio of Two Variances]
-For independent normal samples let $\nu_i=n_i-1$ and $\rho=\sigma_1^2/\sigma_2^2$. Since $(S_1^2/S_2^2)/\rho\sim F_{\nu_1, \nu_2}$, the interval for $\rho$ is
-\[
- \left[
- \frac{s_1^2/s_2^2}{F_{\alpha/2}(\nu_1, \nu_2)}, \
- \frac{s_1^2/s_2^2}{F_{1-\alpha/2}(\nu_1, \nu_2)}
- \right].
-\]
-Equivalently the upper endpoint is $(s_1^2/s_2^2)F_{\alpha/2}(\nu_2, \nu_1)$, so both endpoints can be found using an upper-tail table. The corresponding one-sided bounds use $\alpha$ in place of $\alpha/2$. Take square roots for $\sigma_1/\sigma_2$.
-\end{theorem}
 \begin{remark}
 The variance intervals are asymmetric: do not use an estimate plus or minus a symmetric margin. Solving the pivotal inequalities for a positive variance or variance ratio reverses the direction when taking reciprocals. Retain the original sample order in the estimate and in the degrees of freedom.
 \end{remark}

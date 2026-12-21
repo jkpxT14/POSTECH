@@ -25,13 +25,13 @@ so this minimax polynomial is unique.
 Let $a<b$, $f\in C([a, b])$ and $n\in\Nzero$. Then there exists a minimax polynomial $p_n^*\in P_n$ of $f$.
 \end{theorem}
 \begin{proof}
-Put $C=2\|f\|_\infty+1$ and $K=\{p\in P_n\mid\|p\|_\infty\le C\}$. The set $K$ is closed and bounded in the finite-dimensional space $P_n$, hence compact. The objective is continuous:
+Put $C=2\|f\|_\infty$ and $K=\{p\in P_n\mid\|p\|_\infty\le C\}$. The set $K$ is closed and bounded in the finite-dimensional space $P_n$, hence compact. The objective is continuous:
 \[
  |\|f-p\|_\infty-\|f-q\|_\infty|\le\|p-q\|_\infty.
 \]
 By the Extreme Value Theorem, some $p_n^*\in K$ minimizes the objective on $K$. Since $0\in K$, $\|f-p_n^*\|_\infty\le\|f\|_\infty$. For $q\in P_n\setminus K$,
 \[
- \|f-q\|_\infty\ge\|q\|_\infty-\|f\|_\infty>C-\|f\|_\infty>\|f-p_n^*\|_\infty.
+ \|f-q\|_\infty\ge\|q\|_\infty-\|f\|_\infty>C-\|f\|_\infty=\|f\|_\infty\ge\|f-p_n^*\|_\infty.
 \]
 Thus the minimum on $K$ is global.
 \end{proof}
@@ -60,22 +60,14 @@ Let $X\subseteq[a, b]$ be compact with at least $n+2$ points, $f\in C(X)$ and $p
 \]
 iff there exists an alternating set of size $n+2$ for $f-p$ on $X$.
 \end{theorem}
-\begin{proof}
-\renewcommand{\qedsymbol}{\majorqed}
-Write $r=f-p$, $E_0=\|r\|_{\infty, X}$. The case $E_0=0$ is immediate. If $r$ alternates at $n+2$ points and $q$ has strictly smaller error, then $q-p$ has the sign of $r$ at each point. The IVT gives at least $n+1$ distinct roots of $q-p$, impossible for a nonzero member of $P_n$.
-
-Conversely, suppose there are not $n+2$ alternating extrema. Put
+\begin{proof}[Proof of sufficiency]
+Suppose $r=f-p$ alternates at $n+2$ points, and assume $E\ne0$ (otherwise $f=p$ on $X$). If $\|f-q\|_{\infty,X}<|E|$ for some $q\in P_n$, then
 \[
- A_+=\{x\in X\mid r(x)=E_0\}, \quad A_-=\{x\in X\mid r(x)=-E_0\}.
+ q(x_i)-p(x_i)=(-1)^iE-(f(x_i)-q(x_i))
 \]
-Their union, in increasing order, consists of at most $n+1$ successive sign blocks (otherwise selecting one extremum from each of the first $n+2$ gives an alternating set). Opposite-sign blocks are separated by open gaps, since the disjoint compact sets have positive distance when both are nonempty. Choose one point in each separating gap. The product $h$ of the corresponding linear factors, with suitable overall sign, belongs to $P_n$ and has the sign of $r$ on $A_+\cup A_-$ (use a constant if there is only one block).
-
-Choose $c>0$ smaller than every value of $|h|$ on the compact extremal set. By continuity,
-\[
- U=\{x\in X\mid r(x)h(x)>0,\ |r(x)|>E_0/2,\ |h(x)|>c\}
-\]
-contains every extremum. For sufficiently small $t>0$, $r-th$ keeps the sign of $r$ on $U$, so $|r-th|\le E_0-tc<E_0$ there. On the compact complement $X\setminus U$, $|r|$ is bounded strictly below $E_0$; choose $t$ smaller if necessary to preserve that bound for $|r-th|$. Thus $\|f-(p+th)\|_{\infty, X}<E_0$, contradicting optimality.
+has sign $(-1)^iE$. By the Intermediate Value Theorem, $q-p$ has at least $n+1$ distinct roots, impossible for a nonzero polynomial of degree at most $n$.
 \end{proof}
+The necessary condition is used without proof.
 
 \begin{example}[Alternating Sets]
 An alternating set need not be unique and may have more than $n+2$ points. For $f(x)=\cos(3\pi x)$ on $[0, 1]$, the constant minimax polynomial $0$ has four alternating extrema. A set of size $n+1$ alone is insufficient: for $n=0$, $f(x)=x$ on $[0, 1]$ and $p=0$ have an extremum at $1$, but $p=1/2$ has smaller error. For $n\ge1$, take $f(x)=\cos(n\arccos x)+2$ on $[-1, 1]$ and $p=2$; there are $n+1$ alternating extrema, yet $f\in P_n$ can be approximated exactly.
@@ -139,10 +131,13 @@ Restrict $p_n^*$ to $X$ to get the inequality. Choose an alternating set $X^*$ f
 Let $f\in C([a, b])$, $a<b$, $n\in\Nzero$. Initialize $X\gets\{x_0<\cdots<x_{n+1}\}\subseteq[a, b]$ (e.g. equally spaced points). Repeat:
 \begin{enumerate}[label=(\arabic*)]
  \item Solve the finite-set system for $\hat p\in P_n$ and $E$.
- \item Choose $\eta\in\argmax_{x\in[a, b]}|f(x)-\hat p(x)|$. If $|f(\eta)-\hat p(\eta)|=|E|$, return $\hat p$.
+ \item If $\|f-\hat p\|_{\infty,[a,b]}=|E|$, return $\hat p$. Otherwise choose
+ \[
+  \eta\in\argmax_{x\in[a,b]}|f(x)-\hat p(x)|.
+ \]
  \item If $E=0$, replace any old point by $\eta$. Otherwise insert $\eta$ and remove $x_i$ so that the new $n+2$ residuals alternate in sign. Set $X\gets(X\setminus\{x_i\})\cup\{\eta\}$.
 \end{enumerate}
-For positive stopping tolerance $\Delta$, step (2) may instead stop when $\|f-\hat p\|_{\infty, [a, b]}-|E|\le\Delta$. The method dates to 1934.
+For positive stopping tolerance $\Delta$, step (2) may instead stop when $\|f-\hat p\|_{\infty, [a, b]}-|E|\le\Delta$. 
 \end{algorithm}
 If $E\ne0$, an interior insertion replaces its neighbor with the same sign; an exterior insertion replaces the adjacent endpoint if its sign matches, otherwise the opposite endpoint. Every new residual magnitude is at least $|E|$. If $E=0$ and the full error is positive, replacing any old point with $\eta$ makes the new data incompatible with $P_n$: agreement at the remaining $n+1$ points forces the old polynomial. Thus the next finite-set error is positive.
 \begin{figure}[!htbp]
@@ -164,28 +159,22 @@ For $z_0<\cdots<z_{n+1}$ put $w_i=1/\displaystyle\prod_{j\ne i}(z_i-z_j)$. Compa
 \[
  \frac{|\sum_i w_i f(z_i)|}{\sum_i|w_i|}.
 \]
-For $X'$, use $f-\hat p$ instead of $f$. The alternating residuals have magnitudes at least $|E|$, with one strictly larger, so the weighted average strictly increases. The zero-error case was handled above. The second assertion follows from $\|f-\hat p\|_{\infty, X}=\err_f^n(X)\le\err_f^n([a, b])$ and optimality of $p_n^*$.
+For $X'$, use $f-\hat p$ instead of $f$. The alternating residuals have magnitudes at least $|E|$, with one strictly larger, so the weighted average strictly increases. The zero-error case was handled above. For the second assertion,
+\[
+ \begin{aligned}
+ \err_f^n(X)=\|f-\hat p\|_{\infty,X}
+ &\le \|f-p_n^*\|_{\infty,X}\\
+ &\le \|f-p_n^*\|_{\infty,[a,b]}
+ \le \|f-\hat p\|_{\infty,[a,b]}.
+ \end{aligned}
+\]
+Subtract the middle interval error from the last term and use the first inequality.
 \end{proof}
 
 \begin{theorem}[Remez Convergence]
 For the exact exchange method, either the algorithm terminates with $p_n^*$, or the finite-set errors converge to $\err_f^n([a, b])$ and the iterates converge uniformly to $p_n^*$.
 \end{theorem}
-\begin{proof}
-\renewcommand{\qedsymbol}{\majorqed}
-Assume infinitely many iterations. Discard an initial zero-error iteration if necessary, so all finite-set errors are at least $E_0>0$. They increase and are bounded above by $\err_f^n([a, b])$, hence converge.
-
-\courseclaim{1}{The reference points stay uniformly separated.}
-Otherwise a subsequence of ordered reference tuples converges in $[a, b]^{n+2}$ to a tuple with at most $n+1$ distinct points. Normalize the weights $w_i$ by $\displaystyle\sum_j|w_j|$ and pass to a further subsequence with limits $\lambda_i$. The limiting weighted sum annihilates $P_n$. For each distinct limit point an interpolating polynomial in $P_n$ isolates that point from the others, so the sum of $\lambda_i$ over its group is zero. By continuity of $f$, the normalized weighted sum of $f$ tends to zero. Its absolute value is the finite-set error, contradicting $E_0>0$.
-
-\courseclaim{2}{The full-error gap tends to zero.}
-Let $\delta>0$ be a common separation and $L=b-a$. Then $L^{-(n+1)}\le|w_i|\le\delta^{-(n+1)}$, so normalized absolute weights have a common positive lower bound $c$. At the new reference set, the weighted-average formula shows that the increase in finite-set error is at least
-\[
- c(\|f-\hat p\|_{\infty, [a, b]}-\|f-\hat p\|_{\infty, X}).
-\]
-Since successive differences of convergent errors tend to zero, so does the gap. The preceding proposition then gives convergence of the full errors to $\err_f^n([a, b])$.
-
-The iterates are bounded in uniform norm because their full errors are bounded. Finite-dimensional compactness gives convergent subsequences. Every subsequential limit minimizes the error by continuity, hence equals $p_n^*$ by uniqueness. Thus the entire sequence converges uniformly to $p_n^*$.
-\end{proof}
+The convergence theorem is used without proof.
 Stopping when the gap is at most $\Delta>0$ certifies
 \[
  \|f-\hat p\|_{\infty, [a, b]}\le\|f-p_n^*\|_{\infty, [a, b]}+\Delta.

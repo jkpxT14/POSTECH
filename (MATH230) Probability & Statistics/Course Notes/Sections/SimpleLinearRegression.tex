@@ -1,5 +1,4 @@
 \section{Simple Linear Regression}
-Rather than estimating the same mean for all observations, regression models the mean response as a function of an explanatory variable. The fitted line describes this mean, while the residual variation quantifies prediction and estimation uncertainty.
 
 \begin{definition}[Simple Linear Regression Model]
 For fixed regressor values $x_i$ and random responses $Y_i$,
@@ -24,7 +23,7 @@ and define the corrected sums of squares and products:
  S_{xy}&=\sum_i(x_i-\bar x)(y_i-\bar y)=\sum_i x_iy_i-n\bar x\bar y, \\
  S_{yy}&=\sum_i(y_i-\bar y)^2=\sum_i y_i^2-n\bar y^2.
 \end{align*}
-Subscripts $xx, xy, yy$ are conventional labels. We use the course's notation $S_{xy}, S_{yy}$ for the observed corrected sums where the observed data are understood.
+The same symbols denote the random sums when $y_i$ is replaced by $Y_i$.
 \end{notation}
 
 \begin{theorem}[Least Squares Estimation]
@@ -36,7 +35,7 @@ are
 \[
  b_1=\frac{S_{xy}}{S_{xx}}, \qquad b_0=\bar y-b_1\bar x.
 \]
-The fitted line and residuals are $\hat y(x)=b_0+b_1x$ and $e_i=y_i-\hat y(x_i)$. The fitted line passes through $(\bar x, \bar y)$.
+The fitted line and residuals are $\hat y(x)=b_0+b_1x$ and $e_i=y_i-\hat y_i$, where $\hat y_i=\hat y(x_i)$. The fitted line passes through $(\bar x, \bar y)$.
 \end{theorem}
 \begin{proof}
 The normal equations, obtained by differentiating the sum of squares with respect to both coefficients, are
@@ -94,6 +93,14 @@ is the observed unbiased estimate of $\sigma^2$ under the linear model. Here the
 independently of $(B_0, B_1)$.
 \end{theorem}
 
+\begin{proof}[Unbiasedness]
+Since $\SSE=S_{yy}-B_1^2S_{xx}$ for the random sums,
+\begin{align*}
+ \Exp(S_{yy})&=\beta_1^2S_{xx}+(n-1)\sigma^2,\\
+ \Exp(B_1^2 S_{xx})&=\beta_1^2S_{xx}+\sigma^2.
+\end{align*}
+Subtracting yields $\Exp(\SSE)=(n-2)\sigma^2$. Thus $\Exp(S^2)=\sigma^2$.
+\end{proof}
 \begin{algorithm}[Fitting and Analyzing a Regression Line]
 \leavevmode
 \begin{enumerate}[label=(\arabic*)]
@@ -104,37 +111,26 @@ independently of $(B_0, B_1)$.
 \end{enumerate}
 \end{algorithm}
 
-\begin{theorem}[Inference on Regression Coefficients]
-Under the normal regression model, define the standard error estimates
+\begin{comparison}
+\begin{theorem}[Inference on Coefficients and Responses]
+Under the normal regression model, let $\hat y_0=b_0+b_1x_0$ and $h_0=1/n+(x_0-\bar x)^2/S_{xx}$. The central confidence or prediction interval is
 \[
- \widehat{\SE}(B_0)=s\sqrt{\frac1n+\frac{\bar x^2}{S_{xx}}}, \qquad
- \widehat{\SE}(B_1)=\frac{s}{\sqrt{S_{xx}}}.
+ \text{estimate}\pm t_{\alpha/2}(n-2)\widehat{\SE}.
 \]
-For $j=0, 1$, a central confidence interval for $\beta_j$ and the statistic for $H_0:\beta_j=\beta_{j, 0}$ are, respectively,
-\[
- b_j\pm t_{\alpha/2}(n-2)\widehat{\SE}(B_j), \qquad
- t=\frac{b_j-\beta_{j, 0}}{\widehat{\SE}(B_j)}.
-\]
-The null distribution is $t_{n-2}$. Use the general tail rules according to $H_1$. Replace $t_{\alpha/2}$ by $t_\alpha$ for a one-sided bound. In particular, for testing $H_0:\beta_1=0$, $t=b_1\sqrt{S_{xx}}/s$.
-\end{theorem}
-\begin{remark}
-Rejecting $H_0:\beta_1=0$ supports a nonzero linear mean slope under the model. Failure to reject is not proof of no relationship, and a significant slope does not establish causation or validate the entire straight-line model.
-\end{remark}
-
-\begin{theorem}[Confidence and Prediction Intervals in Regression]
-At a specified regressor value $x_0$, let $\hat y_0=b_0+b_1x_0$ and $h_0=1/n+(x_0-\bar x)^2/S_{xx}$. Under normal errors, the central intervals are
-\par\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}L{.34\linewidth}Y@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}L{.35\linewidth}L{.19\linewidth}Y@{}}
 \toprule
-Target & Interval\\
+Target & Estimate & Standard error estimate\\
 \midrule
-Mean response $\mu_{Y\mid x_0}$ & $\hat y_0\pm t_{\alpha/2}(n-2)s\sqrt{h_0}$\\
-Independent future response $Y_0$ & $\hat y_0\pm t_{\alpha/2}(n-2)s\sqrt{1+h_0}$\\
+Intercept $\beta_0$ & $b_0$ & $\displaystyle s\sqrt{\frac1n+\frac{\bar x^2}{S_{xx}}}$\\
+Slope $\beta_1$ & $b_1$ & $\displaystyle\frac{s}{\sqrt{S_{xx}}}$\\
+Mean response $\mu_{Y\mid x_0}$ & $\hat y_0$ & $s\sqrt{h_0}$\\
+Independent future $Y_0$ & $\hat y_0$ & $s\sqrt{1+h_0}$\\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-The respective standard errors of the prediction of the mean and of the future-response error are $\sigma\sqrt{h_0}$ and $\sigma\sqrt{1+h_0}$; estimates replace $\sigma$ by $s$. For one-sided bounds use $t_\alpha(n-2)$.
+For the first three (fixed targets), test $H_0:\theta=\theta_0$ using $t=(\text{estimate}-\theta_0)/\widehat{\SE}$ with reference distribution $t_{n-2}$. In particular, $t=b_1\sqrt{S_{xx}}/s$ tests zero slope. For one-sided bounds use $t_\alpha(n-2)$ and the corresponding endpoint.
 \end{theorem}
+\end{comparison}
 \begin{proof}
 For the random fitted value $\hat Y_0=B_0+B_1x_0$,
 \[
@@ -142,9 +138,9 @@ For the random fitted value $\hat Y_0=B_0+B_1x_0$,
 \]
 For an independent future response $Y_0$, $\Var(Y_0-\hat Y_0)=\sigma^2(1+h_0)$ and $\Exp(Y_0-\hat Y_0)=0$. Both standardized errors are normal when divided by the true standard deviation and are independent of the residual variance. Replacing $\sigma$ by $S$ yields $t_{n-2}$ pivots.
 \end{proof}
-\coursefigure{Figures/RegressionIntervals.tex}
+
 \begin{remark}
-The prediction interval is wider because it includes the random variation of the future response in addition to the uncertainty in the mean. Both intervals are narrowest at $x_0=\bar x$ and widen away from it. They describe pointwise coverage, not simultaneous coverage over a range of $x$. Extrapolation beyond the observed regressor range is risky.
+The prediction interval is wider because it includes the random variation of the future response in addition to the uncertainty in the mean. Both intervals are narrowest at $x_0=\bar x$ and widen away from it. They describe pointwise coverage, not simultaneous coverage over a range of $x$. 
 \end{remark}
 
 \begin{theorem}[Decomposition of Total Variation]
@@ -173,7 +169,6 @@ It is the fraction of corrected sample variation explained by the fitted line. I
 \[
  r=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}, \qquad R^2=r^2.
 \]
-Here $R^2$ is the conventional notation used by the course for the observed coefficient of determination, not the square of the sample range.
 \end{definition}
 
 \begin{theorem}[Analysis of Variance for Simple Linear Regression]
@@ -220,10 +215,23 @@ Fit using all observations (or weight group means by $n_i$). Define
 Pure error measures random variation within a regressor level; lack of fit measures deviation of group means from the fitted line.
 \end{definition}
 
+\begin{formula}[Regression from Replicated Data]
+Using the group means and within-group sums of squares,
+\begin{align*}
+ \bar x&=\frac1n\sum_i n_i x_i, &
+ \bar y&=\frac1n\sum_i n_i\bar y_{i\cdot},\\
+ S_{xx}&=\sum_i n_i(x_i-\bar x)^2, &
+ S_{xy}&=\sum_i n_i(x_i-\bar x)(\bar y_{i\cdot}-\bar y),\\
+ S_{yy}&=\mathrm{SSPE}+\sum_i n_i(\bar y_{i\cdot}-\bar y)^2.
+\end{align*}
+Apply the ordinary least squares and inference formulas with these sums and total sample size $n$.
+\end{formula}
+
 \begin{theorem}[Test for Lack of Fit]
-With $k>2$, $n>k$, independent normal errors and common variance, test the adequacy of the linear mean model against an unrestricted mean at each regressor level. Then
+With $k>2$, $n>k$, independent normal errors and common variance, test the adequacy of the linear mean model against an unrestricted mean at each regressor level. Write $\mu_i=\Exp(Y_{ij})$ for the mean at level $x_i$. The null is $H_0:\mu_i=\beta_0+\beta_1x_i$ for all $i$ for some $\beta_0,\beta_1$; the alternative is that no such line exists. Then
 \[
- \SSE=\mathrm{SSPE}+\mathrm{SSLOF}.
+ \SSE=\mathrm{SSPE}+\mathrm{SSLOF},\qquad
+ \SST=\SSR+\mathrm{SSLOF}+\mathrm{SSPE}.
 \]
 The pure-error variance estimate $\mathrm{SSPE}/(n-k)$ is unbiased even for a nonlinear mean function. Under the linear null the two components scaled by $\sigma^2$ are independent chi-squared variables with $n-k$ and $k-2$ degrees of freedom.
 \[
@@ -267,3 +275,7 @@ The estimator $B_1$ is unbiased and $\Var(B_1)=\sigma^2/Q$. At $x_0$, the fitted
 \]
 There is only one fitted coefficient, so the residual degrees of freedom are $n-1$. The formulas for corrected sums of squares and $R^2$ with an intercept cannot in general be carried over to this model.
 \end{theorem}
+
+\begin{proof}
+The derivative of $\sum_i(y_i-b_1x_i)^2$ vanishes at $b_1=\sum_i x_i y_i/Q$. Substituting $Y_i=\beta_1x_i+\varepsilon_i$ gives $B_1=\beta_1+\sum_i x_i\varepsilon_i/Q$, with variance $\sigma^2/Q$. The residual sum of squares has expectation $(n-1)\sigma^2$ because subtracting the fitted component removes one degree of freedom. Under normality its scaled distribution is $\chi^2_{n-1}$ independently of $B_1$. Dividing the normal mean-response or future-response error by its estimated standard deviation gives the stated $t$ intervals.
+\end{proof}

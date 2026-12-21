@@ -45,27 +45,38 @@ The approximation problem raises three questions:
 \begin{proof}
 It suffices to consider $[0, 1]$: for $f\in C([a, b])$ define $g(t)=f(a+(b-a)t)$. If $q$ approximates $g$ within $\varepsilon$ uniformly, then $p(x)=q((x-a)/(b-a))$ approximates $f$ within $\varepsilon$.
 
-Let $f\in C([0, 1])$. For each $x\in[0, 1]$ and $n\ge1$, take $nX_n\sim\Bin(n, x)$. Then
+Let $f\in C([0, 1])$. Fix $x\in[0, 1]$ and $n\ge1$, and let $nX_n\sim\Bin(n,x)$. Then
 \[
- \Exp(X_n)=x, \quad \Var(X_n)=\frac{x(1-x)}n\le\frac1{4n}.
+ \Exp(X_n)=x,\qquad \Var(X_n)=\frac{x(1-x)}{n}\le\frac1{4n}.
 \]
-Consider the Bernstein polynomial
+The Bernstein polynomial
 \[
- f_n(x)\coloneqq\Exp(f(X_n))=\sum_{k=0}^n\binom nk x^k(1-x)^{n-k}f(k/n).
+ f_n(x)\coloneqq\Exp(f(X_n))
+ =\sum_{k=0}^n\binom nk x^k(1-x)^{n-k}f(k/n)
 \]
-Each $f_n\in P_n$. The value is a weighted average of $f(k/n)$ with weights concentrated near $x$ as the variance decreases. Bernstein polynomials are also related to B\'ezier curves in computer graphics.
+belongs to $P_n$. Its weights concentrate near $x$ as $n$ increases.
 
-By uniform continuity choose $\delta>0$ s.t.
+By uniform continuity, choose $\delta>0$ s.t.
 \[
- |s-t|<\delta\Rightarrow|f(s)-f(t)|<\frac\varepsilon2\; (s, t\in[0, 1]).
+ |s-t|<\delta\Rightarrow |f(s)-f(t)|<\frac\varepsilon2
+ \; (s,t\in[0,1]).
 \]
-Split the expectation according to $|X_n-x|<\delta$ and $|X_n-x|\ge\delta$. Using $|f(s)-f(t)|\le2\|f\|_\infty$ and Chebyshev's inequality,
+Let $A=\{|X_n-x|<\delta\}$. On $A$ the difference is less than $\varepsilon/2$; on $A^{\mathrm c}$ it is at most $2\|f\|_\infty$. Since $\Exp(X_n)=x$, Chebyshev's inequality gives
+\[
+ \Prob(A^{\mathrm c})\le\frac{\Var(X_n)}{\delta^2}\le\frac1{4n\delta^2}.
+\]
+Consequently,
 \[
  \begin{aligned}
- |f_n(x)-f(x)|&\le\Exp(|f(X_n)-f(x)|)\\
- &\le\frac\varepsilon2+2\|f\|_\infty\Prob(|X_n-x|\ge\delta)\\
+ |f_n(x)-f(x)|
+ &\le\Exp(|f(X_n)-f(x)|)\\
+ &\le\frac\varepsilon2\Prob(A)+2\|f\|_\infty\Prob(A^{\mathrm c})\\
  &\le\frac\varepsilon2+\frac{\|f\|_\infty}{2n\delta^2}.
  \end{aligned}
 \]
-For $n>\|f\|_\infty/(\varepsilon\delta^2)$ this bound is strictly below $\varepsilon$, uniformly in $x$. Hence $f_n\rightrightarrows f$ on $[0, 1]$.
+The bound is independent of $x$. Choose $n>\|f\|_\infty/(\varepsilon\delta^2)$; then
+\[
+ \|f-f_n\|_\infty<\varepsilon.
+\]
+Thus $f_n\rightrightarrows f$ on $[0,1]$.
 \end{proof}

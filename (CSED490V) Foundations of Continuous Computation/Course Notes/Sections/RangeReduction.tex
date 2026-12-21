@@ -64,7 +64,12 @@ If $|k|<2^{M-M'}$, its integer significand has at most $M-M'$ significant bits. 
 
 Put $d=C-\hat C_{\mathrm{hi}}$. In the normal range, $|d|\le2^{-M'-1}|C|$. If low-part rounding and its product are normal, the low product equals $dk(1+\delta_1)(1+\delta_2)$. Assuming the first product and subtraction exact, the exact argument $r'$ of final rounding satisfies
 \[
- |r'-r|\le|Ck|2^{-M'-1}(2\varepsilon+\varepsilon^2).
+ \begin{aligned}
+ r'-r
+ &=x-\hat C_{\mathrm{hi}}k-dk(1+\delta_1)(1+\delta_2)-(x-Ck)\\
+ &=-dk(\delta_1+\delta_2+\delta_1\delta_2),\\
+ |r'-r|&\le |Ck|2^{-M'-1}(2\varepsilon+\varepsilon^2).
+ \end{aligned}
 \]
 If final rounding is in the normal range, $\hat r=r'(1+\delta_3)$ and
 \[

@@ -31,7 +31,15 @@ Set constant tangents to zero and return the column $\dot{\mathbf y}$.
 The output tangent is $D\mathbf F(\mathbf a)\dot{\mathbf a}$. The seed $\dot{\mathbf a}=\mathbf e_i$ gives column $i$ of the Jacobian, with $\dot x_{i'}=\delta_{ii'}$ initially.
 \end{theorem}
 \begin{proof}
-Consider $\mathbf x(t)=\mathbf a+t\dot{\mathbf a}$. Induct in topological order. Input tangents equal $x_i'(0)$ and constants have derivative zero. The chain rule for $v_k(t)=f_k(v_{k_1}(t), \dots, v_{k_s}(t))$ gives the recurrence, so each tangent equals $v_k'(0)$. At the outputs this is the claimed directional derivative.
+Consider $\mathbf x(t)=\mathbf a+t\dot{\mathbf a}$. Induct in topological order. Input tangents satisfy $x_i'(0)=\dot a_i$ and constants have derivative zero. Assuming $v_{k_t}'(0)=\dot v_{k_t}$ for every operand, the chain rule gives
+\[
+ v_k'(0)=\sum_{t=1}^s\partial_t f_k(v_{k_1},\dots,v_{k_s})v_{k_t}'(0)=\dot v_k.
+\]
+Thus every tangent equals the derivative along $\mathbf x(t)$. In particular,
+\[
+ \dot{\mathbf y}=\left.\frac{\dd}{\dd t}\mathbf F(\mathbf a+t\dot{\mathbf a})\right|_{t=0}
+ =D\mathbf F(\mathbf a)\dot{\mathbf a}.
+\]
 \end{proof}
 
 \begin{algorithm}[Reverse-Mode Automatic Differentiation]
@@ -81,7 +89,12 @@ Reverse mode with $\bar y=1$ gives
  \bar{\mathbf x}^{\mathrm T}&=\begin{pmatrix}(1+v_2)x_2&(1+v_2)x_1\end{pmatrix}.
  \end{aligned}
 \]
-Both yield the same derivative without duplicating $v_1$.
+In particular,
+\[
+ \dot y=(1+v_2)(x_2\dot x_1+x_1\dot x_2)
+ =\bar{\mathbf x}^{\mathrm T}\dot{\mathbf x}.
+\]
+Both modes reuse $v_1$.
 \end{example}
 \begin{figure}[!htbp]
  \centering\input{Figures/AutomaticDifferentiation.tex}

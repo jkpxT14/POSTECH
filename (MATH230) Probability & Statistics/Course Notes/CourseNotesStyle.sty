@@ -1,14 +1,12 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{CourseNotesStyle}[2026/12/21 MATH230 course notes v1]
+\ProvidesPackage{CourseNotesStyle}[2026/12/21 MATH230 course notes v2]
 \RequirePackage[a4paper,margin=1in]{geometry}
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern,microtype}
 \RequirePackage{amsmath,amssymb,amsthm,mathtools,esint,bm}
 \RequirePackage{etoolbox,needspace,enumitem,booktabs,array,tabularx,longtable}
 \RequirePackage[botmarks]{titleps}
-\RequirePackage{xcolor,graphicx,tikz,pgfplots}
-\usetikzlibrary{arrows.meta,calc,decorations.markings,patterns}
-\pgfplotsset{compat=1.18}
+\RequirePackage{xcolor}
 \RequirePackage[hidelinks]{hyperref}
 
 \definecolor{POSTECHRed}{RGB}{166,25,85}
@@ -52,27 +50,11 @@
 \newtheorem*{recall}{Recall}
 \newtheorem*{warning}{Warning}
 \newtheorem*{sketch}{Sketch}
-\newcommand{\courseblockspace}{\Needspace{3\baselineskip}}
+\newcommand{\courseblockspace}{\Needspace{4\baselineskip}}
 \newcommand{\courseblockhook}[1]{\BeforeBeginEnvironment{#1}{\courseblockspace}}
 \forcsvlist{\courseblockhook}{definition,formula,fact,algorithm,counterexample,example,theorem,proposition,lemma,corollary,remark,notation,recall,warning,sketch}
 \BeforeBeginEnvironment{proof}{\Needspace{2\baselineskip}}
 
-% Common textbook figure primitives; dimensions are in physical units.
-\tikzset{course figure/.style={font=\normalsize,>=Latex,line cap=round,line join=round},
- course axis/.style={->,line width=.45pt},
- course curve/.style={line width=.85pt},
- course guide/.style={gray!80!black,densely dashed,line width=.45pt},
- course vector/.style={-{Latex[length=2.5mm]},line width=.85pt},
- course point/.style={circle,fill=black,inner sep=1.5pt},
- course region/.style={fill=black!9,draw=black,line width=.8pt},
- course arrow/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Latex}}}}}
-\pgfplotsset{course plot/.style={axis lines=middle,axis line style={->,line width=.45pt},
- tick align=outside,tick label style={font=\normalsize},label style={font=\normalsize},
- legend style={draw=none,font=\normalsize},every axis plot/.append style={line width=.85pt},scaled ticks=false}}
-\newsavebox{\coursefigurebox}
-\newcommand{\coursefigure}[1]{%
-  \par\smallskip\sbox{\coursefigurebox}{\input{#1}}%
-  \noindent\makebox[\linewidth][c]{\usebox{\coursefigurebox}}\par\smallskip}
 \newpagestyle{coursenotes}{%
   \sethead{\small\textit{(MATH230) Probability \& Statistics}}{}{\small\textit{\sectiontitle}}%
   \setfoot{}{\small\thepage}{}%
@@ -80,9 +62,9 @@
 }
 \pagestyle{coursenotes}
 
-\newcommand{\N}{\mathbb N}
-\newcommand{\Prob}{\mathbb P}
-\newcommand{\Exp}{\mathbb E}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\Cov}{Cov}
 \DeclareMathOperator{\Bias}{Bias}
@@ -90,19 +72,19 @@
 \DeclareMathOperator{\SE}{SE}
 \DeclareMathOperator{\Bin}{Bin}
 \DeclareMathOperator{\Bern}{Bern}
-\DeclareMathOperator{\Pois}{Pois}
+\DeclareMathOperator{\Poi}{Pois}
+\DeclareMathOperator{\ExpDist}{Exp}
 \DeclareMathOperator{\Geom}{Geom}
 \DeclareMathOperator{\Unif}{Unif}
 \DeclareMathOperator*{\argmax}{arg\,max}
-\newcommand{\Normal}{\mathcal N}
-\newcommand{\Sp}{S_{\mathrm p}}
-\newcommand{\spv}{s_{\mathrm p}}
+\newcommand{\Normal}{\mathcal{N}}
+\newcommand{\Sp}{S_{\mathrm{p}}}
+\newcommand{\spv}{s_{\mathrm{p}}}
 \newcommand{\SST}{\mathrm{SST}}
 \newcommand{\SSR}{\mathrm{SSR}}
 \newcommand{\SSE}{\mathrm{SSE}}
 \newcommand{\MSR}{\mathrm{MSR}}
 \newcommand{\MSEreg}{\mathrm{MSE}}
-\newcommand{\SSL}{\mathrm{SSL}}
 \newcommand{\SSPE}{\mathrm{SSPE}}
 \newcommand{\df}{\mathrm{df}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -111,5 +93,9 @@
 \renewcommand{\arraystretch}{1.36}
 \setlength{\extrarowheight}{2pt}
 \pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
-\newcommand{\courseline}[1]{\par\smallskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\courseline}[1]{\par\smallskip\noindent\textbf{#1.} \ignorespaces}
+% Keep a short comparison table together with its mathematical context.
+\newenvironment{comparison}{\par\noindent\begin{minipage}{\linewidth}}{\end{minipage}\par}
+\newcommand{\approxdist}{\overset{\mathrm{approx.}}{\sim}}
+\newcommand{\distto}{\xrightarrow{\mathrm{d}}}
 

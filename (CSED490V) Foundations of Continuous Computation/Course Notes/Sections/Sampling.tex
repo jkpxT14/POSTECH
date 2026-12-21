@@ -87,6 +87,7 @@ Here $X\sim f$ means that $X$ has density $f$ (also for random vectors).
  \centering\input{Figures/TransformationSampling.tex}
  \caption{A change of coordinates rescales local volume by the absolute Jacobian determinant. The illustrated linear transformation is schematic.}
 \end{figure}
+\FloatBarrier
 
 \begin{theorem}[Change of Variables for Densities]
 Let $\Omega\subseteq\R^n$ be open, $\mathbf X\in\Omega$ a.s. with density $p$, and $\mathbf T\colon\Omega\to\R^n$ injective and $C^1$ with $\det D\mathbf T(\mathbf x)\ne0$ for every $\mathbf x\in\Omega$. Then $\mathbf Y=\mathbf T(\mathbf X)$ has density
@@ -122,9 +123,20 @@ Draw independent $U_1, U_2\sim\Unif(0, 1)$ and return
 Then $X, Y$ are independent standard normal variables.
 \end{algorithm}
 \begin{proof}
-The transformation $\mathbf T$ maps $(0, 1)^2$ bijectively onto the plane minus the nonnegative horizontal ray (a null set). At the input vector $\mathbf u$, put $r=\sqrt{-2\ln u_1}$ and $\theta=2\pi u_2$. The polar map has determinant $r$, while
+The transformation $\mathbf T$ maps $(0, 1)^2$ bijectively onto the plane minus the nonnegative horizontal ray (a null set). At the input vector $\mathbf u$, put $r=\sqrt{-2\ln u_1}$ and $\theta=2\pi u_2$. The two transformations have Jacobians
 \[
- \frac{\dd r}{\dd u_1}=-\frac1{u_1r}, \qquad\frac{\dd\theta}{\dd u_2}=2\pi\Rightarrow|\det D\mathbf T(\mathbf u)|=\frac{2\pi}{u_1}.
+ \begin{pmatrix}
+ -1/(u_1r)&0\\0&2\pi
+ \end{pmatrix},
+ \qquad
+ \begin{pmatrix}
+ \cos\theta&-r\sin\theta\\
+ \sin\theta&r\cos\theta
+ \end{pmatrix}.
+\]
+By the chain rule and multiplicativity of determinants,
+\[
+ |\det D\mathbf T(\mathbf u)|=r\cdot\frac{2\pi}{u_1r}=\frac{2\pi}{u_1}.
 \]
 The input density is $1$. Since $u_1=e^{-(x^2+y^2)/2}$, the output density a.e. is
 \[
@@ -163,12 +175,16 @@ Given $X=x$ with $g(x)>0$, acceptance has probability $f(x)/(cg(x))$. Thus
  \Prob(\text{accept})=\int_{\{g>0\}}g(x)\frac{f(x)}{cg(x)}\, \dd x=\frac1c.
 \]
 Independence gives $\Prob(N>k)=(1-1/c)^k\to0$ and $\Exp(N)=\displaystyle\sum_{k=0}^\infty\Prob(N>k)=c$.
-Let $Z$ be the returned sample. For a Borel set $S$, conditioning on the first trial gives
+Let $Z$ be the returned sample. Write $F_Z(z)=\Prob(Z\le z)$. Conditioning on the first trial, either it accepts a proposal at most $z$, or it rejects and the algorithm starts again independently:
 \[
- \Prob(Z\in S)=\frac1c\int_S f(x)\,\dd x+
- \left(1-\frac1c\right)\Prob(Z\in S).
+ \begin{aligned}
+ F_Z(z)
+ &=\Prob(X\le z,\ \text{accept})+\Prob(\text{reject})F_Z(z)\\
+ &=\frac1c\int_{-\infty}^z f(x)\,\dd x+
+ \left(1-\frac1c\right)F_Z(z).
+ \end{aligned}
 \]
-Hence $\Prob(Z\in S)=\displaystyle\int_S f(x)\,\dd x$.
+Rearranging gives $F_Z(z)=\displaystyle\int_{-\infty}^z f(x)\,\dd x$, so $Z\sim f$.
 
 \end{proof}
 

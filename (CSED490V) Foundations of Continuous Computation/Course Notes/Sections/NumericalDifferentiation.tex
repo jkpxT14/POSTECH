@@ -12,7 +12,19 @@ For a scalar $f$ and $h\ne0$, the forward and central approximations to $f'(x)$ 
 If $f\in C^2$ near $x$, the forward difference has absolute error $O(|h|)$ as $h\to0$. If $f\in C^3$ there, the central difference has absolute error $O(h^2)$.
 \end{proposition}
 \begin{proof}
-Taylor's theorem gives $f(x+h)=f(x)+f'(x)h+\dfrac12f''(\xi)h^2$ for $\xi$ between $x$ and $x+h$. Divide by $h$; $f''$ is locally bounded. For the central difference, expand $f(x\pm h)$ to second order about $x$. The constant and quadratic terms cancel; the remainders are $O(|h|^3)$ by local boundedness of $f'''$. Division by $2h$ gives the claim.
+Taylor's theorem gives
+\[
+ \frac{f(x+h)-f(x)}h=f'(x)+\frac h2 f''(\xi)
+\]
+for some $\xi$ between $x$ and $x+h$. Since $f''$ is locally bounded, the error is $O(|h|)$.
+For $f\in C^3$, expand both evaluations:
+\[
+ f(x\pm h)=f(x)\pm f'(x)h+\frac{f''(x)}2h^2+O(|h|^3).
+\]
+Subtracting cancels the constant and quadratic terms, so
+\[
+ \frac{f(x+h)-f(x-h)}{2h}=f'(x)+O(h^2).
+\]
 \end{proof}
 
 \begin{proposition}[Rounding Errors in Numerical Differentiation]
@@ -34,11 +46,17 @@ A smaller $h$ reduces truncation error but magnifies evaluation errors. Balancin
  \centering\input{Figures/NumericalDifferentiationErrors.tex}
  \caption{Illustrative error models for forward and central differences; the curves use unit leading constants and $\varepsilon=10^{-12}$, not measured errors.}
 \end{figure}
+\FloatBarrier
 Higher-order formulas are possible. Combining central differences at $h$ and $2h$ gives
 \[
  \frac{-f(x+2h)+8f(x+h)-8f(x-h)+f(x-2h)}{12h}=f'(x)+O(h^4)
 \]
-if $f$ has five continuous derivatives near $x$. Taylor expansion through degree four shows cancellation of the constant, second, third and fourth terms, while the coefficient of $f'(x)$ is $12h$.
+if $f$ has five continuous derivatives near $x$. Indeed, put $D_h=(f(x+h)-f(x-h))/(2h)$. Taylor expansion through degree four gives
+\[
+ D_h=f'(x)+\frac{f^{(3)}(x)}6h^2+O(h^4).
+\]
+The same expansion at $2h$ gives $D_{2h}=f'(x)+\frac23 f^{(3)}(x)h^2+O(h^4)$.
+The combination $(4D_h-D_{2h})/3$ cancels the quadratic error term and yields the displayed formula.
 
 For $\mathbf F\colon\R^n\to\R^m$, the columns of the Jacobian are approximated using standard basis vectors. The forward and central formulas for column $i$ are
 \[

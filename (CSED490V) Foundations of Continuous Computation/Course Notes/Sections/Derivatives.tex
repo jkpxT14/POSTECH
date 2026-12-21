@@ -24,7 +24,12 @@ A function $\mathbf F\colon\R^n\to\R^m$ is differentiable at $\mathbf x$ if ther
 \]
 The unique matrix is the total derivative in the standard bases, denoted by $D\mathbf F(\mathbf x)$.
 \end{definition}
-Taking $\mathbf h=t\mathbf e_j$ identifies column $j$ of the matrix with the partial derivatives, proving uniqueness. In particular,
+Taking $\mathbf h=t\mathbf e_j$ in the definition gives
+\[
+ \frac{\mathbf F(\mathbf x+t\mathbf e_j)-\mathbf F(\mathbf x)}{t}
+ \longrightarrow\mathbf A\mathbf e_j\quad(t\to0).
+\]
+Thus each column of $\mathbf A$ is uniquely determined by the corresponding partial derivatives. In particular,
 \[
  \frac{\partial F_i}{\partial x_j}(\mathbf x)
  =\left.\frac{\dd}{\dd t}F_i(x_1,\dots,x_{j-1},t,x_{j+1},\dots,x_n)\right|_{t=x_j}.
@@ -45,10 +50,9 @@ Both partial derivatives at the origin vanish, but $f(t,t)=|t|/\sqrt2$ is not $o
  \begin{aligned}
  D{+}(\mathbf x)&=\begin{pmatrix}1&1\end{pmatrix},\\
  D{\times}(\mathbf x)&=\begin{pmatrix}x_2&x_1\end{pmatrix},\\
- D\operatorname{proj}_i(\mathbf x)&=\mathbf e_i^{\mathrm T},
+ D\operatorname{proj}_i(\mathbf x)&=\mathbf e_i^{\mathrm T}.
  \end{aligned}
 \]
-
 
 \begin{theorem}[Chain Rule]
 Let $\mathbf F\colon\R^n\to\R^m$ be differentiable at $\mathbf x$ and $\mathbf G\colon\R^m\to\R^\ell$ differentiable at $\mathbf F(\mathbf x)$. Then $\mathbf G\circ\mathbf F$ is differentiable at $\mathbf x$ and

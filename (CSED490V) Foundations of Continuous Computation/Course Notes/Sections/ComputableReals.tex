@@ -93,15 +93,23 @@ The rationals are computable. For names $q_n$ of $x$ and $r_n$ of $y$,
 \[
  |(q_n\pm r_n)-(x\pm y)|<2^{1-n}.
 \]
-Obtain rational bounds on $|x|$ and $|y|$ from their first approximations and use
+Choose a rational $B>0$ bounding $|x|,|y|,|q_n|,|r_n|$ for all $n$; the first approximations give such a bound. Then
 \[
- q_nr_n-xy=q_n(r_n-y)+y(q_n-x).
+ \begin{aligned}
+ |q_nr_n-xy|
+ &\le |q_n||r_n-y|+|y||q_n-x|\\
+ &<2B\,2^{-n}.
+ \end{aligned}
 \]
-This yields an effective precision for multiplication. If $y\ne0$, search until $|r_n|>2^{-n}$, giving $|y|>|r_n|-2^{-n}>0$. For sufficiently accurate $r_m$, both denominators in
+For target error $2^{-m}$, choose $n$ with $2B\,2^{-n}\le2^{-m}$.
+
+If $y\ne0$, search until $|r_n|>2^{-n}$ and put $L=|r_n|-2^{-n}>0$. Then $|y|>L$. For $2^{-k}\le L/2$ we have $|r_k|>L/2$, hence
 \[
- \left|\frac1{r_m}-\frac1y\right|=\frac{|y-r_m|}{|r_m||y|}
+ \left|\frac1{r_k}-\frac1y\right|
+ =\frac{|y-r_k|}{|r_k||y|}
+ <\frac{2\cdot2^{-k}}{L^2}.
 \]
-have positive rational lower bounds. This yields an effective precision for inversion.
+Choose $k$ satisfying both $2^{-k}\le L/2$ and $2\cdot2^{-k}/L^2\le2^{-m}$. These choices are effective and give the required rational approximations.
 \end{proof}
 
 \begin{proposition}[Real Closedness of Computable Reals]
