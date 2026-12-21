@@ -3,13 +3,14 @@
 \begin{definition}[Simple Linear Regression Model]
 For fixed regressor values $x_i$ and random responses $Y_i$,
 \[
- Y_i=\beta_0+\beta_1x_i+\varepsilon_i\quad(i=1, \dots, n),
+ Y_i=\beta_0+\beta_1x_i+\varepsilon_i\;(i=1, \dots, n),
 \]
-where $\beta_0, \beta_1$ are unknown, the errors are independent with $\Exp(\varepsilon_i)=0$ and $\Var(\varepsilon_i)=\sigma^2$. The mean response at $x$ is $\mu_{Y\mid x}=\beta_0+\beta_1x$. For exact inference assume additionally that $\varepsilon_i\sim\Normal(0, \sigma^2)$.
+where $\beta_0, \beta_1$ are unknown and the errors are independent with $\Exp(\varepsilon_i)=0$ and $\Var(\varepsilon_i)=\sigma^2$. Hence
 \[
- Y_i\sim\Normal(\beta_0+\beta_1x_i, \sigma^2).
+ \mu_{Y\mid x_i}=\Exp(Y_i)=\beta_0+\beta_1x_i.
 \]
-The slope $\beta_1$ is the change in mean response per unit increase in $x$; the intercept is the mean response at $x=0$ under the model.
+For exact inference assume additionally that $\varepsilon_i\sim\Normal(0, \sigma^2)$; then $Y_i\sim\Normal(\beta_0+\beta_1x_i, \sigma^2)$.
+The slope $\beta_1$ is the change in mean response per unit increase in $x$; the intercept is the mean response at $x=0$ under the model. A regression model is linear when it is linear in its unknown coefficients; simple linear regression uses a straight line in $x$.
 \end{definition}
 
 \begin{notation}
@@ -35,24 +36,40 @@ are
 \[
  b_1=\frac{S_{xy}}{S_{xx}}, \qquad b_0=\bar y-b_1\bar x.
 \]
-The fitted line and residuals are $\hat y(x)=b_0+b_1x$ and $e_i=y_i-\hat y_i$, where $\hat y_i=\hat y(x_i)$. The fitted line passes through $(\bar x, \bar y)$. The residual $e_i$ is computed from data, unlike the unobservable error $\varepsilon_i=Y_i-\Exp(Y_i)$.
+The fitted line passes through $(\bar x, \bar y)$. Define $\hat y_i=b_0+b_1x_i$ and $e_i=y_i-\hat y_i$.
 \end{theorem}
 \begin{proof}
-Let $Q(b_0,b_1)=\sum_i(y_i-b_0-b_1x_i)^2$. The two normal equations follow from
+Let $Q(b_0, b_1)=\sum_i(y_i-b_0-b_1x_i)^2$. The two normal equations follow from
 \[
  \begin{aligned}
- \frac{\partial Q}{\partial b_0}&=-2\sum_i(y_i-b_0-b_1x_i)=0,\\
+ \frac{\partial Q}{\partial b_0}&=-2\sum_i(y_i-b_0-b_1x_i)=0, \\
  \frac{\partial Q}{\partial b_1}&=-2\sum_i x_i(y_i-b_0-b_1x_i)=0.
  \end{aligned}
 \]
 The first gives $b_0=\bar y-b_1\bar x$. Substitution into the second gives $b_1S_{xx}=S_{xy}$. Since $S_{xx}>0$, the squared-error objective is strictly convex in the two coefficients, so the solution is the unique minimizer.
 \end{proof}
 
+\begin{formula}[Population Model and Fitted Model]
+\begin{coursetable}{@{}L{.25\linewidth}Y Y@{}}
+\toprule
+Quantity & Population model & Fitted model (observed)\\
+\midrule
+Coefficients & $\beta_0, \beta_1$ (fixed, unknown) & $b_0, b_1$ (estimates)\\
+Mean response at $x_i$ & $\mu_{Y\mid x_i}=\beta_0+\beta_1x_i$ & $\hat y_i=b_0+b_1x_i$\\
+Response at $x_i$ & $Y_i=\mu_{Y\mid x_i}+\varepsilon_i$ & $y_i=\hat y_i+e_i$\\
+Deviation & Error $\varepsilon_i=Y_i-\mu_{Y\mid x_i}$ & Residual $e_i=y_i-\hat y_i$\\
+\bottomrule
+\end{coursetable}
+The random estimators are $B_0, B_1$ and $\hat Y_i=B_0+B_1x_i$; their observed values are $b_0, b_1$ and $\hat y_i$. The error from the true line is unobservable, whereas the residual from the fitted line is computable. The mean line has no error term; an individual random response does.
+\end{formula}
+
 \begin{proposition}[Properties of the Fitted Model]
 For least squares with an intercept,
 \[
- \sum_i e_i=0, \qquad \sum_i x_i e_i=0, \qquad
- \sum_i\hat y_i e_i=0, \qquad \frac1n\sum_i\hat y_i=\bar y.
+ \begin{aligned}
+ \sum_i e_i&=0, & \sum_i x_i e_i&=0,\\
+ \sum_i\hat y_i e_i&=0, & \frac1n\sum_i\hat y_i&=\bar y.
+ \end{aligned}
 \]
 The residual sum of squares satisfies
 \[
@@ -95,13 +112,13 @@ is the observed unbiased estimate of $\sigma^2$ under the linear model. Here the
 independently of $(B_0, B_1)$.
 \end{theorem}
 
-\begin{proof}[Unbiasedness]
+\begin{proof}
 Since $Y_i-\bar Y=\beta_1(x_i-\bar x)+\varepsilon_i-\bar\varepsilon$ and the errors have mean zero,
 \[
  \begin{aligned}
  \Exp(S_{yy})
  &=\beta_1^2 S_{xx}+\Exp\left(\sum_i(\varepsilon_i-\bar\varepsilon)^2\right)\\
- &=\beta_1^2 S_{xx}+(n-1)\sigma^2,\\
+ &=\beta_1^2 S_{xx}+(n-1)\sigma^2, \\
  \Exp(B_1^2S_{xx})
  &=S_{xx}\left(\Var(B_1)+\Exp(B_1)^2\right)\\
  &=\beta_1^2S_{xx}+\sigma^2.
@@ -111,55 +128,57 @@ For the random sums, $\SSE=S_{yy}-B_1^2S_{xx}$.
 Subtracting yields $\Exp(\SSE)=(n-2)\sigma^2$. Thus $\Exp(S^2)=\sigma^2$.
 \end{proof}
 \begin{algorithm}[Fitting and Analyzing a Regression Line]
-\leavevmode
 \begin{enumerate}[label=(\arabic*)]
- \item Compute $\bar x, \bar y, S_{xx}, S_{xy}, S_{yy}$ and check $S_{xx}>0$.
+ \item Compute $\bar x$ and $\bar y$, then $S_{xx}$, $S_{xy}$ and $S_{yy}$. Check $S_{xx}>0$.
  \item Calculate $b_1=S_{xy}/S_{xx}$ and $b_0=\bar y-b_1\bar x$ to obtain the fitted mean response.
  \item Calculate $\SSE$ and $s^2=\SSE/(n-2)$.
  \item Select the target (coefficient, mean response, future response or overall fit) and use the corresponding standard error and reference distribution.
 \end{enumerate}
 \end{algorithm}
 
-\begin{comparison}
-\begin{theorem}[Inference on Coefficients and Responses]
-Under the normal regression model, let $\hat y_0=b_0+b_1x_0$ and $h_0=1/n+(x_0-\bar x)^2/S_{xx}$. The central confidence or prediction interval is
-\[
- \hat\theta\pm t_{\alpha/2}(n-2)a.
-\]
-\noindent\begin{tabularx}{\linewidth}{@{}L{.35\linewidth}L{.19\linewidth}Y@{}}
+\begin{theorem}[Confidence Intervals and Prediction Intervals]
+Assume the normal regression model. At a specified regressor value $x_0$, write $\hat y_0=b_0+b_1x_0$. A central confidence interval for a coefficient or the mean response, or a prediction interval for an independent future response, has the following form:
+\begin{coursetable}{@{}L{.30\linewidth}Y@{}}
 \toprule
-Target & $\hat\theta$ & $a$\\
+Target & $100(1-\alpha)\%$ interval\\
 \midrule
-Intercept $\beta_0$ & $b_0$ & $\displaystyle s\sqrt{\frac1n+\frac{\bar x^2}{S_{xx}}}$\\
-Slope $\beta_1$ & $b_1$ & $\displaystyle\frac{s}{\sqrt{S_{xx}}}$\\
-Mean response $\mu_{Y\mid x_0}$ & $\hat y_0$ & $s\sqrt{h_0}$\\
-Independent future $Y_0$ & $\hat y_0$ & $s\sqrt{1+h_0}$\\
+Intercept $\beta_0$ & $\displaystyle b_0\pm t_{\alpha/2}(n-2)s\sqrt{\frac1n+\frac{\bar x^2}{S_{xx}}}$\\
+Slope $\beta_1$ & $\displaystyle b_1\pm t_{\alpha/2}(n-2)\frac{s}{\sqrt{S_{xx}}}$\\
+Mean response $\mu_{Y\mid x_0}$ & $\displaystyle\hat y_0\pm t_{\alpha/2}(n-2)s\sqrt{\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}}$\\
+Future response $Y_0$ & $\displaystyle\hat y_0\pm t_{\alpha/2}(n-2)s\sqrt{1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}}$\\
 \bottomrule
-\end{tabularx}
-\par\smallskip
-For the first three (fixed targets), test $H_0:\theta=\theta_0$ using $t=(\hat\theta-\theta_0)/a$ with reference distribution $t_{n-2}$. In particular, $t=b_1\sqrt{S_{xx}}/s$ tests zero slope. For one-sided bounds use $t_\alpha(n-2)$ and the corresponding endpoint.
+\end{coursetable}
+The mean response is fixed and unknown; the future response is random. The future response has the additional variance $\sigma^2$ of an individual error, so its prediction interval is wider. Both response intervals are narrowest at $x_0=\bar x$. For one-sided limits replace $t_{\alpha/2}(n-2)$ by $t_\alpha(n-2)$ and retain the corresponding endpoint.
 \end{theorem}
-\end{comparison}
 \begin{proof}
-For the random fitted value $\hat Y_0=B_0+B_1x_0$,
+With $\hat Y_0=B_0+B_1x_0$,
 \[
- \Var(\hat Y_0)=\Var(B_0)+x_0^2\Var(B_1)+2x_0\Cov(B_0, B_1)=\sigma^2h_0.
+ \begin{aligned}
+ \Var(\hat Y_0)
+ &=\Var(B_0)+x_0^2\Var(B_1)+2x_0\Cov(B_0, B_1)\\
+ &=\sigma^2\left(\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right).
+ \end{aligned}
 \]
-For an independent future response $Y_0$, $\Var(Y_0-\hat Y_0)=\sigma^2(1+h_0)$ and $\Exp(Y_0-\hat Y_0)=0$. Both standardized errors are normal when divided by the true standard deviation and independent of the residual variance. Together with the coefficient sampling laws this gives
+Since $Y_0$ is independent of the fitting sample,
 \[
- \begin{array}{ll}
- \displaystyle\frac{B_0-\beta_0}{S\sqrt{1/n+\bar x^2/S_{xx}}},&
- \displaystyle\frac{B_1-\beta_1}{S/\sqrt{S_{xx}}},\\[1em]
- \displaystyle\frac{\hat Y_0-\mu_{Y\mid x_0}}{S\sqrt{h_0}},&
- \displaystyle\frac{Y_0-\hat Y_0}{S\sqrt{1+h_0}}.
- \end{array}
+ \Var(Y_0-\hat Y_0)=\sigma^2+\Var(\hat Y_0).
 \]
-Each has distribution $t_{n-2}$.
+The errors of estimation or prediction are centered normal variables and independent of $S^2$. Dividing each by its estimated standard deviation gives a $t_{n-2}$ pivot.
 \end{proof}
 
-\begin{remark}
-The prediction interval is wider because it includes the random variation of the future response in addition to the uncertainty in the mean. Both intervals are narrowest at $x_0=\bar x$ and widen away from it. They describe pointwise coverage, not simultaneous coverage over a range of $x$. 
-\end{remark}
+\begin{formula}[Hypothesis Tests Concerning Regression Coefficients]
+Under the normal regression model:
+\begin{coursetable}{@{}L{.30\linewidth}Y@{}}
+\toprule
+Null hypothesis & Observed statistic ($t_{n-2}$ under $H_0$)\\
+\midrule
+$H_0:\beta_0=\beta_{00}$ & $\displaystyle t=\frac{b_0-\beta_{00}}{s\sqrt{1/n+\bar x^2/S_{xx}}}$\\
+$H_0:\beta_1=\beta_{10}$ & $\displaystyle t=\frac{b_1-\beta_{10}}{s/\sqrt{S_{xx}}}$\\
+$H_0:\mu_{Y\mid x_0}=\mu_0$ & $\displaystyle t=\frac{\hat y_0-\mu_0}{s\sqrt{1/n+(x_0-\bar x)^2/S_{xx}}}$\\
+\bottomrule
+\end{coursetable}
+Here $\beta_{00}$ and $\beta_{10}$ denote hypothesized values of $\beta_0$ and $\beta_1$; they are not additional coefficients. Choose the tail(s) according to $H_1$. Setting $\beta_{10}=0$ tests for a linear effect, not for adequacy of the straight-line model.
+\end{formula}
 
 \begin{theorem}[Decomposition of Total Variation]
 For a fitted model with an intercept,
@@ -170,8 +189,13 @@ For a fitted model with an intercept,
 \]
 Then
 \[
- \SST=\SSR+\SSE, \qquad
- \SST=S_{yy}, \quad \SSR=b_1S_{xy}=\frac{S_{xy}^2}{S_{xx}}.
+ \begin{aligned}
+ \SST&=\SSR+\SSE,\\
+ n-1&=1+(n-2) \;\text{(degrees of freedom)}.
+ \end{aligned}
+\]
+\[
+ \SST=S_{yy}, \qquad \SSR=b_1S_{xy}=\frac{S_{xy}^2}{S_{xx}}.
 \]
 \end{theorem}
 \begin{proof}
@@ -183,21 +207,17 @@ For $\SST>0$, the observed coefficient of determination is
 \[
  R^2=1-\frac{\SSE}{\SST}=\frac{\SSR}{\SST}\in[0, 1].
 \]
-It is the fraction of corrected sample variation explained by the fitted line. In simple linear regression with an intercept,
-\[
- r=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}, \qquad R^2=r^2.
-\]
+It is the fraction of corrected sample variation explained by the fitted line.
 \end{definition}
 
 \begin{theorem}[Analysis of Variance for Simple Linear Regression]
 Under the normal model and $H_0:\beta_1=0$, the independent regression and error sums of squares divided by $\sigma^2$ have chi-squared distributions with 1 and $n-2$ degrees of freedom, respectively. Thus
 \[
  F=\frac{\MSR}{\MSEreg}=\frac{\SSR}{\SSE/(n-2)}\sim F_{1, n-2}
- \quad\text{under }H_0
+ \;\text{under }H_0
 \]
 for the random counterparts of the sums of squares. The observed statistic is compared with $F_\alpha(1, n-2)$ in the upper tail.
-\par\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}L{.24\linewidth}L{.19\linewidth}L{.12\linewidth}YY@{}}
+\begin{coursetable}{@{}L{.24\linewidth}L{.19\linewidth}L{.12\linewidth}YY@{}}
 \toprule
 Source & Sum of squares & $\df$ & Mean square & $F$ statistic\\
 \midrule
@@ -205,7 +225,7 @@ Regression & $\SSR$ & $1$ & $\MSR=\SSR$ & $\displaystyle\frac{\MSR}{\MSEreg}$\\
 Error & $\SSE$ & $n-2$ & $\displaystyle\MSEreg=\frac{\SSE}{n-2}$ &\\
 Total & $\SST$ & $n-1$ & &\\
 \bottomrule
-\end{tabularx}
+\end{coursetable}
 \end{theorem}
 
 \begin{corollary}[Equivalence of Tests for Zero Slope]
@@ -227,8 +247,8 @@ Suppose there are $k$ distinct regressor levels $x_1, \dots, x_k$ with $n_i$ obs
 \]
 Fit using all observations (or weight group means by $n_i$). Define
 \begin{align*}
- \mathrm{SSPE}&=\sum_{i=1}^k\sum_{j=1}^{n_i}(y_{ij}-\bar y_{i\cdot})^2, \\
- \mathrm{SSLOF}&=\sum_{i=1}^k n_i(\bar y_{i\cdot}-\hat y_i)^2.
+ \SSPE&=\sum_{i=1}^k\sum_{j=1}^{n_i}(y_{ij}-\bar y_{i\cdot})^2, \\
+ \SSLOF&=\sum_{i=1}^k n_i(\bar y_{i\cdot}-\hat y_i)^2.
 \end{align*}
 Pure error measures random variation within a regressor level; lack of fit measures deviation of group means from the fitted line.
 \end{definition}
@@ -237,48 +257,59 @@ Pure error measures random variation within a regressor level; lack of fit measu
 Using the group means and within-group sums of squares,
 \begin{align*}
  \bar x&=\frac1n\sum_i n_i x_i, &
- \bar y&=\frac1n\sum_i n_i\bar y_{i\cdot},\\
+ \bar y&=\frac1n\sum_i n_i\bar y_{i\cdot}, \\
  S_{xx}&=\sum_i n_i(x_i-\bar x)^2, &
- S_{xy}&=\sum_i n_i(x_i-\bar x)(\bar y_{i\cdot}-\bar y),\\
- S_{yy}&=\mathrm{SSPE}+\sum_i n_i(\bar y_{i\cdot}-\bar y)^2.
+ S_{xy}&=\sum_i n_i(x_i-\bar x)(\bar y_{i\cdot}-\bar y), \\
+ S_{yy}&=\SSPE+\sum_i n_i(\bar y_{i\cdot}-\bar y)^2.
 \end{align*}
 Apply the ordinary least squares and inference formulas with these sums and total sample size $n$.
 \end{formula}
 
 \begin{theorem}[Test for Lack of Fit]
-With $k>2$, $n>k$, independent normal errors and common variance, test the adequacy of the linear mean model against an unrestricted mean at each regressor level. Write $\mu_i=\Exp(Y_{ij})$ for the mean at level $x_i$. The null is $H_0:\mu_i=\beta_0+\beta_1x_i$ for all $i$ for some $\beta_0,\beta_1$; the alternative is that no such line exists. Then
+With $k>2$, $n>k$, independent normal errors and common variance, test the adequacy of the linear mean model against an unrestricted mean at each regressor level. Write $\mu_i=\Exp(Y_{ij})$ for the mean at level $x_i$. The null is $H_0:\mu_i=\beta_0+\beta_1x_i$ for all $i$ for some $\beta_0, \beta_1$; the alternative is that no such line exists. Then
 \[
- \SSE=\mathrm{SSPE}+\mathrm{SSLOF},\qquad
- \SST=\SSR+\mathrm{SSLOF}+\mathrm{SSPE}.
+ \begin{aligned}
+ \SSE&=\SSLOF+\SSPE,\\
+ n-2&=(k-2)+(n-k) \;\text{(degrees of freedom)}.
+ \end{aligned}
 \]
-The pure-error variance estimate $\mathrm{SSPE}/(n-k)$ is unbiased even for a nonlinear mean function. Under the linear null the two components scaled by $\sigma^2$ are independent chi-squared variables with $n-k$ and $k-2$ degrees of freedom.
+Thus
 \[
- F=\frac{\mathrm{SSLOF}/(k-2)}{\mathrm{SSPE}/(n-k)}
- \sim F_{k-2, n-k}\quad\text{under }H_0.
+ \SST=\SSR+\SSLOF+\SSPE.
+\]
+The pure-error variance estimate $\SSPE/(n-k)$ is unbiased even for a nonlinear mean function. Under the linear null the two components scaled by $\sigma^2$ are independent chi-squared variables with $n-k$ and $k-2$ degrees of freedom.
+\[
+ F=\frac{\SSLOF/(k-2)}{\SSPE/(n-k)}
+ \sim F_{k-2, n-k}\;\text{under }H_0.
 \]
 Reject the linear mean model for $f>F_\alpha(k-2, n-k)$.
-\par\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}L{.24\linewidth}L{.19\linewidth}L{.12\linewidth}YY@{}}
+\begin{coursetable}{@{}L{.24\linewidth}L{.19\linewidth}L{.12\linewidth}YY@{}}
 \toprule
 Source & Sum of squares & $\df$ & Mean square & $F$ statistic\\
 \midrule
-Lack of fit & $\mathrm{SSLOF}$ & $k-2$ & $\displaystyle\frac{\mathrm{SSLOF}}{k-2}$ & $\displaystyle\frac{\mathrm{MSLOF}}{\mathrm{MSPE}}$\\
-Pure error & $\mathrm{SSPE}$ & $n-k$ & $\displaystyle\frac{\mathrm{SSPE}}{n-k}$ &\\
+Lack of fit & $\SSLOF$ & $k-2$ & $\displaystyle\frac{\SSLOF}{k-2}$ & $\displaystyle\frac{\MSLOF}{\MSPE}$\\
+Pure error & $\SSPE$ & $n-k$ & $\displaystyle\frac{\SSPE}{n-k}$ &\\
 Residual & $\SSE$ & $n-2$ & &\\
 \bottomrule
-\end{tabularx}
-\par\smallskip
-Here $\mathrm{MSLOF}$ and $\mathrm{MSPE}$ denote the lack-of-fit and pure-error mean squares.
+\end{coursetable}
+Here $\MSLOF=\SSLOF/(k-2)$ and $\MSPE=\SSPE/(n-k)$.
 \end{theorem}
 \begin{proof}
 Decompose $y_{ij}-\hat y_i=(y_{ij}-\bar y_{i\cdot})+(\bar y_{i\cdot}-\hat y_i)$. The cross term sums to zero within every group. The $k$ group means consume $k$ degrees of freedom, while the line has two coefficients; thus $n-2=(n-k)+(k-2)$. Under normal errors the orthogonal residual components are independent; the stated $F$ law follows from their chi-squared laws.
 \end{proof}
-\begin{remark}
-A significant regression slope and lack of fit answer different questions. The slope test asks whether the regressor contributes a linear effect. The lack-of-fit test asks whether the straight-line mean model is adequate. A significant slope can coexist with significant lack of fit. Failure to reject lack of fit does not prove linearity.
-\end{remark}
+\begin{formula}[Slope Test and Lack-of-Fit Test]
+\begin{coursetable}{@{}L{.30\linewidth}Y Y@{}}
+\toprule
+Test & Question & Rejection indicates\\
+\midrule
+Slope ($t$ or $F$) & Is $\beta_1=0$? & Significant linear effect\\
+Lack of fit ($F$) & Does a straight line fit the population means? & Evidence against the straight-line model\\
+\bottomrule
+\end{coursetable}
+The two conclusions are compatible: a significant linear effect can coexist with significant lack of fit. Failure to reject either null does not establish it.
+\end{formula}
 
 
-\begin{comparison}
 \begin{theorem}[Regression through the Origin]
 For the constrained model $Y_i=\beta_1x_i+\varepsilon_i$ under the same error assumptions, let $n>1$ and $Q=\sum_i x_i^2>0$. The least squares estimate and error variance estimate are
 \[
@@ -295,7 +326,6 @@ The estimator $B_1$ is unbiased and $\Var(B_1)=\sigma^2/Q$. At $x_0$, the fitted
 \]
 There is only one fitted coefficient, so the residual degrees of freedom are $n-1$. The formulas for corrected sums of squares and $R^2$ with an intercept cannot in general be carried over to this model.
 \end{theorem}
-\end{comparison}
 
 \begin{proof}
 The derivative of $\sum_i(y_i-b_1x_i)^2$ vanishes at $b_1=\sum_i x_i y_i/Q$. Substituting $Y_i=\beta_1x_i+\varepsilon_i$ gives $B_1=\beta_1+\sum_i x_i\varepsilon_i/Q$, with variance $\sigma^2/Q$. The residual sum of squares has expectation $(n-1)\sigma^2$ because subtracting the fitted component removes one degree of freedom. Under normality its scaled distribution is $\chi^2_{n-1}$ independently of $B_1$. Dividing the normal mean-response or future-response error by its estimated standard deviation gives the stated $t$ intervals.

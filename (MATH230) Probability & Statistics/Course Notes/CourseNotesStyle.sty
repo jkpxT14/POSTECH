@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{CourseNotesStyle}[2026/12/21 MATH230 course notes v3]
+\ProvidesPackage{CourseNotesStyle}[2026/12/22 MATH230 course notes v4]
 \RequirePackage[a4paper,margin=1in]{geometry}
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern,microtype}
@@ -22,10 +22,10 @@
 % Shared design with CSED490V; allow a little more leading for display-sized mathematics.
 \setlength{\parskip}{0pt}
 \setlength{\parindent}{1.5em}
-\linespread{1.025}
+\linespread{1.0}
 \raggedbottom
-\setlist[enumerate]{labelindent=0pt,leftmargin=*,labelsep=\fontdimen2\font,widest=iii,topsep=2pt,itemsep=2pt,parsep=0pt}
-\setlist[itemize]{labelindent=0pt,leftmargin=*,labelsep=\fontdimen2\font,topsep=2pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{labelindent=0pt,leftmargin=*,labelsep=\fontdimen2\font,font=\normalfont,topsep=2pt,itemsep=0.15em,parsep=0pt}
+\setlist[itemize]{labelindent=0pt,leftmargin=*,labelsep=\fontdimen2\font,font=\normalfont,topsep=2pt,itemsep=0.15em,parsep=0pt}
 \newcounter{mathitem}[section]
 \renewcommand{\themathitem}{\thesection.\arabic{mathitem}}
 \providecommand{\theHmathitem}{\themathitem}
@@ -50,10 +50,10 @@
 \newtheorem*{recall}{Recall}
 \newtheorem*{warning}{Warning}
 \newtheorem*{sketch}{Sketch}
-\newcommand{\courseblockspace}{\Needspace{4\baselineskip}}
+\newcommand{\courseblockspace}{\Needspace{3\baselineskip}}
 \newcommand{\courseblockhook}[1]{\BeforeBeginEnvironment{#1}{\courseblockspace}}
 \forcsvlist{\courseblockhook}{definition,formula,fact,algorithm,counterexample,example,theorem,proposition,lemma,corollary,remark,notation,recall,warning,sketch}
-\BeforeBeginEnvironment{proof}{\Needspace{2\baselineskip}}
+\BeforeBeginEnvironment{proof}{\Needspace{3\baselineskip}}
 
 \newpagestyle{coursenotes}{%
   \sethead{\small\textit{(MATH230) Probability \& Statistics}}{}{\small\textit{\sectiontitle}}%
@@ -86,17 +86,26 @@
 \newcommand{\SSE}{\mathrm{SSE}}
 \newcommand{\MSR}{\mathrm{MSR}}
 \newcommand{\MSEreg}{\mathrm{MSE}}
-\newcommand{\SSPE}{\mathrm{SSPE}}
+\newcommand{\SSPE}{\mathrm{SS}_{\mathrm{PE}}}
+\newcommand{\SSLOF}{\mathrm{SS}_{\mathrm{LOF}}}
+\newcommand{\MSPE}{\mathrm{MS}_{\mathrm{PE}}}
+\newcommand{\MSLOF}{\mathrm{MS}_{\mathrm{LOF}}}
 \newcommand{\df}{\mathrm{df}}
 \newcolumntype{Y}{>{\normalfont\raggedright\arraybackslash}X}
 \newcolumntype{L}[1]{>{\normalfont\raggedright\arraybackslash}p{#1}}
 \setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.32}
-\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\extrarowheight}{1pt}
 \pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
-\newcommand{\courseline}[1]{\par\smallskip\noindent\textbf{#1.} \ignorespaces}
+\newcommand{\courseline}[1]{\par\addvspace{0.35em}\noindent\textbf{#1.} \ignorespaces}
 % Keep a short comparison table together with its mathematical context.
-\newenvironment{comparison}{\par\noindent\begin{minipage}{\linewidth}}{\end{minipage}\par}
+% Table spacing is centralized; long comparisons may break between rows.
+\newenvironment{coursetable}[1]{\par\addvspace{0.35em}\noindent\tabularx{\linewidth}{#1}}{\endtabularx\par\addvspace{0.35em}}
+\setlength{\LTpre}{0.35em}
+\setlength{\LTpost}{0.35em}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt plus 1fill}
+
 \newcommand{\approxdist}{\overset{\mathrm{approx.}}{\sim}}
 \newcommand{\distto}{\xrightarrow{\mathrm{d}}}
 
