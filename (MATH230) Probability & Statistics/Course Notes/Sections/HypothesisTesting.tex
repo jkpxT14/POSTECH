@@ -4,8 +4,8 @@
 A statistical hypothesis is a claim about a population distribution or a parameter. The null hypothesis $H_0$ is the claim against which evidence is assessed; the alternative hypothesis $H_1$ describes the departure of interest.
 \end{definition}
 \begin{definition}[Critical Region and Errors]
-Let $C$ be the critical (rejection) region for a test statistic $T$. Reject $H_0$ if $T\in C$; otherwise fail to reject $H_0$.
-\begin{coursetable}{@{}L{.28\linewidth}YY@{}}
+The critical region is the set of observations (or test statistic values) for which $H_0$ is rejected.
+\begin{coursetable}{@{}L{.30\linewidth}Y Y@{}}
 \toprule
 Decision & $H_0$ true & $H_0$ false\\
 \midrule
@@ -13,58 +13,67 @@ Reject $H_0$ & Type I error & Correct decision\\
 Fail to reject $H_0$ & Correct decision & Type II error\\
 \bottomrule
 \end{coursetable}
-For a simple null $H_0:\theta=\theta_0$ and specified alternative $\theta$,
 \[
  \begin{aligned}
- \text{Type I error probability}&=\Prob_{\theta_0}(T\in C),\\
- \beta(\theta)&=\Prob_\theta(T\notin C),\\
- 1-\beta(\theta)&=\Prob_\theta(T\in C).
+ \text{Type I error probability}&=\Prob(\text{reject }H_0\mid H_0\text{ true}),\\
+ \beta&=\Prob(\text{fail to reject }H_0\mid H_1\text{ true}),\\
+ 1-\beta&=\Prob(\text{reject }H_0\mid H_1\text{ true}).
  \end{aligned}
 \]
-The last quantity is the power at $\theta$. The significance level $\alpha$ is an upper bound for the type I error probability; in a discrete test the actual probability may be smaller. For a composite null the bound must hold at every null parameter value.
+The notation after the vertical bar specifies the assumed population model (not a random hypothesis). The significance level $\alpha$ is an upper bound on the Type I error probability. Evaluate $\beta$ and power $1-\beta$ at a specified alternative parameter value.
 \end{definition}
 \begin{remark}
-Failing to reject $H_0$ does not establish it. With sample size fixed, shrinking the rejection region reduces the type I error probability but increases $\beta$ at a fixed alternative. A larger sample can improve both. Power and type II error must be evaluated at a specified alternative.
+Failure to reject $H_0$ does not prove it. At fixed sample size, narrowing the rejection region decreases Type I error and increases Type II error at a given alternative. Increasing sample size can improve both.
 \end{remark}
 
-\begin{formula}[Error Probabilities from a Nonrejection Region]
-For continuous $V$ with CDF $G_\theta$ and nonrejection region $\ell<V<u$, compare the null and alternative probabilities:
-\[
- \begin{aligned}
- \Prob_{\theta_0}(\text{reject }H_0)&=G_{\theta_0}(\ell)+1-G_{\theta_0}(u), \\
- \beta(\theta)&=G_\theta(u)-G_\theta(\ell).
- \end{aligned}
-\]
-For a one-sided region omit the corresponding infinite endpoint. For an integer-valued $V$ and nonrejection region $\ell\le V\le u$, use instead
-\[
- \Prob_{\theta_0}(\text{reject }H_0)=G_{\theta_0}(\ell-1)+1-G_{\theta_0}(u), \qquad
- \beta(\theta)=G_\theta(u)-G_\theta(\ell-1).
-\]
- If $V=\bar X$ from a normal population with known $\sigma$, substitute
-\[
- G_\mu(v)=\Phi\left(\frac{v-\mu}{\sigma/\sqrt n}\right).
-\]
-For binomial counts $V=X\sim\Bin(n, p)$ use the binomial CDF at the null and true alternative proportions (or its normal approximation with continuity correction).
-\end{formula}
+\begin{formula}[Calculating Error Probabilities]
+For a fixed rule that fails to reject when $a<\bar X<b$, with $\bar X\sim\Normal(\mu, \frac{\sigma^2}{n})$:
+\begin{coursetable}{@{}L{.27\linewidth}Y@{}}
+\toprule
+Probability & Calculation\\
+\midrule
+Type I error, $\mu=\mu_0$ & $\Phi\left(\frac{(a-\mu_0)\sqrt n}{\sigma}\right)+1-\Phi\left(\frac{(b-\mu_0)\sqrt n}{\sigma}\right)$\\
+Type II error, $\mu\ne\mu_0$ & $\Phi\left(\frac{(b-\mu)\sqrt n}{\sigma}\right)-\Phi\left(\frac{(a-\mu)\sqrt n}{\sigma}\right)$\\
+Power at $\mu$ & $1-\beta$\\
+\bottomrule
+\end{coursetable}
+For a one-sided rule, omit the irrelevant tail. The boundaries $a, b$ are the same under both hypotheses; only the population mean used in the probability changes.
 
+For an integer acceptance interval $a\le X\le b$ with $X\sim\Bin(n, p)$, calculate the nonrejection probability
+\[
+ \Prob(a\le X\le b)=\sum_{x=a}^{b}\binom nx p^x(1-p)^{n-x}.
+\]
+Use $p=p_0$ and take its complement for Type I error; use the specified actual alternative $p$ directly for Type II error. Normal approximation, when appropriate, uses continuity correction.
+\end{formula}
 
 \begin{definition}[$p$-Value]
 The $p$-value is the probability under $H_0$ of observing a result at least as extreme as the observed one, in the direction(s) specified by $H_1$ and the test convention. It is not the probability that $H_0$ is true. For a prescribed level $\alpha$, reject $H_0$ if the $p$-value is at most $\alpha$; otherwise fail to reject. Smaller $p$-values indicate stronger evidence against $H_0$.
 \end{definition}
 
-\begin{formula}[Tail Rules for a Continuous Test Statistic]
-Let $G$ be the null CDF of a test statistic $T$ oriented so that large values indicate a larger parameter; let $c_\gamma$ denote its upper-tail critical value. For an observed statistic $t$:
-\begin{coursetable}{@{}L{.22\linewidth}YY@{}}
+\begin{formula}[One- and Two-Tailed Tests]
+For a test concerning a mean or proportion, the direction of $H_1$ determines the tail(s). Under $H_0$, suppose the test statistic is standard normal or Student's $t$.
+\begin{coursetable}{@{}L{.19\linewidth}Y Y@{}}
 \toprule
-Alternative & Rejection region & $p$-value\\
+$H_1$ & Normal rejection region & $t$ rejection region\\
 \midrule
-$\theta<\theta_0$ & $t<c_{1-\alpha}$ & $G(t)$\\
-$\theta>\theta_0$ & $t>c_\alpha$ & $1-G(t)$\\
-$\theta\ne\theta_0$ & $t<c_{1-\alpha/2}$ or $t>c_{\alpha/2}$ & $2\min\{G(t), 1-G(t)\}$\\
+$\theta<\theta_0$ & $z<-z_\alpha$ & $t<-t_\alpha(\nu)$\\
+$\theta>\theta_0$ & $z>z_\alpha$ & $t>t_\alpha(\nu)$\\
+$\theta\ne\theta_0$ & $|z|>z_{\alpha/2}$ & $|t|>t_{\alpha/2}(\nu)$\\
 \bottomrule
 \end{coursetable}
-The third row uses an equal-tail test. For $\Normal(0, 1)$ or $t_\nu$ the symmetric lower critical value is $-c_\alpha$, and the two-sided $p$-value is $2(1-G(|t|))$. Use the lower and upper positive quantiles separately for $\chi^2$ and $F$ tests. For printed tables, bracket a tail probability by the two tabulated upper-tail probabilities whose critical values surround the observed statistic; do not invent an exact $p$-value from a limited table. Endpoints are immaterial for continuous distributions.
+The corresponding $p$-values, with $T\sim t_\nu$, are:
+\begin{coursetable}{@{}L{.19\linewidth}Y Y@{}}
+\toprule
+$H_1$ & Normal & Student's $t$\\
+\midrule
+$\theta<\theta_0$ & $\Phi(z)$ & $\Prob(T\le t)$\\
+$\theta>\theta_0$ & $1-\Phi(z)$ & $\Prob(T\ge t)$\\
+$\theta\ne\theta_0$ & $2(1-\Phi(|z|))$ & $2\Prob(T\ge |t|)$\\
+\bottomrule
+\end{coursetable}
+The symmetric two-tailed rules use both tails. For a limited printed table, bracket the $p$-value between available tail probabilities; do not treat an interpolated value as exact. Chi-squared and $F$ tests on variances use distinct lower and upper quantiles, not opposite signs.
 \end{formula}
+
 \begin{algorithm}[General Hypothesis Test]
 \begin{enumerate}[label=(\arabic*)]
  \item Specify the parameter, $H_0$, $H_1$ and level $\alpha$ before examining the result. For a one-sided test with composite null, the boundary value is used for the usual monotone tests.
@@ -75,6 +84,7 @@ The third row uses an equal-tail test. For $\Normal(0, 1)$ or $t_\nu$ the symmet
 \end{enumerate}
 \end{algorithm}
 
+\Needspace{11\baselineskip}
 \begin{proposition}[Relationship to Confidence Intervals]
 A central $100(1-\alpha)\%$ confidence interval and the corresponding two-sided level-$\alpha$ test of $H_0:\theta=\theta_0$ are obtained by inverting the same probability event.
 \begin{coursetable}{@{}L{.31\linewidth}Y Y@{}}
@@ -92,7 +102,7 @@ For a continuous test, the choice of endpoint convention does not affect the lev
 For a normal sample with unknown variance, the two-sided test fails to reject precisely when
 \[
  \begin{aligned}
- -t_{\alpha/2}(n-1)&\le\frac{\bar x-\mu_0}{s/\sqrt n}\le t_{\alpha/2}(n-1)\\
+ -t_{\alpha/2}(n-1)&\le\frac{(\bar x-\mu_0)\sqrt n}{s}\le t_{\alpha/2}(n-1)\\
  &\iff \bar x-t_{\alpha/2}(n-1)\frac{s}{\sqrt n}
  \le\mu_0\le\bar x+t_{\alpha/2}(n-1)\frac{s}{\sqrt n}.
  \end{aligned}
@@ -103,127 +113,167 @@ The bounds on the right are the confidence limits. The other matching procedures
 The relationship requires the same statistic, reference distribution and tail convention. In particular, the pooled-null two-proportion test is not exactly the inverse of the unpooled Wald interval.
 \end{remark}
 
-\Needspace{6\baselineskip}
-\begin{formula}[Tests Concerning Means]
-Use the same assumptions, standard errors and degrees of freedom as in Formula~\ref{form:mean-ci}. The difference from estimation is that the hypothesized parameter appears in the numerator under $H_0$.
-\par
-\begin{longtable}{@{}L{.29\linewidth}L{\dimexpr0.49\linewidth-20.0pt\relax}L{.22\linewidth}@{}}
+\begin{formula}[Tests Concerning One Mean]
+For $H_0:\mu=\mu_0$, assume a normal population.
+\begin{coursetable}{@{}L{.27\linewidth}Y L{.22\linewidth}@{}}
 \toprule
-Setting (normal populations) & Observed statistic & Null distribution\\
+Variance & Test statistic & Null distribution\\
 \midrule
-\endfirsthead
-\toprule
-Setting (normal populations) & Observed statistic & Null distribution\\
-\midrule
-\endhead
+Known & $z=\frac{(\bar x-\mu_0)\sqrt n}{\sigma}$ & $\Normal(0, 1)$\\
+Unknown & $t=\frac{(\bar x-\mu_0)\sqrt n}{s}$ & $t_{n-1}$\\
 \bottomrule
-\endfoot
-One mean, variance known & $\displaystyle z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}$ & $\Normal(0, 1)$\\
-One mean, variance unknown & $\displaystyle t=\frac{\bar x-\mu_0}{s/\sqrt n}$ & $t_{n-1}$\\
-\addlinespace
-Two means, variances known & $\displaystyle z=\frac{(\bar x_1-\bar x_2)-d_0}{\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}}$ & $\Normal(0, 1)$\\
-Unknown, equal & $\displaystyle t=\frac{(\bar x_1-\bar x_2)-d_0}{\spv\sqrt{1/n_1+1/n_2}}$ & $t_{n_1+n_2-2}$\\
-Unknown, unequal & $\displaystyle t'=\frac{(\bar x_1-\bar x_2)-d_0}{\sqrt{s_1^2/n_1+s_2^2/n_2}}$ & Approx. $t_{\nu^*}$\\
-Paired differences & $\displaystyle t=\frac{\bar d-d_0}{s_D/\sqrt n}$ & $t_{n-1}$\\
-\end{longtable}
-
-The null hypotheses are $\mu=\mu_0$, $\mu_1-\mu_2=d_0$, and $\mu_D=d_0$, respectively. For paired samples form the observed differences first. In the two-independent-sample case, decide whether the variances are known, assumed equal, or not assumed equal; do not pool without the common-variance assumption. For sufficiently large samples the normal approximations in Formula~\ref{form:exact-approx} apply.
+\end{coursetable}
+The denominator is the same as that used for the corresponding confidence interval; the numerator now subtracts the null mean.
 \end{formula}
-\begin{algorithm}[Choosing a Mean Procedure]
-\begin{enumerate}[label=(\arabic*)]
- \item One sample or paired samples: use one mean (paired differences treated as one sample).
- \item Two independent samples: known variances give the $z$ procedure. For unknown variances, use the pooled $t$ statistic only under a common-variance assumption, or Welch's approximate $t$ statistic otherwise.
- \item Check normality or the large-sample conditions, then use the appropriate tail(s) of the reference distribution for the specified alternative.
-\end{enumerate}
-\end{algorithm}
 
-\begin{theorem}[Choice of Sample Size for Testing Means]
-Sample-size planning for a test fixes the significance level $\alpha$, a meaningful departure $\delta$ from the null, and a desired power $1-\beta$. Unlike estimation (Theorem~\ref{thm:sample-size-est}), the target is the probability of detecting a departure, not the width of an interval. Assume normal populations with known variance.
-\begin{enumerate}[label=(\roman*)]
- \item One sample: $V=\sigma^2$, $\delta=\mu-\mu_0$.
- \item Two independent samples with equal sizes $n_1=n_2=n$: let $V=\sigma_1^2+\sigma_2^2$ and $\delta=(\mu_1-\mu_2)-d_0$.
-\end{enumerate}
-The standard error is $\sqrt{V/n}$. For a departure in the direction of the one-sided alternative, with desired power greater than $\alpha$,
+\begin{formula}[Tests Concerning Two Independent Means]
+For $H_0:\mu_1-\mu_2=d_0$, assume independent normal samples. In all cases, the numerator is $(\bar x_1-\bar x_2)-d_0$.
+\begin{coursetable}{@{}L{.29\linewidth}Y L{.22\linewidth}@{}}
+\toprule
+Population variances & Test statistic & Null distribution\\
+\midrule
+Known & $z=\frac{(\bar x_1-\bar x_2)-d_0}{\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}}$ & $\Normal(0, 1)$\\
+Unknown, equal & $t=\frac{(\bar x_1-\bar x_2)-d_0}{\spv\sqrt{\frac1{n_1}+\frac1{n_2}}}$ & $t_{n_1+n_2-2}$\\
+Unknown, unequal & $t'=\frac{(\bar x_1-\bar x_2)-d_0}{\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}}$ & Approx. $t_\nu$\\
+\bottomrule
+\end{coursetable}
+Use $d_0=0$ to test equality. For unequal variances use Formula~\ref{form:welch}; for equal unknown variances compute the pooled variance $\spv^2$.
+\end{formula}
+
+\begin{formula}[Tests Concerning Paired Means]
+Form $d_i=x_i-y_i$; test $H_0:\mu_D=d_0$ using
 \[
- n=\left\lceil\frac{V(z_\alpha+z_\beta)^2}{\delta^2}\right\rceil.
+ t=\frac{(\bar d-d_0)\sqrt n}{s_D}.
 \]
-For a two-sided test, the normal-based planning approximation is
-\[
- n\approx\frac{V(z_{\alpha/2}+z_\beta)^2}{\delta^2};
-\]
-Round up in both cases. The one-sided result is exact under the normal model; the two-sided result neglects the remote tail. The two-sample $n$ is the number per population, not the total. Normal approximation introduces further approximation for nonnormal populations.
+Under the null, the reference distribution is $t_{n-1}$ when the differences are independent and normal.
+\end{formula}
+\begin{remark}
+For each of these mean tests, use the direction of $H_1$ to select the tail(s). With sufficiently large nonnormal samples, use the normal approximation and the corresponding known or estimated standard error as in Section 2. The exact $t$ law requires normal sampling.
+\end{remark}
+
+\begin{definition}[Departure and Power for Testing Means]
+Specify the significance level $\alpha$, the required power $1-\beta$, the direction of $H_1$, and a meaningful alternative.
+\begin{coursetable}{@{}L{.29\linewidth}Y Y@{}}
+\toprule
+& One mean & Two means\\
+\midrule
+Null value & $\mu_0$ & $d_0$\\
+Actual value & $\mu$ & $\mu_1-\mu_2$\\
+Departure $\delta$ & $\mu-\mu_0$ & $(\mu_1-\mu_2)-d_0$\\
+\bottomrule
+\end{coursetable}
+The magnitude $|\delta|$ specifies the smallest difference to be detected at the requested power. In a one-sided design, $\delta$ must have the direction of the alternative. In a two-sample design here take $n_1=n_2=n$.
+\end{definition}
+
+\begin{theorem}[Sample Size for Testing Means with Known Variances]
+Assume normal populations with known variances. For target power greater than $\alpha$, the following formulas determine the required size.
+\begin{coursetable}{@{}L{.23\linewidth}Y Y@{}}
+\toprule
+Setting & One-tailed test & Two-tailed test\\
+\midrule
+One mean & $\frac{(z_\alpha+z_\beta)^2\sigma^2}{\delta^2}$ & $\frac{(z_{\alpha/2}+z_\beta)^2\sigma^2}{\delta^2}$\\
+Two independent means & $\frac{(z_\alpha+z_\beta)^2(\sigma_1^2+\sigma_2^2)}{\delta^2}$ & $\frac{(z_{\alpha/2}+z_\beta)^2(\sigma_1^2+\sigma_2^2)}{\delta^2}$\\
+\bottomrule
+\end{coursetable}
+Round up in every case. The one-tailed formulas are exact before rounding; the two-tailed formulas neglect the remote tail. For two means, the result is the size of each sample.
 \end{theorem}
 \begin{proof}
-For a positive departure, the right-tailed rejection threshold is fixed under $H_0$:
+For a right-tailed one-mean test, the rejection boundary is $\mu_0+z_\alpha\frac{\sigma}{\sqrt n}$; under the alternative $\mu=\mu_0+\delta$,
 \[
- \text{null value}+z_\alpha\sqrt{V/n}.
+ \begin{aligned}
+ \beta&=\Phi\left(z_\alpha-\frac{\delta\sqrt n}{\sigma}\right),\\
+ -z_\beta&=z_\alpha-\frac{\delta\sqrt n}{\sigma}.
+ \end{aligned}
 \]
-Under the actual alternative the estimate has mean equal to the null value plus $\delta$, with the same standard error. Therefore the type II error is the probability of falling below the fixed threshold under the alternative:
+Solving for $n$ gives the first formula. For a two-tailed test the exact error probability is
 \[
- \beta=\Phi\left(z_\alpha-\delta\sqrt{n/V}\right).
+ \beta=\Phi\left(z_{\alpha/2}-\frac{\delta\sqrt n}{\sigma}\right)
+ -\Phi\left(-z_{\alpha/2}-\frac{\delta\sqrt n}{\sigma}\right).
 \]
-Solving $\beta=\Phi(-z_\beta)$ gives the first formula; the negative departure is symmetric. In a two-sided test, the exact expression is
-\[
- \beta=\Phi\left(z_{\alpha/2}-\delta\sqrt{n/V}\right)
- -\Phi\left(-z_{\alpha/2}-\delta\sqrt{n/V}\right).
-\]
-Neglecting the remote tail yields the planning approximation.
+For a positive departure, neglect the second term; for a negative departure, use symmetry. For two means, substitute the variance $\sigma_1^2+\sigma_2^2$ for $\sigma^2$ because the sample sizes are equal.
 \end{proof}
 
 \begin{definition}[Noncentral Student's $t$ Distribution]
-For independent $Z\sim\Normal(0, 1)$, $U\sim\chi_\nu^2$,
+For independent $Z\sim\Normal(0, 1)$ and $U\sim\chi^2_\nu$,
 \[
- T=\frac{Z+\lambda}{\sqrt{U/\nu}}
+ T=\frac{Z+\lambda}{\sqrt{\frac U\nu}}
 \]
-has a noncentral $t$ distribution with degrees of freedom $\nu$ and noncentrality parameter $\lambda$. It reduces to $t_\nu$ when $\lambda=0$.
+has a noncentral $t$ distribution with degrees of freedom $\nu$ and noncentrality parameter $\lambda$. For $\lambda=0$ it is the central $t_\nu$ distribution.
 \end{definition}
-\begin{proposition}[Power for Unknown Variance]
-For the one-sample normal $t$ test centered at $\mu_0$, under true mean $\mu=\mu_0+\delta$,
+
+\Needspace{14\baselineskip}
+\begin{proposition}[Power of a Test with Unknown Variance]
+For the one-sample statistic
 \[
- T=\frac{\bar X-\mu_0}{S/\sqrt n}, \qquad
- \nu=n-1, \quad \lambda=\frac{\delta\sqrt n}{\sigma}.
+ T=\frac{(\bar X-\mu_0)\sqrt n}{S},
 \]
-Indeed,
-\[
- Z=\frac{\bar X-\mu}{\sigma/\sqrt n}, \quad
- U=\frac{(n-1)S^2}{\sigma^2}, \quad
- T=\frac{Z+\lambda}{\sqrt{U/\nu}}.
-\]
-Under $H_0$ the numerator is centered at the true mean and $\lambda=0$, giving a central $t$. Under the specified alternative the statistic is still centered at $\mu_0$, so the shift is nonzero. In particular, for a right-tailed test,
-\[
- \beta=\Prob_{\mu_0+\delta}(T\le t_\alpha(n-1)).
-\]
-The probability is evaluated under the noncentral distribution, although the cutoff is from the central $t$ distribution. Replacing the known $\sigma$ by the random $S$ changes the denominator; the normal sample-size equation cannot simply be solved by replacing $z$ by a $t$ quantile. For the pooled two-sample test with common variance $\sigma^2$ and equal sample sizes $n$, use $\nu=2n-2$, $\lambda=\delta\sqrt{n/2}/\sigma$.
-\end{proposition}
-\begin{formula}[Sample Size for $t$ Tests]
-For a given $\alpha$, $\beta$ and one- or two-tailed design, compute the standardized departure and select the appropriate table.
-\begin{coursetable}{@{}L{.34\linewidth}Y L{.19\linewidth}@{}}
+distinguish the law used to set the rejection boundary from the law used to evaluate power.
+\begin{coursetable}{@{}L{.27\linewidth}Y Y@{}}
 \toprule
-Setting & Standardized departure $\Delta$ & Table\\
+& Under $H_0$ & Under the specified alternative\\
 \midrule
-One mean & $\displaystyle\frac{|\mu-\mu_0|}{\sigma}$ & A.8\\
-Two means, equal unknown variances and equal sample sizes & $\displaystyle\frac{|\mu_1-\mu_2-d_0|}{\sigma}$ & A.9\\
+Actual mean & $\mu_0$ & $\mu_0+\delta$\\
+Degrees of freedom & $n-1$ & $n-1$\\
+Noncentrality & $0$ & $\lambda=\frac{\delta\sqrt n}{\sigma}$\\
+Distribution & Central $t_{n-1}$ & Noncentral $t$\\
+Purpose & Critical value & $\beta$ and power\\
 \bottomrule
 \end{coursetable}
-Here $\sigma$ is unknown, but the ability to detect a difference depends on variability: planning still needs an estimate from previous data or a specified standardized departure $\Delta$. The result from A.9 is the size of each sample. Substituting a preliminary $s$ into the normal-based formula instead is only an approximation.
-\end{formula}
+For the right-tailed test, the nonrejection boundary in terms of $\bar X$ is
+\[
+ a=\mu_0+t_\alpha(n-1)\frac S{\sqrt n}.
+\]
+Unlike the known-variance boundary, $a$ is random because it depends on $S$. Therefore $\beta=\Prob(T\le t_\alpha(n-1)\mid\mu=\mu_0+\delta)$, evaluated under the noncentral distribution.
+\end{proposition}
+\begin{proof}
+Under normal sampling,
+\[
+ \begin{aligned}
+ \frac{(\bar X-\mu_0)\sqrt n}{S}
+ &=\frac{\sigma}{S}\left(\frac{(\bar X-\mu)\sqrt n}{\sigma}+\frac{\delta\sqrt n}{\sigma}\right)\\
+ &=\frac{Z+\lambda}{\sqrt{\frac U{n-1}}},
+ \end{aligned}
+\]
+where $Z\sim\Normal(0, 1)$ and $U=\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}$ are independent. For two independent equal-sized samples with common variance, the same construction gives $\nu=2n-2$ and $\lambda=\frac{\delta\sqrt n}{\sigma\sqrt2}$.
+\end{proof}
+
+\begin{algorithm}[Sample Size for Testing Means with Unknown Variances]
+\begin{enumerate}[label=(\arabic*)]
+\item Specify $\alpha$, $\beta$, the direction of $H_1$ and the required departure $|\delta|$.
+\item Compute the standardized departure $\Delta$ and select the table below.
+\item Read the required sample size for the stated $\alpha$, $\beta$, $\Delta$ and tail convention. For A.9, $n$ is the size of each sample.
+\end{enumerate}
+\begin{coursetable}{@{}L{.37\linewidth}Y L{.17\linewidth}@{}}
+\toprule
+Setting & $\Delta$ & Table\\
+\midrule
+One mean & $\frac{|\mu-\mu_0|}{\sigma}$ & A.8\\
+Two independent means, common variance & $\frac{|\mu_1-\mu_2-d_0|}{\sigma}$ & A.9\\
+\bottomrule
+\end{coursetable}
+Although $\sigma$ is unknown in testing, planning needs prior information on variability or a specified standardized departure $\Delta$. A preliminary $s$ may be used to estimate $\sigma$. Substitution in the known-variance formula is only an approximation; the tables account for the random denominator in $T$.
+\end{algorithm}
+
+\begin{remark}
+Sample size for estimation controls the width of a confidence interval; sample size for testing controls power at a specified departure. A small significance level alone does not imply high power.
+\end{remark}
 
 \begin{theorem}[Test Concerning a Single Proportion]
-Test $H_0:p=p_0$ ($0<p_0<1$). For small samples use $X\sim\Bin(n, p_0)$ under the null. With observed $x$ and $G_0(x)=\Prob_{p_0}(X\le x)$, the course's doubled-tail convention is
+Test $H_0:p=p_0$ ($0<p_0<1$). For small samples use $X\sim\Bin(n, p_0)$ under the null. For an observed count $x$, probabilities in the following formula use $X\sim\Bin(n,p_0)$. The doubled-tail convention is
 \[
  \text{$p$-value}=
  \begin{cases}
- G_0(x)&(H_1:p<p_0)\\
- 1-G_0(x-1)&(H_1:p>p_0)\\
- \min\{1, 2G_0(x)\}&(H_1:p\ne p_0, \ x<np_0)\\
- \min\{1, 2(1-G_0(x-1))\}&(H_1:p\ne p_0, \ x>np_0)\\
+ \Prob(X\le x)&(H_1:p<p_0)\\
+ \Prob(X\ge x)&(H_1:p>p_0)\\
+ \min\{1, 2\Prob(X\le x)\}&(H_1:p\ne p_0, \ x<np_0)\\
+ \min\{1, 2(\Prob(X\ge x))\}&(H_1:p\ne p_0, \ x>np_0)\\
  1&(H_1:p\ne p_0, \ x=np_0).
  \end{cases}
 \]
 For the normal approximation use the guideline $np_0\ge5$ and $n(1-p_0)\ge5$; use the approximate normal statistic
 \[
  z=\frac{x-np_0}{\sqrt{np_0(1-p_0)}}
- =\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}.
+ =\frac{\hat p-p_0}{\sqrt{\frac{p_0(1-p_0)}n}}.
 \]
 Use standard normal critical values or $p$-values.
 \end{theorem}
@@ -234,11 +284,11 @@ The null proportion $p_0$, not the observed proportion, belongs in the test stan
 \begin{theorem}[Test Concerning Two Proportions]
 For independent binomial samples, test $H_0:p_1=p_2$. Under the null use the pooled estimate
 \[
- \hat p=\frac{x_1+x_2}{n_1+n_2}, \qquad \hat q=1-\hat p,
+ \hat p=\frac{x_1+x_2}{n_1+n_2}, \  \hat q=1-\hat p,
 \]
 and the observed statistic
 \[
- z=\frac{\hat p_1-\hat p_2}{\sqrt{\hat p\hat q(1/n_1+1/n_2)}}.
+ z=\frac{\hat p_1-\hat p_2}{\sqrt{\hat p\hat q(\frac1{n_1}+\frac1{n_2})}}.
 \]
 Its null distribution is approximately $\Normal(0, 1)$; check $n_i\hat p\ge5$ and $n_i\hat q\ge5$ for both $i=1, 2$. Apply the tail rules to $p_1-p_2$.
 \end{theorem}
@@ -247,8 +297,8 @@ Its null distribution is approximately $\Normal(0, 1)$; check $n_i\hat p\ge5$ an
 \toprule
 Parameter & Wald confidence interval & Test under $H_0$\\
 \midrule
-$p$ & $\displaystyle\sqrt{\frac{\hat p(1-\hat p)}n}$ & $\displaystyle\sqrt{\frac{p_0(1-p_0)}n}$\\
-$p_1-p_2$ & $\displaystyle\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}+\frac{\hat p_2(1-\hat p_2)}{n_2}}$ & $\displaystyle\sqrt{\hat p\hat q\left(\frac1{n_1}+\frac1{n_2}\right)}$\\
+$p$ & $\sqrt{\frac{\hat p(1-\hat p)}n}$ & $\sqrt{\frac{p_0(1-p_0)}n}$\\
+$p_1-p_2$ & $\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}+\frac{\hat p_2(1-\hat p_2)}{n_2}}$ & $\sqrt{\hat p\hat q\left(\frac1{n_1}+\frac1{n_2}\right)}$\\
 \bottomrule
 \end{coursetable}
 In the last column, the null is $p=p_0$ or $p_1=p_2$, respectively. Only the equality test pools the observations from both populations, because the null asserts a common proportion. In contrast, pooling variances in a two-mean procedure relies on the common-variance model, not on equality of the means.
@@ -260,19 +310,22 @@ Assume normal populations and independent samples in the two-sample case. Set $\
 \toprule
 Null hypothesis & Observed statistic & Null distribution\\
 \midrule
-$\sigma^2=\sigma_0^2$ & $\displaystyle \chi^2=\frac{\nu s^2}{\sigma_0^2}$ & $\chi^2_\nu$\\
-$\sigma_1^2/\sigma_2^2=r_0$ & $\displaystyle f=\frac{s_1^2/s_2^2}{r_0}$ & $F_{\nu_1, \nu_2}$\\
+$\sigma^2=\sigma_0^2$ & $ \chi^2=\frac{\nu s^2}{\sigma_0^2}$ & $\chi^2_\nu$\\
+$\frac{\sigma_1^2}{\sigma_2^2}=r_0$ & $ f=\frac{s_1^2}{r_0s_2^2}$ & $F_{\nu_1, \nu_2}$\\
 \bottomrule
 \end{coursetable}
-For either observed statistic $w$ and its corresponding upper-tail critical value $c_\gamma$, reject in the following regions.
-\[
- \begin{array}{ll}
- H_1:\theta<\theta_0 & w<c_{1-\alpha}, \\
- H_1:\theta>\theta_0 & w>c_\alpha, \\
- H_1:\theta\ne\theta_0 & w<c_{1-\alpha/2}\ \text{or}\ w>c_{\alpha/2}.
- \end{array}
-\]
-For an $F$ test, $F_{1-\gamma}(\nu_1, \nu_2)=1/F_\gamma(\nu_2, \nu_1)$. For the two-sided equality test, the larger observed variance may be placed in the numerator, with its corresponding degrees of freedom; compare with the upper $\alpha/2$ critical value. If testing a standard deviation, square its hypothesized value first.
+The rejection regions are:
+\begin{coursetable}{@{}L{.20\linewidth}Y Y@{}}
+\toprule
+Alternative & One variance & Ratio of variances\\
+\midrule
+Lower-tailed & $\chi^2<\chi^2_{1-\alpha}(\nu)$ & $f<F_{1-\alpha}(\nu_1, \nu_2)$\\
+Upper-tailed & $\chi^2>\chi^2_\alpha(\nu)$ & $f>F_\alpha(\nu_1, \nu_2)$\\
+Two-tailed & $\chi^2<\chi^2_{1-\alpha/2}(\nu)$ or $\chi^2>\chi^2_{\alpha/2}(\nu)$ & $f<F_{1-\alpha/2}(\nu_1, \nu_2)$ or $f>F_{\alpha/2}(\nu_1, \nu_2)$\\
+\bottomrule
+\end{coursetable}
+For $p$-values use the corresponding tail probability under $H_0$; for a two-tailed equal-tail test double the smaller tail. For the two-sided equality test, the larger sample variance may be placed in the numerator if its degrees of freedom are placed first. If testing a standard deviation, square its hypothesized value.
+
 \end{theorem}
 \begin{warning}
 The chi-squared and $F$ tests on variances are sensitive to departures from normality. A large sample does not alone justify treating them as exact.
@@ -293,8 +346,8 @@ Let $n$ be the total number of independent observations. For a contingency table
 Test & $H_0$ & Expected count & $\df$\\
 \midrule
 Goodness of fit & Specified distribution or family & $e_i=np_i$ & $k-1-m$\\
-Independence & Two categorical variables are independent & $\displaystyle e_{ij}=\frac{R_i C_j}{n}$ & $(r-1)(c-1)$\\
-Homogeneity & Category probabilities are equal across populations & $\displaystyle e_{ij}=\frac{R_i C_j}{n}$ & $(r-1)(c-1)$\\
+Independence & Two categorical variables are independent & $ e_{ij}=\frac{R_i C_j}{n}$ & $(r-1)(c-1)$\\
+Homogeneity & Category probabilities are equal across populations & $ e_{ij}=\frac{R_i C_j}{n}$ & $(r-1)(c-1)$\\
 \bottomrule
 \end{coursetable}
 Here $k$ is the number of categories and $m$ is the number of parameters appropriately estimated for the grouped goodness-of-fit test ($m=0$ for a fully specified distribution). For contingency tables,
@@ -304,7 +357,7 @@ Here $k$ is the number of categories and $m$ is the number of parameters appropr
 With sufficiently large expected counts, $U\approxdist\chi^2_\nu$ under $H_0$, where $\nu$ is the degrees of freedom above. Reject if $\chi^2>\chi^2_\alpha(\nu)$.
 \end{theorem}
 \begin{remark}
-Independence classifies one sample by two variables; homogeneity compares independent samples across populations. The expected count formula is identical: under independence the estimated joint probability is $(R_i/n)(C_j/n)$, whereas under homogeneity the estimated common category probability is $C_j/n$.
+Independence classifies one sample by two variables; homogeneity compares independent samples across populations. The expected count formula is identical: under independence the estimated joint probability is $(\frac{R_i}{n})(\frac{C_j}{n})$, whereas under homogeneity the estimated common category probability is $\frac{C_j}{n}$.
 \end{remark}
 
 \begin{formula}[Expected Frequencies from a Distribution]
@@ -316,7 +369,7 @@ For mutually exclusive, exhaustive categories $A_i$, calculate $p_i=\Prob(X\in A
  F_X(b_i)-F_X(a_i),& X\text{ continuous}, \ A_i=(a_i, b_i].
  \end{cases}
 \]
-For a normal model, $F_X(x)=\Phi((x-\mu)/\sigma)$. Include both outer tails for continuous models and any remaining category for discrete models.
+For a normal model, $F_X(x)=\Phi\left(\frac{x-\mu}{\sigma}\right)$. Include both outer tails for continuous models and any remaining category for discrete models.
 \end{formula}
 \begin{algorithm}[Chi-Squared Test Procedure]
 \begin{enumerate}[label=(\arabic*)]
@@ -348,17 +401,17 @@ Since $\chi_1^2$ is the distribution of $Z^2$ for $Z\sim\Normal(0, 1)$, the two-
 For two samples, the success residual in sample $i$ is $x_i-n_i\hat p$, and the failure residual is its negative. Hence
 \[
  \chi^2=\frac{\sum_{i=1}^2 n_i(\hat p_i-\hat p)^2}{\hat p(1-\hat p)}
- =\frac{(\hat p_1-\hat p_2)^2}{\hat p(1-\hat p)(1/n_1+1/n_2)}=z^2.
+ =\frac{(\hat p_1-\hat p_2)^2}{\hat p(1-\hat p)(\frac1{n_1}+\frac1{n_2})}=z^2.
 \]
 \end{proof}
 
 \begin{formula}[Geary's Test for Normality]
 For a large random sample define the ratio of two estimates of scale
 \[
- U=\frac{\sqrt{\pi/2}\, n^{-1}\sum_i|X_i-\bar X|}
+ U=\frac{\sqrt{\frac\pi2}\, n^{-1}\sum_i|X_i-\bar X|}
  {\sqrt{n^{-1}\sum_i(X_i-\bar X)^2}}.
 \]
-Under normality both scale estimators target $\sigma$, so their ratio is close to 1. The course uses $Z=(U-1)/(0.2661/\sqrt n)$ as an approximately standard normal statistic. Reject the normal model for $|z|>z_{\alpha/2}$.
+Under normality both scale estimators target $\sigma$, so their ratio is close to 1. The course uses $Z=\frac{(U-1)\sqrt n}{0.2661}$ as an approximately standard normal statistic. Reject the normal model for $|z|>z_{\alpha/2}$.
 \end{formula}
 
 \begin{formula}[Sample-Size Guidelines for Approximations]
@@ -374,5 +427,18 @@ Test of equal proportions & $n_i\hat p\ge5$, $n_i(1-\hat p)\ge5$ with pooled $\h
 Categorical chi-squared test & All expected counts at least $5$\\
 \bottomrule
 \end{coursetable}
-These are approximation guidelines, not conditions for exact distributional results. For exact normal-sample inference on means, use the known- or unknown-variance law regardless of whether $n\ge30$. For the exact variance laws, assume normal populations.
+These are approximation guidelines, not conditions for exact distributional results. In particular, $n\ge5$ alone is not a binomial approximation criterion: the expected successes and failures must both reach 5. For exact normal-sample inference on means, use the known- or unknown-variance law regardless of whether $n\ge30$. For the exact variance laws, assume normal populations.
+\end{formula}
+
+\begin{formula}[Rounding Rules]
+\begin{coursetable}{@{}L{.36\linewidth}Y@{}}
+\toprule
+Quantity or event & Rule\\
+\midrule
+Minimum required sample size $n$ & Round up to obtain at least the required precision or power.\\
+Welch degrees of freedom $\nu$ & Round down for a printed $t$ table.\\
+Integer count approximated by a normal distribution & Convert the event to integer bounds, then correct by $0.5$.\\
+Rounded measurement & Undo rounding by using half the reporting unit.\\
+\bottomrule
+\end{coursetable}
 \end{formula}

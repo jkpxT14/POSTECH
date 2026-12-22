@@ -1,9 +1,12 @@
 \section{Moments and Moment-Generating Functions}
 
 \begin{definition}[Moments]
-For a random variable $X$ and $r\in\N\cup\{0\}$, the $r$th moment about the origin and the $r$th central moment are, when finite,
+For a random variable $X$ and $r\in\Nzero$, the $r$th moment about the origin and the $r$th central moment are, when finite,
 \[
- \mu'_r=\Exp(X^r), \qquad \mu_r=\Exp((X-\mu)^r),
+ \begin{aligned}
+ \mu'_r&=\Exp(X^r),\\
+ \mu_r&=\Exp((X-\mu)^r),
+ \end{aligned}
 \]
 where $\mu=\Exp(X)$. In particular, $\mu'_0=1$, $\mu'_1=\mu$, $\mu_1=0$ and
 \[
@@ -26,11 +29,11 @@ In particular, $M_X(0)=1$.
 \begin{theorem}[Generating Moments]
 If $M_X$ is finite on an open interval containing zero, then
 \[
- M_X^{(r)}(0)=\Exp(X^r)\;(r\in\N).
+ M_X^{(r)}(0)=\Exp(X^r)\;(r\in\Nzero).
 \]
 In particular,
 \[
- \Exp(X)=M_X'(0), \qquad \Var(X)=M_X''(0)-(M_X'(0))^2.
+ \Exp(X)=M_X'(0), \  \Var(X)=M_X''(0)-(M_X'(0))^2.
 \]
 \end{theorem}
 \begin{proof}
@@ -46,7 +49,7 @@ Under the same hypothesis,
  M_X(t)=\sum_{r=0}^{\infty}\frac{\Exp(X^r)}{r!}t^r
  =1+\mu'_1t+\frac{\mu'_2}{2!}t^2+\cdots
 \]
-near zero. Expand $e^{tX}$ in its power series and interchange expectation and summation on a neighborhood of zero. The coefficient of $t^r$ is $\Exp(X^r)/r!$, not the moment itself.
+near zero. Expand $e^{tX}$ in its power series and interchange expectation and summation on a neighborhood of zero. The coefficient of $t^r$ is $\frac{\Exp(X^r)}{r!}$, not the moment itself.
 \end{formula}
 
 \begin{theorem}[Uniqueness of Moment-Generating Functions]
@@ -56,8 +59,10 @@ If the MGFs of $X$ and $Y$ are finite and equal on an open interval containing z
 \begin{proposition}[Transformation and Independent Sums]
 Let $a, b\in\R$ and let $X_1, \dots, X_n$ be mutually independent. Wherever the expressions are finite,
 \[
- M_{aX+b}(t)=e^{bt}M_X(at), \qquad
- M_{\sum_{i=1}^n X_i}(t)=\prod_{i=1}^n M_{X_i}(t).
+ \begin{aligned}
+ M_{aX+b}(t)&=e^{bt}M_X(at),\\
+ M_{\sum_{i=1}^n X_i}(t)&=\prod_{i=1}^n M_{X_i}(t).
+ \end{aligned}
 \]
 Consequently, for $Y=b+\sum_{i=1}^n a_iX_i$,
 \[
@@ -67,36 +72,47 @@ Consequently, for $Y=b+\sum_{i=1}^n a_iX_i$,
 \begin{proof}
 By linearity and independence,
 \[
- \Exp(e^{t(aX+b)})=e^{bt}\Exp(e^{atX}), \qquad
+ \Exp(e^{t(aX+b)})=e^{bt}\Exp(e^{atX}), \ 
  \Exp\left(\prod_{i=1}^n e^{tX_i}\right)=\prod_{i=1}^n\Exp(e^{tX_i}).\qedhere
 \]
 \end{proof}
 
-\begin{formula}[Moment-Generating Functions and Moments]
-Write $q=1-p$. The geometric distribution counts trials through the first success. The gamma distribution below uses shape $\alpha$ and scale $\theta$.
-\par
-\begin{longtable}{@{}L{.24\linewidth}L{\dimexpr0.5\linewidth-30.0pt\relax}L{.12\linewidth}L{.14\linewidth}@{}}
-\toprule
-Distribution & $M_X(t)$ and domain & $\Exp(X)$ & $\Var(X)$\\
-\midrule
-\endfirsthead
-\toprule
-Distribution & $M_X(t)$ and domain & $\Exp(X)$ & $\Var(X)$\\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-$\Bern(p)$ & $q+pe^t$, $t\in\R$ & $p$ & $pq$\\
-$\Bin(n, p)$ & $(q+pe^t)^n$, $t\in\R$ & $np$ & $npq$\\
-$\Geom(p)$, $0<p<1$ & $\displaystyle\frac{pe^t}{1-qe^t}$, $t<-\ln q$ & $\displaystyle\frac1p$ & $\displaystyle\frac{q}{p^2}$\\
-$\Poi(\lambda)$ & $e^{\lambda(e^t-1)}$, $t\in\R$ & $\lambda$ & $\lambda$\\
-$\Unif(\{1, \dots, m\})$ & $\displaystyle\frac{e^t(1-e^{mt})}{m(1-e^t)}$, $t\in\R$ & $\displaystyle\frac{m+1}{2}$ & $\displaystyle\frac{m^2-1}{12}$\\
-$\Gamma(\alpha, \theta)$ & $(1-\theta t)^{-\alpha}$, $t<1/\theta$ & $\alpha\theta$ & $\alpha\theta^2$\\
-$\Normal(\mu, \sigma^2)$ & $e^{\mu t+\sigma^2t^2/2}$, $t\in\R$ & $\mu$ & $\sigma^2$\\
-$\chi_\nu^2$ & $(1-2t)^{-\nu/2}$, $t<1/2$ & $\nu$ & $2\nu$\\
-\end{longtable}
+\begin{algorithm}[Using Moment-Generating Functions]
+\begin{enumerate}[label=(\arabic*)]
+ \item To find an MGF, evaluate $\Exp(e^{tX})$ using the mass function or density; check its domain.
+ \item To find moments, differentiate at zero. In particular, subtract the squared first moment from the second moment to obtain the variance.
+ \item To identify a distribution, transform or multiply MGFs as appropriate, simplify to a known MGF and apply uniqueness near zero.
+\end{enumerate}
+\end{algorithm}
 
-Use $M_X(0)=1$ in the discrete uniform formula. For $p=1$, $\Geom(p)$ is constant $1$.
+\begin{formula}[Moment-Generating Functions and Moments]
+Write $q=1-p$. The geometric distribution counts trials through the first success. The gamma distribution uses shape $\alpha$ and scale $\theta$.
+
+\courseline{Discrete Distributions}
+\begin{coursetable}{@{}L{.23\linewidth}Y L{.12\linewidth}L{.14\linewidth}@{}}
+\toprule
+Distribution & $M_X(t)$ & $\Exp(X)$ & $\Var(X)$\\
+\midrule
+$\Bern(p)$ & $q+pe^t$ & $p$ & $pq$\\
+$\Bin(n, p)$ & $(q+pe^t)^n$ & $np$ & $npq$\\
+$\Geom(p)$ & $\frac{pe^t}{1-qe^t}$ & $\frac1p$ & $\frac{q}{p^2}$\\
+$\Poi(\lambda)$ & $e^{\lambda(e^t-1)}$ & $\lambda$ & $\lambda$\\
+$\Unif(\{1, \dots, m\})$ & $\frac{e^t(1-e^{mt})}{m(1-e^t)}$ & $\frac{m+1}{2}$ & $\frac{m^2-1}{12}$\\
+\bottomrule
+\end{coursetable}
+The geometric MGF requires $qe^t<1$. The other MGFs exist for all real $t$; use $M_X(0)=1$ for discrete uniform.
+
+\courseline{Continuous Distributions}
+\begin{coursetable}{@{}L{.23\linewidth}Y L{.12\linewidth}L{.14\linewidth}@{}}
+\toprule
+Distribution & $M_X(t)$ & $\Exp(X)$ & $\Var(X)$\\
+\midrule
+$\Gamma(\alpha, \theta)$ & $(1-\theta t)^{-\alpha}$ & $\alpha\theta$ & $\alpha\theta^2$\\
+$\Normal(\mu, \sigma^2)$ & $e^{\mu t+\frac{1}{2}\sigma^2t^2}$ & $\mu$ & $\sigma^2$\\
+$\chi^2_\nu$ & $(1-2t)^{-\frac{\nu}{2}}$ & $\nu$ & $2\nu$\\
+\bottomrule
+\end{coursetable}
+For gamma, $t<\frac1\theta$; for chi-squared, $t<\frac12$. The normal MGF exists for all real $t$.
 \end{formula}
 
 \begin{formula}[Derivation of Discrete MGFs]
@@ -131,10 +147,14 @@ Hence $M_X'(0)=\lambda$, $M_X''(0)=\lambda+\lambda^2$ and $\Var(X)=\lambda$.
 \]
 Differentiating,
 \[
- M_X'(t)=\frac{pe^t}{(1-qe^t)^2}, \qquad
+ M_X'(t)=\frac{pe^t}{(1-qe^t)^2}, \ 
  M_X''(t)=\frac{pe^t(1+qe^t)}{(1-qe^t)^3}.
 \]
-Thus $\Exp(X)=1/p$ and $\Var(X)=(1+q)/p^2-1/p^2=q/p^2$.
+Thus
+\[
+ \Exp(X)=\frac1p, \ 
+ \Var(X)=\frac{1+q}{p^2}-\frac1{p^2}=\frac{q}{p^2}.
+\]
 \courseline{Discrete Uniform}
 For $X\sim\Unif(\{1, \dots, m\})$, sum the finite geometric series:
 \[
@@ -148,19 +168,19 @@ For $X\sim\Gamma(\alpha, \theta)$ (shape $\alpha$, scale $\theta$),
 \[
  f_X(x)=\frac{x^{\alpha-1}e^{-x/\theta}}{\Gamma(\alpha)\theta^\alpha}\;(x>0).
 \]
-Substituting $u=x/\theta$ in the moment integral gives
+Substituting $u=\frac{x}{\theta}$ in the moment integral gives
 \begin{align*}
  \Exp(X^r)&=\frac{1}{\Gamma(\alpha)\theta^\alpha}
  \int_0^\infty x^{\alpha+r-1}e^{-x/\theta}\,\dd x\\
  &=\theta^r\frac{\Gamma(\alpha+r)}{\Gamma(\alpha)}\;(\alpha+r>0).
 \end{align*}
-In particular, $\Exp(X)=\alpha\theta$ and $\Var(X)=\alpha\theta^2$. For the MGF, put $b=1/\theta-t>0$ and use the gamma integral:
+In particular, $\Exp(X)=\alpha\theta$ and $\Var(X)=\alpha\theta^2$. For the MGF, put $b=\frac1\theta-t>0$ and use the gamma integral:
 \[
  M_X(t)=\frac{1}{\Gamma(\alpha)\theta^\alpha}
- \underbrace{\int_0^\infty x^{\alpha-1}e^{-bx}\,\dd x}_{\Gamma(\alpha)/b^\alpha}
+ \underbrace{\int_0^\infty x^{\alpha-1}e^{-bx}\,\dd x}_{\frac{\Gamma(\alpha)}{b^\alpha}}
  =(1-\theta t)^{-\alpha}.
 \]
-The chi-squared distribution is $\Gamma(\nu/2, 2)$, giving $M_X(t)=(1-2t)^{-\nu/2}$ for $t<1/2$.
+The chi-squared distribution is $\Gamma\left(\frac\nu2, 2\right)$, giving $M_X(t)=(1-2t)^{-\nu/2}$ for $t<\frac12$.
 \courseline{Normal}
 For $X\sim\Normal(\mu, \sigma^2)$, complete the square:
 \[
@@ -176,13 +196,7 @@ Therefore
 The integral is the total mass of a normal density with mean $\mu+\sigma^2t$.
 \end{formula}
 
-\begin{algorithm}[Using Moment-Generating Functions]
-\begin{enumerate}[label=(\arabic*)]
- \item To find an MGF, evaluate $\Exp(e^{tX})$ using the mass function or density; check its domain.
- \item To find moments, differentiate at zero. In particular, subtract the squared first moment from the second moment to obtain the variance.
- \item To identify a distribution, transform or multiply MGFs as appropriate, simplify to a known MGF and apply uniqueness near zero.
-\end{enumerate}
-\end{algorithm}
+
 
 \begin{theorem}[Linear Combinations of Independent Normal Variables]
 If $X_i\sim\Normal(\mu_i, \sigma_i^2)$ ($i=1, \dots, n$) are independent, then
@@ -223,7 +237,7 @@ In particular, for an i.i.d. normal sample,
 \]
 \end{corollary}
 \begin{proof}
-Standardization gives independent $Z_i\sim\Normal(0, 1)$. For $Z\sim\Normal(0, 1)$ and $t<1/2$,
+Standardization gives independent $Z_i\sim\Normal(0, 1)$. For $Z\sim\Normal(0, 1)$ and $t<\frac12$,
 \[
  M_{Z^2}(t)=\frac1{\sqrt{2\pi}}\int_{\R}e^{-(1-2t)z^2/2}\,\dd z
  =(1-2t)^{-1/2}.

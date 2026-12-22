@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{CourseNotesStyle}[2026/12/22 MATH230 course notes v4]
+\ProvidesPackage{CourseNotesStyle}[2026/12/22 MATH230 course notes v5]
 \RequirePackage[a4paper,margin=1in]{geometry}
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern,microtype}
@@ -19,41 +19,47 @@
 \newcommand{\exceptionalqed}{\textup{Q.E.D.}}
 \renewcommand{\qedsymbol}{\ordinaryqed}
 
-% Shared design with CSED490V; allow a little more leading for display-sized mathematics.
+% Paragraph and environment conventions follow Mathematical Language.
 \setlength{\parskip}{0pt}
 \setlength{\parindent}{1.5em}
 \linespread{1.0}
 \raggedbottom
-\setlist[enumerate]{labelindent=0pt,leftmargin=*,labelsep=\fontdimen2\font,font=\normalfont,topsep=2pt,itemsep=0.15em,parsep=0pt}
-\setlist[itemize]{labelindent=0pt,leftmargin=*,labelsep=\fontdimen2\font,font=\normalfont,topsep=2pt,itemsep=0.15em,parsep=0pt}
+\setlist[enumerate]{labelindent=0pt,leftmargin=*,labelsep=\fontdimen2\font,font=\normalfont,topsep=0pt,itemsep=0.15em,parsep=0pt}
+\setlist[itemize]{labelindent=0pt,leftmargin=*,labelsep=\fontdimen2\font,font=\normalfont,topsep=0pt,itemsep=0.15em,parsep=0pt}
 \newcounter{mathitem}[section]
 \renewcommand{\themathitem}{\thesection.\arabic{mathitem}}
 \providecommand{\theHmathitem}{\themathitem}
-\newtheoremstyle{courseplain}{7pt}{7pt}{\itshape}{0pt}{\bfseries}{.}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{. #3}}
-\newtheoremstyle{coursedefinition}{7pt}{7pt}{\normalfont}{0pt}{\bfseries}{.}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{. #3}}
+
+% Independent mathematical statements have a block heading; the body may
+% start with prose, a list, a display or a table without a synthetic blank line.
+\makeatletter
+\newcommand{\courseblock}[3]{%
+  \par\addvspace{7pt}\Needspace{3\baselineskip}%
+  \refstepcounter{mathitem}%
+  \noindent\textbf{#1 \themathitem.\ifstrempty{#2}{}{ #2.}}%
+  \par\nobreak\@afterheading #3\ignorespaces}
+\newcommand{\finishcourseblock}{\par\addvspace{7pt}}
+\newcommand{\declarecourseblock}[3]{%
+  \newenvironment{#1}[1][]{\courseblock{#2}{##1}{#3}}{\finishcourseblock}}
+\declarecourseblock{definition}{Definition}{\normalfont}
+\declarecourseblock{formula}{Formula}{\normalfont}
+\declarecourseblock{fact}{Fact}{\normalfont}
+\declarecourseblock{algorithm}{Algorithm}{\normalfont}
+\declarecourseblock{theorem}{Theorem}{\itshape}
+\declarecourseblock{proposition}{Proposition}{\itshape}
+\declarecourseblock{lemma}{Lemma}{\itshape}
+\declarecourseblock{corollary}{Corollary}{\itshape}
+\makeatother
 \newtheoremstyle{coursesameline}{5pt}{5pt}{\normalfont}{0pt}{\itshape}{.}{ }{}
-\theoremstyle{coursedefinition}
-\newtheorem{definition}[mathitem]{Definition}
-\newtheorem{formula}[mathitem]{Formula}
-\newtheorem{fact}[mathitem]{Fact}
-\newtheorem{algorithm}[mathitem]{Algorithm}
-\newtheorem{counterexample}[mathitem]{Counterexample}
-\newtheorem{example}[mathitem]{Example}
-\theoremstyle{courseplain}
-\newtheorem{theorem}[mathitem]{Theorem}
-\newtheorem{proposition}[mathitem]{Proposition}
-\newtheorem{lemma}[mathitem]{Lemma}
-\newtheorem{corollary}[mathitem]{Corollary}
 \theoremstyle{coursesameline}
 \newtheorem*{remark}{Remark}
 \newtheorem*{notation}{Notation}
 \newtheorem*{recall}{Recall}
 \newtheorem*{warning}{Warning}
 \newtheorem*{sketch}{Sketch}
-\newcommand{\courseblockspace}{\Needspace{3\baselineskip}}
-\newcommand{\courseblockhook}[1]{\BeforeBeginEnvironment{#1}{\courseblockspace}}
-\forcsvlist{\courseblockhook}{definition,formula,fact,algorithm,counterexample,example,theorem,proposition,lemma,corollary,remark,notation,recall,warning,sketch}
-\BeforeBeginEnvironment{proof}{\Needspace{3\baselineskip}}
+\newtheorem*{strategy}{Strategy}
+\newtheorem*{observation}{Observation}
+\BeforeBeginEnvironment{proof}{\Needspace{2\baselineskip}}
 
 \newpagestyle{coursenotes}{%
   \sethead{\small\textit{(MATH230) Probability \& Statistics}}{}{\small\textit{\sectiontitle}}%
@@ -63,6 +69,7 @@
 \pagestyle{coursenotes}
 
 \newcommand{\N}{\mathbb{N}}
+\newcommand{\Nzero}{\mathbb{N}_0}
 \newcommand{\Prob}{\mathbb{P}}
 \newcommand{\Exp}{\mathbb{E}}
 \DeclareMathOperator{\Var}{Var}
@@ -91,12 +98,12 @@
 \newcommand{\MSPE}{\mathrm{MS}_{\mathrm{PE}}}
 \newcommand{\MSLOF}{\mathrm{MS}_{\mathrm{LOF}}}
 \newcommand{\df}{\mathrm{df}}
-\newcolumntype{Y}{>{\normalfont\raggedright\arraybackslash}X}
-\newcolumntype{L}[1]{>{\normalfont\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\normalfont\raggedright\arraybackslash\everymath{\displaystyle}}X}
+\newcolumntype{L}[1]{>{\normalfont\raggedright\arraybackslash\everymath{\displaystyle}}p{#1}}
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.2}
 \setlength{\extrarowheight}{1pt}
-\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\section}{\Needspace{10\baselineskip}}{}{}
 \newcommand{\courseline}[1]{\par\addvspace{0.35em}\noindent\textbf{#1.} \ignorespaces}
 % Keep a short comparison table together with its mathematical context.
 % Table spacing is centralized; long comparisons may break between rows.
