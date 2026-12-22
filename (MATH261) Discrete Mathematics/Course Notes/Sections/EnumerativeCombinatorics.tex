@@ -7,9 +7,26 @@ If $N$ objects are distributed among $k\ge1$ boxes, at least one box contains at
 If every box contained fewer than $\lceil N/k\rceil$ objects, each would contain at most $\lceil N/k\rceil-1<N/k$ objects. The total would then be less than $N$, a contradiction. The particular case follows by setting $N=k+1$.
 \end{proof}
 
+% Lecture 1-2, pp. 7--9.
+\begin{proposition}[Divisibility Among Integers]
+Every $(n+1)$-element subset of $[2n]$ contains two distinct elements such that one divides the other.
+\end{proposition}
+\begin{proof}
+Write each element $a_i=2^{r_i}q_i$, with $q_i$ odd. There are only $n$ possible odd parts $q_i$ in $[2n]$. Two elements share an odd part by the Pigeonhole Principle, and the one with smaller exponent divides the other.
+\end{proof}
+\begin{definition}[Subsequence]
+A subsequence of $(a_i)_{i=1}^N$ is $(a_{i_j})_{j=1}^m$ with $1\le i_1<\cdots<i_m\le N$.
+\end{definition}
+\begin{theorem}[Erd\H{o}s--Szekeres Theorem]
+Every sequence of $n^2+1$ distinct real numbers contains a strictly increasing or strictly decreasing subsequence of length $n+1$.
+\end{theorem}
+\begin{proof}
+For each index $i$, let $p_i$ and $q_i$ be the lengths of the longest increasing and decreasing subsequences starting at $a_i$. If neither type has length $n+1$, then $(p_i, q_i)\in[n]^2$. Two indices $i<j$ have the same pair. If $a_i<a_j$, prepending $a_i$ to an increasing subsequence starting at $a_j$ gives $p_i\ge p_j+1$. If $a_i>a_j$, similarly $q_i\ge q_j+1$. Both contradict equality of the pairs.
+\end{proof}
+
 % Source: Lecture 1-2, pp. 22--23.
 \begin{definition}[Sunflower]
-A family of distinct sets $A_1, \ldots, A_r$ is a \emph{sunflower} with $r$ petals if a set $K$ exists such that $A_i\cap A_j=K$ for every $i\ne j$. The set $K$ is the \emph{core}; the sets $A_i\setminus K$ are pairwise disjoint \emph{petals}. In a $k$-uniform family every member has cardinality $k$.
+A family of distinct sets $A_1, \ldots, A_r$ is a \emph{sunflower} with $r$ petals if a set $K$ exists such that $A_i\cap A_j=K$ for every $i\ne j$. The set $K$ is the \emph{core}; the sets $A_i\setminus K$ are pairwise disjoint, nonempty \emph{petals}. For one petal choose $K=\varnothing$ and require $A_1\ne\varnothing$. In a $k$-uniform family every member has cardinality $k$.
 \end{definition}
 \begin{lemma}[Sunflower Lemma]\label{lem:sunflower}
 Let $k, r\in\N$ and let $\mathcal F$ be a family of distinct sets, each containing exactly $k$ elements. If
@@ -28,7 +45,18 @@ Assume $k\ge2$ and $r\ge2$, and take a maximal pairwise disjoint subfamily $\{F_
 members. Removing $u$ from each such member produces distinct $(k-1)$-element sets. By induction these contain a sunflower with $r$ petals and core $K$; reinserting $u$ gives the required sunflower with core $K\cup\{u\}$.
 \end{proof}
 
-% Source: Lecture 2-2, pp. 2--12; MATH000 combinatorics notation.
+% Source: Lecture 2, pp. 2--12; MATH000 combinatorics notation.
+\begin{theorem}[Addition and Multiplication Principles]
+For pairwise disjoint finite sets $A_1, \dots, A_k$,
+\[
+\left|\bigcup_{i=1}^k A_i\right|=\sum_{i=1}^k|A_i|.
+\]
+If a construction has $m_i$ choices at stage $i$, independently of the earlier choices, its total number of outcomes is $\prod_{i=1}^k m_i$. These are the addition and multiplication principles, respectively.
+\end{theorem}
+\begin{proof}
+Each element of a disjoint union is counted once. The multiplication principle follows by multiplying the number of choices at each successive stage.
+\end{proof}
+
 \begin{definition}[Ordered Selections and Permutations]
 For $0\le r\le n$, an \emph{ordered selection without repetition} of $r$ elements from an $n$-element set is an injective map $[r]\to[n]$, after identifying the ground set with $[n]$. The number of such selections is denoted by ${}_nP_r$. A \emph{permutation} of a set $X$ is a bijection $X\to X$; the set of permutations of $[n]$ is denoted by $S_n$.
 \end{definition}
@@ -43,7 +71,21 @@ In particular, $|S_n|={}_nP_n=n!$, with $|S_0|=1$.
 An ordered selection has $n$ choices for its first entry, $n-1$ for its second, and $n-r+1$ for its last. Multiplication yields the stated falling factorial. When $r=n$, every injection $[n]\to[n]$ is a permutation.
 \end{proof}
 
-\begin{notation}[Permutation Notation]
+\begin{formula}[Counting Functions]
+For finite sets $X$ and $Y$ with $|X|=n$ and $|Y|=m$:
+\begin{coursetable}{@{}lY@{}}
+\toprule
+Maps $X\to Y$ & Number \\
+\midrule
+All functions & $m^n$ \\
+Injective functions & $\displaystyle\frac{m!}{(m-n)!}$ for $n\le m$; $0$ otherwise \\
+Bijective functions & $n!$ for $n=m$; $0$ otherwise \\
+\bottomrule
+\end{coursetable}
+The counts follow by choosing the image of each element of $X$ in turn, with or without repetition.
+\end{formula}
+
+\begin{notation}
 For $\pi\in S_n$, the symbol $\pi(i)$ denotes the image of $i$. Its \emph{two-line notation} is
 \[
 \pi=\begin{pmatrix}1&2&\cdots&n\\\pi(1)&\pi(2)&\cdots&\pi(n)\end{pmatrix}.
@@ -116,6 +158,17 @@ Use induction on $n$. The identity holds at $n=0$. Assuming it at $n$ and multip
 where the last step uses Pascal's identity.
 \end{proof}
 
+\begin{corollary}[Binomial Sums]
+Substituting $(x, y)=(1, 1)$ and $(1, 2)$ in the Binomial Theorem gives
+\[
+\sum_{k=0}^n\binom nk=2^n, \qquad
+\sum_{k=0}^n2^k\binom nk=3^n.
+\]
+\end{corollary}
+\begin{remark}
+Pascal's Triangle records the coefficients $\binom nk$ in row $n$, beginning and ending with $1$. Each interior entry is the sum of the two entries above it.
+\end{remark}
+
 \begin{definition}[Multinomial Coefficient]
 For $n_1, \ldots, n_k\in\Nzero$ satisfying $n_1+\cdots+n_k=n$, the \emph{multinomial coefficient} is
 \[
@@ -169,6 +222,15 @@ is $\binom{n+r-1}{n-1}=\binom{n+r-1}{r}$. It is also the number $\left(\!\binom 
 Represent the solution by $x_1$ stars, a bar, $x_2$ stars, and so on, ending with $x_n$ stars. This gives a string of $r$ stars and $n-1$ bars. Conversely, the numbers of stars between consecutive bars recover the $x_i$ uniquely. Choosing the positions of the $n-1$ bars among $n+r-1$ positions gives the formula. Selecting $x_i$ objects of type $i$ is the same data as the solution vector.
 \end{proof}
 
+\begin{remark}
+For integers $x_i\ge a_i$ and $\sum_{i=1}^k x_i=N$, set $y_i=x_i-a_i$. The new variables are nonnegative and sum to $N-\sum_i a_i$. Consequently the number of solutions is
+\[
+\binom{N-\sum_i a_i+k-1}{k-1}
+\;\left(N\ge\sum_i a_i\right),
+\]
+and is zero otherwise.
+\end{remark}
+
 % Source: Lecture 4-1, pp. 5--13, 14--15.
 \begin{theorem}[Inclusion--Exclusion Principle]\label{thm:ie}
 For finite sets $A_1, \ldots, A_n$,
@@ -177,6 +239,14 @@ For finite sets $A_1, \ldots, A_n$,
 \sum_{\varnothing\ne I\subseteq[n]}(-1)^{|I|+1}
 \left|\bigcap_{i\in I}A_i\right|.
 \]
+For two and three sets, this specializes to
+\[
+\begin{aligned}
+|A\cup B|&=|A|+|B|-|A\cap B|, \\
+|A\cup B\cup C|&=|A|+|B|+|C|\\
+&\quad-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|.
+\end{aligned}
+\]
 Equivalently, if $A_i\subseteq U$ for a finite universe $U$, then
 \[
 \left|U\setminus\bigcup_{i=1}^nA_i\right|=
@@ -184,13 +254,13 @@ Equivalently, if $A_i\subseteq U$ for a finite universe $U$, then
 \qquad\bigcap_{i\in\varnothing}A_i=U.
 \]
 \end{theorem}
-\begin{proof}[Proof 1]
+\begin{majorproof}[Proof 1]
 Fix an element $u$, and suppose it belongs to exactly $t$ of the sets. If $t=0$, it contributes zero to both sides of the first identity. Otherwise it contributes
 \[
 \sum_{j=1}^t(-1)^{j+1}\binom tj=1-(1-1)^t=1
 \]
 to the right-hand side. Thus each element of the union is counted exactly once. Subtracting this identity from $|U|$, for the specified finite universe $U$, gives the complement formula.
-\end{proof}
+\end{majorproof}
 \begin{proof}[Proof 2]
 Induct on $n$. The case $n=1$ is immediate. For $n\ge2$, the two-set identity and the inductive hypothesis give
 \[
@@ -280,6 +350,7 @@ D_n&=nD_{n-1}+(-1)^n\\
 &=(n-1)D_{n-1}+\bigl((n-1)D_{n-2}+(-1)^{n-1}\bigr)+(-1)^n\\
 &=(n-1)(D_{n-1}+D_{n-2}).
 \end{aligned}
+\qedhere
 \]
 \end{proof}
 \begin{proof}[Proof 2]
@@ -298,7 +369,7 @@ D_n-nD_{n-1}=(-1)^{n-1}(D_1-D_0)=(-1)^n,
 as required.
 \end{proof}
 
-% Source: Lecture 4-2, pp. 2--9 (the the theater problem is treated separately).
+% Source: Lecture 4-2, pp. 2--9 .
 \begin{definition}[Catalan Numbers]
 The \emph{Catalan numbers} are
 \[
@@ -321,6 +392,7 @@ This map is a bijection: a word with $n+1$ positive entries first reaches prefix
 \binom{2n}{n}-\binom{2n}{n+1}
 =\left(1-\frac{n}{n+1}\right)\binom{2n}{n}
 =C_n.
+\qedhere
 \]
 \end{proof}
 \begin{corollary}[Catalan Lattice Paths]\label{cor:catpaths}
@@ -332,6 +404,10 @@ Replace each right step by $+1$ and each upward step by $-1$. At every prefix, t
 \begin{remark}
 The same word can be read as a balanced parenthesis string, with $+1$ an opening parenthesis and $-1$ a closing parenthesis. Nonnegative prefix sums guarantee that no closing parenthesis occurs before its matching opening parenthesis. This is a bijective interpretation, not a separate counting problem.
 \end{remark}
+\begin{example}[Ticket Sales]
+Suppose $n$ customers have exact change for a ticket and $n$ have a bill worth twice its price. If the cashier starts with no change, every customer can be served exactly when, in each prefix of the queue, the number with exact change is at least the number with larger bills. There are $C_n$ such orderings of the two customer types (and $(n!)^2C_n$ orderings of distinct customers).
+\end{example}
+
 \begin{theorem}[Catalan Recurrence]\label{thm:catalanrec}
 With $C_0=1$, for every $n\ge1$,
 \[
@@ -416,7 +492,7 @@ For $n\in\Nzero$ and $k\in\N$,
 For $(n, k)=(0, 0)$, the corresponding cardinality identity is $1=0!\stirtwo{0}{0}$.
 \end{theorem}
 \begin{proof}
-The nonempty fibers of a surjection $f:[n]\to[k]$ form a partition of $[n]$ into $k$ blocks. Conversely, labeling the blocks of such a partition bijectively by $[k]$ determines a surjection; there are $k!$ such labelings. Combining this counting identity with Proposition~\ref{prop:surj} gives the explicit sum.
+The nonempty fibers of a surjection $f\colon [n]\to[k]$ form a partition of $[n]$ into $k$ blocks. Conversely, labeling the blocks of such a partition bijectively by $[k]$ determines a surjection; there are $k!$ such labelings. Combining this counting identity with Proposition~\ref{prop:surj} gives the explicit sum.
 \end{proof}
 \begin{remark}
 The identities in Proposition~\ref{prop:stirlingfirst} and Theorem~\ref{thm:stirlingsecond} have similar forms but count different objects: cycles of permutations versus blocks of set partitions. Their initial conditions and signs must not be interchanged.
@@ -460,7 +536,7 @@ B_n
 For $n=0$, both sides equal $1$.
 \end{proof}
 
-% Source: Lecture 5-2 / Lecture 6-1, pp. 2--12. These files are identical.
+% Source: Lectures 5 and 6, pp. 2--12. These files are identical.
 \begin{definition}[Linear Homogeneous Recurrence Relation]
 A \emph{linear homogeneous recurrence relation of degree $k$ with constant coefficients} is
 \[
@@ -475,6 +551,7 @@ If $(a_n)$ and $(b_n)$ solve the same linear homogeneous recurrence, then $(\alp
 For each $n\ge k$, multiply the recurrence for $a_n$ by $\alpha$, the recurrence for $b_n$ by $\beta$, and add. The result is
 \[
 \alpha a_n+\beta b_n=\sum_{j=1}^kc_j(\alpha a_{n-j}+\beta b_{n-j}).
+\qedhere
 \]
 \end{proof}
 \begin{proposition}[Existence and Uniqueness from Initial Values]\label{prop:unique}
@@ -506,7 +583,7 @@ Because $r\ne0$, the recurrence holds for all $n\ge k$ exactly when $p(r)=0$.
 \begin{theorem}[Second-Order Recurrences with Distinct Roots]\label{thm:distinct2}
 Suppose $c_2\ne0$ and $r^2-c_1r-c_2$ has two distinct roots $r_1, r_2\in\C$. Then the solutions of
 \[
-a_n=c_1a_{n-1}+c_2a_{n-2}\qquad(n\ge2)
+a_n=c_1a_{n-1}+c_2a_{n-2}\;(n\ge2)
 \]
 are precisely
 \[
@@ -527,6 +604,19 @@ have the unique solution
 The resulting combination agrees with the prescribed initial values, hence with the original solution by Proposition~\ref{prop:unique}.
 \end{proof}
 
+\begin{example}[Fibonacci Numbers]
+For $F_0=0$, $F_1=1$ and $F_n=F_{n-1}+F_{n-2}$ ($n\ge2$), the roots of $r^2-r-1=0$ are
+\[
+r_1=\frac{1+\sqrt5}{2}, \qquad r_2=\frac{1-\sqrt5}{2}.
+\]
+The initial conditions give $\alpha=1/\sqrt5$ and $\beta=-1/\sqrt5$. Thus
+\[
+F_n=\frac{1}{\sqrt5}\left[
+\left(\frac{1+\sqrt5}{2}\right)^n-
+\left(\frac{1-\sqrt5}{2}\right)^n\right].
+\]
+\end{example}
+
 \begin{theorem}[Second-Order Recurrences with a Repeated Root]\label{thm:repeated2}
 Suppose $c_2\ne0$ and $r^2-c_1r-c_2=(r-r_0)^2$. Then all solutions of the associated second-order recurrence are
 \[
@@ -542,6 +632,9 @@ Since $r_0\ne0$, coefficient comparison gives $c_1=2r_0$ and $c_2=-r_0^2$. Besid
 By linearity, every displayed combination is a solution. To match arbitrary initial values $a_0, a_1$, choose $\alpha=a_0$ and $\beta=a_1/r_0-a_0$. Uniqueness of the recurrence then establishes that every solution has this form.
 \end{proof}
 
+\begin{example}[Repeated Characteristic Root]
+For $a_n=6a_{n-1}-9a_{n-2}$ ($n\ge2$), $a_0=1$, $a_1=6$, the characteristic polynomial is $(r-3)^2$. Thus $a_n=(\alpha+\beta n)3^n$, and the initial conditions give $\alpha=\beta=1$.
+\end{example}
 \begin{theorem}[General Solution of a Constant-Coefficient Homogeneous Recurrence]\label{thm:generalrec}
 Let $p(r)=r^k-c_1r^{k-1}-\cdots-c_k$, where $c_k\ne0$. Suppose its distinct complex roots are $r_1, \ldots, r_t$ with multiplicities $m_1, \ldots, m_t$, so $m_1+\cdots+m_t=k$. The solutions of the recurrence are exactly
 \[
@@ -550,31 +643,17 @@ a_n=\sum_{i=1}^t P_i(n)r_i^n,
 \]
 where each $P_i$ is a polynomial over $\C$. The $k$ polynomial coefficients are uniquely determined by $k$ initial values. For real recurrence coefficients and real initial values, the expression can be chosen in conjugate pairs to yield a real-valued sequence.
 \end{theorem}
-\begin{proof}
-Let $E$ be the forward shift operator on sequences, $(Ea)_n=a_{n+1}$, and let $\Delta P(n)=P(n+1)-P(n)$. The recurrence is equivalent to $p(E)a=0$ (with the equation indexed starting at $n=0$). For $r\ne0$,
+\begin{remark}
+The general theorem is used without proof. The multiplicities determine the degrees of the polynomial factors; the initial values determine their coefficients.
+\end{remark}
+\begin{example}[Third-Order Recurrence]
+For $a_n=-3a_{n-1}-3a_{n-2}-a_{n-3}$ with $a_0=1$, $a_1=-2$, $a_2=-1$, the characteristic polynomial is $(r+1)^3$. Hence $a_n=(\alpha+\beta n+\gamma n^2)(-1)^n$. Substitution of the three initial values gives
 \[
-(E-r)\bigl(P(n)r^n\bigr)=r^{n+1}\Delta P(n).
+a_n=(1+3n-2n^2)(-1)^n.
 \]
-Consequently, $(E-r)^m(P(n)r^n)=r^{n+m}\Delta^mP(n)=0$ whenever $\deg P<m$. Since the factors of $p(E)$ commute, every sequence in the displayed form is a solution.
+\end{example}
 
-These $k$ basic solutions are linearly independent. Indeed, suppose
-\[
-\sum_{i=1}^tP_i(n)r_i^n=0\qquad(n\ge0),
-\]
-where $\deg P_i<m_i$. Fix $i$ and apply
-\[
-\prod_{j\ne i}(E-r_j)^{m_j}.
-\]
-All terms except the $i$th disappear. On sequences $P(n)r_i^n$, each factor $E-r_j$, for $j\ne i$, transforms $P$ into
-\[
-(r_i-r_j)P+r_i\Delta P.
-\]
-On the vector space of polynomials of degree less than $m_i$, this map is triangular in the monomial basis with nonzero diagonal $r_i-r_j$, hence invertible. Therefore the surviving term can vanish only if $P_i=0$. As $i$ was arbitrary, all $P_i$ vanish.
-
-Thus the $k$ basic solutions have independent initial-value vectors $(a_0, \ldots, a_{k-1})\in\C^k$: otherwise their linear combination would have $k$ zero initial terms and hence be identically zero by Proposition~\ref{prop:unique}. These $k$ vectors form a basis of $\C^k$, so every choice of initial values determines exactly one linear combination of the proposed form.
-\end{proof}
-
-% Source: Lecture 5-2 / Lecture 6-1, pp. 14--20.
+% Source: Lectures 5 and 6, pp. 14--20.
 \begin{definition}[Linear Nonhomogeneous Recurrence Relation]
 A \emph{linear nonhomogeneous recurrence relation of degree $k$ with constant coefficients} is
 \[
@@ -600,22 +679,11 @@ a_n^{(p)}=n^mQ_d(n)\lambda^n,
 \]
 where $Q_d$ is a polynomial of degree at most $d$ with undetermined coefficients. For a sum of such forcing terms, particular solutions may be added.
 \end{proposition}
-\begin{proof}
-Let $E$ denote the forward shift, $(Ea)_n=a_{n+1}$, and let $\Delta Q(n)=Q(n+1)-Q(n)$. With the recurrence indexed from $n=k$, its operator form is
-\[
-(p(E)a)_n=F(n+k)\qquad(n\ge0).
-\]
-For $a_n=\lambda^nQ(n)$, direct calculation gives
-\[
-(p(E)a)_n=\lambda^np\bigl(\lambda(1+\Delta)\bigr)Q(n).
-\]
-If $\lambda$ has multiplicity $m$, write $p(\lambda(1+z))=z^mh(z)$ with $h(0)\ne0$. The operator $h(\Delta)$ is invertible on polynomials of bounded degree: its matrix in the monomial basis is triangular with nonzero diagonal $h(0)$. Furthermore, $\Delta^m$ maps polynomials $n^mQ_d(n)$ with $\deg Q_d\le d$ bijectively onto polynomials of degree at most $d$, since the image of $n^{m+j}$ has leading term $(m+j)!n^j/j!$. Consequently the coefficients of $Q_d$ can be uniquely chosen to match $\lambda^kP_d(n+k)$ on the right. Superposition follows from linearity.
-\end{proof}
+\begin{remark}
+The trial family is used without proof; substitute it into the recurrence, equate coefficients, and then add the general homogeneous solution.
+\end{remark}
 
-\begin{center}
-\small
-\renewcommand{\arraystretch}{1.22}
-\begin{tabular}{@{}p{0.35\linewidth}p{0.53\linewidth}@{}}
+\begin{coursetable}{@{}YY@{}}
 \toprule
 Forcing term $F(n)$ & Particular-solution trial \\
 \midrule
@@ -624,13 +692,25 @@ $\lambda^n$ ($\lambda\ne0$) & $n^mC\lambda^n$, where $m$ is the multiplicity of 
 $P_d(n)\lambda^n$ ($\lambda\ne0$) & $n^mQ_d(n)\lambda^n$ \\
 Sum of terms of these forms & Add the corresponding particular-solution trials \\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{coursetable}
 \begin{remark}
 The method specifies a finite-dimensional trial family, not a guess without justification. After finding its coefficients, add the general homogeneous solution from Theorem~\ref{thm:generalrec} and use the initial conditions. Here $P_d$ is prescribed, whereas $Q_d$ has coefficients to be determined. A constant or polynomial forcing term corresponds to $\lambda=1$.
 \end{remark}
 
-% Source: Lecture 5-2 / Lecture 6-1, pp. 21--26.
+% Source: Lectures 5 and 6, pp. 21--26.
+\begin{example}[Polynomial and Exponential Forcing]
+For $a_n=3a_{n-1}+2n$, the homogeneous part is $\alpha3^n$. Try $a_n^{(p)}=cn+d$. Matching coefficients in $cn+d=3(c(n-1)+d)+2n$ gives $c=-1$, $d=-3/2$. Thus
+\[
+a_n=\alpha3^n-n-\frac32.
+\]
+If $a_1=3$, then $\alpha=11/6$.
+
+For $a_n=5a_{n-1}-6a_{n-2}+7^n$, the homogeneous roots are $2$ and $3$. Try $a_n^{(p)}=C7^n$; substitution gives $49C=35C-6C+49$, hence
+\[
+a_n=\alpha 2^n+\beta3^n+\frac{49}{20}7^n.
+\]
+\end{example}
+
 \begin{definition}[Linear Recurrences with Variable Coefficients]
 A \emph{linear recurrence with variable coefficients} has the form
 \[
@@ -659,9 +739,8 @@ a_{n+1}=f(n)a_n+g(n), \qquad n\in\Nzero,
 \]
 where $a_0$ is given. With the convention that empty products equal $1$, the unique solution is
 \[
-\boxed{\displaystyle
 a_n=a_0\prod_{j=0}^{n-1}f(j)
-+\sum_{m=0}^{n-1}g(m)\prod_{j=m+1}^{n-1}f(j).}
++\sum_{m=0}^{n-1}g(m)\prod_{j=m+1}^{n-1}f(j).
 \]
 This formula remains valid even if some $f(j)=0$. If $f(j)\ne0$ for $0\le j<n$, it can also be written as
 \[
@@ -686,7 +765,19 @@ which is the formula at $n+1$. Induction proves the first expression, and forwar
 The product--sum formula is preferable to a quotient formula when some coefficient vanishes. In particular, a recurrence with $f(0)=0$ must not be solved by dividing by $f(0)$; one may use the first formula or begin the quotient argument after the exceptional index.
 \end{remark}
 
-% Source: Lecture 7-1, pp. 2--3.
+\begin{example}[Rescaling a Variable-Coefficient Recurrence]
+For $a_0=0$ and
+\[
+a_n=\frac{2(n-1)}{n}a_{n-1}+\frac1n\;(n\ge1),
+\]
+put $b_n=na_n$. Then $b_0=0$ and $b_n=2b_{n-1}+1$, so $b_n=2^n-1$ and
+\[
+a_n=\frac{2^n-1}{n}\;(n\ge1).
+\]
+The equivalent form $a_{n+1}=\frac{2n}{n+1}a_n+\frac1{n+1}$ can also be solved by the product--sum formula. In that form $f(0)=0$; use $a_1=1$ before dividing by any cumulative product.
+\end{example}
+
+% Source: Lecture 7, pp. 2--3.
 \begin{definition}[Ordinary Generating Function]
 For a sequence $(a_n)_{n\ge0}$ over $\R$ or $\C$, its \emph{ordinary generating function} (OGF) is the formal power series
 \[
@@ -709,13 +800,13 @@ In particular, $[x^n](AB)=\displaystyle\sum_{j=0}^na_jb_{n-j}$ is the \emph{Cauc
 Formal differentiation gives $\displaystyle\sum_{n\ge1}na_nx^{n-1}$, and reindexing yields the first equality. Addition is coefficientwise. In the product, a monomial $x^n$ arises precisely by multiplying $a_jx^j$ by $b_{n-j}x^{n-j}$ for $j=0, \ldots, n$, proving the third equality. Each coefficient of a product involves only finitely many summands, so no convergence assumption is needed.
 \end{proof}
 
-% Source: Lecture 7-1, pp. 5--7.
+% Source: Lecture 7, pp. 5--7.
 \begin{definition}[Generalized Binomial Coefficient]
 For $\alpha\in\R$ and $n\in\Nzero$, define
 \[
 \binom\alpha0\coloneqq1, \qquad
 \binom\alpha n\coloneqq\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}
-=\frac{\fall\alpha n}{n!}\quad(n\ge1).
+=\frac{\fall\alpha n}{n!}\;(n\ge1).
 \]
 When $\alpha$ is a nonnegative integer, this agrees with the usual binomial coefficient and vanishes for $n>\alpha$.
 \end{definition}
@@ -723,11 +814,11 @@ When $\alpha$ is a nonnegative integer, this agrees with the usual binomial coef
 For every $\alpha\in\R$,
 \[
 (1+x)^\alpha=\sum_{n=0}^{\infty}\binom\alpha n x^n
-\qquad(|x|<1).
+\;(|x|<1).
 \]
 The same coefficients define the corresponding formal binomial expansion. For nonnegative integer $\alpha$, the series terminates and is the ordinary Binomial Theorem.
 \end{theorem}
-\begin{proof}[Proof 1]
+\begin{proof}
 Set $F(x)=\displaystyle\sum_{n\ge0}\binom\alpha n x^n$. Its coefficients satisfy
 \[
 (n+1)\binom\alpha{n+1}=(\alpha-n)\binom\alpha n.
@@ -736,23 +827,89 @@ The ratio test gives absolute convergence for $|x|<1$ unless the sum terminates.
 \[
 (1+x)F'(x)=\alpha F(x), \qquad F(0)=1.
 \]
-It follows that $\frac{d}{dx}((1+x)^{-\alpha}F(x))=0$ for $|x|<1$, so $F(x)=(1+x)^\alpha$. The coefficient recurrence also determines the formal expansion without requiring convergence.
+It follows that $\frac{\mathrm{d}}{\mathrm{d}x}((1+x)^{-\alpha}F(x))=0$ for $|x|<1$, so $F(x)=(1+x)^\alpha$. The coefficient recurrence also determines the formal expansion without requiring convergence.
 \end{proof}
-\begin{proof}[Proof 2]
-The Maclaurin coefficients of $f(x)=(1+x)^\alpha$ satisfy
-\[
-f^{(n)}(x)=\fall\alpha n (1+x)^{\alpha-n},
-\qquad\frac{f^{(n)}(0)}{n!}=\binom\alpha n.
-\]
-The function $(1+z)^\alpha=\exp(\alpha\log(1+z))$ is analytic on the complex disk $|z|<1$, with the logarithm branch satisfying $\log 1=0$. Hence its Maclaurin series represents the function throughout that disk. Restricting to real $x$ gives the claimed expansion.
-\end{proof}
+
 \begin{remark}
 For $m\in\N$, negative exponents give
 $\binom{-m}{n}=(-1)^n\binom{m+n-1}{n}$.
-The corresponding explicit expansions of $(1+x)^{-m}$ and $(1-x)^{-m}$ may be obtained from Theorem~\ref{thm:genbinomial}; their derivation as worked examples belongs in the accompanying problem sets.
+In particular, the Generalized Binomial Theorem gives
+\[
+\begin{aligned}
+(1+x)^{-m}&=\sum_{n=0}^{\infty}\binom{m+n-1}{n}(-x)^n, \\
+(1-x)^{-m}&=\sum_{n=0}^{\infty}\binom{m+n-1}{n}x^n.
+\end{aligned}
+\]
 \end{remark}
 
-% Source: Lecture 7-1, pp. 18--19.
+% Lecture 7, pp. 4, 8--17.
+\begin{formula}[Basic Ordinary Generating Functions]
+\[
+\begin{aligned}
+\sum_{n=0}^{\infty}x^n&=\frac{1}{1-x},&
+\sum_{n=0}^{\infty}(n+1)x^n&=\frac{1}{(1-x)^2}, \\
+\sum_{n=0}^{\infty}(-1)^nx^n&=\frac{1}{1+x}.
+\end{aligned}
+\]
+The first follows by multiplying the series by $1-x$; differentiate or replace $x$ by $-x$ to obtain the other two.
+\end{formula}
+\begin{algorithm}[Solving Recurrences by Generating Functions]
+\begin{enumerate}[label=(\arabic*)]
+\item Let $A(x)=\sum_{n\ge0}a_nx^n$. Multiply the recurrence by $x^n$ and sum over the indices for which it holds.
+\item Reindex shifted sums, retaining the initial terms, to obtain an equation for $A(x)$.
+\item Solve for $A(x)$, expand it using known series or partial fractions, and extract $a_n=[x^n]A(x)$.
+\end{enumerate}
+\end{algorithm}
+\begin{example}[Homogeneous Recurrence]
+Let $a_n=5a_{n-1}-6a_{n-2}$ ($n\ge2$), $a_0=0$, $a_1=2$. Summation gives
+\[
+A(x)-2x=5xA(x)-6x^2A(x).
+\]
+Hence
+\[
+A(x)=\frac{2x}{(1-2x)(1-3x)}
+=-\frac{2}{1-2x}+\frac{2}{1-3x},
+\]
+and $a_n=2(3^n-2^n)$. Similarly, for $a_n=-a_{n-1}+6a_{n-2}$ with $a_0=1$, $a_1=3$,
+\[
+A(x)=\frac{1+4x}{(1-2x)(1+3x)}
+=\frac{6}{5(1-2x)}-\frac{1}{5(1+3x)},
+\]
+so $a_n=\frac65\, 2^n-\frac15(-3)^n$.
+\end{example}
+\begin{example}[Nonhomogeneous Recurrence]
+Let $b_n=b_{n-1}+2b_{n-2}+2^n$ ($n\ge2$), $b_0=2$, $b_1=1$. With $B(x)=\sum_{n\ge0}b_nx^n$,
+\[
+\begin{aligned}
+B(x)-2-x&=x(B(x)-2)+2x^2B(x)+\frac{1}{1-2x}-1-2x, \\
+B(x)(1-x-2x^2)&=1-3x+\frac{1}{1-2x}.
+\end{aligned}
+\]
+Partial fractions yield
+\[
+B(x)=-\frac{1}{9(1-2x)}+
+\frac{2}{3(1-2x)^2}+\frac{13}{9(1+x)}.
+\]
+Thus $b_n=-\frac19\, 2^n+\frac23(n+1)2^n+\frac{13}{9}(-1)^n$.
+\end{example}
+\begin{theorem}[Catalan Generating Function]
+Let $C(x)=\sum_{n\ge0}C_nx^n$. Then
+\[
+C(x)=\frac{1-\sqrt{1-4x}}{2x}, \qquad
+\sum_{n=0}^{\infty}nC_nx^n=xC'(x)
+=\frac1{\sqrt{1-4x}}-C(x).
+\]
+\end{theorem}
+\begin{proof}
+The recurrence $C_n=\sum_{j=0}^{n-1}C_jC_{n-1-j}$ gives $C(x)-1=xC(x)^2$. Solve the quadratic, choosing the branch whose constant coefficient is $1$. The generalized binomial expansion gives
+\[
+[x^n]C(x)=-\frac12\binom{1/2}{n+1}(-4)^{n+1}
+=\frac{1}{n+1}\binom{2n}{n}.
+\]
+Finally differentiate $xC(x)=(1-\sqrt{1-4x})/2$ to obtain the weighted series.
+\end{proof}
+
+% Source: Lecture 7, pp. 18--19.
 \begin{definition}[Exponential Generating Function]
 For a sequence $(a_n)_{n\ge0}$ over $\R$ or $\C$, its \emph{exponential generating function} (EGF) is
 \[
@@ -780,3 +937,68 @@ Differentiation of $a_nx^n/n!$ gives $a_nx^{n-1}/(n-1)!$ for $n\ge1$, yielding t
 which gives the asserted EGF coefficient formula.
 \end{proof}
 
+
+% Lecture 7, pp. 18--25.
+\begin{formula}[Basic Exponential Generating Functions]
+\[
+\sum_{n=0}^{\infty}\frac{x^n}{n!}=e^x, \qquad
+\sum_{n=0}^{\infty}n!\frac{x^n}{n!}=\frac1{1-x}.
+\]
+\end{formula}
+\begin{theorem}[Derangement Generating Function]
+\[
+D(x)=\sum_{n=0}^{\infty}D_n\frac{x^n}{n!}
+=\frac{e^{-x}}{1-x}.
+\]
+\end{theorem}
+\begin{proof}
+Multiply $D_n=nD_{n-1}+(-1)^n$ by $x^n/n!$ and sum for $n\ge1$. Since $D_0=1$,
+\[
+D(x)-1=xD(x)+e^{-x}-1.
+\]
+Rearranging gives the formula.
+\end{proof}
+\begin{theorem}[Bell Generating Function]
+\[
+B(x)=\sum_{n=0}^{\infty}B_n\frac{x^n}{n!}=e^{e^x-1}.
+\]
+\end{theorem}
+\begin{proof}
+The recurrence $B_{n+1}=\sum_{j=0}^n\binom njB_j$ and the EGF multiplication rule give
+\[
+\begin{aligned}
+B'(x)&=\sum_{n=0}^{\infty}B_{n+1}\frac{x^n}{n!}\\
+&=\sum_{n=0}^{\infty}\left(\sum_{j=0}^n\binom nj B_j\right)\frac{x^n}{n!}
+=e^xB(x).
+\end{aligned}
+\]
+Since $B(0)=1$, integration of $B'/B=e^x$ gives $B(x)=e^{e^x-1}$.
+\end{proof}
+\begin{theorem}[Second-Kind Stirling Generating Functions]
+For $k\ge0$, let
+\[
+F_k(x)=\sum_{n=0}^{\infty}\stirtwo{n}{k}x^n, \qquad
+G_k(x)=\sum_{n=0}^{\infty}\stirtwo{n}{k}\frac{x^n}{n!}.
+\]
+Then
+\[
+F_k(x)=\frac{x^k}{\displaystyle\prod_{j=1}^k(1-jx)}, \qquad
+G_k(x)=\frac{(e^x-1)^k}{k!}.
+\]
+\end{theorem}
+\begin{proof}
+The recurrence $\stirtwo{n}{k}=k\stirtwo{n-1}{k}+\stirtwo{n-1}{k-1}$ gives
+\[
+(1-kx)F_k(x)=xF_{k-1}(x)\;(k\ge1).
+\]
+Since $F_0(x)=1$, iteration proves the first formula. For the EGF, the explicit inclusion--exclusion formula gives
+\[
+\begin{aligned}
+G_k(x)&=\frac1{k!}\sum_{j=0}^k(-1)^j\binom kj
+\sum_{n=0}^{\infty}\frac{((k-j)x)^n}{n!}\\
+&=\frac1{k!}\sum_{j=0}^k(-1)^j\binom kj e^{(k-j)x}
+=\frac{(e^x-1)^k}{k!}.
+\end{aligned}
+\qedhere
+\]
+\end{proof}

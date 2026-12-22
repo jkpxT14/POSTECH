@@ -1,0 +1,7 @@
+\begin{tikzpicture}[graph]
+\coordinate (a) at (-1,0);\coordinate (b) at (0,.8);\coordinate (c) at (1,0);\coordinate (d) at (0,-.8);
+\coordinate (e) at (2.2,.7);\coordinate (f) at (2.2,-.7);
+\draw[edge] (a)--(b)--(c)--(d)--(a) (b)--(d) (c)--(e)--(f)--(c);
+\foreach \v/\pos in {a/left,b/above,c/above,d/below,e/right,f/right}{\node[vertex] at (\v){};\node[\pos=2pt] at (\v){$\v$};}
+\node[anchor=west,align=left] at (3.1,0) {Walk: $abcbd$\\Trail: $dabdcef$\\Path: $abce$\\Circuit, not a cycle: $abcefcda$\\Cycle: $abcda$};
+\end{tikzpicture}

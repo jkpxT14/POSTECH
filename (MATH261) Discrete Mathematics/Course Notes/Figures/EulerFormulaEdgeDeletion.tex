@@ -1,0 +1,13 @@
+\begin{tikzpicture}[graph]
+\foreach \k/\m/\f in {0/6/4,1/5/3,2/4/2,3/3/1}{
+ \begin{scope}[shift={(2.55*\k,0)}]
+  \coordinate (a) at (0,.85);\coordinate (b) at (-.8,-.55);\coordinate (c) at (.8,-.55);\coordinate (d) at (0,-.08);
+  \draw[edge] (a)--(b)--(c) (a)--(d);
+  \ifnum\k<3\draw[edge] (a)--(c);\fi
+  \ifnum\k<2\draw[edge] (c)--(d);\fi
+  \ifnum\k<1\draw[edge] (b)--(d);\fi
+  \foreach \v in {a,b,c,d}{\node[vertex] at (\v) {};}
+  \node[anchor=north] at (0,-1) {$4-\m+\f=2$};
+ \end{scope}
+}
+\end{tikzpicture}

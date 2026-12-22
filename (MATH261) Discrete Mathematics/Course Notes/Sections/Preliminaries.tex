@@ -1,4 +1,75 @@
 \section{Preliminaries}
+% Lecture 1-1, pp. 9--16: sets and cardinality.
+\begin{definition}[Sets]
+A \emph{set} is a collection of distinct objects. We write $x\in A$ if $x$ is an element of $A$, and $x\notin A$ otherwise. The empty set $\varnothing$ has no elements. A set may be specified by listing its elements or by a condition, for example
+\[
+\{x^2\mid x\in\Z, \ 2<x<10\}.
+\]
+We use $\N=\{1, 2, \dots\}$ and $\Nzero=\{0, 1, 2, \dots\}$.
+\end{definition}
+\begin{definition}[Subsets and Set Operations]
+For sets $A$ and $B$,
+\[
+\begin{aligned}
+A\subseteq B &\iff \forall x\in A, \ x\in B, \\
+A=B &\iff A\subseteq B\land B\subseteq A, \\
+A\subsetneq B &\iff A\subseteq B\land A\ne B.
+\end{aligned}
+\]
+The union, intersection and difference are
+\[
+\begin{aligned}
+A\cup B&=\{x\mid x\in A\text{ or }x\in B\}, \\
+A\cap B&=\{x\mid x\in A\text{ and }x\in B\}, \\
+A\setminus B&=\{x\in A\mid x\notin B\}.
+\end{aligned}
+\]
+\end{definition}
+\begin{definition}[Cartesian Product and Power Set]
+\[
+A\times B=\{(a, b)\mid a\in A, \ b\in B\}, \qquad
+\mathcal P(A)=\{S\mid S\subseteq A\}.
+\]
+The cardinality $|A|$ of a finite set $A$ is its number of elements. In particular, $|\varnothing|=0$, $|\{\varnothing\}|=1$, and $A\subseteq B$ implies $|A|\le |B|$ for finite sets.
+\end{definition}
+\begin{definition}[Indexed Families]
+For an index set $I$, a family $(A_i)_{i\in I}$ assigns a set $A_i$ to each $i\in I$. Its union and intersection (for nonempty $I$) are
+\[
+\begin{aligned}
+\bigcup_{i\in I}A_i&=\{x\mid \exists i\in I\text{ s.t. }x\in A_i\}, \\
+\bigcap_{i\in I}A_i&=\{x\mid \forall i\in I, \ x\in A_i\}.
+\end{aligned}
+\]
+\end{definition}
+\begin{theorem}[Cardinality of Products and Power Sets]
+For finite sets $A_1, \dots, A_k$ and $A$,
+\[
+|A_1\times\cdots\times A_k|=\prod_{i=1}^k|A_i|, \qquad
+|\mathcal P(A)|=2^{|A|}.
+\]
+\end{theorem}
+\begin{proof}
+Choose one coordinate from each factor independently. For a subset of $A$, each element is either included or excluded, giving two independent choices per element.
+\end{proof}
+% Lecture 1-1, pp. 17--22: proof methods.
+\begin{fact}[Proof Techniques]
+\begin{coursetable}{@{}lY@{}}
+\toprule
+Method & Main argument \\
+\midrule
+Direct proof & Assume $P$ and establish $Q$ to prove $P\implies Q$. \\
+Contrapositive & Prove $\neg Q\implies\neg P$, equivalent to $P\implies Q$. \\
+Contradiction & Assume the negation of the assertion and derive a contradiction. \\
+Cases & Prove the assertion in each of an exhaustive list of cases. \\
+Constructive existence & Exhibit an object satisfying the required property. \\
+Nonconstructive existence & Establish existence without specifying an object in advance. \\
+\bottomrule
+\end{coursetable}
+\end{fact}
+\begin{example}[Nonconstructive Existence]
+There are irrational real numbers $x, y$ such that $x^y\in\Q$. If $(\sqrt2)^{\sqrt2}$ is rational, choose $x=y=\sqrt2$. Otherwise choose $x=(\sqrt2)^{\sqrt2}$ and $y=\sqrt2$; then $x^y=2$.
+\end{example}
+
 % Source: Lecture 1-1, pp. 23, 28. General form used for recurrence arguments.
 \begin{theorem}[Mathematical Induction]
 Let $P(n)$ be a statement for each $n\in\N$.
@@ -13,12 +84,12 @@ In either case, suppose a counterexample exists and let $n$ be the least index f
 
 % Source: Lecture 1-2, pp. 10--21.
 \begin{definition}[Binary Relation]
-A \emph{binary relation} $R$ on a set $X$ is a subset of $X\times X$. We write $xRy$ to mean $(x, y)\in R$. The relation $R$ is
+A \emph{binary relation} from $X$ to $Y$ is a subset $R\subseteq X\times Y$. We write $xRy$ if $(x, y)\in R$. If $Y=X$, then $R$ is a relation on $X$; for finite $X$, it is represented by a directed graph with an arrow from $x$ to $y$ exactly when $xRy$. Such a relation is
 \begin{enumerate}[label=(\roman*)]
 \item \emph{reflexive} if $xRx$ for every $x\in X$;
 \item \emph{symmetric} if $xRy$ implies $yRx$ for all $x, y\in X$;
-\item \emph{antisymmetric} if $xRy$ and $yRx$ together imply $x=y$;
-\item \emph{transitive} if $xRy$ and $yRz$ together imply $xRz$.
+\item \emph{antisymmetric} if $xRy$ and $yRx$ together imply $x=y$ for all $x, y\in X$;
+\item \emph{transitive} if $xRy$ and $yRz$ together imply $xRz$ for all $x, y, z\in X$.
 \end{enumerate}
 Symmetry and antisymmetry are different conditions; neither is the negation of the other.
 \end{definition}
@@ -49,6 +120,7 @@ A \emph{partial order} $\preceq$ on $X$ is a reflexive, antisymmetric, and trans
 
 \begin{definition}[Cover Relation and Hasse Diagram]
 For $x, y$ in a poset, $y$ \emph{covers} $x$, written $x\lessdot y$, if $x\prec y$ and there is no $z$ with $x\prec z\prec y$. A \emph{Hasse diagram} of a finite poset places its elements as vertices, with higher elements drawn above lower elements, and draws a segment between $x$ and $y$ precisely when $x\lessdot y$. Reflexive loops, arrowheads, and edges implied by transitivity are omitted. The order is recovered from upward paths, including paths of length zero.
+\graphfigure{HasseDiagram}
 \end{definition}
 
 \begin{definition}[Extremal Elements]

@@ -1,11 +1,11 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{CourseNotesStyle}[2026/12/23 MATH261 course notes v1]
+\ProvidesPackage{CourseNotesStyle}[2026/12/23 MATH261 course notes v2]
 \RequirePackage[a4paper,margin=1in]{geometry}
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern,microtype}
-\RequirePackage{amsmath,amssymb,amsthm,mathtools,esint,bm}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
 \RequirePackage{etoolbox,needspace,enumitem,booktabs,array,tabularx,longtable}
-\RequirePackage[botmarks]{titleps}
+\RequirePackage[topmarks]{titleps}
 \RequirePackage{graphicx,tikz,xcolor}
 \usetikzlibrary{arrows.meta,calc,positioning}
 \RequirePackage[hidelinks]{hyperref}
@@ -63,10 +63,16 @@
 \newtheorem*{strategy}{Strategy}
 \newtheorem*{observation}{Observation}
 \BeforeBeginEnvironment{proof}{\Needspace{2\baselineskip}}
+\newenvironment{majorproof}{\begin{proof}\renewcommand{\qedsymbol}{\majorqed}}{\end{proof}}
 
 \newpagestyle{coursenotes}{%
   \sethead{\small\textit{(MATH261) Discrete Mathematics}}{}{\small\textit{\sectiontitle}}%
   \setfoot{}{\small\thepage}{}%
+  \setheadrule{0.4pt}%
+}
+\newpagestyle{firstsection}[\small]{%
+  \sethead{\textit{(MATH261) Discrete Mathematics}}{}{\bottitlemarks\textit{\sectiontitle}}%
+  \setfoot{}{\thepage}{}%
   \setheadrule{0.4pt}%
 }
 \pagestyle{coursenotes}
