@@ -1,0 +1,63 @@
+\section{Preliminaries}
+% Source: Lecture 1-1, pp. 23, 28. General form used for recurrence arguments.
+\begin{theorem}[Mathematical Induction]
+Let $P(n)$ be a statement for each $n\in\N$.
+\begin{enumerate}[label=(\roman*)]
+\item If $P(1)$ holds and $P(n)$ implies $P(n+1)$ for every $n\ge1$, then $P(n)$ holds for every $n\in\N$.
+\item More generally, fix $k\in\N$. If $P(1), \ldots, P(k)$ hold and $P(m-k+1), \ldots, P(m)$ together imply $P(m+1)$ for every $m\ge k$, then $P(n)$ holds for all $n\in\N$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In either case, suppose a counterexample exists and let $n$ be the least index for which $P(n)$ fails. In (i), the base case gives $n>1$, so $P(n-1)$ holds and the inductive step yields $P(n)$, a contradiction. In (ii), the initial cases give $n>k$, and the $k$ preceding statements are true by minimality of $n$. Applying the inductive step with $m=n-1$ again gives a contradiction.
+\end{proof}
+
+% Source: Lecture 1-2, pp. 10--21.
+\begin{definition}[Binary Relation]
+A \emph{binary relation} $R$ on a set $X$ is a subset of $X\times X$. We write $xRy$ to mean $(x, y)\in R$. The relation $R$ is
+\begin{enumerate}[label=(\roman*)]
+\item \emph{reflexive} if $xRx$ for every $x\in X$;
+\item \emph{symmetric} if $xRy$ implies $yRx$ for all $x, y\in X$;
+\item \emph{antisymmetric} if $xRy$ and $yRx$ together imply $x=y$;
+\item \emph{transitive} if $xRy$ and $yRz$ together imply $xRz$.
+\end{enumerate}
+Symmetry and antisymmetry are different conditions; neither is the negation of the other.
+\end{definition}
+
+\begin{definition}[Equivalence Relation and Equivalence Class]
+An \emph{equivalence relation} $\sim$ on $X$ is reflexive, symmetric, and transitive. For $x\in X$, its \emph{equivalence class} is
+\[
+[x]_{\sim}\coloneqq\{y\in X\mid y\sim x\}.
+\]
+\end{definition}
+
+\begin{definition}[Partition]
+A \emph{partition} of a set $X$ is a family $\mathcal P$ of nonempty, pairwise disjoint subsets whose union is $X$. For $X=\varnothing$, the empty family is its unique partition.
+\end{definition}
+
+\begin{theorem}[Equivalence Relations and Partitions]\label{thm:equivpartition}
+The equivalence classes of an equivalence relation on $X$ form a partition of $X$. Conversely, every partition $\mathcal P$ of $X$ induces an equivalence relation given by $x\sim y$ if and only if $x$ and $y$ belong to the same block of $\mathcal P$. These constructions are inverse to each other.
+\end{theorem}
+\begin{proof}
+Reflexivity gives $x\in[x]_{\sim}$, so the classes cover $X$ and are nonempty. If $z\in[x]_{\sim}\cap[y]_{\sim}$, then $x\sim z$ and $z\sim y$ by symmetry, hence $x\sim y$ by transitivity. Every member of $[x]_{\sim}$ is therefore equivalent to $y$, and conversely; thus $[x]_{\sim}=[y]_{\sim}$. Distinct classes are disjoint.
+
+Conversely, every $x\in X$ lies in exactly one block of a partition. Belonging to the same block is reflexive, symmetric, and transitive. Its equivalence class at $x$ is precisely the block containing $x$, establishing both inverse assertions.
+\end{proof}
+
+\begin{definition}[Partial Order, Poset, and Total Order]
+A \emph{partial order} $\preceq$ on $X$ is a reflexive, antisymmetric, and transitive relation. The pair $(X, \preceq)$ is a \emph{partially ordered set} (\emph{poset}). Two elements $x, y$ are \emph{comparable} if $x\preceq y$ or $y\preceq x$; otherwise they are \emph{incomparable}. A partial order is a \emph{total order} if every pair is comparable. We write $x\prec y$ if $x\preceq y$ and $x\ne y$.
+\end{definition}
+
+\begin{definition}[Cover Relation and Hasse Diagram]
+For $x, y$ in a poset, $y$ \emph{covers} $x$, written $x\lessdot y$, if $x\prec y$ and there is no $z$ with $x\prec z\prec y$. A \emph{Hasse diagram} of a finite poset places its elements as vertices, with higher elements drawn above lower elements, and draws a segment between $x$ and $y$ precisely when $x\lessdot y$. Reflexive loops, arrowheads, and edges implied by transitivity are omitted. The order is recovered from upward paths, including paths of length zero.
+\end{definition}
+
+\begin{definition}[Extremal Elements]
+Let $(X, \preceq)$ be a poset and $A\subseteq X$. An element $m\in A$ is \emph{maximal} in $A$ if no $a\in A$ satisfies $m\prec a$, and \emph{minimal} if no $a\in A$ satisfies $a\prec m$. An element $g\in A$ is \emph{greatest} in $A$ if $a\preceq g$ for every $a\in A$, and \emph{least} if $g\preceq a$ for every $a\in A$.
+\end{definition}
+\begin{proposition}[Greatest and Maximal Elements]
+A greatest (respectively, least) element is unique, if it exists, and is maximal (respectively, minimal). A finite nonempty poset has a maximal and a minimal element, but need not have a greatest or a least element.
+\end{proposition}
+\begin{proof}
+If $g, h$ are both greatest, then $g\preceq h$ and $h\preceq g$, so antisymmetry gives $g=h$. If $g\prec a$ for some $a$, greatestness also gives $a\preceq g$, again contradicting antisymmetry. The dual assertions follow similarly. In a finite nonempty poset, start at any element and move to a strictly greater element whenever possible. Finiteness forces termination at a maximal element. Reversing the order gives a minimal element.
+\end{proof}
+

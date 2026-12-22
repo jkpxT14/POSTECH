@@ -1,27 +1,4 @@
-\documentclass[11pt, oneside]{article}
-\pdfminorversion=7
-\usepackage{MathematicalConceptsStyle}
-\hypersetup{
-    pdftitle={Mathematical Concepts for MATH261 Discrete Mathematics},
-    pdfauthor={Jungwoo Kim},
-    pdfsubject={Mathematical concepts for MATH261 Discrete Mathematics},
-    pdfcreator={LaTeX}
-}
-\begin{document}
-\thispagestyle{empty}
-\begin{center}
-    \vspace*{1.1cm}
-    {\LARGE\bfseries Mathematical Concepts\par}
-    \vspace{0.25cm}
-    {\large for (MATH261) Discrete Mathematics\par}
-    \vspace{0.75cm}
-    {\normalsize Jungwoo Kim\\
-    Department of Mathematics\\
-    \PohangUniversityOfScienceAndTechnology\par}
-\end{center}
-\vspace{0.45cm}
-The principal definitions and mathematical results of (MATH261) Discrete Mathematics are developed here, with proofs. Notation and mathematical writing follow \textit{(MATH000) Mathematical Language}; selected worked problems appear separately in the midterm document.
-
+\section{Enumerative Combinatorics}
 % Source: Lecture 1-2, pp. 2--4. The generalized form is named Pigeonhole Principle.
 \begin{theorem}[Pigeonhole Principle]\label{thm:pigeonhole}
 If $N$ objects are distributed among $k\ge1$ boxes, at least one box contains at least $\lceil N/k\rceil$ objects. In particular, distributing $k+1$ objects among $k$ boxes puts at least two objects in one box.
@@ -30,73 +7,10 @@ If $N$ objects are distributed among $k\ge1$ boxes, at least one box contains at
 If every box contained fewer than $\lceil N/k\rceil$ objects, each would contain at most $\lceil N/k\rceil-1<N/k$ objects. The total would then be less than $N$, a contradiction. The particular case follows by setting $N=k+1$.
 \end{proof}
 
-% Source: Lecture 1-1, pp. 23, 28. General form used for recurrence arguments.
-\begin{theorem}[Mathematical Induction]
-Let $P(n)$ be a statement for each $n\in\N$.
-\begin{enumerate}[label=(\roman*)]
-\item If $P(1)$ holds and $P(n)$ implies $P(n+1)$ for every $n\ge1$, then $P(n)$ holds for every $n\in\N$.
-\item More generally, fix $k\in\N$. If $P(1), \ldots, P(k)$ hold and $P(m-k+1), \ldots, P(m)$ together imply $P(m+1)$ for every $m\ge k$, then $P(n)$ holds for all $n\in\N$.
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-In either case, suppose a counterexample exists and let $n$ be the least index for which $P(n)$ fails. In (i), the base case gives $n>1$, so $P(n-1)$ holds and the inductive step yields $P(n)$, a contradiction. In (ii), the initial cases give $n>k$, and the $k$ preceding statements are true by minimality of $n$. Applying the inductive step with $m=n-1$ again gives a contradiction.
-\end{proof}
-
-% Source: Lecture 1-2, pp. 10--21.
-\begin{definition}[Binary Relation]
-A \emph{binary relation} $R$ on a set $X$ is a subset of $X\times X$. We write $xRy$ to mean $(x, y)\in R$. The relation $R$ is
-\begin{enumerate}[label=(\roman*)]
-\item \emph{reflexive} if $xRx$ for every $x\in X$;
-\item \emph{symmetric} if $xRy$ implies $yRx$ for all $x, y\in X$;
-\item \emph{antisymmetric} if $xRy$ and $yRx$ together imply $x=y$;
-\item \emph{transitive} if $xRy$ and $yRz$ together imply $xRz$.
-\end{enumerate}
-Symmetry and antisymmetry are different conditions; neither is the negation of the other.
-\end{definition}
-
-\begin{definition}[Equivalence Relation and Equivalence Class]
-An \emph{equivalence relation} $\sim$ on $X$ is reflexive, symmetric, and transitive. For $x\in X$, its \emph{equivalence class} is
-\[
-[x]_{\sim}\coloneqq\{y\in X\mid y\sim x\}.
-\]
-\end{definition}
-
-\begin{definition}[Partition]
-A \emph{partition} of a set $X$ is a family $\mathcal P$ of nonempty, pairwise disjoint subsets whose union is $X$. For $X=\varnothing$, the empty family is its unique partition.
-\end{definition}
-
-\begin{theorem}[Equivalence Relations and Partitions]\label{thm:equivpartition}
-The equivalence classes of an equivalence relation on $X$ form a partition of $X$. Conversely, every partition $\mathcal P$ of $X$ induces an equivalence relation given by $x\sim y$ if and only if $x$ and $y$ belong to the same block of $\mathcal P$. These constructions are inverse to each other.
-\end{theorem}
-\begin{proof}
-Reflexivity gives $x\in[x]_{\sim}$, so the classes cover $X$ and are nonempty. If $z\in[x]_{\sim}\cap[y]_{\sim}$, then $x\sim z$ and $z\sim y$ by symmetry, hence $x\sim y$ by transitivity. Every member of $[x]_{\sim}$ is therefore equivalent to $y$, and conversely; thus $[x]_{\sim}=[y]_{\sim}$. Distinct classes are disjoint.
-
-Conversely, every $x\in X$ lies in exactly one block of a partition. Belonging to the same block is reflexive, symmetric, and transitive. Its equivalence class at $x$ is precisely the block containing $x$, establishing both inverse assertions.
-\end{proof}
-
-\begin{definition}[Partial Order, Poset, and Total Order]
-A \emph{partial order} $\preceq$ on $X$ is a reflexive, antisymmetric, and transitive relation. The pair $(X, \preceq)$ is a \emph{partially ordered set} (\emph{poset}). Two elements $x, y$ are \emph{comparable} if $x\preceq y$ or $y\preceq x$; otherwise they are \emph{incomparable}. A partial order is a \emph{total order} if every pair is comparable. We write $x\prec y$ if $x\preceq y$ and $x\ne y$.
-\end{definition}
-
-\begin{definition}[Cover Relation and Hasse Diagram]
-For $x, y$ in a poset, $y$ \emph{covers} $x$, written $x\lessdot y$, if $x\prec y$ and there is no $z$ with $x\prec z\prec y$. A \emph{Hasse diagram} of a finite poset places its elements as vertices, with higher elements drawn above lower elements, and draws a segment between $x$ and $y$ precisely when $x\lessdot y$. Reflexive loops, arrowheads, and edges implied by transitivity are omitted. The order is recovered from upward paths, including paths of length zero.
-\end{definition}
-
-\begin{definition}[Extremal Elements]
-Let $(X, \preceq)$ be a poset and $A\subseteq X$. An element $m\in A$ is \emph{maximal} in $A$ if no $a\in A$ satisfies $m\prec a$, and \emph{minimal} if no $a\in A$ satisfies $a\prec m$. An element $g\in A$ is \emph{greatest} in $A$ if $a\preceq g$ for every $a\in A$, and \emph{least} if $g\preceq a$ for every $a\in A$.
-\end{definition}
-\begin{proposition}[Greatest and Maximal Elements]
-A greatest (respectively, least) element is unique, if it exists, and is maximal (respectively, minimal). A finite nonempty poset has a maximal and a minimal element, but need not have a greatest or a least element.
-\end{proposition}
-\begin{proof}
-If $g, h$ are both greatest, then $g\preceq h$ and $h\preceq g$, so antisymmetry gives $g=h$. If $g\prec a$ for some $a$, greatestness also gives $a\preceq g$, again contradicting antisymmetry. The dual assertions follow similarly. In a finite nonempty poset, start at any element and move to a strictly greater element whenever possible. Finiteness forces termination at a maximal element. Reversing the order gives a minimal element.
-\end{proof}
-
 % Source: Lecture 1-2, pp. 22--23.
 \begin{definition}[Sunflower]
 A family of distinct sets $A_1, \ldots, A_r$ is a \emph{sunflower} with $r$ petals if a set $K$ exists such that $A_i\cap A_j=K$ for every $i\ne j$. The set $K$ is the \emph{core}; the sets $A_i\setminus K$ are pairwise disjoint \emph{petals}. In a $k$-uniform family every member has cardinality $k$.
 \end{definition}
-\Needspace{15\baselineskip}
 \begin{lemma}[Sunflower Lemma]\label{lem:sunflower}
 Let $k, r\in\N$ and let $\mathcal F$ be a family of distinct sets, each containing exactly $k$ elements. If
 \[
@@ -136,7 +50,6 @@ For $\pi\in S_n$, the symbol $\pi(i)$ denotes the image of $i$. Its \emph{two-li
 \]
 The composition $\sigma\circ\pi$ sends $i$ to $\sigma(\pi(i))$, so the rightmost map acts first. The identity $\id_{[n]}$ fixes every element, and $\pi^{-1}$ denotes the inverse permutation. The cycle $(i_1\ i_2\ \cdots\ i_\ell)$ sends $i_j$ to $i_{j+1}$ for $1\le j<\ell$, sends $i_\ell$ to $i_1$, and fixes all elements not listed. A fixed point is a cycle of length one.
 \end{notation}
-\Needspace{13\baselineskip}
 \begin{proposition}[Disjoint-Cycle Decomposition]
 Every permutation of $[n]$ is a product of disjoint cycles, unique up to the order of the cycles and cyclic rotation of the entries within each cycle.
 \end{proposition}
@@ -179,7 +92,6 @@ For $1\le r\le n-1$,
 For $r=0$ or $r=n$, the formula follows from the convention for out-of-range coefficients.
 \end{proof}
 
-\Needspace{12\baselineskip}
 \begin{theorem}[Binomial Theorem]\label{thm:binomial}
 For $n\in\Nzero$ and commuting variables $x, y$,
 \[
@@ -189,7 +101,6 @@ For $n\in\Nzero$ and commuting variables $x, y$,
 \begin{proof}[Proof 1]
 In the product of $n$ factors $(x+y)$, obtaining $x^{n-r}y^r$ amounts to choosing the $r$ factors contributing $y$. There are $\binom nr$ such choices.
 \end{proof}
-\Needspace{17\baselineskip}
 \begin{proof}[Proof 2]
 Use induction on $n$. The identity holds at $n=0$. Assuming it at $n$ and multiplying by $x+y$,
 \[
@@ -259,7 +170,6 @@ Represent the solution by $x_1$ stars, a bar, $x_2$ stars, and so on, ending wit
 \end{proof}
 
 % Source: Lecture 4-1, pp. 5--13, 14--15.
-\Needspace{16\baselineskip}
 \begin{theorem}[Inclusion--Exclusion Principle]\label{thm:ie}
 For finite sets $A_1, \ldots, A_n$,
 \[
@@ -297,7 +207,6 @@ Induct on $n$. The case $n=1$ is immediate. For $n\ge2$, the two-set identity an
 The first sum represents subsets of indices not containing $n$, the middle term represents $\{n\}$, and the last sum represents $I\cup\{n\}$ with the required sign $(-1)^{|I|+2}$. These cover every nonempty subset of $[n]$. The complement form follows by subtraction from $|U|$.
 \end{proof}
 
-\Needspace{12\baselineskip}
 \begin{proposition}[Number of Surjections]\label{prop:surj}
 Let $n, k\in\Nzero$. For $k\ge1$, the number of surjections $[n]\to[k]$ is
 \[
@@ -316,7 +225,6 @@ For $n\in\N$, Euler's totient function is
 \]
 In particular, $\varphi(1)=1$.
 \end{definition}
-\Needspace{13\baselineskip}
 \begin{theorem}[Euler's Totient Formula]\label{thm:euler}
 If $n\in\N$ has distinct prime divisors $p_1, \ldots, p_t$, then
 \[
@@ -338,7 +246,6 @@ For $n=1$, the definition and empty-product convention agree.
 \begin{definition}[Derangements]
 A \emph{derangement} of $[n]$ is a permutation $\pi\in S_n$ with no fixed point, so $\pi(i)\ne i$ for every $i\in[n]$. Denote the number of derangements by $D_n$ (also $!n$). The empty permutation is a derangement by convention, so $D_0=1$; furthermore, $D_1=0$ and $D_2=1$.
 \end{definition}
-\Needspace{12\baselineskip}
 \begin{theorem}[Derangement Formula]\label{thm:derformula}
 For every $n\in\Nzero$,
 \[
@@ -353,7 +260,6 @@ D_n=\sum_{j=0}^n(-1)^j\binom nj(n-j)!
 \]
 The formula also gives $D_0=1$.
 \end{proof}
-\Needspace{14\baselineskip}
 \begin{theorem}[Derangement Recurrences]\label{thm:derrec}
 For $n\ge1$ and $n\ge2$, respectively,
 \[
@@ -392,7 +298,7 @@ D_n-nD_{n-1}=(-1)^{n-1}(D_1-D_0)=(-1)^n,
 as required.
 \end{proof}
 
-% Source: Lecture 4-2, pp. 2--9 (the theater problem is reserved for the midterm).
+% Source: Lecture 4-2, pp. 2--9 (the the theater problem is treated separately).
 \begin{definition}[Catalan Numbers]
 The \emph{Catalan numbers} are
 \[
@@ -437,7 +343,6 @@ Consider a nonnegative balanced $\pm1$ word of length $2n$. Let its first return
 \end{proof}
 
 % Source: Lecture 4-2, pp. 10--14.
-\Needspace{15\baselineskip}
 \begin{definition}[Stirling Numbers of the First Kind]
 Let $\stirone{n}{k}$ (also $c(n, k)$) be the number of permutations in $S_n$ whose disjoint-cycle decomposition has exactly $k$ cycles. This is the \emph{unsigned Stirling number of the first kind}. The \emph{signed Stirling number of the first kind} is
 \[
@@ -465,7 +370,6 @@ For $n\ge1$, $\stirone{n}{n}=1$ and $\stirone{n}{1}=(n-1)!$; for $n\ge2$, $\stir
 Only the identity permutation has $n$ cycles. An $n$-cycle can be written beginning with $1$, followed by any ordering of the remaining $n-1$ elements, yielding $(n-1)!$ permutations. To obtain $n-1$ cycles, exactly one pair of elements must form a transposition, while all other elements are fixed; there are $\binom n2$ choices.
 \end{proof}
 
-\Needspace{14\baselineskip}
 \begin{proposition}[Falling-Factorial Coefficients]\label{prop:fallstir}
 For $n\in\Nzero$,
 \[
@@ -481,7 +385,6 @@ The result is immediate for $n=0$. If it holds for $n-1$, then
 The coefficient of $x^k$ on the right is $s(n-1, k-1)-(n-1)s(n-1, k)=s(n, k)$ by Proposition~\ref{prop:stirlingfirst}.
 \end{proof}
 
-\Needspace{12\baselineskip}
 \begin{definition}[Stirling Numbers of the Second Kind]
 The \emph{Stirling number of the second kind} $\stirtwo{n}{k}$ (also $S(n, k)$) is the number of partitions of an $n$-element set into exactly $k$ nonempty, unlabeled blocks. We set
 \[
@@ -527,7 +430,6 @@ B_n=\sum_{k=0}^n\stirtwo{n}{k}, \qquad B_0=1.
 \]
 The first values are $B_1=1$, $B_2=2$, $B_3=5$, $B_4=15$, and $B_5=52$.
 \end{definition}
-\Needspace{11\baselineskip}
 \begin{theorem}[Bell Recurrence]\label{thm:bellrec}
 For $n\ge1$,
 \[
@@ -537,7 +439,6 @@ B_n=\sum_{k=0}^{n-1}\binom{n-1}{k}B_k.
 \begin{proof}
 Fix one distinguished element $x$ of an $n$-element set. If exactly $n-1-k$ of the remaining elements lie in the block containing $x$, choose them in $\binom{n-1}{n-1-k}=\binom{n-1}{k}$ ways. The other $k$ elements may be partitioned in $B_k$ ways. Every partition determines a unique $k$, so summing proves the recurrence.
 \end{proof}
-\Needspace{12\baselineskip}
 \begin{theorem}[Bell Finite-Sum Formula]\label{thm:bellsum}
 For $n\in\Nzero$,
 \[
@@ -583,7 +484,6 @@ For any prescribed $a_0, \ldots, a_{k-1}$, a recurrence of degree $k$ as above d
 For existence, compute $a_k$ from $a_0, \ldots, a_{k-1}$, and then calculate each subsequent term from the preceding $k$ values. For uniqueness, two solutions with the same initial values agree at indices $0, \ldots, k-1$; if their preceding $k$ terms agree, the recurrence forces their next terms to agree. Induction completes the argument.
 \end{proof}
 
-\Needspace{11\baselineskip}
 \begin{definition}[Characteristic Equation]
 The \emph{characteristic polynomial} of the recurrence
 $a_n=\displaystyle\sum_{j=1}^kc_ja_{n-j}$ is
@@ -642,7 +542,6 @@ Since $r_0\ne0$, coefficient comparison gives $c_1=2r_0$ and $c_2=-r_0^2$. Besid
 By linearity, every displayed combination is a solution. To match arbitrary initial values $a_0, a_1$, choose $\alpha=a_0$ and $\beta=a_1/r_0-a_0$. Uniqueness of the recurrence then establishes that every solution has this form.
 \end{proof}
 
-\Needspace{20\baselineskip}
 \begin{theorem}[General Solution of a Constant-Coefficient Homogeneous Recurrence]\label{thm:generalrec}
 Let $p(r)=r^k-c_1r^{k-1}-\cdots-c_k$, where $c_k\ne0$. Suppose its distinct complex roots are $r_1, \ldots, r_t$ with multiplicities $m_1, \ldots, m_t$, so $m_1+\cdots+m_t=k$. The solutions of the recurrence are exactly
 \[
@@ -683,7 +582,6 @@ a_n=c_1a_{n-1}+\cdots+c_ka_{n-k}+F(n), \qquad n\ge k,
 \]
 where $c_1, \ldots, c_k$ are constants, $c_k\ne0$, and $F$ is a prescribed function. The recurrence obtained by setting $F=0$ is the \emph{associated homogeneous recurrence}. A \emph{particular solution} is any one sequence satisfying the nonhomogeneous recurrence.
 \end{definition}
-\Needspace{12\baselineskip}
 \begin{theorem}[Homogeneous Plus Particular Solution]\label{thm:particular}
 If $a_n^{(p)}$ is a particular solution to a linear nonhomogeneous recurrence, then every solution is of the form
 \[
@@ -715,7 +613,6 @@ If $\lambda$ has multiplicity $m$, write $p(\lambda(1+z))=z^mh(z)$ with $h(0)\ne
 \end{proof}
 
 \begin{center}
-\Needspace{12\baselineskip}
 \small
 \renewcommand{\arraystretch}{1.22}
 \begin{tabular}{@{}p{0.35\linewidth}p{0.53\linewidth}@{}}
@@ -741,7 +638,6 @@ a_n=\sum_{j=1}^kc_j(n)a_{n-j}+F(n),
 \]
 where $n\ge k$, $k\ge1$, and the coefficients $c_j(n)$ may depend on $n$. Unlike the constant-coefficient case, its solutions are not generally determined by a single characteristic polynomial.
 \end{definition}
-\Needspace{13\baselineskip}
 \begin{proposition}[Reduction by Rescaling]
 Suppose a recurrence can be written as
 \[
@@ -756,7 +652,6 @@ If $f(n)\ne0$, one recovers $a_n=b_n/f(n)$; when $f$ vanishes at an index, that 
 \begin{proof}
 Substitute $b_{n-j}=f(n-j)a_{n-j}$ for $0\le j\le k$. The resulting relation has constant coefficients.
 \end{proof}
-\Needspace{22\baselineskip}
 \begin{proposition}[First-Order Variable-Coefficient Recurrences]\label{prop:varfirst}
 Let
 \[
@@ -824,7 +719,6 @@ For $\alpha\in\R$ and $n\in\Nzero$, define
 \]
 When $\alpha$ is a nonnegative integer, this agrees with the usual binomial coefficient and vanishes for $n>\alpha$.
 \end{definition}
-\Needspace{14\baselineskip}
 \begin{theorem}[Generalized Binomial Theorem]\label{thm:genbinomial}
 For every $\alpha\in\R$,
 \[
@@ -855,11 +749,10 @@ The function $(1+z)^\alpha=\exp(\alpha\log(1+z))$ is analytic on the complex dis
 \begin{remark}
 For $m\in\N$, negative exponents give
 $\binom{-m}{n}=(-1)^n\binom{m+n-1}{n}$.
-The corresponding explicit expansions of $(1+x)^{-m}$ and $(1-x)^{-m}$ may be obtained from Theorem~\ref{thm:genbinomial}; their derivation as worked examples belongs in the midterm document.
+The corresponding explicit expansions of $(1+x)^{-m}$ and $(1-x)^{-m}$ may be obtained from Theorem~\ref{thm:genbinomial}; their derivation as worked examples belongs in the accompanying problem sets.
 \end{remark}
 
 % Source: Lecture 7-1, pp. 18--19.
-\Needspace{25\baselineskip}
 \begin{definition}[Exponential Generating Function]
 For a sequence $(a_n)_{n\ge0}$ over $\R$ or $\C$, its \emph{exponential generating function} (EGF) is
 \[
@@ -867,7 +760,6 @@ For a sequence $(a_n)_{n\ge0}$ over $\R$ or $\C$, its \emph{exponential generati
 \]
 Its coefficients recover the original sequence by $a_n=n![x^n]\widehat A(x)$. As for OGFs, formal power-series manipulations do not require convergence.
 \end{definition}
-\Needspace{13\baselineskip}
 \begin{proposition}[Exponential Generating Function Operations]\label{prop:egfops}
 Let $\widehat A(x)=\displaystyle\sum_{n\ge0}a_nx^n/n!$ and $\widehat B(x)=\displaystyle\sum_{n\ge0}b_nx^n/n!$. Then
 \[
@@ -888,4 +780,3 @@ Differentiation of $a_nx^n/n!$ gives $a_nx^{n-1}/(n-1)!$ for $n\ge1$, yielding t
 which gives the asserted EGF coefficient formula.
 \end{proof}
 
-\end{document}

@@ -1,0 +1,103 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{CourseNotesStyle}[2026/12/23 MATH261 course notes v1]
+\RequirePackage[a4paper,margin=1in]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern,microtype}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools,esint,bm}
+\RequirePackage{etoolbox,needspace,enumitem,booktabs,array,tabularx,longtable}
+\RequirePackage[botmarks]{titleps}
+\RequirePackage{graphicx,tikz,xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\RequirePackage[hidelinks]{hyperref}
+
+\definecolor{POSTECHRed}{RGB}{166,25,85}
+\DeclareRobustCommand{\PohangUniversityOfScienceAndTechnology}{%
+  \texorpdfstring{\textcolor{POSTECHRed}{Pohang University of Science and Technology}}{Pohang University of Science and Technology}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ordinaryqed}{\ensuremath{\square}}
+\newcommand{\majorqed}{\ensuremath{\blacksquare}}
+\newcommand{\exceptionalqed}{\textup{Q.E.D.}}
+\renewcommand{\qedsymbol}{\ordinaryqed}
+
+% Paragraph and environment conventions follow Mathematical Language.
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
+\linespread{1.0}
+\raggedbottom
+\setlist[enumerate]{labelindent=0pt,leftmargin=*,labelsep=\fontdimen2\font,font=\normalfont,topsep=0pt,itemsep=0.15em,parsep=0pt}
+\setlist[itemize]{labelindent=0pt,leftmargin=*,labelsep=\fontdimen2\font,font=\normalfont,topsep=0pt,itemsep=0.15em,parsep=0pt}
+\newcounter{mathitem}[section]
+\renewcommand{\themathitem}{\thesection.\arabic{mathitem}}
+\providecommand{\theHmathitem}{\themathitem}
+
+% Independent mathematical statements have a block heading; the body may
+% start with prose, a list, a display or a table without a synthetic blank line.
+\makeatletter
+\newcommand{\courseblock}[3]{%
+  \par\addvspace{7pt}\Needspace{3\baselineskip}%
+  \refstepcounter{mathitem}%
+  \noindent\textbf{#1 \themathitem.\ifstrempty{#2}{}{ #2.}}%
+  \par\nobreak\@afterheading #3\ignorespaces}
+\newcommand{\finishcourseblock}{\par\addvspace{7pt}}
+\newcommand{\declarecourseblock}[3]{%
+  \newenvironment{#1}[1][]{\courseblock{#2}{##1}{#3}}{\finishcourseblock}}
+\declarecourseblock{definition}{Definition}{\normalfont}
+\declarecourseblock{formula}{Formula}{\normalfont}
+\declarecourseblock{fact}{Fact}{\normalfont}
+\declarecourseblock{algorithm}{Algorithm}{\normalfont}
+\declarecourseblock{example}{Example}{\normalfont}
+\declarecourseblock{counterexample}{Counterexample}{\normalfont}
+\declarecourseblock{theorem}{Theorem}{\itshape}
+\declarecourseblock{proposition}{Proposition}{\itshape}
+\declarecourseblock{lemma}{Lemma}{\itshape}
+\declarecourseblock{corollary}{Corollary}{\itshape}
+\makeatother
+\newtheoremstyle{coursesameline}{5pt}{5pt}{\normalfont}{0pt}{\itshape}{.}{ }{}
+\theoremstyle{coursesameline}
+\newtheorem*{remark}{Remark}
+\newtheorem*{notation}{Notation}
+\newtheorem*{recall}{Recall}
+\newtheorem*{warning}{Warning}
+\newtheorem*{sketch}{Sketch}
+\newtheorem*{strategy}{Strategy}
+\newtheorem*{observation}{Observation}
+\BeforeBeginEnvironment{proof}{\Needspace{2\baselineskip}}
+
+\newpagestyle{coursenotes}{%
+  \sethead{\small\textit{(MATH261) Discrete Mathematics}}{}{\small\textit{\sectiontitle}}%
+  \setfoot{}{\small\thepage}{}%
+  \setheadrule{0.4pt}%
+}
+\pagestyle{coursenotes}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Nzero}{\mathbb{N}_0}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\Pow}{\mathcal{P}}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\codom}{codom}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Surj}{Surj}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\rise}[2]{#1^{\overline{#2}}}
+\newcommand{\stirone}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+\newcommand{\stirtwo}[2]{\genfrac{\{}{\}}{0pt}{}{#1}{#2}}
+
+
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\girth}{girth}
+\newcolumntype{Y}{>{\normalfont\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\normalfont\raggedright\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\extrarowheight}{1pt}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\newenvironment{coursetable}[1]{\par\addvspace{.35em}\noindent\tabularx{\linewidth}{#1}}{\endtabularx\par\addvspace{.35em}}
+\tikzset{vertex/.style={circle,fill=black,inner sep=1.75pt},edge/.style={line width=.65pt},highlightedge/.style={line width=1.2pt},graph/.style={font=\small,>=Latex,line cap=round,line join=round}}
+\newcommand{\graphfigure}[1]{\par\smallskip\noindent\makebox[\linewidth][c]{\input{Figures/#1.tex}}\par\smallskip}
