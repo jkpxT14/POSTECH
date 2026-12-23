@@ -23,7 +23,7 @@
 \begin{problem}{1}
 Prove that the Petersen graph $G$ shown below is not planar.
 \begin{center}
-\begin{tikzpicture}
+\begin{tikzpicture}[scale=1.07]
     \foreach \i in {0, ..., 4}{
         \coordinate (u\i) at ({90-72*\i}:1.65);
         \coordinate (v\i) at ({90-72*\i}:0.81);
@@ -49,36 +49,39 @@ Prove that the Petersen graph $G$ shown below is not planar.
 \end{problem}
 
 \begin{solution}[1]
-We have $|V(G)|=10$ and $|E(G)|=15$. We first verify that its girth is $5$.
-
-A cycle lying entirely in the outer pentagon or inner pentagram has length $5$. A cycle meeting both must use a positive even number of the spokes $u_iv_i$. Since the spokes form a matching, a cycle with at least four spokes has length at least $8$. A cycle of length at most $4$ meeting both would therefore use exactly two spokes, $u_iv_i$ and $u_jv_j$, together with the edges $u_iu_j$ and $v_iv_j$. This is impossible: the first edge requires $j-i\equiv\pm1\pmod 5$, whereas the second requires $j-i\equiv\pm2\pmod 5$. Thus $g(G)=5$.
-
-Suppose $G$ is planar. The planar edge bound for a connected graph of girth $g\geq3$ gives
+Suppose $G$ is planar. Since $G$ has $10$ vertices and $15$ edges, Euler's Formula gives the number of faces in a planar embedding:
 \[
-    |E(G)|\leq\frac{g}{g-2}\bigl(|V(G)|-2\bigr)
-    =\frac{5}{3}(10-2)=\frac{40}{3}<15.
+    f=2-10+15=7.
 \]
-This contradicts $|E(G)|=15$. Hence the Petersen graph is not planar.
+We show that $g(G)=5$. The outer pentagon and inner pentagram are both cycles of length $5$. Any cycle that uses spokes must use an even number of them to return to its starting side. Since no two spokes share a vertex, such a cycle of length at most $4$ would have two spokes $u_iv_i$, $u_jv_j$ and the edges $u_iu_j$, $v_iv_j$. But outer edges join indices differing by $\pm1$, while inner edges join indices differing by $\pm2$ (modulo $5$), so this is impossible. Hence $g(G)=5$.
+
+Every face thus has degree at least $5$. By the Face Handshaking Lemma,
+\[
+    35=5f\leq 2|E(G)|=30.
+\]
+This contradiction shows that $G$ is not planar.
 \end{solution}
 
 \begin{solution}[2]
-Delete $u_0$. In the resulting graph, the vertices $u_1$, $u_4$, and $v_0$ have degree $2$. Suppressing them replaces the following paths by single edges:
-\[
-    (u_2, u_1, v_1),\quad
-    (u_3, u_4, v_4),\quad
-    (v_2, v_0, v_3).
-\]
-The resulting graph is $K_{3, 3}$ with parts
-\[
-    \{u_2, v_3, v_4\},\quad \{u_3, v_1, v_2\}.
-\]
-Indeed, every vertex in the first part is adjacent to each vertex in the second part, and there are no edges within either part. Thus $G-u_0$ is a subdivision of $K_{3, 3}$. By Kuratowski's Theorem, the Petersen graph is not planar.
+Delete $u_0$ from $G$. The vertices $u_1$, $u_4$, and $v_0$ now have degree $2$. The following table exhibits nine paths in $G-u_0$ joining the three row vertices to the three column vertices.
+\begin{center}
+\begin{tabular}{@{}c l l l@{}}
+\toprule
+ & $u_3$ & $v_1$ & $v_2$ \\
+\midrule
+$u_2$ & $(u_2, u_3)$ & $(u_2, u_1, v_1)$ & $(u_2, v_2)$ \\
+$v_3$ & $(v_3, u_3)$ & $(v_3, v_1)$ & $(v_3, v_0, v_2)$ \\
+$v_4$ & $(v_4, u_4, u_3)$ & $(v_4, v_1)$ & $(v_4, v_2)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The paths are internally disjoint. Smoothing the three degree-$2$ vertices (replacing each two-edge path by one edge) yields $K_{3, 3}$. Hence $G-u_0$ is a subdivision of $K_{3, 3}$, so by Kuratowski's Theorem, $G$ is not planar.
 \end{solution}
 
 \begin{problem}{2}
 Is the following graph $G$ planar? Justify your answer.
 \begin{center}
-\begin{tikzpicture}
+\begin{tikzpicture}[scale=1.07]
     % The outer hexagon and the inner tree retain the original adjacencies.
     \coordinate (a) at (120:1.63);
     \coordinate (b) at (60:1.63);
@@ -110,25 +113,35 @@ Is the following graph $G$ planar? Justify your answer.
 \end{center}
 \end{problem}
 
-\begin{solution}
-The graph is isomorphic to the Petersen graph in Problem~1. Consider the two disjoint cycles
+\begin{solution}[1]
+Delete the central vertex $i$. The vertices $g$, $h$, and $j$ now have degree $2$. Smooth these vertices by replacing the three paths
+\[
+    (b, g, e),\quad (a, h, d),\quad (c, j, f)
+\]
+with the edges $be$, $ad$, and $cf$, respectively.
+
+The resulting graph consists of the outer hexagon and three edges joining opposite vertices. It is $K_{3, 3}$ with parts $\{a, c, e\}$ and $\{b, d, f\}$, since each vertex is adjacent to all three vertices of the other part. Thus $G-i$ is a subdivision of $K_{3, 3}$, and Kuratowski's Theorem implies that $G$ is not planar.
+\end{solution}
+
+\begin{solution}[2]
+Let $P$ denote the Petersen graph in Problem~1. The graph $G$ has two disjoint cycles
 \[
     (a, b, c, d, h, a)\;\text{and}\;
     (f, j, i, g, e, f).
 \]
-The five remaining edges are $af$, $bg$, $cj$, $de$, and $hi$. The following correspondence maps the outer cycle, inner cycle, and spokes of the Petersen graph to these edges and cycles of $G$:
+The five remaining edges are $af$, $bg$, $cj$, $de$, and $hi$. The following vertex correspondence sends the two cycles and the spokes of $P$ to the two cycles and these five edges of $G$:
 \begin{center}
-\begin{tabular}{l*{5}{c}}
+\begin{tabular}{@{}l*{5}{c}@{}}
 \toprule
-Petersen graph & $u_0$ & $u_1$ & $u_2$ & $u_3$ & $u_4$ \\
+$P$ & $u_0$ & $u_1$ & $u_2$ & $u_3$ & $u_4$ \\
 $G$ & $a$ & $b$ & $c$ & $d$ & $h$ \\
 \midrule
-Petersen graph & $v_0$ & $v_1$ & $v_2$ & $v_3$ & $v_4$ \\
+$P$ & $v_0$ & $v_1$ & $v_2$ & $v_3$ & $v_4$ \\
 $G$ & $f$ & $g$ & $j$ & $e$ & $i$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-In particular, the inner edges $v_iv_{i+2}$ (indices modulo $5$) map to the second cycle above. This is an isomorphism, so by Problem~1, $G$ is not planar.
+In particular, each inner edge $v_iv_{i+2}$ (indices modulo $5$) maps to an edge of the second cycle. Hence $G\cong P$, so by Problem~1, $G$ is not planar.
 \end{solution}
 
 \begin{problem}{3}
@@ -136,20 +149,18 @@ Let $G$ be a simple connected graph with $|V(G)|\geq11$. Prove that either $G$ o
 \end{problem}
 
 \begin{solution}
-Let $n=|V(G)|\geq11$. Since every pair of distinct vertices is an edge of exactly one of $G$ and $\overline{G}$,
+Suppose both $G$ and $\overline{G}$ are planar. Choose a set $S\subseteq V(G)$ of $11$ vertices, and let $H=G[S]$. Since $H$ and its complement $\overline{H}=\overline{G}[S]$ are subgraphs of $G$ and $\overline{G}$, respectively, both are planar.
+
+Every simple planar graph with $11$ vertices has at most $3\cdot11-6=27$ edges. This bound also holds for disconnected graphs, since edges can be added between components while preserving planarity. Hence
 \[
-    |E(G)|+|E(\overline{G})|=\binom{n}{2}.
+    |E(H)|+|E(\overline{H})|\leq 2\cdot27=54.
 \]
-Suppose both graphs are planar. For any simple planar graph on $n\geq3$ vertices, the number of edges is at most $3n-6$ (the bound also holds when the graph is disconnected, by adding edges between its components in a planar drawing). Applying this bound to both graphs gives
+On the other hand, each pair of distinct vertices in $S$ forms an edge of exactly one of $H$ and $\overline{H}$, so
 \[
-    \binom{n}{2}\leq 2(3n-6)=6n-12.
-\]
-But for $n\geq11$,
-\[
-    \binom{n}{2}-(6n-12)
-    =\frac{(n-11)(n-2)}{2}+1>0,
+    |E(H)|+|E(\overline{H})|=\binom{11}{2}=55,
 \]
 a contradiction. Therefore at least one of $G$ and $\overline{G}$ is nonplanar.
 \end{solution}
 
 \end{document}
+
