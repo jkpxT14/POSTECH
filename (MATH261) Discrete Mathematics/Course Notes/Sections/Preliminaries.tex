@@ -1,6 +1,5 @@
 \section{Preliminaries}
 % Lecture 1-1, pp. 9--16: sets and cardinality.
-\courseunit{Sets and Functions}
 \begin{definition}[Sets]
 A \emph{set} is a collection of distinct objects. We write $x\in A$ if $x$ is an element of $A$, and $x\notin A$ otherwise. The empty set $\varnothing$ has no elements. We use $\N=\{1, 2, \dots\}$ and $\Nzero=\{0, 1, 2, \dots\}$; $\Z$, $\Q$, and $\R$ denote the integers, rationals, and reals. For $n\in\Nzero$, write $[n]=\{1, \dots, n\}$, with $[0]=\varnothing$.
 \end{definition}
@@ -39,16 +38,12 @@ Let $U$ be a set and $I$ an index set. An indexed family $(A_i)_{i\in I}$ assign
 \end{aligned}
 \]
 \end{definition}
-For $I=\varnothing$ the union is $\varnothing$ and the intersection relative to $U$ is $U$. For the infinite family $A_n=[0, 1/n]$ $(n\in\N)$,
-\[
-\bigcup_{n=1}^{\infty}A_n=[0, 1], \quad
-\bigcap_{n=1}^{\infty}A_n=\{0\}.
-\]
+For $I=\varnothing$, the union is $\varnothing$ and the intersection relative to $U$ is $U$.
 
 \begin{proposition}[Cardinality of a Union]
 For finite sets $A, B$,
 \[
-\max(|A|,|B|)\le |A\cup B|\le |A|+|B|.
+\max(|A|, |B|)\le |A\cup B|\le |A|+|B|.
 \]
 \end{proposition}
 \begin{proof}
@@ -97,7 +92,6 @@ is bijective: zero, positive integers, and negative integers each have exactly o
 \end{proof}
 
 % Lecture 1-1, pp. 17--22: proof methods.
-\courseunit{Proof Techniques and Induction}
 \begin{fact}[Proof Techniques]
 \begin{coursetable}{@{}lY@{}}
 \toprule
@@ -116,7 +110,7 @@ Nonconstructive existence & Establish existence without specifying an object in 
 $\sqrt2\notin\Q$.
 \end{proposition}
 \begin{proof}
-Suppose $\sqrt2=p/q$, where $p, q\in\N$ and $\gcd(p, q)=1$. The square of an odd integer is odd, so an integer with even square is even.
+Suppose $\sqrt2=\frac pq$, where $p, q\in\N$ and $\gcd(p, q)=1$. The square of an odd integer is odd, so an integer with even square is even.
 \[
 p^2=2q^2\Rightarrow p=2r\;(r\in\N)
 \Rightarrow q^2=2r^2\Rightarrow q\text{ is even}.
@@ -145,16 +139,8 @@ for every $m\ge n_0+k-1$, then $P(n)$ holds for all $n\ge n_0$.
 If the assertion fails, let $n$ be the smallest index where it fails. The initial cases imply $n\ge n_0+k$ (with $k=1$ in (i)). By minimality all $k$ preceding statements hold; the induction step then gives $P(n)$, a contradiction.
 \end{proof}
 
-\begin{example}[Induction with Two Initial Values]
-Let $F_0=0$, $F_1=1$, and $F_{n+1}=F_n+F_{n-1}$ $(n\ge1)$. We prove $F_n<2^n$ for $n\in\N$. The cases $n=1, 2$ are immediate. If $F_{n-1}<2^{n-1}$ and $F_n<2^n$ for some $n\ge2$, then
-\[
-F_{n+1}=F_n+F_{n-1}<2^n+2^{n-1}<2^{n+1}.
-\]
-Thus the inequality follows by induction.
-\end{example}
 
 % Source: Lecture 1-2, pp. 10--21.
-\courseunit{Relations and Partial Orders}
 \begin{definition}[Binary Relation]
 A \emph{binary relation} from $X$ to $Y$ is a subset $R\subseteq X\times Y$. We write $xRy$ if $(x, y)\in R$. If $Y=X$, then $R$ is a relation on $X$; for finite $X$, it is represented by a directed graph with an arrow from $x$ to $y$ exactly when $xRy$. Such a relation is
 \begin{coursetable}{@{}lY@{}}
@@ -231,6 +217,4 @@ If $g, h$ are both greatest, then $g\preceq h$ and $h\preceq g$, so antisymmetry
 \end{proof}
 
 
-\begin{example}[Divisibility Order]
 On $S=\{2, 4, 5, 10, 12, 20, 25\}$ with divisibility as the partial order, the minimal elements are $2, 5$, and the maximal elements are $12, 20, 25$. There is neither a least nor a greatest element. In contrast, $(\mathcal P(A), \subseteq)$ has least element $\varnothing$ and greatest element $A$.
-\end{example}

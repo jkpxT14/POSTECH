@@ -1,10 +1,13 @@
 \section{Graph Theory}
 % Lecture 9: basic graphs, degrees, representations, subgraphs.
-\courseunit{Graph Fundamentals}
 \begin{definition}[Graphs]
-A \emph{simple graph} is a pair $G=(V, E)$, where $V$ is a finite set and $E\subseteq\binom{V}{2}$ is a set of unordered pairs of distinct vertices (here $\binom{V}{2}$ denotes the family of two-element subsets of $V$). Write $V(G)=V$, $E(G)=E$, $n=|V(G)|$ and $m=|E(G)|$ for its vertex set, edge set, order and size, respectively. An edge $\{u, v\}$ may be written $uv$.
+A \emph{simple graph} is a pair $G=(V, E)$, where $V$ is a finite nonempty vertex set and $E$ is a set of unordered pairs of distinct vertices:
+\[
+E\subseteq\binom{V}{2}=\{\{u, v\}\mid u, v\in V,\ u\ne v\}.
+\]
+Write $V(G)=V$, $E(G)=E$, $n=|V(G)|$ and $m=|E(G)|$ for its vertex set, edge set, order and size, respectively. An edge $\{u, v\}$ may be written $uv$.
 
-A general undirected graph can be specified by $(V, E, \phi)$, where $\phi$ assigns to each edge its unordered pair of endpoints, allowing repetition for a \emph{loop}. Distinct edges with identical endpoints are \emph{parallel edges}. In a multigraph edge identities are retained even when endpoints coincide. Unless otherwise stated, graphs are finite, simple, and undirected; the order-zero graph is permitted, and properties requiring vertices are stated for nonempty graphs.
+In a general undirected graph, $E$ may be a multiset of endpoint pairs. A \emph{loop} joins a vertex to itself; \emph{parallel edges} have the same two endpoints but are distinct edges. Unless otherwise stated, graphs are finite, simple, and undirected. As in the lecture, their vertex sets are nonempty; the empty graph may arise as an auxiliary graph under deletion.
 \end{definition}
 
 \begin{definition}[Adjacency, Incidence and Degree]
@@ -13,7 +16,7 @@ Vertices $u$ and $v$ are adjacent, written $u\sim v$, if they are joined by an e
 N_G(v)=\{u\in V(G)\mid uv\in E(G)\}, \quad
 \deg_G(v)=|N_G(v)|
 \]
-for a simple graph. In general the degree counts incident edge ends: a loop contributes two and parallel edges are counted with multiplicity. A vertex of degree zero is isolated. The degree sequence is the list of vertex degrees in nondecreasing order. For a nonempty graph,
+for a simple graph. In general the degree counts incident edge ends: a loop contributes two and parallel edges are counted with multiplicity. A vertex of degree zero is isolated. The degree sequence is the list of vertex degrees in nondecreasing order. For a graph with at least one vertex,
 \[
 \delta(G)=\min_{v\in V(G)}\deg_G(v), \quad
 \Delta(G)=\max_{v\in V(G)}\deg_G(v).
@@ -49,8 +52,11 @@ $P_n$ & Path graph ($n\ge1$) & $n$ & $n-1$ \\
 $C_n$ & Cycle graph ($n\ge3$) & $n$ & $n$ \\
 \bottomrule
 \end{coursetable}
-A complete graph contains every possible edge. In a bipartite graph, $V=A\cup B$, where $A\cap B=\varnothing$, and each edge has one endpoint in each part. The pair $(A, B)$ is a \emph{bipartition}; $G$ is an $(A, B)$-bigraph. In $K_{m, n}$ all cross-part pairs are edges; $|A|=m$, $|B|=n$. The path graph has edges $v_iv_{i+1}$ for $1\le i<n$; the cycle graph additionally has $v_nv_1$.
-\graphfigure{StandardGraphs}
+A complete graph contains every possible edge. In a bipartite graph, $V=A\cup B$, where $A\cap B=\varnothing$, and each edge has one endpoint in each part. The pair $(A, B)$ is a \emph{bipartition}; $G$ is an $(A, B)$-bigraph. In $K_{m, n}$ all cross-part pairs are edges; $|A|=m$, $|B|=n$. The path graph has edges $v_iv_{i+1}$ for $1\le i<n$; the cycle graph additionally has $v_nv_1$. On a fixed $n$-element vertex set, the number of simple graphs is
+\[
+2^{\binom n2},
+\]
+since each possible edge can be chosen or omitted independently.
 \end{definition}
 
 \begin{definition}[Adjacency Matrix]
@@ -63,7 +69,7 @@ For a simple graph all entries are zero or one and $a_{ii}=0$. Conversely, any s
 \end{definition}
 
 \begin{definition}[Graph Isomorphism]
-An isomorphism between simple graphs $G$ and $H$ is a bijection $f\colon V(G)\to V(H)$ such that, for all distinct $u, v\in V(G)$,
+An isomorphism between simple graphs $G$ and $H$ is a bijection $f\colon V(G)\bijarrow V(H)$ such that, for all distinct $u, v\in V(G)$,
 \[
 uv\in E(G)\Leftrightarrow f(u)f(v)\in E(H).
 \]
@@ -87,14 +93,14 @@ An isomorphism preserves incidence, so it transports walks, paths, circuits and 
 \end{remark}
 
 \begin{definition}[Directed Graphs]
-A simple directed graph (digraph) has edges $(u, v)$, ordered pairs with $u\ne v$. Both $(u, v)$ and $(v, u)$ may occur. A directed multigraph is specified by $G=(V, E, \phi)$, where $\phi\colon E\to V\times V$ assigns an ordered pair of endpoints to each edge. Distinct edge identities may have the same ordered pair; a loop has the form $(v, v)$. For a simple digraph,
+A simple directed graph (digraph) has edges $(u, v)$, ordered pairs with $u\ne v$. Both $(u, v)$ and $(v, u)$ may occur. A directed multigraph allows multiple edges with the same ordered pair of endpoints and loops $(v, v)$. The out- and in-neighborhoods are the sets of vertices joined by outgoing and incoming edges, respectively. For a simple digraph,
 \[
 \begin{aligned}
 N_G^+(v)&=\{u\in V(G)\mid (v, u)\in E(G)\},&
 N_G^-(v)&=\{u\in V(G)\mid (u, v)\in E(G)\}.
 \end{aligned}
 \]
-For a directed multigraph, membership of an ordered pair means that it occurs as $\phi(e)$ for some $e\in E(G)$. The out-degree $\deg_G^+(v)$ and in-degree $\deg_G^-(v)$ count outgoing and incoming edges, respectively, with multiplicity. A directed loop contributes one to each degree.
+In a directed multigraph the neighborhoods likewise count distinct neighboring vertices. The out-degree $\deg_G^+(v)$ and in-degree $\deg_G^-(v)$ count outgoing and incoming edges, respectively, with multiplicity. A directed loop contributes one to each degree.
 \end{definition}
 \begin{proposition}[Directed Degrees and Matrices]
 If $a_{ij}$ counts edges directed from $v_i$ to $v_j$ (a loop contributes one on the diagonal), then
@@ -148,7 +154,6 @@ A \emph{clique} is a vertex set inducing a complete graph; an \emph{independent 
 \end{definition}
 
 % Lecture 10: walks, connectivity, Hamiltonian and Eulerian graphs.
-\courseunit{Walks and Connectivity}
 \begin{definition}[Walks, Trails, Paths and Cycles]
 A \emph{walk} is a sequence of vertices and successive incident edges, which for simple graphs may be written $v_0v_1\cdots v_\ell$. Its length is $\ell$ (the number of edges), and it is \emph{closed} if $v_0=v_\ell$ and \emph{open} otherwise.
 \begin{coursetable}{@{}lYYY@{}}
@@ -213,7 +218,6 @@ If $\delta(G)\ge k\ge2$, then $G$ contains a cycle of length at least $k+1$.
 Let $v_1\cdots v_r$ be a longest path. Every neighbor of $v_r$ is on the path, for otherwise the path can be extended. Among its at least $k$ neighbors, one is $v_i$ with $i\le r-k$. Then $v_iv_{i+1}\cdots v_rv_i$ is a cycle of length $r-i+1\ge k+1$.
 \end{proof}
 
-\courseunit{Eulerian and Hamiltonian Graphs}
 \begin{definition}[Eulerian and Hamiltonian Walks]
 \begin{coursetable}{@{}lYY@{}}
 \toprule
@@ -237,20 +241,15 @@ More generally, a graph with at least one edge has such a trail or tour exactly 
 \begin{majorproof}
 \textbf{Necessity.} Each internal visit pairs one entering edge with one exiting edge. Thus all degrees are even for a circuit, and only the two endpoints have odd degree for an open trail.
 
-\textbf{Sufficiency for a circuit.} If there are no edges the one-vertex connected graph admits a trivial circuit. Otherwise begin at any vertex and follow unused edges until no further edge is available. At any endpoint different from the start, an odd number of incident edges has been used, so the even degree guarantees another unused edge. The resulting trail is therefore closed. If edges remain unused, connectivity guarantees a vertex on this circuit incident with an unused edge. In the remaining graph all degrees are even, so the same procedure produces another circuit based there. Insert this circuit into the first. Repeat until all edges are used.
-
-\textbf{Sufficiency for an open trail.} Add an extra edge between the two odd-degree vertices (allowing a parallel edge). By (i), the augmented graph has an Eulerian circuit. Deleting the added edge from this circuit leaves the desired open trail.
-\end{majorproof}
-\begin{algorithm}[Constructing an Eulerian Circuit]
-Suppose $G$ has at least one edge, all its nonisolated vertices lie in one component, and every degree is even.
+\textbf{Sufficiency for a circuit.} If $G$ has no edges, the length-zero circuit suffices. Otherwise construct a circuit by the following procedure.
 \begin{enumerate}[label=(\arabic*)]
-\item Start at a nonisolated vertex and follow unused edges until no further edge is available. The parity condition ensures that the resulting trail returns to its start.
-\item If unused edges remain, choose a vertex of the circuit incident with one. Form a closed trail there using only unused edges.
-\item Splice the new circuit into the old one at their common vertex. Repeat until all edges have been used.
+\item Starting at any nonisolated vertex, follow unused edges until no further edge is available. At any endpoint different from the start, the number of used incident edge ends is odd; the even degree ensures that another edge is available. Thus the resulting trail returns to its start.
+\item If unused edges remain, connectivity guarantees a vertex on the circuit incident with an unused edge. Removing the circuit's edges leaves every degree even. Apply (1) to the remaining edges, starting at this common vertex.
+\item Splice the second circuit into the first at their common vertex. Repeat (2)--(3) until every edge has been used.
 \end{enumerate}
-For a one-vertex graph without edges, the length-zero circuit suffices.
 \graphfigure{EulerianCircuitSplicing}
-\end{algorithm}
+\textbf{Sufficiency for an open trail.} Add an extra edge between the two odd-degree vertices (allowing parallel edges). The augmented graph has an Eulerian circuit by the preceding construction. Deleting the added edge from that circuit gives the desired open trail.
+\end{majorproof}
 
 \begin{example}[Seven Bridges of K\"onigsberg]
 Represent the four land regions by vertices and the seven bridges by edges. The multigraph has vertex degrees $3, 3, 3, 5$. As four vertices have odd degree, there can be neither an Eulerian trail nor an Eulerian tour.
@@ -300,7 +299,11 @@ for every pair of distinct nonadjacent vertices $x, y$, then $G$ is Hamiltonian.
 Adding edges only increases degrees. Every missing edge therefore qualifies for addition until the closure is $K_n$. Since $n\ge3$, $K_n$ is Hamiltonian, and Theorem~\ref{thm:closure} implies that $G$ is Hamiltonian.
 \end{proof}
 \begin{corollary}[Dirac's Theorem]
-Every simple graph on $n\ge3$ vertices with $\delta(G)\ge n/2$ is Hamiltonian.
+Let $G$ be a simple graph on $n\ge3$ vertices. If
+\[
+\delta(G)\ge\frac n2,
+\]
+then $G$ is Hamiltonian.
 \end{corollary}
 \begin{proof}
 For a nonadjacent pair the sum of degrees is at least $2\delta(G)\ge n$. Apply Theorem~\ref{thm:ore}.
@@ -326,9 +329,12 @@ Chv\'atal & $d_i\le i\Rightarrow d_{n-i}\ge n-i$ for $1\le i<n/2$ in the sorted 
 The criteria are sufficient, not necessary. Failure of one does not imply non-Hamiltonicity. For instance, $C_5$ is Hamiltonian but satisfies neither Dirac's nor Ore's hypothesis. A Hamiltonian graph with $n\ge3$ is connected, has minimum degree at least two, and has no cut vertex. These necessary conditions alone are not sufficient. In a bipartite Hamiltonian graph the two parts have equal size; $K_{a, b}$ with $a, b\ge2$ is Hamiltonian exactly when $a=b$.
 \end{remark}
 % Lecture 11: trees and connectivity.
-\courseunit{Trees}
 \begin{definition}[Trees, Forests and Bridges]
-A \emph{forest} is an acyclic graph. A \emph{tree} is a connected forest. A \emph{leaf} is a vertex of degree one; a non-leaf of a nontrivial tree is an internal vertex. A \emph{star} is $K_{1, n-1}$, with one center adjacent to its $n-1$ leaves ($n\ge3$). A one-vertex tree has degree zero; under our unrooted definition it has no leaf (some conventions count isolated vertices as leaves). In rooted-tree terminology its root is a leaf. A spanning tree is a spanning subgraph that is a tree. A cut vertex or cut edge is a vertex or edge whose deletion increases the number of connected components; a cut edge is also called a bridge.
+A \emph{forest} is an acyclic graph, and a \emph{tree} is a connected forest. A \emph{spanning tree} is a spanning subgraph that is a tree.
+
+A \emph{leaf} has degree one; a non-leaf of a nontrivial tree is an internal vertex. A \emph{star} is $K_{1, n-1}$ ($n\ge2$). The one-vertex tree has degree zero and no leaf under this definition.
+
+A \emph{cut vertex} or \emph{cut edge} is a vertex or edge whose deletion increases the number of connected components. A cut edge is also called a \emph{bridge}.
 \end{definition}
 \begin{proposition}[Paths in a Tree]
 Between any pair of vertices of a tree there is a unique path.
@@ -388,8 +394,7 @@ For a graph $G$ on $n\ge1$ vertices the following are equivalent:
 A tree has unique paths and $n-1$ edges; unique paths imply connectivity and exclude cycles. A connected graph with $n-1$ edges contains a spanning tree with exactly $n-1$ edges, so it equals that spanning tree. An acyclic graph with $n-1$ edges has $c=1$ by Theorem~\ref{thm:forest}, and is therefore a tree. By the bridge--cycle characterization, a connected graph is acyclic if and only if every edge is a bridge.
 \end{proof}
 \begin{definition}[Rooted Trees]
-A rooted tree is a tree with a distinguished vertex $r$, the root. Orient each edge away from $r$. If $u\to v$, then $u$ is the parent of $v$ and $v$ is a child of $u$. Children of the same parent are siblings. In a rooted tree a leaf usually means a vertex with no children.
-\graphfigure{RootedTree}
+A rooted tree is a tree with a distinguished vertex $r$, the root. Orient each edge away from $r$. If $u\to v$, then $u$ is the parent of $v$ and $v$ is a child of $u$. Children of the same parent are siblings. In a rooted tree a leaf means a vertex with no children; in particular, the root of a one-vertex tree is a leaf.
 \end{definition}
 
 % Lecture 12-1: labeled trees and Prüfer encoding.
@@ -453,21 +458,19 @@ In the tree corresponding to a Pr\"ufer code, $\deg(v)=1+$ the number of occurre
 Count the codes with the prescribed multiplicities.
 \end{proof}
 % Lecture 12-2: colorings and chromatic polynomials.
-\courseunit{Graph Coloring}
 \begin{definition}[Vertex and Edge Colorings]
-A proper $k$-coloring of the vertices of a graph is a map $c\colon V(G)\to[k]$ with $c(u)\ne c(v)$ whenever $uv\in E(G)$. A graph admitting such a map is $k$-colorable. Its \emph{chromatic number} $\chi(G)$ is the smallest such $k$; it is $k$-chromatic if $\chi(G)=k$. For an edgeless graph of positive order, $\chi(E_n)=1$; for the order-zero graph, $\chi(E_0)=0$.
-
-A proper $k$-edge-coloring is a map $c\colon E(G)\to[k]$ in which distinct edges sharing a vertex have different colors. A graph is $k$-edge-colorable if it admits such a map. Its \emph{chromatic index} $\chi'(G)$ is the smallest such $k$. A \emph{matching} is a set of pairwise vertex-disjoint edges. Every vertex color class is independent, and every edge color class is a matching. We consider loopless graphs for colorings.
- \begin{coursetable}{@{}lYY@{}}
+Let $G$ be a loopless graph and $k\in\Nzero$. A \emph{matching} is a set of pairwise vertex-disjoint edges. A proper coloring assigns labeled colors from $[k]$ according to the following conditions.
+\begin{coursetable}{@{}lYY@{}}
 \toprule
  & Vertex coloring & Edge coloring \\
 \midrule
-Domain & $V(G)$ & $E(G)$ \\
-Conflict & Adjacent vertices & Edges sharing a vertex \\
+Map & $c\colon V(G)\to[k]$ & $c\colon E(G)\to[k]$ \\
+Condition & $uv\in E(G)\Rightarrow c(u)\ne c(v)$ & Distinct incident edges have different colors \\
 Color class & Independent set & Matching \\
-Minimum & $\chi(G)$ & $\chi'(G)$ \\
+Minimum $k$ & Chromatic number $\chi(G)$ & Chromatic index $\chi'(G)$ \\
 \bottomrule
 \end{coursetable}
+A graph admitting a proper vertex (edge) coloring with colors in $[k]$ is $k$-colorable ($k$-edge-colorable). It is $k$-chromatic if $\chi(G)=k$. A graph with no edges has $\chi'(G)=0$; the empty auxiliary graph has $\chi(G)=0$.
 \end{definition}
 
 \begin{proposition}[Lower Bounds and Bipartite Graphs]
@@ -482,11 +485,13 @@ A graph is bipartite if and only if it is $2$-colorable.
 \begin{proof}
 A clique requires distinct colors; a vertex color class has at most $\alpha(G)$ vertices; all edges at any one vertex must receive distinct colors. Finally the two vertex color classes of a proper $2$-coloring form a bipartition, and a bipartition provides a proper $2$-coloring.
 \end{proof}
+To prove $\chi(G)=k$, exhibit a proper $k$-coloring and rule out a proper $(k-1)$-coloring; the same method applies to $\chi'(G)$.
+
 \begin{algorithm}[Greedy Coloring]\label{alg:greedy}
 Fix an order $v_1, \dots, v_n$. For $i=1, \dots, n$, assign to $v_i$ the least positive integer not used on any earlier neighbor. The result is a proper coloring, but its number of colors can depend on the order.
 \end{algorithm}
 \begin{counterexample}[Greedy Coloring Need Not Be Optimal]
-For the path $v_1v_2v_3v_4$, the order $v_1,v_2,v_3,v_4$ uses two colors. In the order $v_1,v_4,v_2,v_3$, the greedy colors are $1, 1, 2, 3$. Thus the same bipartite graph ($\chi(P_4)=2$) may receive three colors.
+For the path $v_1v_2v_3v_4$, the order $v_1, v_2, v_3, v_4$ uses two colors. In the order $v_1, v_4, v_2, v_3$, the greedy colors are $1, 1, 2, 3$. Thus the same bipartite graph ($\chi(P_4)=2$) may receive three colors.
 \end{counterexample}
 \begin{theorem}[Greedy Coloring Bound]\label{thm:greedy}
 Every nonempty simple graph satisfies $\chi(G)\le\Delta(G)+1$.
@@ -541,7 +546,7 @@ Thus the simple-graph upper bound $\Delta(G)+1$ does not extend to multigraphs.
 \end{example}
 
 \begin{formula}[Coloring Numbers of Standard Graphs]
-For $n\ge3$ in the cycle row, $n\ge2$ in the tree and complete-graph rows, and  $a, b\ge1$:
+For $n\ge3$ in the cycle row, $n\ge2$ in the tree and complete-graph rows, and $a, b\ge1$:
 \begin{coursetable}{@{}lYY@{}}
 \toprule
 Graph & $\chi(G)$ & $\chi'(G)$ \\
@@ -557,10 +562,13 @@ The singleton cases $K_1=T_1=P_1=E_1$ have $\chi(G)=1$ and $\chi'(G)=0$. The ver
 \[
 \{\infty j\}\cup\{\{j-i, j+i\}\mid 1\le i\le r-1\}
 \]
-form a perfect matching (indices modulo $2r-1$). These matchings partition the edges: each finite pair has a unique midpoint modulo the odd integer $2r-1$. This gives $2r-1$ colors, which is optimal by the degree bound. For $K_{2r+1}$, restrict a coloring of $K_{2r+2}$; conversely each matching has at most $r$ edges, so at least $\dfrac{1}{r}\binom{2r+1}{2}=2r+1$ colors are necessary.
+form a perfect matching (indices modulo $2r-1$). These matchings partition the edges: each finite pair has a unique midpoint modulo the odd integer $2r-1$. This gives $2r-1$ colors, which is optimal by the degree bound. For $K_{2r+1}$, restrict a coloring of $K_{2r+2}$. Conversely each matching has at most $r$ edges, so
+\[
+\chi'(K_{2r+1})\ge\frac{1}{r}\binom{2r+1}{2}=2r+1.
+\]
+Together these give the stated value.
 \end{formula}
 
-\courseunit{Chromatic Polynomials}
 \begin{notation}
 For each $k\in\Nzero$, let $c_G(k)$ count the proper vertex colorings of a simple graph $G$ with colors in $[k]$. Colors are labeled and need not all be used. We first establish two counting recurrences and then show that $c_G$ is represented by a polynomial.
 \end{notation}
@@ -569,7 +577,7 @@ For fixed $k\ge3$, deciding $k$-colorability is NP-complete; computing the chrom
 \end{remark}
 
 \begin{definition}[Edge Addition, Identification and Contraction]
-For nonadjacent vertices $x, y$, $G+xy$ adds the edge $xy$, and $G_{x=y}$ identifies $x, y$ as one vertex, merging duplicate edges. For $e=xy\in E(G)$, $G/e$ contracts $e$, identifying its endpoints and discarding loops and merging parallel edges for simple graphs. If $S$ is a vertex set, its contraction $G/S$ replaces $S$ by one vertex adjacent to each vertex of $N_G(S)$. Contraction of a connected vertex set preserves planarity when applied to a plane embedding.
+For nonadjacent vertices $x, y$, $G_{x=y}$ identifies $x, y$ as one vertex, merging duplicate edges; recall that $G+xy$ instead adds the edge $xy$. For $e=xy\in E(G)$, $G/e$ contracts $e$, identifying its endpoints and discarding loops and merging parallel edges for simple graphs. If $\varnothing\ne S\subseteq V(G)$, its contraction $G/S$ replaces $S$ by one vertex adjacent to each vertex of $N_G(S)$. Contraction of a connected vertex set preserves planarity when applied to a plane embedding.
 \graphfigure{EdgeContraction}
 \end{definition}
 
@@ -638,7 +646,7 @@ By polynomial equality this gives
 \[
 P_{C_4}(z)=z(z-1)^2+z(z-1)(z-2)^2.
 \]
-For $C_5$, vertices $1,3,4$ either have three distinct colors, or the color at vertex $1$ also occurs at exactly one of vertices $3,4$.
+For $C_5$, vertices $1, 3, 4$ either have three distinct colors, or the color at vertex $1$ also occurs at exactly one of vertices $3, 4$.
 \begin{coursetable}{@{}lYY@{}}
 \toprule
 Case & Choices for $1, 3, 4$ & Choices for $2, 5$\\
@@ -648,7 +656,7 @@ $1, 3$ equal & $z(z-1)$ & $(z-1)(z-2)$\\
 $1, 4$ equal & $z(z-1)$ & $(z-2)(z-1)$\\
 \bottomrule
 \end{coursetable}
-The cases are disjoint and exhaustive because vertices $3,4$ are adjacent. Thus
+The cases are disjoint and exhaustive because vertices $3, 4$ are adjacent. Thus
 \[
 P_{C_5}(z)=z(z-1)(z-2)^3+2z(z-1)^2(z-2).
 \]
@@ -698,7 +706,6 @@ A sequence of nonnegative numbers $(a_i)$ is log-concave if $a_i^2\ge a_{i-1}a_{
 \end{remark}
 
 % Lectures 14 and 15: plane graphs, Euler, duality and coloring.
-\courseunit{Planar Graphs}
 \begin{definition}[Planar and Plane Graphs]
 A planar graph admits a drawing in the plane in which edges meet only at common endpoints. Such a drawing is a planar embedding, and a graph equipped with one is a plane graph. A particular drawing with crossed edges does not prove that the abstract graph is nonplanar.
 
@@ -715,7 +722,7 @@ For a connected plane graph,
 If $G$ is a tree, then $m=n-1$. A one-vertex tree has a single face; successively attaching a leaf does not divide a face, so every plane tree has one face. Hence $n-m+f=2$.
 Otherwise take an edge $e$ on a cycle. The cycle separates its inside from its outside, so the two sides of $e$ belong to distinct faces. Deleting $e$ preserves connectivity by Proposition~\ref{prop:bridge} and merges those faces. Consequently,
 \[
-(n, m, f)\longmapsto(n, m-1, f-1).
+(n, m, f)\mapsto(n, m-1, f-1).
 \]
 Thus $n-m+f$ is invariant. Repeat until a spanning tree remains, for which the invariant equals two.
 \end{majorproof}
@@ -784,7 +791,7 @@ Apply the appropriate necessary bound for planarity:
 \[
 \begin{aligned}
 K_5:\ &m=10>3(5)-6=9,\\
-K_{3,3}:\ &m=9>2(6)-4=8.
+K_{3, 3}:\ &m=9>2(6)-4=8.
 \end{aligned}
 \]
 The latter uses bipartiteness.
@@ -799,13 +806,14 @@ Subdividing an edge $uv$ replaces it by a path $uwv$ through a new vertex $w$ of
 \begin{theorem}[Kuratowski's Theorem]
 A finite graph is planar if and only if it contains no subgraph that is a subdivision of $K_5$ or $K_{3, 3}$.
 \end{theorem}
-\begin{proof}[Proof of necessity]
-Every subgraph of a planar graph is planar. If a subdivision of $K_5$ or $K_{3, 3}$ were planar, smoothing its subdivision vertices in the embedding would give a planar embedding of the original graph, a contradiction. The converse is stated without proof.
-\end{proof}
+\begin{sketch}
+Necessity: every subgraph of a planar graph is planar. If a subdivision of $K_5$ or $K_{3, 3}$ were planar, smoothing its subdivision vertices in the embedding would give a planar embedding of the original graph, a contradiction. The converse is stated without proof.
+\end{sketch}
 \begin{remark}
 For a nonplanarity proof using Kuratowski's theorem, exhibit the forbidden subdivision, not merely a set of vertices. Extra edges can be removed in forming the subgraph.
 \end{remark}
 
+\Needspace{10\baselineskip}
 \begin{example}[Finding a Forbidden Subdivision]
 In the graph below, delete the edge $ab$. Vertices $a, b$ then have degree two; smooth them to recover $K_5$. Thus the displayed graph contains a subdivision of $K_5$ and is nonplanar by Kuratowski's theorem. Notice that smoothing $a, b$ before deleting the extra edge is not valid.
 \graphfigure{ForbiddenSubdivision}
@@ -838,7 +846,7 @@ For $k\in\Nzero$, a graph is \emph{$k$-degenerate} if every nonempty subgraph ha
 \[
 \operatorname{degeneracy}(G)=\max_{\varnothing\ne S\subseteq V(G)}\delta(G[S]),
 \]
-so $\delta(G)\le\operatorname{degeneracy}(G)\le\Delta(G)$. It suffices to check induced subgraphs because removing edges cannot increase degree. The order-zero graph has degeneracy $0$.
+so $\delta(G)\le\operatorname{degeneracy}(G)\le\Delta(G)$. It suffices to check induced subgraphs because removing edges cannot increase degree. For the empty auxiliary graph, the degeneracy is $0$.
 \end{definition}
 
 
@@ -856,7 +864,7 @@ Writing $k=\max_i d_i$, any nonempty induced subgraph has a first vertex in the 
 Every $k$-degenerate graph satisfies $\chi(G)\le k+1$.
 \end{theorem}
 \begin{proof}
-The order-zero case is immediate. Otherwise, use the minimum-degree removal order from the preceding algorithm. Greedily color in its reverse order $v_n, \dots, v_1$. When $v_i$ is colored, at most $k$ of its neighbors are already colored, so one of $k+1$ colors is available.
+Use the minimum-degree removal order from the preceding algorithm. Greedily color in its reverse order $v_n, \dots, v_1$. When $v_i$ is colored, at most $k$ of its neighbors are already colored, so one of $k+1$ colors is available.
 \end{proof}
 \begin{example}[Degeneracy Ordering and Coloring]
 In the following seven-vertex graph, remove vertices in the order $v_1, \dots, v_7$. The deletion degrees and a greedy coloring in reverse order are

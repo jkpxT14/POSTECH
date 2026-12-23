@@ -1,12 +1,12 @@
 \section{Enumerative Combinatorics}
 % Source: Lecture 1-2, pp. 2--4. The generalized form is named Pigeonhole Principle.
-\courseunit{Counting Principles}
 \begin{theorem}[Pigeonhole Principle]\label{thm:pigeonhole}
 If $N$ objects are distributed among $k\ge1$ boxes, at least one box contains at least $\lceil N/k\rceil$ objects. In particular, distributing $k+1$ objects among $k$ boxes puts at least two objects in one box. The least number guaranteeing $r$ objects in some box is $k(r-1)+1$ ($r\ge1$).
 \end{theorem}
 \begin{proof}
 If every box contained fewer than $\lceil N/k\rceil$ objects, each would contain at most $\lceil N/k\rceil-1<N/k$ objects. The total would then be less than $N$, a contradiction. The threshold follows by requiring $\lceil N/k\rceil\ge r$; placing $r-1$ objects in each box shows sharpness.
 \end{proof}
+If a finite set has $M$ objects outside one specified class, selecting $M+r$ distinct objects guarantees at least $r$ objects from that class, provided it contains at least $r$ objects. This threshold is sharp: one may select all $M$ outside objects and $r-1$ in the class. In contrast, $k(r-1)+1$ is the threshold for some class among $k$ classes.
 
 % Lecture 1-2, pp. 7--9.
 \begin{proposition}[Divisibility Among Integers]
@@ -91,10 +91,10 @@ For $\pi\in S_n$, the symbol $\pi(i)$ denotes the image of $i$. Its \emph{two-li
 \[
 \pi=\begin{pmatrix}1&2&\cdots&n\\\pi(1)&\pi(2)&\cdots&\pi(n)\end{pmatrix}.
 \]
-The composition $\sigma\circ\pi$ sends $i$ to $\sigma(\pi(i))$, so the rightmost map acts first. The identity $\id_{[n]}$ fixes every element, and $\pi^{-1}$ denotes the inverse permutation. The cycle $(i_1\,i_2\,\dots\,i_\ell)$ sends $i_j$ to $i_{j+1}$ for $1\le j<\ell$, sends $i_\ell$ to $i_1$, and fixes all elements not listed. A fixed point is a cycle of length one.
+The composition $\sigma\circ\pi$ sends $i$ to $\sigma(\pi(i))$, so the rightmost map acts first. The identity $\id_{[n]}$ fixes every element, and $\pi^{-1}$ denotes the inverse permutation. The cycle $(i_1\, i_2\,\dots\, i_\ell)$ sends $i_j$ to $i_{j+1}$ for $1\le j<\ell$, sends $i_\ell$ to $i_1$, and fixes all elements not listed. A fixed point is a cycle of length one.
 \end{notation}
 \begin{proposition}[Disjoint-Cycle Decomposition]
-Every permutation of $[n]$ is a product of disjoint cycles, unique up to the order of the cycles and cyclic rotation of the entries within each cycle.
+Every permutation of $[n]$ is a product of disjoint cycles, unique up to the order of the cycles and cyclic rotation of the entries within each cycle when fixed points are included as one-cycles.
 \end{proposition}
 \begin{proof}
 For any $i\in[n]$, the sequence $i, \pi(i), \pi^2(i), \dots$ eventually repeats because $[n]$ is finite. Injectivity forces the first repeated element to be $i$, producing a cycle. Repeating this construction on unused elements partitions $[n]$ into disjoint cycles. The cycles are exactly the orbits of $\pi$, so their underlying sets are unique, and the entries in each cycle are determined up to cyclic rotation.
@@ -102,16 +102,18 @@ For any $i\in[n]$, the sequence $i, \pi(i), \pi^2(i), \dots$ eventually repeats 
 
 The composition of permutations is associative with the identity as its neutral element. For a cycle,
 \[
-(i_1\,i_2\,\dots\,i_\ell)^{-1}=(i_\ell\,\dots\,i_2\,i_1).
+(i_1\, i_2\,\dots\, i_\ell)^{-1}=(i_\ell\,\dots\, i_2\, i_1).
 \]
-Composition is not commutative in general: $(1\,2)(2\,3)=(1\,2\,3)$, whereas $(2\,3)(1\,2)=(1\,3\,2)$.
+Composition is not commutative in general: $(1\, 2)(2\, 3)=(1\, 2\, 3)$, whereas $(2\, 3)(1\, 2)=(1\, 3\, 2)$.
 
-\begin{example}[Gap Method]
-Arrange seven distinct men and then insert five distinct women so that no two women are consecutive. The men can be arranged in $7!$ ways; their arrangement has eight gaps (including both ends). Assign the women to five distinct gaps in $ {}_8P_5$ ways. The number is $7!\cdot{}_8P_5$.
-\end{example}
+For two disjoint classes of $m$ and $r$ distinct objects, the number of linear arrangements with no two objects of the second class consecutive is
+\[
+m!\binom{m+1}{r}r!\;(0\le r\le m+1).
+\]
+Arrange the first class, choose $r$ of its $m+1$ gaps, and order the objects of the second class. The count is zero if $r>m+1$.
 
 \begin{definition}[Combinations]
-An $r$-\emph{combination} of an $n$-element set is an $r$-element subset. Its number is denoted by $\displaystyle\binom nr$ (also ${}_nC_r$). We set $\binom nr=0$ when $r<0$ or $r>n$, for $n\in\Nzero$.
+An $r$-\emph{combination} of an $n$-element set is an $r$-element subset. Its number is denoted by $\binom nr$ (also ${}_nC_r$). We set $\binom nr=0$ when $r<0$ or $r>n$, for $n\in\Nzero$.
 \end{definition}
 \begin{proposition}[Number of Combinations]
 For $0\le r\le n$,
@@ -183,13 +185,7 @@ Substituting $(x, y)=(1, 1)$ and $(1, 2)$ in the Binomial Theorem gives
 Pascal's Triangle records the coefficients $\binom nk$ in row $n$, beginning and ending with $1$. Each interior entry is the sum of the two entries above it.
 \end{remark}
 
-\begin{example}[Full House]
-In a standard 52-card deck, a five-card hand with three cards of one rank and two of another is obtained by choosing the ranks in order and then the suits within each rank. There are
-\[
-13\binom43\cdot12\binom42=3744
-\]
-such hands.
-\end{example}
+When counting subsets in disjoint groups, multiply the counts of independent choices. If two groups play distinct roles (for instance, a triple and a pair), the group choices are ordered and no additional division by $2!$ is needed.
 
 \begin{definition}[Multinomial Coefficient]
 For $n_1, \dots, n_k\in\Nzero$ satisfying $n_1+\cdots+n_k=n$, the \emph{multinomial coefficient} is
@@ -236,7 +232,7 @@ For $n\ge1$ and $r\in\Nzero$, a combination with repetition is a multiset of car
 \begin{theorem}[Stars and Bars]\label{thm:starsbars}
 For $n\in\N$ and $r\in\Nzero$, the number of solutions to
 \[
-x_1+\cdots+x_n=r, \quad (x_1, \dots, x_n)\in\Nzero^n,
+x_1+\cdots+x_n=r\;((x_1, \dots, x_n)\in\Nzero^n),
 \]
 is
 \[
@@ -264,14 +260,13 @@ For $n$ types and $r$ selections, the four basic models are:
  & Without repetition & With repetition \\
 \midrule
 Ordered & $\displaystyle {}_nP_r$ & $n^r$ \\
-Unordered & $\displaystyle\binom nr$ & $\displaystyle\left(\!\binom nr\!\right)=\binom{n+r-1}{r}$ \\
+Unordered & $\binom nr$ & $\displaystyle\left(\!\binom nr\!\right)=\binom{n+r-1}{r}$ \\
 \bottomrule
 \end{coursetable}
 Here $n\ge1$ and $r\ge0$; without repetition the count is zero if $r>n$.
 \end{remark}
 
 % Source: Lecture 4-1, pp. 5--13, 14--15.
-\courseunit{Inclusion--Exclusion}
 \begin{theorem}[Inclusion--Exclusion Principle]\label{thm:ie}
 For finite sets $A_1, \dots, A_n$,
 \[
@@ -291,7 +286,7 @@ Equivalently, if $A_i\subseteq U$ for a finite universe $U$, then
 \[
 \left|U\setminus\bigcup_{i=1}^nA_i\right|=
 \sum_{I\subseteq[n]}(-1)^{|I|}\left|\bigcap_{i\in I}A_i\right|,
-\quad\bigcap_{i\in\varnothing}A_i=U.
+\qquad\bigcap_{i\in\varnothing}A_i=U.
 \]
 Write $S_j=\displaystyle\sum_{\substack{I\subseteq[n]\\|I|=j}}\left|\bigcap_{i\in I}A_i\right|$. Equivalently,
 \[
@@ -414,18 +409,17 @@ as required.
 \end{proof}
 
 % Source: Lecture 4-2, pp. 2--9 .
-\courseunit{Catalan, Stirling, and Bell Numbers}
 \begin{definition}[Catalan Numbers]
 The \emph{Catalan numbers} are
 \[
-C_n\coloneqq\frac1{n+1}\binom{2n}{n}, \quad n\in\Nzero.
+C_n\coloneqq\frac1{n+1}\binom{2n}{n}\;(n\in\Nzero).
 \]
 Thus $C_0=1$, $C_1=1$, $C_2=2$, $C_3=5$, and $C_4=14$.
 \end{definition}
 \begin{theorem}[Catalan Words]\label{thm:catalanwords}
 For $n\in\Nzero$, the number of words $a_1\cdots a_{2n}$ with $a_i\in\{-1, 1\}$, exactly $n$ entries of each sign, and
 \[
-\sum_{j=1}^i a_j\ge0\quad(1\le i\le 2n)
+\sum_{j=1}^i a_j\ge0\;(1\le i\le 2n)
 \]
 is $C_n$.
 \end{theorem}
@@ -465,7 +459,7 @@ Consider a nonnegative balanced $\pm1$ word of length $2n$. Let its first return
 
 % Source: Lecture 4-2, pp. 10--14.
 \begin{definition}[Stirling Numbers of the First Kind]
-Let $\displaystyle\stirone{n}{k}$ (also $c(n, k)$) be the number of permutations in $S_n$ whose disjoint-cycle decomposition has exactly $k$ cycles. This is the \emph{unsigned Stirling number of the first kind}. The \emph{signed Stirling number of the first kind} is
+Let $\stirone{n}{k}$ (also $c(n, k)$) be the number of permutations in $S_n$ whose disjoint-cycle decomposition has exactly $k$ cycles. This is the \emph{unsigned Stirling number of the first kind}. The \emph{signed Stirling number of the first kind} is
 \[
 s(n, k)\coloneqq(-1)^{n-k}\stirone{n}{k}.
 \]
@@ -520,7 +514,7 @@ For $1\le k\le n$ the coefficient of $x^k$ is $s(n-1, k-1)-(n-1)s(n-1, k)=s(n, k
 \end{proof}
 
 \begin{definition}[Stirling Numbers of the Second Kind]
-The \emph{Stirling number of the second kind} $\displaystyle\stirtwo{n}{k}$ (also $S(n, k)$) is the number of partitions of an $n$-element set into exactly $k$ nonempty, unlabeled blocks. Set
+The \emph{Stirling number of the second kind} $\stirtwo{n}{k}$ (also $S(n, k)$) is the number of partitions of an $n$-element set into exactly $k$ nonempty, unlabeled blocks. Set
 \[
 \begin{aligned}
 \stirtwo{0}{0}&=1,\\
@@ -618,11 +612,10 @@ For $n=0$, both sides equal $1$.
 \end{proof}
 
 % Source: Lectures 5 and 6, pp. 2--12. These files are identical.
-\courseunit{Recurrence Relations}
 \begin{definition}[Linear Homogeneous Recurrence Relation]
 A \emph{linear homogeneous recurrence relation of degree $k$ with constant coefficients} is
 \[
-a_n=c_1a_{n-1}+\cdots+c_ka_{n-k}, \quad n\ge k,
+a_n=c_1a_{n-1}+\cdots+c_ka_{n-k}\;(n\ge k),
 \]
 where $k\ge1$, $c_1, \dots, c_k\in\R$, and $c_k\ne0$. A \emph{solution} is a sequence satisfying the relation at every indicated index. We may also consider complex-valued solutions, with the same coefficients.
 \end{definition}
@@ -669,7 +662,7 @@ a_n=c_1a_{n-1}+c_2a_{n-2}\;(n\ge2)
 \]
 are precisely
 \[
-a_n=\alpha r_1^n+\beta r_2^n, \quad\alpha, \beta\in\C.
+a_n=\alpha r_1^n+\beta r_2^n\;(\alpha, \beta\in\C).
 \]
 For real initial values, the resulting sequence is real; nonreal roots occur in conjugate pairs.
 \end{theorem}
@@ -698,11 +691,12 @@ F_n=\frac{1}{\sqrt5}\left[
 \left(\frac{1-\sqrt5}{2}\right)^n\right].
 \]
 \end{example}
+The simple bound $F_n<2^n$ ($n\in\N$) also follows by two-step induction: $F_1=F_2=1$ and $F_{n+1}=F_n+F_{n-1}<2^n+2^{n-1}<2^{n+1}$ under the preceding two bounds.
 
 \begin{theorem}[Second-Order Recurrences with a Repeated Root]\label{thm:repeated2}
 Suppose $c_2\ne0$ and $r^2-c_1r-c_2=(r-r_0)^2$. Then all solutions of the associated second-order recurrence are
 \[
-a_n=(\alpha+\beta n)r_0^n, \quad\alpha, \beta\in\C.
+a_n=(\alpha+\beta n)r_0^n\;(\alpha, \beta\in\C).
 \]
 \end{theorem}
 \begin{proof}
@@ -737,7 +731,7 @@ a_n=(1+3n-2n^2)(-1)^n.
 \begin{definition}[Linear Nonhomogeneous Recurrence Relation]
 A \emph{linear nonhomogeneous recurrence relation of degree $k$ with constant coefficients} is
 \[
-a_n=c_1a_{n-1}+\cdots+c_ka_{n-k}+F(n), \quad n\ge k,
+a_n=c_1a_{n-1}+\cdots+c_ka_{n-k}+F(n)\;(n\ge k),
 \]
 where $c_1, \dots, c_k$ are constants, $c_k\ne0$, and $F$ is a prescribed function. The recurrence obtained by setting $F=0$ is the \emph{associated homogeneous recurrence}. A \emph{particular solution} is any one sequence satisfying the nonhomogeneous recurrence.
 \end{definition}
@@ -815,7 +809,7 @@ Substitute $b_{n-j}=f(n-j)a_{n-j}$ for $0\le j\le k$. The resulting relation has
 \begin{proposition}[First-Order Variable-Coefficient Recurrences]\label{prop:varfirst}
 Let
 \[
-a_{n+1}=f(n)a_n+g(n), \quad n\in\Nzero,
+a_{n+1}=f(n)a_n+g(n)\;(n\in\Nzero),
 \]
 where $a_0$ is given. With the convention that empty products equal $1$, the unique solution is
 \[
@@ -874,13 +868,12 @@ which gives the same $a_n=(2^n-1)/n$.
 \end{example}
 
 % Source: Lecture 7, pp. 2--3.
-\courseunit{Generating Functions}
 \begin{definition}[Ordinary Generating Function]
 For a sequence $(a_n)_{n\ge0}$ over $\R$ or $\C$, its \emph{ordinary generating function} (OGF) is the formal power series
 \[
 A(x)\coloneqq\sum_{n=0}^{\infty}a_nx^n.
 \]
-The notation $[x^n]A(x)$ denotes the coefficient $a_n$. Unless convergence is explicitly asserted, an identity of generating functions is an identity of formal power series, and does not require assigning a numerical value to $x$.
+The notation $[x^n]A(x)$ denotes the coefficient $a_n$. Unless convergence is explicitly asserted, an identity of generating functions is an identity of formal power series and does not require assigning a numerical value to $x$.
 \end{definition}
 \begin{proposition}[Ordinary Generating Function Operations]\label{prop:ogfops}
 Let $A(x)=\displaystyle\sum_{n\ge0}a_nx^n$ and $B(x)=\displaystyle\sum_{n\ge0}b_nx^n$. Then
@@ -924,7 +917,7 @@ The ratio test gives absolute convergence for $|x|<1$ unless the sum terminates.
 \[
 (1+x)F'(x)=\alpha F(x), \quad F(0)=1.
 \]
-It follows that $\frac{\mathrm{d}}{\mathrm{d}x}((1+x)^{-\alpha}F(x))=0$ for $|x|<1$, so $F(x)=(1+x)^\alpha$. The coefficient recurrence also determines the formal expansion without requiring convergence. Equivalently, the Maclaurin coefficients of $f(x)=(1+x)^\alpha$ are
+It follows that $\frac{\dd}{\dd x}\big((1+x)^{-\alpha}F(x)\big)=0$ for $|x|<1$, so $F(x)=(1+x)^\alpha$. The coefficient recurrence also determines the formal expansion without requiring convergence. Equivalently, the Maclaurin coefficients of $f(x)=(1+x)^\alpha$ are
 \[
 \frac{f^{(n)}(0)}{n!}
 =\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}
@@ -963,7 +956,11 @@ The first follows by multiplying the series by $1-x$; differentiate or replace $
 \begin{algorithm}[Solving Recurrences by Generating Functions]
 \begin{enumerate}[label=(\arabic*)]
 \item Let $A(x)=\sum_{n\ge0}a_nx^n$. Multiply the recurrence by $x^n$ and sum over the indices for which it holds.
-\item Reindex shifted sums, retaining the initial terms, to obtain an equation for $A(x)$.
+\item Reindex each shifted sum, retaining the initial terms. For $1\le j\le k$ and a recurrence valid for $n\ge k$,
+\[
+\sum_{n=k}^{\infty}a_{n-j}x^n=x^j\left(A(x)-\sum_{i=0}^{k-j-1}a_ix^i\right).
+\]
+An empty sum is zero.
 \item Solve for $A(x)$, expand it using known series or partial fractions, and extract $a_n=[x^n]A(x)$.
 \end{enumerate}
 \end{algorithm}
@@ -983,7 +980,7 @@ A(x)=\frac{2x}{(1-2x)(1-3x)}
 \]
 and $a_n=2(3^n-2^n)$. \end{example}
 \begin{example}[Nonhomogeneous Recurrence]
-Let $b_n=b_{n-1}+2b_{n-2}+2^n$ ($n\ge2$), $b_0=2$, $b_1=1$. With $B(x)=\sum_{n\ge0}b_nx^n$,
+Let $b_n=b_{n-1}+2b_{n-2}+2^n$ ($n\ge2$), $b_0=2$, $b_1=1$. Let $B(x)$ be the OGF of $(b_n)$. Then
 \[
 \begin{aligned}
 B(x)-2-x&=x(B(x)-2)+2x^2B(x)+\frac{1}{1-2x}-1-2x, \\
@@ -995,7 +992,10 @@ Partial fractions yield
 B(x)=-\frac{1}{9(1-2x)}+
 \frac{2}{3(1-2x)^2}+\frac{13}{9(1+x)}.
 \]
-Thus $b_n=-\frac19\, 2^n+\frac23(n+1)2^n+\frac{13}{9}(-1)^n$.
+Thus
+\[
+b_n=-\frac19\cdot2^n+\frac23(n+1)2^n+\frac{13}{9}(-1)^n.
+\]
 \end{example}
 \begin{theorem}[Catalan Generating Function]
 Let $C(x)=\sum_{n\ge0}C_nx^n$. Then
