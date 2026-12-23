@@ -1,78 +1,17 @@
 \begin{tikzpicture}[graph]
-\begin{scope}[shift={(0,0)}]
-\coordinate (v1) at (0.000,0.830);
-\coordinate (v2) at (0.830,0.000);
-\coordinate (v3) at (0.000,-0.830);
-\coordinate (v4) at (-0.830,-0.000);
-\draw[edge] (v1) -- (v2);
-\draw[edge] (v1) -- (v3);
-\draw[edge] (v1) -- (v4);
-\draw[edge] (v2) -- (v3);
-\draw[edge] (v2) -- (v4);
-\draw[edge] (v3) -- (v4);
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v1) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v2) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v3) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v4) {};
-\node[anchor=north] at (0,-1.280) {$G\cong H$};
+\begin{scope}
+\foreach \i/\x/\y in {1/-1.1/-1.1,2/1.1/-1.1,3/1.1/1.1,4/-1.1/1.1,5/-.55/-.55,6/.55/-.55,7/.55/.55,8/-.55/.55}
+  \node[vertex] (v\i) at (\x,\y) {};
+\foreach \u/\v in {1/2,2/3,3/4,4/1,5/6,6/7,7/8,8/5,1/5,2/6,3/7,4/8}
+  \draw[edge] (v\u)--(v\v);
+\node[below] at (0,-1.30) {Cube graph $Q_3$};
 \end{scope}
-\begin{scope}[shift={(3,0)}]
-\coordinate (v1) at (0.000,0.900);
-\coordinate (v2) at (-0.900,-0.550);
-\coordinate (v3) at (0.900,-0.550);
-\coordinate (v4) at (0.000,-0.100);
-\draw[edge] (v1) -- (v2);
-\draw[edge] (v1) -- (v3);
-\draw[edge] (v1) -- (v4);
-\draw[edge] (v2) -- (v3);
-\draw[edge] (v2) -- (v4);
-\draw[edge] (v3) -- (v4);
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v1) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v2) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v3) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v4) {};
-\node[anchor=north] at (0,-1.000) {$H$};
-\end{scope}
-\begin{scope}[shift={(6,0)}]
-\coordinate (v1) at (0.000,0.830);
-\coordinate (v2) at (0.719,0.415);
-\coordinate (v3) at (0.719,-0.415);
-\coordinate (v4) at (0.000,-0.830);
-\coordinate (v5) at (-0.719,-0.415);
-\coordinate (v6) at (-0.719,0.415);
-\draw[edge] (v1) -- (v2);
-\draw[edge] (v2) -- (v3);
-\draw[edge] (v3) -- (v4);
-\draw[edge] (v4) -- (v5);
-\draw[edge] (v5) -- (v6);
-\draw[edge] (v6) -- (v1);
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v1) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v2) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v3) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v4) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v5) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v6) {};
-\node[anchor=north] at (0,-1.280) {$C_6$};
-\end{scope}
-\begin{scope}[shift={(9.5,0)}]
-\coordinate (v1) at (-0.850,0.600);
-\coordinate (v2) at (-1.300,-0.200);
-\coordinate (v3) at (-0.400,-0.200);
-\coordinate (v4) at (0.850,0.600);
-\coordinate (v5) at (0.400,-0.200);
-\coordinate (v6) at (1.300,-0.200);
-\draw[edge] (v1) -- (v2);
-\draw[edge] (v2) -- (v3);
-\draw[edge] (v3) -- (v1);
-\draw[edge] (v4) -- (v5);
-\draw[edge] (v5) -- (v6);
-\draw[edge] (v6) -- (v4);
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v1) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v2) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v3) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v4) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v5) {};
-\node[vertex,fill=black,draw=black, line width=.3pt] at (v6) {};
-\node[anchor=north] at (0,-0.650) {$2C_3$};
+\begin{scope}[xshift=5cm]
+\foreach \i in {1,...,8}{
+  \node[vertex] (m\i) at ({45*(\i-1)+22.5}:1.2) {};
+}
+\foreach \u/\v in {1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/1,1/5,2/6,3/7,4/8}
+  \draw[edge] (m\u)--(m\v);
+\node[below] at (0,-1.30) {M\"obius ladder};
 \end{scope}
 \end{tikzpicture}
