@@ -1,0 +1,155 @@
+\documentclass[11pt, oneside]{article}
+
+\pdfminorversion=7
+\usepackage{QuizStyle}
+\usepackage{tikz}
+\tikzset{
+    quizvertex/.style={circle, fill=black, inner sep=1.9pt},
+    quizedge/.style={line width=0.58pt},
+    quizlabel/.style={font=\small, inner sep=1.5pt}
+}
+
+\hypersetup{
+    pdftitle={20261224 Quiz for MATH261 Discrete Mathematics},
+    pdfauthor={Jungwoo Kim},
+    pdfsubject={Homework 7 problems and solutions for MATH261 Discrete Mathematics},
+    pdfcreator={LaTeX}
+}
+
+\begin{document}
+
+\quiztitle{20261224 Quiz}
+
+\begin{problem}{1}
+Prove that the Petersen graph $G$ shown below is not planar.
+\begin{center}
+\begin{tikzpicture}
+    \foreach \i in {0, ..., 4}{
+        \coordinate (u\i) at ({90-72*\i}:1.65);
+        \coordinate (v\i) at ({90-72*\i}:0.81);
+    }
+    \foreach \i [evaluate=\i as \j using {int(mod(\i+1,5))},
+                    evaluate=\i as \k using {int(mod(\i+2,5))}] in {0, ..., 4}{
+        \draw[quizedge] (u\i)--(u\j);
+        \draw[quizedge] (v\i)--(v\k);
+        \draw[quizedge] (u\i)--(v\i);
+    }
+    \foreach \i in {0, ..., 4}{
+        \node[quizvertex] at (u\i) {};
+        \node[quizvertex] at (v\i) {};
+        \node[quizlabel] at ({90-72*\i}:1.94) {$u_\i$};
+    }
+    \node[quizlabel, left=2pt] at (v0) {$v_0$};
+    \node[quizlabel, above=2pt] at (v1) {$v_1$};
+    \node[quizlabel, right=2pt] at (v2) {$v_2$};
+    \node[quizlabel, left=2pt] at (v3) {$v_3$};
+    \node[quizlabel, above right=1pt] at (v4) {$v_4$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{solution}[1]
+We have $|V(G)|=10$ and $|E(G)|=15$. We first verify that its girth is $5$.
+
+A cycle lying entirely in the outer pentagon or inner pentagram has length $5$. A cycle meeting both must use a positive even number of the spokes $u_iv_i$. Since the spokes form a matching, a cycle with at least four spokes has length at least $8$. A cycle of length at most $4$ meeting both would therefore use exactly two spokes, $u_iv_i$ and $u_jv_j$, together with the edges $u_iu_j$ and $v_iv_j$. This is impossible: the first edge requires $j-i\equiv\pm1\pmod 5$, whereas the second requires $j-i\equiv\pm2\pmod 5$. Thus $g(G)=5$.
+
+Suppose $G$ is planar. The planar edge bound for a connected graph of girth $g\geq3$ gives
+\[
+    |E(G)|\leq\frac{g}{g-2}\bigl(|V(G)|-2\bigr)
+    =\frac{5}{3}(10-2)=\frac{40}{3}<15.
+\]
+This contradicts $|E(G)|=15$. Hence the Petersen graph is not planar.
+\end{solution}
+
+\begin{solution}[2]
+Delete $u_0$. In the resulting graph, the vertices $u_1$, $u_4$, and $v_0$ have degree $2$. Suppressing them replaces the following paths by single edges:
+\[
+    (u_2, u_1, v_1),\quad
+    (u_3, u_4, v_4),\quad
+    (v_2, v_0, v_3).
+\]
+The resulting graph is $K_{3, 3}$ with parts
+\[
+    \{u_2, v_3, v_4\},\quad \{u_3, v_1, v_2\}.
+\]
+Indeed, every vertex in the first part is adjacent to each vertex in the second part, and there are no edges within either part. Thus $G-u_0$ is a subdivision of $K_{3, 3}$. By Kuratowski's Theorem, the Petersen graph is not planar.
+\end{solution}
+
+\begin{problem}{2}
+Is the following graph $G$ planar? Justify your answer.
+\begin{center}
+\begin{tikzpicture}
+    % The outer hexagon and the inner tree retain the original adjacencies.
+    \coordinate (a) at (120:1.63);
+    \coordinate (b) at (60:1.63);
+    \coordinate (c) at (0:1.63);
+    \coordinate (d) at (-60:1.63);
+    \coordinate (e) at (-120:1.63);
+    \coordinate (f) at (180:1.63);
+    \coordinate (g) at (-0.69, 0.38);
+    \coordinate (h) at (0.69, 0.38);
+    \coordinate (i) at (0, 0);
+    \coordinate (j) at (0, -0.76);
+    \draw[quizedge] (a)--(b)--(c)--(d)--(e)--(f)--cycle;
+    \draw[quizedge] (a)--(h)--(d) (b)--(g)--(e)
+        (g)--(i)--(h) (i)--(j) (f)--(j)--(c);
+    \foreach \v in {a, b, c, d, e, f, g, h, i, j}{
+        \node[quizvertex] at (\v) {};
+    }
+    \node[quizlabel, above left] at (a) {$a$};
+    \node[quizlabel, above right] at (b) {$b$};
+    \node[quizlabel, right=2pt] at (c) {$c$};
+    \node[quizlabel, below right] at (d) {$d$};
+    \node[quizlabel, below left] at (e) {$e$};
+    \node[quizlabel, left=2pt] at (f) {$f$};
+    \node[quizlabel, left=2pt] at (g) {$g$};
+    \node[quizlabel, right=2pt] at (h) {$h$};
+    \node[quizlabel, right=3pt] at (i) {$i$};
+    \node[quizlabel, below=2pt] at (j) {$j$};
+\end{tikzpicture}
+\end{center}
+\end{problem}
+
+\begin{solution}
+The graph is isomorphic to the Petersen graph in Problem~1. Consider the two disjoint cycles
+\[
+    (a, b, c, d, h, a)\;\text{and}\;
+    (f, j, i, g, e, f).
+\]
+The five remaining edges are $af$, $bg$, $cj$, $de$, and $hi$. The following correspondence maps the outer cycle, inner cycle, and spokes of the Petersen graph to these edges and cycles of $G$:
+\begin{center}
+\begin{tabular}{l*{5}{c}}
+\toprule
+Petersen graph & $u_0$ & $u_1$ & $u_2$ & $u_3$ & $u_4$ \\
+$G$ & $a$ & $b$ & $c$ & $d$ & $h$ \\
+\midrule
+Petersen graph & $v_0$ & $v_1$ & $v_2$ & $v_3$ & $v_4$ \\
+$G$ & $f$ & $g$ & $j$ & $e$ & $i$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, the inner edges $v_iv_{i+2}$ (indices modulo $5$) map to the second cycle above. This is an isomorphism, so by Problem~1, $G$ is not planar.
+\end{solution}
+
+\begin{problem}{3}
+Let $G$ be a simple connected graph with $|V(G)|\geq11$. Prove that either $G$ or its complement $\overline{G}$ is nonplanar.
+\end{problem}
+
+\begin{solution}
+Let $n=|V(G)|\geq11$. Since every pair of distinct vertices is an edge of exactly one of $G$ and $\overline{G}$,
+\[
+    |E(G)|+|E(\overline{G})|=\binom{n}{2}.
+\]
+Suppose both graphs are planar. For any simple planar graph on $n\geq3$ vertices, the number of edges is at most $3n-6$ (the bound also holds when the graph is disconnected, by adding edges between its components in a planar drawing). Applying this bound to both graphs gives
+\[
+    \binom{n}{2}\leq 2(3n-6)=6n-12.
+\]
+But for $n\geq11$,
+\[
+    \binom{n}{2}-(6n-12)
+    =\frac{(n-11)(n-2)}{2}+1>0,
+\]
+a contradiction. Therefore at least one of $G$ and $\overline{G}$ is nonplanar.
+\end{solution}
+
+\end{document}

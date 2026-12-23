@@ -1,5 +1,6 @@
 \section{Enumerative Combinatorics}
 % Source: Lecture 1-2, pp. 2--4. The generalized form is named Pigeonhole Principle.
+\courseunit{Counting Principles}
 \begin{theorem}[Pigeonhole Principle]\label{thm:pigeonhole}
 If $N$ objects are distributed among $k\ge1$ boxes, at least one box contains at least $\lceil N/k\rceil$ objects. In particular, distributing $k+1$ objects among $k$ boxes puts at least two objects in one box. The least number guaranteeing $r$ objects in some box is $k(r-1)+1$ ($r\ge1$).
 \end{theorem}
@@ -26,7 +27,7 @@ For each index $i$, let $p_i$ and $q_i$ be the lengths of the longest increasing
 
 % Source: Lecture 1-2, pp. 22--23.
 \begin{definition}[Sunflower]
-A family of distinct sets $A_1, \ldots, A_r$ is a \emph{sunflower} with $r$ petals if a set $K$ exists such that $A_i\cap A_j=K$ for every $i\ne j$. The set $K$ is the \emph{core}; the sets $A_i\setminus K$ are pairwise disjoint, nonempty \emph{petals}. For one petal choose $K=\varnothing$ and require $A_1\ne\varnothing$. In a $k$-uniform family every member has cardinality $k$.
+A family of distinct sets $A_1, \dots, A_r$ is a \emph{sunflower} with $r$ petals if a set $K$ exists such that $A_i\cap A_j=K$ for every $i\ne j$. The set $K$ is the \emph{core}; the sets $A_i\setminus K$ are pairwise disjoint, nonempty \emph{petals}. For one petal choose $K=\varnothing$ and require $A_1\ne\varnothing$. In a $k$-uniform family every member has cardinality $k$.
 \end{definition}
 \begin{lemma}[Sunflower Lemma]\label{lem:sunflower}
 Let $k, r\in\N$ and let $\mathcal F$ be a finite family of distinct sets, each containing exactly $k$ elements. If
@@ -38,7 +39,7 @@ then $\mathcal F$ contains a sunflower with $r$ petals.
 \begin{proof}
 Induct on $k$. For $k=1$, more than $r-1$ distinct singleton sets have pairwise empty intersections, so any $r$ form a sunflower. The case $r=1$ is immediate for every $k$: the inequality guarantees $\mathcal F\ne\varnothing$.
 
-Assume $k\ge2$ and $r\ge2$, and take a maximal pairwise disjoint subfamily $\{F_1, \ldots, F_t\}\subseteq\mathcal F$. If $t\ge r$, its first $r$ members form a sunflower with empty core. Otherwise $t\le r-1$. Put $U=F_1\cup\cdots\cup F_t$, so $|U|\le k(r-1)$. Maximality implies that every $F\in\mathcal F$ meets $U$. Counting pairs $(u, F)$ with $u\in U\cap F$ shows that some $u\in U$ belongs to at least
+Assume $k\ge2$ and $r\ge2$, and take a maximal pairwise disjoint subfamily $\{F_1, \dots, F_t\}\subseteq\mathcal F$. If $t\ge r$, its first $r$ members form a sunflower with empty core. Otherwise $t\le r-1$. Put $U=F_1\cup\cdots\cup F_t$, so $|U|\le k(r-1)$. Maximality implies that every $F\in\mathcal F$ meets $U$. Counting pairs $(u, F)$ with $u\in U\cap F$ shows that some $u\in U$ belongs to at least
 \[
 \frac{|\mathcal F|}{|U|}>\frac{k!(r-1)^k}{k(r-1)}=(k-1)!(r-1)^{k-1}
 \]
@@ -51,10 +52,10 @@ For pairwise disjoint finite sets $A_1, \dots, A_k$,
 \[
 \left|\bigcup_{i=1}^k A_i\right|=\sum_{i=1}^k|A_i|.
 \]
-If a construction has $m_i$ choices at stage $i$, for every feasible sequence of earlier choices, its total number of outcomes is $\prod_{i=1}^k m_i$. These are the addition and multiplication principles, respectively.
+If a construction has $m_i$ choices at stage $i$, for every feasible sequence of earlier choices, its number of feasible sequences of choices is $\displaystyle\prod_{i=1}^k m_i$. This counts the constructed objects if each object is obtained by exactly one such sequence. These are the addition and multiplication principles, respectively.
 \end{theorem}
 \begin{proof}
-Each element of a disjoint union is counted once. The multiplication principle follows by multiplying the number of choices at each successive stage.
+Each element of a disjoint union is counted once. The multiplication principle follows by multiplying the number of choices at each successive stage. If different choice sequences give the same object, their multiplicities must instead be accounted for.
 \end{proof}
 
 \begin{definition}[Ordered Selections and Permutations]
@@ -90,27 +91,27 @@ For $\pi\in S_n$, the symbol $\pi(i)$ denotes the image of $i$. Its \emph{two-li
 \[
 \pi=\begin{pmatrix}1&2&\cdots&n\\\pi(1)&\pi(2)&\cdots&\pi(n)\end{pmatrix}.
 \]
-The composition $\sigma\circ\pi$ sends $i$ to $\sigma(\pi(i))$, so the rightmost map acts first. The identity $\id_{[n]}$ fixes every element, and $\pi^{-1}$ denotes the inverse permutation. The cycle $(i_1\ i_2\ \cdots\ i_\ell)$ sends $i_j$ to $i_{j+1}$ for $1\le j<\ell$, sends $i_\ell$ to $i_1$, and fixes all elements not listed. A fixed point is a cycle of length one.
+The composition $\sigma\circ\pi$ sends $i$ to $\sigma(\pi(i))$, so the rightmost map acts first. The identity $\id_{[n]}$ fixes every element, and $\pi^{-1}$ denotes the inverse permutation. The cycle $(i_1\,i_2\,\dots\,i_\ell)$ sends $i_j$ to $i_{j+1}$ for $1\le j<\ell$, sends $i_\ell$ to $i_1$, and fixes all elements not listed. A fixed point is a cycle of length one.
 \end{notation}
 \begin{proposition}[Disjoint-Cycle Decomposition]
 Every permutation of $[n]$ is a product of disjoint cycles, unique up to the order of the cycles and cyclic rotation of the entries within each cycle.
 \end{proposition}
 \begin{proof}
-For any $i\in[n]$, the sequence $i, \pi(i), \pi^2(i), \ldots$ eventually repeats because $[n]$ is finite. Injectivity forces the first repeated element to be $i$, producing a cycle. Repeating this construction on unused elements partitions $[n]$ into disjoint cycles. The cycles are exactly the orbits of $\pi$, so their underlying sets are unique, and the entries in each cycle are determined up to cyclic rotation.
+For any $i\in[n]$, the sequence $i, \pi(i), \pi^2(i), \dots$ eventually repeats because $[n]$ is finite. Injectivity forces the first repeated element to be $i$, producing a cycle. Repeating this construction on unused elements partitions $[n]$ into disjoint cycles. The cycles are exactly the orbits of $\pi$, so their underlying sets are unique, and the entries in each cycle are determined up to cyclic rotation.
 \end{proof}
 
 The composition of permutations is associative with the identity as its neutral element. For a cycle,
 \[
-(i_1\ i_2\ \cdots\ i_\ell)^{-1}=(i_\ell\ \cdots\ i_2\ i_1).
+(i_1\,i_2\,\dots\,i_\ell)^{-1}=(i_\ell\,\dots\,i_2\,i_1).
 \]
-Composition is not commutative in general: $(1\ 2)(2\ 3)=(1\ 2\ 3)$, whereas $(2\ 3)(1\ 2)=(1\ 3\ 2)$.
+Composition is not commutative in general: $(1\,2)(2\,3)=(1\,2\,3)$, whereas $(2\,3)(1\,2)=(1\,3\,2)$.
 
 \begin{example}[Gap Method]
 Arrange seven distinct men and then insert five distinct women so that no two women are consecutive. The men can be arranged in $7!$ ways; their arrangement has eight gaps (including both ends). Assign the women to five distinct gaps in $ {}_8P_5$ ways. The number is $7!\cdot{}_8P_5$.
 \end{example}
 
 \begin{definition}[Combinations]
-An $r$-\emph{combination} of an $n$-element set is an $r$-element subset. Its number is denoted by $\binom nr$ (also ${}_nC_r$). We set $\binom nr=0$ when $r<0$ or $r>n$, for $n\in\Nzero$.
+An $r$-\emph{combination} of an $n$-element set is an $r$-element subset. Its number is denoted by $\displaystyle\binom nr$ (also ${}_nC_r$). We set $\binom nr=0$ when $r<0$ or $r>n$, for $n\in\Nzero$.
 \end{definition}
 \begin{proposition}[Number of Combinations]
 For $0\le r\le n$,
@@ -119,7 +120,10 @@ For $0\le r\le n$,
 \]
 \end{proposition}
 \begin{proof}
-Each $r$-element subset has exactly $r!$ orderings. Thus the ${}_nP_r$ ordered selections are partitioned into groups of $r!$ according to their underlying subsets, and $\binom nr={}_nP_r/r!$.
+Each $r$-element subset has exactly $r!$ orderings. Thus the ${}_nP_r$ ordered selections are partitioned into groups of $r!$ according to their underlying subsets, and
+\[
+\binom nr=\frac{{}_nP_r}{r!}.
+\]
 \end{proof}
 
 \begin{proposition}[Pascal's Identity]\label{prop:pascal}
@@ -188,38 +192,38 @@ such hands.
 \end{example}
 
 \begin{definition}[Multinomial Coefficient]
-For $n_1, \ldots, n_k\in\Nzero$ satisfying $n_1+\cdots+n_k=n$, the \emph{multinomial coefficient} is
+For $n_1, \dots, n_k\in\Nzero$ satisfying $n_1+\cdots+n_k=n$, the \emph{multinomial coefficient} is
 \[
-\binom{n}{n_1, \ldots, n_k}\coloneqq\frac{n!}{n_1!\cdots n_k!}.
+\binom{n}{n_1, \dots, n_k}\coloneqq\frac{n!}{n_1!\cdots n_k!}.
 \]
 \end{definition}
 \begin{proposition}[Multinomial Counting Formula]
-The number of ways to distribute $n$ distinct objects into $k$ labeled groups of prescribed sizes $n_1, \ldots, n_k$ is $\displaystyle\binom{n}{n_1, \ldots, n_k}$. Equivalently, this counts arrangements of $n$ objects of $k$ types with multiplicities $n_1, \dots, n_k$: choose the positions assigned to each type.
+The number of ways to distribute $n$ distinct objects into $k$ labeled groups of prescribed sizes $n_1, \dots, n_k$ is $\displaystyle\binom{n}{n_1, \dots, n_k}$. Equivalently, this counts arrangements of $n$ objects of $k$ types with multiplicities $n_1, \dots, n_k$: choose the positions assigned to each type.
 \end{proposition}
 \begin{proof}
 Order all $n$ objects, then place the first $n_1$ in group one, the next $n_2$ in group two, and so on. Each assignment occurs exactly $n_1!\cdots n_k!$ times among the $n!$ orders, corresponding to reorderings within the groups.
 \end{proof}
 \begin{theorem}[Multinomial Theorem]\label{thm:multinomial}
-For $k\in\N$, $n\in\Nzero$, and commuting variables $x_1, \ldots, x_k$,
+For $k\in\N$, $n\in\Nzero$, and commuting variables $x_1, \dots, x_k$,
 \[
 (x_1+\cdots+x_k)^n=
-\sum_{\substack{n_1, \ldots, n_k\ge0\\n_1+\cdots+n_k=n}}
-\binom{n}{n_1, \ldots, n_k}\prod_{i=1}^k x_i^{n_i}.
+\sum_{\substack{n_1, \dots, n_k\ge0\\n_1+\cdots+n_k=n}}
+\binom{n}{n_1, \dots, n_k}\prod_{i=1}^k x_i^{n_i}.
 \]
 \end{theorem}
 \begin{proof}[Proof 1]
-Choose one term from each of the $n$ factors. The coefficient of $x_1^{n_1}\cdots x_k^{n_k}$ counts assignments of the factor positions to $k$ labeled groups of sizes $n_1, \ldots, n_k$, so it equals $\binom{n}{n_1, \ldots, n_k}$.
+Choose one term from each of the $n$ factors. The coefficient of $x_1^{n_1}\cdots x_k^{n_k}$ counts assignments of the factor positions to $k$ labeled groups of sizes $n_1, \dots, n_k$, so it equals $\binom{n}{n_1, \dots, n_k}$.
 \end{proof}
 \begin{proof}[Proof 2]
 Induct on $n$. The formula is immediate for $n=0$. Assuming it for $n$, multiply by $x_1+\cdots+x_k$. For $n_1+\cdots+n_k=n+1$, the coefficient of $x_1^{n_1}\cdots x_k^{n_k}$ in the resulting product is
 \[
 \begin{aligned}
 \sum_{\substack{1\le j\le k\\n_j\ge1}}
-\binom{n}{n_1, \ldots, n_j-1, \ldots, n_k}
+\binom{n}{n_1, \dots, n_j-1, \dots, n_k}
 &=\sum_{\substack{1\le j\le k\\n_j\ge1}}
 \frac{n!n_j}{n_1!\cdots n_k!}\\
 &=\frac{n!}{n_1!\cdots n_k!}\sum_{j=1}^k n_j
-=\binom{n+1}{n_1, \ldots, n_k}.
+=\binom{n+1}{n_1, \dots, n_k}.
 \end{aligned}
 \]
 Terms with $n_j=0$ contribute nothing, as reflected in the restricted sum. This proves the inductive step.
@@ -232,9 +236,13 @@ For $n\ge1$ and $r\in\Nzero$, a combination with repetition is a multiset of car
 \begin{theorem}[Stars and Bars]\label{thm:starsbars}
 For $n\in\N$ and $r\in\Nzero$, the number of solutions to
 \[
-x_1+\cdots+x_n=r, \quad (x_1, \ldots, x_n)\in\Nzero^n,
+x_1+\cdots+x_n=r, \quad (x_1, \dots, x_n)\in\Nzero^n,
 \]
-is $\binom{n+r-1}{n-1}=\binom{n+r-1}{r}$. It is also the number $\left(\!\binom nr\!\right)$ of $r$-combinations with repetition from $n$ types.
+is
+\[
+\binom{n+r-1}{n-1}=\binom{n+r-1}{r}.
+\]
+This also equals the number of $r$-combinations with repetition from $n$ types.
 \end{theorem}
 \begin{proof}
 Represent the solution by $x_1$ stars, a bar, $x_2$ stars, and so on, ending with $x_n$ stars. This gives a string of $r$ stars and $n-1$ bars. Conversely, the numbers of stars between consecutive bars recover the $x_i$ uniquely. Choosing the positions of the $n-1$ bars among $n+r-1$ positions gives the formula. Selecting $x_i$ objects of type $i$ is the same data as the solution vector.
@@ -263,8 +271,9 @@ Here $n\ge1$ and $r\ge0$; without repetition the count is zero if $r>n$.
 \end{remark}
 
 % Source: Lecture 4-1, pp. 5--13, 14--15.
+\courseunit{Inclusion--Exclusion}
 \begin{theorem}[Inclusion--Exclusion Principle]\label{thm:ie}
-For finite sets $A_1, \ldots, A_n$,
+For finite sets $A_1, \dots, A_n$,
 \[
 \left|\bigcup_{i=1}^n A_i\right|=
 \sum_{\varnothing\ne I\subseteq[n]}(-1)^{|I|+1}
@@ -313,7 +322,7 @@ The first sum represents subsets of indices not containing $n$, the middle term 
 \end{proof}
 
 \begin{proposition}[Number of Surjections]\label{prop:surj}
-Let $\Surj(A,B)$ denote the set of surjections $A\to B$. For $n\in\Nzero$ and $k\ge1$,
+Let $\Surj(A, B)$ denote the set of surjections $A\to B$. For $n\in\Nzero$ and $k\ge1$,
 \[
 |\Surj([n], [k])|=\sum_{j=0}^k(-1)^j\binom kj(k-j)^n.
 \]
@@ -326,12 +335,12 @@ For $k\ge1$, there are $k^n$ maps $[n]\to[k]$. Let $A_i$ be those maps whose ima
 \begin{definition}[Euler's Totient Function]
 For $n\in\N$, Euler's totient function is
 \[
-\varphi(n)\coloneqq|\{k\in[n]: \gcd(k, n)=1\}|.
+\varphi(n)\coloneqq|\{k\in[n]\mid \gcd(k, n)=1\}|.
 \]
 In particular, $\varphi(1)=1$.
 \end{definition}
 \begin{theorem}[Euler's Totient Formula]\label{thm:euler}
-If $n\in\N$ has distinct prime divisors $p_1, \ldots, p_t$, then
+If $n\in\N$ has distinct prime divisors $p_1, \dots, p_t$, then
 \[
 \varphi(n)=n\prod_{i=1}^t\left(1-\frac1{p_i}\right)
 =n\prod_{\substack{p\mid n\\p\text{ prime}}}\left(1-\frac1p\right).
@@ -339,7 +348,7 @@ If $n\in\N$ has distinct prime divisors $p_1, \ldots, p_t$, then
 The empty product for $n=1$ equals $1$.
 \end{theorem}
 \begin{proof}
-For $n\ge2$, an integer in $[n]$ fails to be coprime to $n$ precisely when it is divisible by at least one of $p_1, \ldots, p_t$. For a subset $I\subseteq[t]$, exactly $n/\displaystyle\prod_{i\in I}p_i$ integers in $[n]$ are divisible by all the primes indexed by $I$. By inclusion--exclusion, the number divisible by none is
+For $n\ge2$, an integer in $[n]$ fails to be coprime to $n$ precisely when it is divisible by at least one of $p_1, \dots, p_t$. For a subset $I\subseteq[t]$, exactly $n/\displaystyle\prod_{i\in I}p_i$ integers in $[n]$ are divisible by all the primes indexed by $I$. By inclusion--exclusion, the number divisible by none is
 \[
 \sum_{I\subseteq[t]}(-1)^{|I|}\frac{n}{\prod_{i\in I}p_i}
 =n\prod_{i=1}^t\left(1-\frac1{p_i}\right).
@@ -358,7 +367,7 @@ D_n=n!\sum_{j=0}^n\frac{(-1)^j}{j!}.
 \]
 \end{theorem}
 \begin{proof}
-For each $i\in[n]$, let $A_i=\{\pi\in S_n:\pi(i)=i\}$. If $I\subseteq[n]$ has cardinality $j$, fixing all elements of $I$ leaves $(n-j)!$ permutations. Inclusion--exclusion therefore gives
+For each $i\in[n]$, let $A_i=\{\pi\in S_n\mid \pi(i)=i\}$. If $I\subseteq[n]$ has cardinality $j$, fixing all elements of $I$ leaves $(n-j)!$ permutations. Inclusion--exclusion therefore gives
 \[
 D_n=\sum_{j=0}^n(-1)^j\binom nj(n-j)!
 =n!\sum_{j=0}^n\frac{(-1)^j}{j!}.
@@ -389,7 +398,7 @@ D_n&=nD_{n-1}+(-1)^n\\
 \]
 \end{proof}
 \begin{proof}[Proof 2]
-We first count derangements combinatorially. Fix $j=\pi(n)\ne n$; there are $n-1$ choices. \par\textbf{Case 1.} $\pi(j)=n$. The two-cycle $(n\ j)$ can be removed, leaving a derangement of the other $n-2$ elements. \par\textbf{Case 2.} $\pi(j)\ne n$. Delete $n$ from its cycle; this gives a derangement of $[n-1]$. Conversely, insert $n$ immediately before $j$ into the cycle containing $j$. This reconstructs the original permutation with $\pi(n)=j$ and $\pi(j)\ne n$. Hence, for $n\ge2$,
+We first count derangements combinatorially. Fix $j=\pi(n)\ne n$; there are $n-1$ choices. \par\textbf{Case 1.} $\pi(j)=n$.\par\noindent The two-cycle $(n\ j)$ can be removed, leaving a derangement of the other $n-2$ elements. \par\textbf{Case 2.} $\pi(j)\ne n$.\par\noindent Delete $n$ from its cycle; this gives a derangement of $[n-1]$. Conversely, insert $n$ immediately before $j$ into the cycle containing $j$. This reconstructs the original permutation with $\pi(n)=j$ and $\pi(j)\ne n$. Hence, for $n\ge2$,
 \[
 D_n=(n-1)(D_{n-1}+D_{n-2}).
 \]
@@ -405,6 +414,7 @@ as required.
 \end{proof}
 
 % Source: Lecture 4-2, pp. 2--9 .
+\courseunit{Catalan, Stirling, and Bell Numbers}
 \begin{definition}[Catalan Numbers]
 The \emph{Catalan numbers} are
 \[
@@ -455,11 +465,19 @@ Consider a nonnegative balanced $\pm1$ word of length $2n$. Let its first return
 
 % Source: Lecture 4-2, pp. 10--14.
 \begin{definition}[Stirling Numbers of the First Kind]
-Let $\stirone{n}{k}$ (also $c(n, k)$) be the number of permutations in $S_n$ whose disjoint-cycle decomposition has exactly $k$ cycles. This is the \emph{unsigned Stirling number of the first kind}. The \emph{signed Stirling number of the first kind} is
+Let $\displaystyle\stirone{n}{k}$ (also $c(n, k)$) be the number of permutations in $S_n$ whose disjoint-cycle decomposition has exactly $k$ cycles. This is the \emph{unsigned Stirling number of the first kind}. The \emph{signed Stirling number of the first kind} is
 \[
 s(n, k)\coloneqq(-1)^{n-k}\stirone{n}{k}.
 \]
-The initial and boundary values are $\stirone{0}{0}=s(0, 0)=1$, $\stirone{n}{0}=0$ for $n\ge1$, and $\stirone{n}{k}=0$ for $k<0$ or $k>n$. The signed values follow from $s(n, k)=(-1)^{n-k}\stirone{n}{k}$.
+The initial and boundary values are
+\[
+\begin{aligned}
+\stirone{0}{0}&=s(0, 0)=1,\\
+\stirone{n}{0}&=0\;(n\ge1),\\
+\stirone{n}{k}&=0\;(k<0\text{ or }k>n).
+\end{aligned}
+\]
+The signed values follow by multiplying by $(-1)^{n-k}$.
 \end{definition}
 \begin{proposition}[First-Kind Stirling Recurrences]\label{prop:stirlingfirst}
 For $n\ge1$ and $1\le k\le n$,
@@ -475,7 +493,12 @@ In a permutation of $[n]$ with $k$ cycles, either $n$ is a singleton cycle or it
 \end{proof}
 
 \begin{proposition}[First-Kind Stirling Special Values]
-For $n\ge1$, $\stirone{n}{n}=1$ and $\stirone{n}{1}=(n-1)!$; for $n\ge2$, $\stirone{n}{n-1}=\binom n2$.
+\[
+\begin{aligned}
+\stirone{n}{n}&=1, & \stirone{n}{1}&=(n-1)!\;(n\ge1),\\
+\stirone{n}{n-1}&=\binom n2 &&(n\ge2).
+\end{aligned}
+\]
 \end{proposition}
 \begin{proof}
 Only the identity permutation has $n$ cycles. An $n$-cycle can be written beginning with $1$, followed by any ordering of the remaining $n-1$ elements, yielding $(n-1)!$ permutations. To obtain $n-1$ cycles, exactly one pair of elements must form a transposition, while all other elements are fixed; there are $\binom n2$ choices.
@@ -497,14 +520,23 @@ For $1\le k\le n$ the coefficient of $x^k$ is $s(n-1, k-1)-(n-1)s(n-1, k)=s(n, k
 \end{proof}
 
 \begin{definition}[Stirling Numbers of the Second Kind]
-The \emph{Stirling number of the second kind} $\stirtwo{n}{k}$ (also $S(n, k)$) is the number of partitions of an $n$-element set into exactly $k$ nonempty, unlabeled blocks. We set
+The \emph{Stirling number of the second kind} $\displaystyle\stirtwo{n}{k}$ (also $S(n, k)$) is the number of partitions of an $n$-element set into exactly $k$ nonempty, unlabeled blocks. Set
 \[
-\stirtwo{0}{0}=1, \quad \stirtwo{n}{0}=0\ (n\ge1), \quad \stirtwo{n}{k}=0\;(k<0\text{ or }k>n).
+\begin{aligned}
+\stirtwo{0}{0}&=1,\\
+\stirtwo{n}{0}&=0\;(n\ge1),\\
+\stirtwo{n}{k}&=0\;(k<0\text{ or }k>n).
+\end{aligned}
 \]
-For $n\ge1$, $\stirtwo{n}{1}=\stirtwo{n}{n}=1$.
+For $n\ge1$,
+\[
+\stirtwo{n}{1}=\stirtwo{n}{n}=1.
+\]
 \end{definition}
 \begin{proposition}[Second-Kind Stirling Special Value]
-For $n\ge2$, $\stirtwo{n}{n-1}=\binom n2$.
+\[
+\stirtwo{n}{n-1}=\binom n2\;(n\ge2).
+\]
 \end{proposition}
 \begin{proof}
 A partition of $[n]$ into $n-1$ nonempty blocks consists of one two-element block and $n-2$ singleton blocks. Choosing the pair uniquely determines the partition.
@@ -519,7 +551,7 @@ For $n\ge1$ and $1\le k\le n$,
 Consider the block containing $n$. If it is the singleton $\{n\}$, the other $n-1$ elements form $k-1$ blocks. Otherwise, first partition $[n-1]$ into $k$ blocks and then insert $n$ into exactly one of these $k$ blocks. The two cases are disjoint and exhaustive.
 \end{proof}
 \begin{theorem}[Surjections and Stirling Numbers]\label{thm:surjstirling}
-For $n,k\in\Nzero$,
+For $n, k\in\Nzero$,
 \[
 |\Surj([n], [k])|=k!\stirtwo{n}{k}, \quad
 \stirtwo{n}{k}=\frac1{k!}\sum_{j=0}^{k}(-1)^j\binom kj(k-j)^n.
@@ -538,6 +570,10 @@ The two unsigned Stirling recurrences compare as follows.
 Objects & Permutations with $k$ cycles & Partitions into $k$ blocks \\
 New singleton & $\displaystyle\stirone{n-1}{k-1}$ & $\displaystyle\stirtwo{n-1}{k-1}$ \\
 Insert into existing structure & $\displaystyle(n-1)\stirone{n-1}{k}$ & $\displaystyle k\stirtwo{n-1}{k}$ \\
+\addlinespace
+$k=1$ ($n\ge1$) & $(n-1)!$ & $1$ \\
+$k=n$ & $1$ & $1$ \\
+$k=n-1$ ($n\ge2$) & $\displaystyle\binom n2$ & $\displaystyle\binom n2$ \\
 \bottomrule
 \end{coursetable}
 Insertion in a cycle specifies one of the $n-1$ existing elements; insertion into a block specifies one of the $k$ blocks.
@@ -582,12 +618,13 @@ For $n=0$, both sides equal $1$.
 \end{proof}
 
 % Source: Lectures 5 and 6, pp. 2--12. These files are identical.
+\courseunit{Recurrence Relations}
 \begin{definition}[Linear Homogeneous Recurrence Relation]
 A \emph{linear homogeneous recurrence relation of degree $k$ with constant coefficients} is
 \[
 a_n=c_1a_{n-1}+\cdots+c_ka_{n-k}, \quad n\ge k,
 \]
-where $k\ge1$, $c_1, \ldots, c_k\in\R$, and $c_k\ne0$. A \emph{solution} is a sequence satisfying the relation at every indicated index. We may also consider complex-valued solutions, with the same coefficients.
+where $k\ge1$, $c_1, \dots, c_k\in\R$, and $c_k\ne0$. A \emph{solution} is a sequence satisfying the relation at every indicated index. We may also consider complex-valued solutions, with the same coefficients.
 \end{definition}
 \begin{proposition}[Linearity of Homogeneous Solutions]\label{prop:linrec}
 If $(a_n)$ and $(b_n)$ solve the same linear homogeneous recurrence, then $(\alpha a_n+\beta b_n)$ also solves it for any scalars $\alpha, \beta$ in the underlying field.
@@ -600,10 +637,10 @@ For each $n\ge k$, multiply the recurrence for $a_n$ by $\alpha$, the recurrence
 \]
 \end{proof}
 \begin{proposition}[Existence and Uniqueness from Initial Values]\label{prop:unique}
-For any prescribed $a_0, \ldots, a_{k-1}$, a recurrence of degree $k$ as above determines exactly one sequence $(a_n)_{n\ge0}$.
+For any prescribed $a_0, \dots, a_{k-1}$, a recurrence of degree $k$ as above determines exactly one sequence $(a_n)_{n\ge0}$.
 \end{proposition}
 \begin{proof}
-For existence, compute $a_k$ from $a_0, \ldots, a_{k-1}$, and then calculate each subsequent term from the preceding $k$ values. For uniqueness, two solutions with the same initial values agree at indices $0, \ldots, k-1$; if their preceding $k$ terms agree, the recurrence forces their next terms to agree. Induction completes the argument.
+For existence, compute $a_k$ from $a_0, \dots, a_{k-1}$, and then calculate each subsequent term from the preceding $k$ values. For uniqueness, two solutions with the same initial values agree at indices $0, \dots, k-1$; if their preceding $k$ terms agree, the recurrence forces their next terms to agree. Induction completes the argument.
 \end{proof}
 
 \begin{definition}[Characteristic Equation]
@@ -679,7 +716,7 @@ By linearity, every displayed combination is a solution. To match arbitrary init
 
 
 \begin{theorem}[General Solution of a Constant-Coefficient Homogeneous Recurrence]\label{thm:generalrec}
-Let $p(r)=r^k-c_1r^{k-1}-\cdots-c_k$, where $c_k\ne0$. Suppose its distinct complex roots are $r_1, \ldots, r_t$ with multiplicities $m_1, \ldots, m_t$, so $m_1+\cdots+m_t=k$. The solutions of the recurrence are exactly
+Let $p(r)=r^k-c_1r^{k-1}-\cdots-c_k$, where $c_k\ne0$. Suppose its distinct complex roots are $r_1, \dots, r_t$ with multiplicities $m_1, \dots, m_t$, so $m_1+\cdots+m_t=k$. The solutions of the recurrence are exactly
 \[
 a_n=\sum_{i=1}^t P_i(n)r_i^n,
 \quad\deg P_i<m_i,
@@ -702,7 +739,7 @@ A \emph{linear nonhomogeneous recurrence relation of degree $k$ with constant co
 \[
 a_n=c_1a_{n-1}+\cdots+c_ka_{n-k}+F(n), \quad n\ge k,
 \]
-where $c_1, \ldots, c_k$ are constants, $c_k\ne0$, and $F$ is a prescribed function. The recurrence obtained by setting $F=0$ is the \emph{associated homogeneous recurrence}. A \emph{particular solution} is any one sequence satisfying the nonhomogeneous recurrence.
+where $c_1, \dots, c_k$ are constants, $c_k\ne0$, and $F$ is a prescribed function. The recurrence obtained by setting $F=0$ is the \emph{associated homogeneous recurrence}. A \emph{particular solution} is any one sequence satisfying the nonhomogeneous recurrence.
 \end{definition}
 \begin{theorem}[Homogeneous Plus Particular Solution]\label{thm:particular}
 If $a_n^{(p)}$ is a particular solution to a linear nonhomogeneous recurrence, then every solution is of the form
@@ -766,7 +803,7 @@ Suppose a recurrence can be written as
 \[
 f(n)a_n=\sum_{j=1}^kc_jf(n-j)a_{n-j}+F(n),
 \]
-where $c_1, \ldots, c_k$ are constants. Setting $b_n=f(n)a_n$ gives
+where $c_1, \dots, c_k$ are constants. Setting $b_n=f(n)a_n$ gives
 \[
 b_n=\sum_{j=1}^kc_jb_{n-j}+F(n).
 \]
@@ -821,7 +858,7 @@ For $a_0=0$ and
 \[
 a_n=\frac{2(n-1)}{n}a_{n-1}+\frac1n\;(n\ge1),
 \]
-put $b_n=na_n$. Then $b_0=0$ and $b_n=2b_{n-1}+1$, so $b_n=2^n-1$ and
+put $b_n=na_n$. Then $b_0=0$ and $b_n=2b_{n-1}+1$. Since $b_n+1=2(b_{n-1}+1)$, induction gives $b_n=2^n-1$. Hence
 \[
 a_n=\frac{2^n-1}{n}\;(n\ge1).
 \]
@@ -837,6 +874,7 @@ which gives the same $a_n=(2^n-1)/n$.
 \end{example}
 
 % Source: Lecture 7, pp. 2--3.
+\courseunit{Generating Functions}
 \begin{definition}[Ordinary Generating Function]
 For a sequence $(a_n)_{n\ge0}$ over $\R$ or $\C$, its \emph{ordinary generating function} (OGF) is the formal power series
 \[
@@ -856,7 +894,7 @@ A(x)B(x)&=\sum_{n\ge0}\left(\sum_{j=0}^na_jb_{n-j}\right)x^n.
 In particular, $[x^n](AB)=\displaystyle\sum_{j=0}^na_jb_{n-j}$ is the \emph{Cauchy product} formula.
 \end{proposition}
 \begin{proof}
-Formal differentiation gives $\displaystyle\sum_{n\ge1}na_nx^{n-1}$, and reindexing yields the first equality. Addition is coefficientwise. In the product, a monomial $x^n$ arises precisely by multiplying $a_jx^j$ by $b_{n-j}x^{n-j}$ for $j=0, \ldots, n$, proving the third equality. Each coefficient of a product involves only finitely many summands, so no convergence assumption is needed.
+Formal differentiation gives $\displaystyle\sum_{n\ge1}na_nx^{n-1}$, and reindexing yields the first equality. Addition is coefficientwise. In the product, a monomial $x^n$ arises precisely by multiplying $a_jx^j$ by $b_{n-j}x^{n-j}$ for $j=0, \dots, n$, proving the third equality. Each coefficient of a product involves only finitely many summands, so no convergence assumption is needed.
 \end{proof}
 
 % Source: Lecture 7, pp. 5--7.
@@ -890,7 +928,7 @@ It follows that $\frac{\mathrm{d}}{\mathrm{d}x}((1+x)^{-\alpha}F(x))=0$ for $|x|
 \[
 \frac{f^{(n)}(0)}{n!}
 =\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}
-=\binom{\alpha}{n}.
+=\binom{\alpha}{n}.\qedhere
 \]
 \end{proof}
 
@@ -990,7 +1028,7 @@ For a sequence $(a_n)_{n\ge0}$ over $\R$ or $\C$, its \emph{exponential generati
 Its coefficients recover the original sequence by $a_n=n![x^n]\widehat A(x)$. As for OGFs, formal power-series manipulations do not require convergence.
 \end{definition}
 \begin{proposition}[Exponential Generating Function Operations]\label{prop:egfops}
-Let $\widehat A(x)=\displaystyle\sum_{n\ge0}a_nx^n/n!$ and $\widehat B(x)=\displaystyle\sum_{n\ge0}b_nx^n/n!$. Then
+Let $\widehat A$ and $\widehat B$ be the EGFs of $(a_n)$ and $(b_n)$, respectively. Then
 \[
 \begin{aligned}
 \widehat A'(x)&=\sum_{n\ge0}a_{n+1}\frac{x^n}{n!}, \\
@@ -1011,6 +1049,21 @@ which gives the asserted EGF coefficient formula.
 
 
 % Lecture 7, pp. 18--25.
+\begin{remark}
+The generating functions encode the same sequence with different coefficient weights. For $n\in\Nzero$:
+\begin{coursetable}{@{}lYY@{}}
+\toprule
+ & OGF $A(x)$ & EGF $\widehat A(x)$ \\
+\midrule
+Definition & $\displaystyle\sum_{n=0}^{\infty}a_nx^n$ & $\displaystyle\sum_{n=0}^{\infty}a_n\frac{x^n}{n!}$ \\
+Recovery & $a_n=[x^n]A(x)$ & $a_n=n![x^n]\widehat A(x)$ \\
+Derivative sequence & $(n+1)a_{n+1}$ & $a_{n+1}$ \\
+Product sequence & $\displaystyle\sum_{j=0}^na_jb_{n-j}$ & $\displaystyle\sum_{j=0}^n\binom nj a_jb_{n-j}$ \\
+\bottomrule
+\end{coursetable}
+The EGF product includes a binomial coefficient because the coefficient of $x^n/n!$ includes $n!/(j!(n-j)!)$.
+\end{remark}
+
 \begin{formula}[Basic Exponential Generating Functions]
 \[
 \sum_{n=0}^{\infty}\frac{x^n}{n!}=e^x, \quad

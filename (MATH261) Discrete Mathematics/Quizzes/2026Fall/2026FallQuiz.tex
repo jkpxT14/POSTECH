@@ -2,6 +2,12 @@
 
 \pdfminorversion=7
 \usepackage{QuizStyle}
+\usepackage{tikz}
+\newcommand{\stirlingsecond}[2]{\genfrac{\{}{\}}{0pt}{}{#1}{#2}}
+\tikzset{
+    quizvertex/.style={circle, fill=black, inner sep=1.9pt},
+    quizedge/.style={line width=0.58pt}
+}
 
 \hypersetup{
     pdftitle={2026Fall Quiz for MATH261 Discrete Mathematics},
@@ -192,4 +198,124 @@ is a Hamiltonian cycle. Therefore $K_{n, m}$ is Hamiltonian if and only if $n=m$
 For the sufficiency, one may also use Dirac's Theorem: when $n=m\geq2$, the graph $K_{n, n}$ has $2n\geq4$ vertices and $\delta(K_{n, n})=n$, so it is Hamiltonian.
 \end{remark}
 
+\begin{problem}{5.1}
+Let $G_{a, b}$ consist of a cycle of length $a$ and a cycle of length $b$ sharing exactly one edge and its endpoints, where $a, b\geq3$. The graph $G_{3, 4}$ is shown below.
+\begin{center}
+\begin{tikzpicture}
+    \coordinate (u) at (0, 0.73);
+    \coordinate (v) at (0, -0.73);
+    \coordinate (w) at ({-sqrt(3)*0.73}, 0);
+    \coordinate (p) at (1.46, 0.73);
+    \coordinate (q) at (1.46, -0.73);
+    \draw[quizedge] (u)--(w)--(v)--(q)--(p)--(u)--(v);
+    \foreach \x in {u, v, w, p, q}{\node[quizvertex] at (\x) {};}
+\end{tikzpicture}
+\end{center}
+Find the number of spanning trees of $G_{a, b}$.
+\end{problem}
+
+\begin{solution}
+Let $G=G_{a, b}$ and let $e$ be the shared edge. The graph has $a+b-2$ vertices and $a+b-1$ edges, so a spanning tree is obtained by deleting exactly two edges. We count the spanning trees according to whether they contain $e$.
+
+\begin{case}{1}{$e$ is retained.}
+One edge other than $e$ must be deleted from each of the two cycles, since neither cycle may remain intact. Conversely, such deletions leave a connected graph: each cycle becomes a path, and the two paths still share $e$. There are $(a-1)(b-1)$ choices.
+\end{case}
+
+\begin{case}{2}{$e$ is deleted.}
+The graph $G-e$ is a cycle of length $a+b-2$. Deleting any one of its edges gives a spanning tree, so there are $a+b-2$ choices.
+\end{case}
+
+Adding the two counts gives the number of spanning trees:
+\[
+    (a-1)(b-1)+(a+b-2)=\boxed{ab-1}.\qedhere
+\]
+\end{solution}
+
+\begin{problem}{5.2}
+Let $E_n$ be the empty graph on $n$ vertices.
+\begin{problemsubparts}
+\item Show that $P_{E_n}(x)=x^n$.
+\item Show that
+\[
+    P_{E_n}(x)=\sum_{k=0}^{n}\stirlingsecond{n}{k}
+    x(x-1)\cdots(x-k+1),
+\]
+where $\stirlingsecond{n}{k}$ is the Stirling number of the second kind. The product is $1$ for $k=0$.
+\end{problemsubparts}
+\end{problem}
+
+\begin{solution}[1]
+\begin{problemsubparts}
+\item Since $E_n$ has no edges, each vertex can independently receive any of the $x$ available colors. Hence $P_{E_n}(x)=x^n$ for every positive integer $x$, and thus as a polynomial identity.
+\item Count the proper colorings of $E_n$ according to the number $k$ of distinct colors used. For an integer $x\geq n$, a coloring using exactly $k$ colors is determined by a partition of the vertices into $k$ nonempty color classes, followed by an assignment of distinct colors to those classes. There are $\stirlingsecond{n}{k}$ ways to choose the partition, and $x(x-1)\cdots(x-k+1)$ ways to assign the colors.
+    Summing their products over all possible values of $k$ gives
+    \[
+        P_{E_n}(x)=\sum_{k=0}^{n}\stirlingsecond{n}{k}
+        x(x-1)\cdots(x-k+1).
+    \]
+    Since the two sides agree for infinitely many integers $x$, the equality holds as a polynomial identity.\qedhere
+\end{problemsubparts}
+\end{solution}
+
+\begin{solution}[2]
+For (b), we can also use the recurrence for the Stirling numbers of the second kind from Lecture~4-2. Write
+\[
+    F_n(x)=\sum_{k=0}^n\stirlingsecond{n}{k}x^{\underline{k}},
+\]
+where $x^{\underline{k}}=x(x-1)\cdots(x-k+1)$, with $x^{\underline{0}}=1$. We have $F_0(x)=1$. The identity
+\[
+    x\cdot x^{\underline{k}}
+    =x^{\underline{k+1}}+kx^{\underline{k}}
+\]
+and the recurrence
+\[
+    \stirlingsecond{n+1}{k}
+    =k\stirlingsecond{n}{k}+\stirlingsecond{n}{k-1}
+\]
+give
+\[
+    \begin{aligned}
+    xF_n(x)
+    &=\sum_{k=0}^{n+1}
+      \left(k\stirlingsecond{n}{k}+\stirlingsecond{n}{k-1}\right)
+      x^{\underline{k}}\\
+    &=F_{n+1}(x),
+    \end{aligned}
+\]
+where the Stirling numbers outside their usual index range are zero. By induction, $F_n(x)=x^n$, which equals $P_{E_n}(x)$ by (a).
+\end{solution}
+
+\begin{problem}[Bonus]{5.3}
+Let $G$ be a connected graph with $n$ vertices and $m$ edges. Show that the number of simple cycles of $G$ is at most $2^{m-n+1}-1$. Deduce that $G$ is acyclic when $m=n-1$.
+\end{problem}
+
+\begin{solution}
+Choose a spanning tree $T$ of $G$ and put $F=E(G)\setminus E(T)$. Since $T$ has $n-1$ edges,
+\[
+    |F|=m-n+1.
+\]
+Every simple cycle $C$ contains an edge of $F$, because $T$ has no cycles. The key observation is that a simple cycle is uniquely determined by the set of its edges outside $T$.
+
+Suppose two simple cycles $C_1$ and $C_2$ have $E(C_1)\cap F=E(C_2)\cap F$. Their symmetric difference
+\[
+    D=E(C_1)\mathbin{\triangle}E(C_2)
+\]
+is contained in $E(T)$. Each vertex has even degree in the subgraph $(V(G), D)$, since the two cycles separately give each vertex degree $0$ or $2$, and common edges are removed twice. If $D$ were nonempty, this subgraph of the tree $T$ would be a nonempty forest with an edge and hence a vertex of degree $1$, a contradiction. Thus $D=\varnothing$ and $E(C_1)=E(C_2)$.
+
+Consequently the map
+\[
+    C\mapsto E(C)\cap F
+\]
+from simple cycles (regarded as edge sets) to nonempty subsets of $F$ is injective. The number of simple cycles is therefore at most
+\[
+    2^{|F|}-1=2^{m-n+1}-1.
+\]
+In particular, if $m=n-1$, the bound is $0$, so $G$ is acyclic.
+\end{solution}
+
+\begin{remark}
+This is the counting idea behind a fundamental cycle basis: each non-tree edge determines a unique cycle when added to $T$. The cycles so obtained form a basis over $\mathbb{F}_2$ of the cycle space (textbook, Section~13.4). The proof above establishes the needed uniqueness without linear algebra.
+\end{remark}
+
 \end{document}
+

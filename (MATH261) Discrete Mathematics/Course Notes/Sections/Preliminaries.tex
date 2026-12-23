@@ -1,5 +1,6 @@
 \section{Preliminaries}
 % Lecture 1-1, pp. 9--16: sets and cardinality.
+\courseunit{Sets and Functions}
 \begin{definition}[Sets]
 A \emph{set} is a collection of distinct objects. We write $x\in A$ if $x$ is an element of $A$, and $x\notin A$ otherwise. The empty set $\varnothing$ has no elements. We use $\N=\{1, 2, \dots\}$ and $\Nzero=\{0, 1, 2, \dots\}$; $\Z$, $\Q$, and $\R$ denote the integers, rationals, and reals. For $n\in\Nzero$, write $[n]=\{1, \dots, n\}$, with $[0]=\varnothing$.
 \end{definition}
@@ -16,25 +17,25 @@ In particular, $\varnothing\subseteq A$ and $A\subseteq A$.
 The union, intersection and difference are
 \[
 \begin{aligned}
-A\cup B&=\{x: x\in A\text{ or }x\in B\}, \\
-A\cap B&=\{x: x\in A\text{ and }x\in B\}, \\
-A\setminus B&=\{x\in A: x\notin B\}.
+A\cup B&=\{x\mid x\in A\text{ or }x\in B\}, \\
+A\cap B&=\{x\mid x\in A\text{ and }x\in B\}, \\
+A\setminus B&=\{x\in A\mid x\notin B\}.
 \end{aligned}
 \]
 \end{definition}
 \begin{definition}[Cartesian Product and Power Set]
 \[
-A\times B=\{(a, b): a\in A, \ b\in B\}, \quad
-\mathcal P(A)=\{S: S\subseteq A\}.
+A\times B=\{(a, b)\mid a\in A, \ b\in B\}, \quad
+\mathcal P(A)=\{S\mid S\subseteq A\}.
 \]
-The cardinality $|A|$ of a finite set $A$ is its number of elements. In particular, $|\varnothing|=0$, $|\{\varnothing\}|=1$, and $A\subseteq B$ implies $|A|\le |B|$ for finite sets.
+The cardinality $|A|$ of a finite set $A$ is its number of elements; $\aleph_0$ denotes the cardinality of a countably infinite set. In particular, $|\varnothing|=0$, $|\{\varnothing\}|=1$, and $A\subseteq B$ implies $|A|\le |B|$ for finite sets.
 \end{definition}
 \begin{definition}[Indexed Families]
 Let $U$ be a set and $I$ an index set. An indexed family $(A_i)_{i\in I}$ assigns a subset $A_i\subseteq U$ to each $i\in I$. Its union and intersection (for nonempty $I$) are
 \[
 \begin{aligned}
-\bigcup_{i\in I}A_i&=\{x\in U: \exists i\in I\text{ s.t. }x\in A_i\}, \\
-\bigcap_{i\in I}A_i&=\{x\in U: \forall i\in I, \ x\in A_i\}.
+\bigcup_{i\in I}A_i&=\{x\in U\mid \exists i\in I\text{ s.t. }x\in A_i\}, \\
+\bigcap_{i\in I}A_i&=\{x\in U\mid \forall i\in I, \ x\in A_i\}.
 \end{aligned}
 \]
 \end{definition}
@@ -65,7 +66,7 @@ Choose one coordinate from each factor independently. For a subset of $A$, each 
 \end{proof}
 % Lecture 2, pp. 2--3: functions and bijective counting.
 \begin{definition}[Functions]
-A function $f\colon A\to B$ assigns exactly one element $f(x)\in B$ to each $x\in A$. Its image is $\im f=\{f(x): x\in A\}$.
+A function $f\colon A\to B$ assigns exactly one element $f(x)\in B$ to each $x\in A$. Its image is $\im f=\{f(x)\mid x\in A\}$.
 \begin{coursetable}{@{}lYY@{}}
 \toprule
 Type & Condition & Finite-set consequence \\
@@ -75,13 +76,17 @@ Surjective & $\im f=B$ & $|A|\ge |B|$ \\
 Bijective & Injective and surjective & $|A|=|B|$ \\
 \bottomrule
 \end{coursetable}
-In the first condition, $x, y\in A$. A bijection has an inverse $f^{-1}\colon B\to A$.
+In the first condition, $x, y\in A$. The three special map notations are
+\[
+f\colon A\hookrightarrow B,\qquad f\colon A\twoheadrightarrow B,\qquad f\colon A\bijarrow B,
+\]
+respectively. A bijection has an inverse $f^{-1}\colon B\to A$.
 \end{definition}
 \begin{remark}
 An injection identifies $A$ with a subset of $B$; a surjection partitions its domain into nonempty fibers indexed by $B$. A bijection pairs the elements exactly once and establishes equality of cardinalities, also for infinite sets.
 \end{remark}
 \begin{proposition}[Countability of the Integers]
-$|\Nzero|=|\Z|$.
+$|\Nzero|=|\Z|=\aleph_0$.
 \end{proposition}
 \begin{proof}
 The map $f\colon\Nzero\to\Z$ given by
@@ -92,6 +97,7 @@ is bijective: zero, positive integers, and negative integers each have exactly o
 \end{proof}
 
 % Lecture 1-1, pp. 17--22: proof methods.
+\courseunit{Proof Techniques and Induction}
 \begin{fact}[Proof Techniques]
 \begin{coursetable}{@{}lY@{}}
 \toprule
@@ -110,7 +116,12 @@ Nonconstructive existence & Establish existence without specifying an object in 
 $\sqrt2\notin\Q$.
 \end{proposition}
 \begin{proof}
-Suppose $\sqrt2=p/q$, where $p, q\in\N$ and $\gcd(p, q)=1$. Then $p^2=2q^2$, so $p$ is even. Writing $p=2r$ gives $q^2=2r^2$, hence $q$ is even as well. This contradicts $\gcd(p, q)=1$.
+Suppose $\sqrt2=p/q$, where $p, q\in\N$ and $\gcd(p, q)=1$. The square of an odd integer is odd, so an integer with even square is even.
+\[
+p^2=2q^2\Rightarrow p=2r\;(r\in\N)
+\Rightarrow q^2=2r^2\Rightarrow q\text{ is even}.
+\]
+Both $p$ and $q$ are even, contradicting $\gcd(p, q)=1$.
 \end{proof}
 For constructive existence, a classical example is $1729=1^3+12^3=9^3+10^3$.
 
@@ -143,6 +154,7 @@ Thus the inequality follows by induction.
 \end{example}
 
 % Source: Lecture 1-2, pp. 10--21.
+\courseunit{Relations and Partial Orders}
 \begin{definition}[Binary Relation]
 A \emph{binary relation} from $X$ to $Y$ is a subset $R\subseteq X\times Y$. We write $xRy$ if $(x, y)\in R$. If $Y=X$, then $R$ is a relation on $X$; for finite $X$, it is represented by a directed graph with an arrow from $x$ to $y$ exactly when $xRy$. Such a relation is
 \begin{coursetable}{@{}lY@{}}
@@ -161,7 +173,7 @@ Symmetry and antisymmetry are different conditions; neither is the negation of t
 \begin{definition}[Equivalence Relation and Equivalence Class]
 An \emph{equivalence relation} $\sim$ on $X$ is reflexive, symmetric, and transitive. For $x\in X$, its \emph{equivalence class} is
 \[
-[x]_{\sim}\coloneqq\{y\in X: y\sim x\}.
+[x]_{\sim}\coloneqq\{y\in X\mid y\sim x\}.
 \]
 \end{definition}
 

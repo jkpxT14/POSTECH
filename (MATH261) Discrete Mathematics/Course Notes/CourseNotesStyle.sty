@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{CourseNotesStyle}[2026/12/23 MATH261 course notes v3]
+\ProvidesPackage{CourseNotesStyle}[2026/12/23 MATH261 course notes v4]
 \RequirePackage[a4paper,margin=1in]{geometry}
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern,microtype}
@@ -15,6 +15,7 @@
   \texorpdfstring{\textcolor{POSTECHRed}{Pohang University of Science and Technology}}{Pohang University of Science and Technology}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\dd}{\mathrm{d}}
+\DeclareRobustCommand{\bijarrow}{\mathrel{\lhook\joinrel\twoheadrightarrow}}
 \newcommand{\ordinaryqed}{\ensuremath{\square}}
 \newcommand{\majorqed}{\ensuremath{\blacksquare}}
 \newcommand{\exceptionalqed}{\textup{Q.E.D.}}
@@ -35,7 +36,7 @@
 % start with prose, a list, a display or a table without a synthetic blank line.
 \makeatletter
 \newcommand{\courseblock}[3]{%
-  \par\addvspace{7pt}\Needspace{3\baselineskip}%
+  \par\addvspace{7pt}\Needspace{4\baselineskip}%
   \refstepcounter{mathitem}%
   \noindent\textbf{#1 \themathitem.\ifstrempty{#2}{}{ #2.}}%
   \par\nobreak\@afterheading #3\ignorespaces}
@@ -106,4 +107,10 @@
 \pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
 \newenvironment{coursetable}[1]{\par\addvspace{.35em}\noindent\tabularx{\linewidth}{#1}}{\endtabularx\par\addvspace{.35em}}
 \tikzset{vertex/.style={circle,fill=black,inner sep=1.75pt},edge/.style={line width=.65pt},highlightedge/.style={line width=1.2pt},graph/.style={font=\small,>=Latex,line cap=round,line join=round}}
-\newcommand{\graphfigure}[1]{\par\smallskip\noindent\makebox[\linewidth][c]{\input{Figures/#1.tex}}\par\smallskip}
+\newcommand{\courseunit}[1]{%
+  \Needspace{6\baselineskip}%
+  \subsection*{#1}\addcontentsline{toc}{subsection}{#1}%
+  \nopagebreak[4]}
+\newcommand{\graphfigure}[1]{%
+  \par\nopagebreak[3]\smallskip\noindent\makebox[\linewidth][c]{\input{Figures/#1.tex}}\par\smallskip}
+
