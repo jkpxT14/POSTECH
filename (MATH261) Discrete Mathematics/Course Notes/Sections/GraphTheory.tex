@@ -82,7 +82,9 @@ Graph isomorphism is an equivalence relation.
 The identity is an isomorphism, the inverse of an isomorphism is an isomorphism, and the composition of isomorphisms is an isomorphism.
 \end{proof}
 \begin{remark}
-To prove isomorphism, exhibit a vertex bijection and verify adjacency in both directions. To disprove it, find a differing invariant:
+To prove isomorphism, exhibit a vertex bijection preserving adjacency in both directions. For instance, let $G$ and $H$ be the six-cycles $abcdefa$ and $aecfbda$, respectively (with common vertex set $\{a, b, c, d, e, f\}$). The bijection exchanging $b$ and $e$ and fixing the other vertices is an isomorphism: it sends successive pairs on the first cycle to successive pairs on the second.
+
+To disprove isomorphism, find a differing invariant:
 \begin{itemize}
 \item Order, size, degree sequence (in particular, the number of vertices of each degree), number of connected components.
 \item Existence of a circuit of a given length, number of cycles (simple circuits) of a given length, existence of an Eulerian circuit or a Hamiltonian cycle.
@@ -93,7 +95,11 @@ An isomorphism preserves incidence, so it transports walks, paths, circuits and 
 \end{remark}
 
 \begin{definition}[Directed Graphs]
-A simple directed graph (digraph) has edges $(u, v)$, ordered pairs with $u\ne v$. Both $(u, v)$ and $(v, u)$ may occur. A directed multigraph allows multiple edges with the same ordered pair of endpoints and loops $(v, v)$. The out- and in-neighborhoods are the sets of vertices joined by outgoing and incoming edges, respectively. For a simple digraph,
+A simple directed graph (digraph) has edges $(u, v)$, ordered pairs with $u\ne v$. Both $(u, v)$ and $(v, u)$ may occur.
+
+A directed multigraph allows multiple edges with the same ordered pair of endpoints and loops $(v, v)$. It can be represented by $G=(V, E, \phi)$, where $E$ is a set of edge labels and $\phi\colon E\to V\times V$ assigns to each edge its ordered pair of endpoints. Distinct labels with the same image represent parallel edges.
+
+The out- and in-neighborhoods are the sets of vertices joined by outgoing and incoming edges, respectively. For a simple digraph,
 \[
 \begin{aligned}
 N_G^+(v)&=\{u\in V(G)\mid (v, u)\in E(G)\},&
@@ -117,7 +123,7 @@ For a simple digraph,
 \deg_G^+(v)=|N_G^+(v)|, \quad
 \deg_G^-(v)=|N_G^-(v)|.
 \]
-In a directed multigraph, repeated edges need not contribute distinct neighbors. The directed adjacency matrix need not be symmetric.
+In a directed multigraph, repeated edges need not contribute distinct neighbors. The directed adjacency matrix need not be symmetric. In particular, an undirected loop contributes two on the diagonal, whereas a directed loop contributes one.
 \end{proposition}
 \begin{proof}
 Each directed edge has exactly one tail and one head, including a loop.
@@ -204,13 +210,6 @@ Connectivity gives $A\cup B=V(H)$. If $v\in A\cap B$, follow an even-length path
 
 If $vw$ has both endpoints in one part, the paths from $u$ to $v$ and from $u$ to $w$ have the same parity. The first path, the edge $vw$, and the reverse of the second path form a closed walk of odd length. This gives the same contradiction. Hence $(A, B)$ is a bipartition of $H$. Taking the unions of the respective parts over all components gives a bipartition of $G$.
 \end{proof}
-\begin{proposition}[Edges in Bipartite Graphs]
-If a simple bipartite graph has parts of sizes $a, b$, then $|E(G)|\le ab$. Hence an $n$-vertex bipartite graph satisfies $|E(G)|\le\lfloor n^2/4\rfloor$.
-\end{proposition}
-\begin{proof}
-There are only $ab$ possible cross-part edges, and $ab\le (a+b)^2/4$.
-\end{proof}
-
 \begin{theorem}[Minimum Degree and Long Cycles]
 If $\delta(G)\ge k\ge2$, then $G$ contains a cycle of length at least $k+1$.
 \end{theorem}
@@ -256,7 +255,11 @@ Represent the four land regions by vertices and the seven bridges by edges. The 
 \graphfigure{KonigsbergBridges}
 \end{example}
 \begin{remark}
-A circular seating in which every neighboring pair is compatible corresponds to a Hamiltonian cycle of the graph whose edges are precisely the compatible pairs. A Hamiltonian cycle has a short certificate (a cyclic ordering of the vertices), but deciding whether one exists is NP-complete. A greedy search may reach a dead end even when a Hamiltonian cycle exists: failing to extend one path does not rule out other orders of the vertices. In contrast, the Eulerian criterion gives a direct test using connected components and vertex degrees.
+A circular seating in which every neighboring pair is compatible corresponds to a Hamiltonian cycle: the vertices are the people and the edges are compatible pairs. For the eight-person example, the compatibility graph has edges
+\[
+\{13, 14, 15, 18, 25, 28, 36, 37, 47, 57, 58, 68\}.
+\]
+Here the vertices are $[8]$. The path $(1, 8, 6, 3, 7, 4)$ cannot be extended to an unvisited vertex, whereas $(1, 5, 2, 8, 6, 3, 7, 4, 1)$ is a Hamiltonian cycle. A failed greedy search therefore does not establish nonexistence. A proposed Hamiltonian cycle is easy to verify, but deciding whether one exists is NP-complete. In contrast, the Eulerian criterion gives a direct test using connected components and vertex degrees.
 \end{remark}
 
 \begin{lemma}[Ore's Lemma]\label{lem:ore}
@@ -279,7 +282,7 @@ is a Hamiltonian cycle of $G$.
 \end{proof}
 
 \begin{definition}[Bondy--Chv\'atal Closure]
-The closure of an $n$-vertex simple graph is obtained by repeatedly adding an edge between nonadjacent vertices whose degrees sum to at least $n$, until no such pair remains. The resulting graph is independent of the order of edge additions: every edge added in one sequence must occur in any terminal graph, by induction on the additions and monotonicity of degrees.
+The closure of an $n$-vertex simple graph is obtained by repeatedly adding an edge between nonadjacent vertices whose degrees sum to at least $n$, until no such pair remains.
 \end{definition}
 \begin{theorem}[Closure and Hamiltonicity]\label{thm:closure}
 A graph on at least three vertices is Hamiltonian if and only if its closure is Hamiltonian.
@@ -326,13 +329,13 @@ Ore & $\deg_G(x)+\deg_G(y)\ge n$ for all nonadjacent $x, y$ \\
 Chv\'atal & $d_i\le i\Rightarrow d_{n-i}\ge n-i$ for $1\le i<n/2$ in the sorted degree sequence \\
 \bottomrule
 \end{coursetable}
-The criteria are sufficient, not necessary. Failure of one does not imply non-Hamiltonicity. For instance, $C_5$ is Hamiltonian but satisfies neither Dirac's nor Ore's hypothesis. A Hamiltonian graph with $n\ge3$ is connected, has minimum degree at least two, and has no cut vertex. These necessary conditions alone are not sufficient. In a bipartite Hamiltonian graph the two parts have equal size; $K_{a, b}$ with $a, b\ge2$ is Hamiltonian exactly when $a=b$.
+The criteria are sufficient, not necessary. Failure of one does not imply non-Hamiltonicity. For instance, $C_5$ is Hamiltonian but satisfies neither Dirac's nor Ore's hypothesis.
 \end{remark}
 % Lecture 11: trees and connectivity.
 \begin{definition}[Trees, Forests and Bridges]
 A \emph{forest} is an acyclic graph, and a \emph{tree} is a connected forest. A \emph{spanning tree} is a spanning subgraph that is a tree.
 
-A \emph{leaf} has degree one; a non-leaf of a nontrivial tree is an internal vertex. A \emph{star} is $K_{1, n-1}$ ($n\ge2$). The one-vertex tree has degree zero and no leaf under this definition.
+A \emph{leaf} has degree one; a non-leaf of a nontrivial tree is an internal vertex. A \emph{star} is $K_{1, n-1}$ ($n\ge2$). The one-vertex tree has degree zero and no leaf under this definition (some conventions count an isolated vertex as a leaf).
 
 A \emph{cut vertex} or \emph{cut edge} is a vertex or edge whose deletion increases the number of connected components. A cut edge is also called a \emph{bridge}.
 \end{definition}
@@ -346,7 +349,7 @@ Connectivity gives existence. Two distinct paths between the same vertices conta
 An edge of a graph is a bridge if and only if it belongs to no cycle. Equivalently, deleting an edge on a cycle does not change the connected components.
 \end{proposition}
 \begin{proof}
-For an edge $uv$ on a cycle, the remaining part of the cycle is an alternate $u, v$-path, allowing any path using $uv$ to be rerouted. Conversely, if deletion of $uv$ leaves its endpoints connected, a path between them together with $uv$ forms a cycle.
+For an edge $uv$ on a cycle, the remaining part of the cycle is an alternate $u, v$-path, allowing any path using $uv$ to be rerouted as a walk in $G-uv$, which contains a path by Proposition~\ref{prop:walkpath}. Conversely, if deletion of $uv$ leaves its endpoints connected, a path between them together with $uv$ forms a cycle.
 \end{proof}
 
 \begin{corollary}[Edge Addition and Cycles]
@@ -356,23 +359,33 @@ Adding an edge between two distinct nonadjacent vertices creates no new cycle if
 An added edge belongs to a cycle precisely when its endpoints were already joined by a path.
 \end{proof}
 
+\begin{proposition}[Components and Edge Count]\label{prop:componentcount}
+A graph with $n$ vertices and $m$ edges has at least $n-m$ connected components. In particular a connected graph has at least $n-1$ edges.
+\end{proposition}
+\begin{proof}
+Start with $n$ isolated vertices and add the $m$ edges. Each edge joins two different components (decreasing their count by one) or forms a cycle within a component (leaving their count unchanged). Thus the final component count satisfies $c\ge n-m$.
+\end{proof}
 \begin{proposition}[Leaves of a Tree]
 Every tree with at least two vertices has at least two leaves. Deleting any leaf and its incident edge leaves a tree.
 \end{proposition}
 \begin{proof}
-Take a longest path. Each endpoint has degree one: another neighbor would either extend the path or create a cycle. In a connected graph, a cut vertex $x$ must have a neighbor in every component of $G-x$: otherwise such a component would already be disconnected from the rest of $G$. A leaf has only one neighbor and hence cannot be a cut vertex. Deleting a leaf preserves connectivity and cannot create a cycle.
+Start from any vertex and extend a path until it cannot be continued without repeating a vertex. No unused edge can lead to a vertex already on the path, since that would form a cycle. The endpoint is therefore a leaf. Start from this leaf and extend a path in the same way to obtain a second leaf. Equivalently, both endpoints of a longest path have degree one.
+
+In a connected graph, a cut vertex $x$ has a neighbor in every component of $G-x$. A leaf has only one neighbor and hence cannot be a cut vertex. Deleting a leaf preserves connectivity and cannot create a cycle, so the remaining graph is a tree.
 \end{proof}
 \begin{theorem}[Edges in a Forest]\label{thm:forest}
 A tree on $n\ge1$ vertices has $n-1$ edges. A forest on $n$ vertices with $c$ components has $n-c$ edges.
 \end{theorem}
-\begin{proof}
-The one-vertex tree has no edges. For $n\ge2$, delete a leaf and apply induction to the resulting tree on $n-1$ vertices, then restore one edge. For the forest, sum $n_i-1$ over its $c$ tree components of orders $n_i$.
+\begin{proof}[Proof 1]
+Induct on the number of vertices of a tree. The one-vertex tree has no edges. If $n\ge2$, delete a leaf. The resulting tree on $n-1$ vertices has $n-2$ edges by induction; restoring the leaf adds one edge, giving $n-1$ edges.
+
+For a forest with tree components of orders $n_1, \dots, n_c$, the total number of edges is
+\[
+\sum_{i=1}^c(n_i-1)=n-c.\qedhere
+\]
 \end{proof}
-\begin{proposition}[Components and Edge Count]
-A graph with $n$ vertices and $m$ edges has at least $n-m$ connected components. In particular a connected graph has at least $n-1$ edges.
-\end{proposition}
-\begin{proof}
-Starting from $n$ isolated vertices, each edge added either joins two different components (decreases their count by one) or creates a cycle within a component (leaves their count unchanged). Thus $c\ge n-m$. In an acyclic graph every added edge must join different components, so $c=n-m$. This also gives a second proof of the forest edge count.
+\begin{proof}[Proof 2]
+Construct a forest by adding its edges one at a time to $n$ isolated vertices. A newly added edge never completes a cycle, so its endpoints lie in distinct components. Hence each addition decreases the number of components by exactly one. With $m$ edges the final number is $c=n-m$, or $m=n-c$. For a tree, $c=1$.
 \end{proof}
 \begin{theorem}[Spanning Trees]\label{thm:spanningtree}
 A graph has a spanning tree if and only if it is connected.
@@ -393,6 +406,9 @@ For a graph $G$ on $n\ge1$ vertices the following are equivalent:
 \begin{proof}
 A tree has unique paths and $n-1$ edges; unique paths imply connectivity and exclude cycles. A connected graph with $n-1$ edges contains a spanning tree with exactly $n-1$ edges, so it equals that spanning tree. An acyclic graph with $n-1$ edges has $c=1$ by Theorem~\ref{thm:forest}, and is therefore a tree. By the bridge--cycle characterization, a connected graph is acyclic if and only if every edge is a bridge.
 \end{proof}
+\begin{proof}[Alternative proof of (iii) $\Rightarrow$ (i)]
+If $G$ is connected and has $n-1$ edges, then for each $e\in E(G)$, the graph $G-e$ has only $n-2$ edges. Proposition~\ref{prop:componentcount} shows that $G-e$ is disconnected. Every edge is therefore a bridge, so $G$ is acyclic by Proposition~\ref{prop:bridge}. Thus $G$ is a tree.
+\end{proof}
 \begin{definition}[Rooted Trees]
 A rooted tree is a tree with a distinguished vertex $r$, the root. Orient each edge away from $r$. If $u\to v$, then $u$ is the parent of $v$ and $v$ is a child of $u$. Children of the same parent are siblings. In a rooted tree a leaf means a vertex with no children; in particular, the root of a one-vertex tree is a leaf.
 \end{definition}
@@ -411,6 +427,7 @@ Given a labeled tree on $[n]$, where $n\ge2$, perform the following $n-2$ times:
 \end{enumerate}
 The recorded sequence $(b_1, \dots, b_{n-2})\in[n]^{n-2}$ is the Pr\"ufer code.
 \end{algorithm}
+\Needspace{8\baselineskip}
 \begin{algorithm}[Reconstruction from a Pr\"ufer Code]
 Begin with $S=[n]$ and the remaining sequence $(b_1, \dots, b_{n-2})$.
 \begin{enumerate}[label=(\arabic*)]
@@ -448,15 +465,6 @@ During encoding, each vertex $v$ is recorded once whenever a neighbor is deleted
 
 Consequently the least absent label in reconstruction is exactly the least leaf deleted in encoding. Its neighbor is the first remaining code entry. Conversely, reconstruction is well-defined because with $s$ labels left there are $s-2$ entries left, all in the remaining labels. Connecting the removed label to a surviving one and finally joining the last two constructs a tree (in reverse order it attaches a new leaf each time). At each stage its current degrees are one plus the multiplicities in the remaining code. Hence encoding recovers the given sequence. The two procedures are inverse bijections, and there are $n^{n-2}$ sequences.
 \end{majorproof}
-\begin{corollary}[Degrees from the Pr\"ufer Code]
-In the tree corresponding to a Pr\"ufer code, $\deg(v)=1+$ the number of occurrences of $v$ in the code. For $n\ge2$ and prescribed positive degrees $d_1, \dots, d_n$ summing to $2(n-1)$, the number of labeled trees with these degrees is
-\[
-\binom{n-2}{d_1-1, \dots, d_n-1}.
-\]
-\end{corollary}
-\begin{proof}
-Count the codes with the prescribed multiplicities.
-\end{proof}
 % Lecture 12-2: colorings and chromatic polynomials.
 \begin{definition}[Vertex and Edge Colorings]
 Let $G$ be a loopless graph and $k\in\Nzero$. A \emph{matching} is a set of pairwise vertex-disjoint edges. A proper coloring assigns labeled colors from $[k]$ according to the following conditions.
@@ -533,7 +541,7 @@ At a vertex of maximum degree, every incident edge needs a different color, so $
 A simple graph is \emph{class 1} if $\chi'(G)=\Delta(G)$ and \emph{class 2} if $\chi'(G)=\Delta(G)+1$. Deciding whether a simple graph is class 1 is NP-complete. Erd\H{o}s and Wilson's result states that almost all labeled graphs are class 1:
 \[
 \lim_{n\to\infty}\frac{|\{G\mid V(G)=[n],\ \chi'(G)=\Delta(G)\}|}{2^{\binom n2}}=1.
-\] Brooks' Theorem, K\"onig's Theorem and Vizing's upper bounds are stated without proof, as the full arguments are not developed in the supplied slides. 
+\] Brooks' Theorem, K\"onig's Theorem and Vizing's upper bounds are stated without proof, as the full arguments are not developed in the supplied slides.
 \end{remark}
 
 \begin{example}[Sharpness of the Multigraph Bound]
@@ -545,95 +553,73 @@ Thus the simple-graph upper bound $\Delta(G)+1$ does not extend to multigraphs.
 \graphfigure{DoubledTriangle}
 \end{example}
 
-\begin{formula}[Coloring Numbers of Standard Graphs]
-For $n\ge3$ in the cycle row, $n\ge2$ in the tree and complete-graph rows, and $a, b\ge1$:
+\begin{formula}[Vertex Coloring of Standard Graphs]
 \begin{coursetable}{@{}lYY@{}}
 \toprule
-Graph & $\chi(G)$ & $\chi'(G)$ \\
+Graph & $\chi(G)$ & Reason \\
 \midrule
-$E_n$ ($n\ge1$) & $1$ & $0$ \\
-$K_n$ ($n\ge2$) & $n$ & $\begin{cases}n-1&(n\text{ even})\\n&(n\text{ odd})\end{cases}$ \\
-$K_{a, b}$ & $2$ & $\max(a, b)$ \\
-Tree $T_n$, including $P_n$ ($n\ge2$) & $2$ & $\Delta(T_n)$ \\
-$C_n$ ($n\ge3$) & $\begin{cases}2&(n\text{ even})\\3&(n\text{ odd})\end{cases}$ & $\begin{cases}2&(n\text{ even})\\3&(n\text{ odd})\end{cases}$ \\
+$E_n$ ($n\ge1$) & $1$ & No edges \\
+$K_n$ ($n\ge1$) & $n$ & All vertices have distinct colors \\
+Nontrivial bipartite graph with an edge & $2$ & Its bipartition gives two color classes \\
+$C_n$ ($n\ge3$) & $\begin{cases}2 & (n\text{ even})\\3 & (n\text{ odd})\end{cases}$ & Alternate two colors; an odd cycle needs a third \\
 \bottomrule
 \end{coursetable}
-The singleton cases $K_1=T_1=P_1=E_1$ have $\chi(G)=1$ and $\chi'(G)=0$. The vertex values follow from cliques, bipartiteness and alternating colors on cycles. Edge values for bipartite graphs follow from K\"onig's theorem. For $K_{2r}$, label its vertices $\infty, 0, \dots, 2r-2$. For each $j$ modulo $2r-1$, the edges
-\[
-\{\infty j\}\cup\{\{j-i, j+i\}\mid 1\le i\le r-1\}
-\]
-form a perfect matching (indices modulo $2r-1$). These matchings partition the edges: each finite pair has a unique midpoint modulo the odd integer $2r-1$. This gives $2r-1$ colors, which is optimal by the degree bound. For $K_{2r+1}$, restrict a coloring of $K_{2r+2}$. Conversely each matching has at most $r$ edges, so
-\[
-\chi'(K_{2r+1})\ge\frac{1}{r}\binom{2r+1}{2}=2r+1.
-\]
-Together these give the stated value.
+For a loopless bipartite graph, K\"onig's theorem gives $\chi'(G)=\Delta(G)$; in particular, $\chi'(K_{a, b})=\max(a, b)$ for $a, b\ge1$.
 \end{formula}
 
-\begin{notation}
-For each $k\in\Nzero$, let $c_G(k)$ count the proper vertex colorings of a simple graph $G$ with colors in $[k]$. Colors are labeled and need not all be used. We first establish two counting recurrences and then show that $c_G$ is represented by a polynomial.
-\end{notation}
-\begin{remark}
-For fixed $k\ge3$, deciding $k$-colorability is NP-complete; computing the chromatic number is NP-hard.
-\end{remark}
-
-\begin{definition}[Edge Addition, Identification and Contraction]
-For nonadjacent vertices $x, y$, $G_{x=y}$ identifies $x, y$ as one vertex, merging duplicate edges; recall that $G+xy$ instead adds the edge $xy$. For $e=xy\in E(G)$, $G/e$ contracts $e$, identifying its endpoints and discarding loops and merging parallel edges for simple graphs. If $\varnothing\ne S\subseteq V(G)$, its contraction $G/S$ replaces $S$ by one vertex adjacent to each vertex of $N_G(S)$. Contraction of a connected vertex set preserves planarity when applied to a plane embedding.
-\graphfigure{EdgeContraction}
-\end{definition}
-
-\begin{lemma}[Addition--Identification]
-If $x, y$ are nonadjacent, then
-\[
-c_G(k)=c_{G+xy}(k)+c_{G_{x=y}}(k)\;(k\in\Nzero).
-\]
-\end{lemma}
-\begin{proof}
-Partition the proper colorings of $G$ with $k$ colors according to whether $x$ and $y$ have different colors or the same color. These cases correspond bijectively to colorings of $G+xy$ and $G_{x=y}$, respectively.
-\end{proof}
-\begin{lemma}[Deletion--Contraction for Coloring Counts]
-For a simple graph $G$ and $e\in E(G)$,
-\[
-c_G(k)=c_{G-e}(k)-c_{G/e}(k)\;(k\in\Nzero).
-\]
-\end{lemma}
-\begin{proof}
-Apply addition--identification to $G-e$ at the endpoints of $e$ and rearrange the resulting identity.
-\end{proof}
-
-\begin{theorem}[Existence and Uniqueness of the Chromatic Polynomial]
-For each finite simple graph $G$, there exists a unique polynomial $P_G$ such that
-\[
-P_G(k)=c_G(k)\;(k\in\Nzero).
-\]
-\end{theorem}
-\begin{proof}
-Induct on $m=|E(G)|$. If $m=0$, then $c_G(k)=k^{|V(G)|}$, so a polynomial exists. For $m\ge1$, choose $e\in E(G)$. Both $G-e$ and $G/e$ have fewer edges; by induction they have representing polynomials. The counting recurrence yields
-\[
-c_G(k)=P_{G-e}(k)-P_{G/e}(k)\;(k\in\Nzero).
-\]
-The right-hand side is a polynomial in $k$, proving existence. Two polynomials that agree at all nonnegative integers are identical, proving uniqueness.
-\end{proof}
 \begin{definition}[Chromatic Polynomial]
-The unique polynomial $P_G$ of the preceding theorem is the \emph{chromatic polynomial} of $G$. Its counting interpretation is restricted to nonnegative integers, but its argument $z$ may be arbitrary.
+For a simple graph $G$, the chromatic polynomial $P_G$ counts proper vertex colorings with $k$ labeled colors when evaluated at $k\in\Nzero$. Colors need not all be used. In particular,
 \[
 \chi(G)=\min\{k\in\Nzero\mid P_G(k)>0\}.
 \]
+We first regard $P_G(k)$ as a counting function; the recurrence below shows that it agrees with a polynomial.
 \end{definition}
-\begin{theorem}[Chromatic Polynomial Recurrences]\label{thm:deletioncontraction}
-For $x, y$ nonadjacent and $e\in E(G)$, respectively,
+\begin{remark}
+Computing the chromatic number is NP-hard (deciding $k$-colorability is NP-complete for each fixed $k\ge3$).
+\end{remark}
+
+\begin{definition}[Edge Addition, Identification and Contraction]
+For nonadjacent vertices $x, y$, $G_{x=y}$ identifies $x, y$ as one vertex, merging duplicate edges; $G+xy$ instead adds the edge $xy$. For $e=xy\in E(G)$, $G/e$ contracts $e$, identifying its endpoints, discarding loops and merging parallel edges. If $\varnothing\ne S\subseteq V(G)$, its contraction $G/S$ replaces $S$ by one vertex adjacent to each vertex of $N_G(S)$. Unlike $G-S$, the contracted graph need not be a subgraph of $G$.
+\graphfigure{EdgeContraction}
+\end{definition}
+
+\begin{lemma}[Chromatic Polynomial Recurrences]\label{thm:deletioncontraction}
+For distinct nonadjacent $x, y\in V(G)$ and for $e\in E(G)$, respectively, the following identities hold for $k\in\Nzero$:
 \[
 \begin{aligned}
-P_G(z)&=P_{G+xy}(z)+P_{G_{x=y}}(z),\\
-P_G(z)&=P_{G-e}(z)-P_{G/e}(z).
+P_G(k)&=P_{G+xy}(k)+P_{G_{x=y}}(k),\\
+P_G(k)&=P_{G-e}(k)-P_{G/e}(k).
 \end{aligned}
 \]
-\end{theorem}
+\end{lemma}
 \begin{proof}
-The counting identities hold at every nonnegative integer. By polynomial equality they hold identically.
+Partition the colorings of $G$ according to whether the colors at $x$ and $y$ differ or agree. The first class corresponds bijectively to colorings of $G+xy$ and the second to colorings of $G_{x=y}$, giving addition--identification.
+
+Edge addition increases the number of edges, so the first identity is inconvenient for induction on that number. Apply it instead to $H=G-e$ at the endpoints $x, y$ of $e$:
+\[
+H+xy=G, \quad H_{x=y}=G/e.
+\]
+Rearranging $P_{G-e}(k)=P_G(k)+P_{G/e}(k)$ gives deletion--contraction.
 \end{proof}
+For an edgeless graph, $P_{E_n}(k)=k^n$. Both $G-e$ and $G/e$ have fewer edges than $G$, so deletion--contraction yields a polynomial by induction on the number of edges. The polynomial is unique because two polynomials agreeing at every nonnegative integer are identical. The recurrences thus hold as polynomial identities in $z$ as well, although the counting interpretation applies only at nonnegative integers.
+
+\begin{formula}[Chromatic Polynomials of Standard Graphs]
+\begin{coursetable}{@{}lY@{}}
+\toprule
+Graph & Chromatic polynomial \\
+\midrule
+$E_n$ & $z^n$ \\
+$K_n$ & $z(z-1)\cdots(z-n+1)$ \\
+Tree $T_n$, including $P_n$ ($n\ge1$) & $z(z-1)^{n-1}$ \\
+\bottomrule
+\end{coursetable}
+For positive integers $z$, each vertex of $E_n$ may have any color; $K_n$ requires mutually distinct colors. Root a tree at any vertex: there are $z$ choices at the root and $z-1$ at each other vertex, since its parent is already colored. Different connected components can be colored independently. These counting identities extend to polynomials.
+\end{formula}
 
 \begin{example}[Chromatic Polynomials of $C_4$ and $C_5$]
-Number the vertices cyclically and fix an integer $z\ge2$. For $C_4$:
+Number the vertices cyclically and first take an integer $z\ge3$.
+
+\textit{Method 1.} Count directly by cases. For $C_4$:
 \begin{coursetable}{@{}lYY@{}}
 \toprule
 Colors at $1, 3$ & Choices for $1, 3$ & Choices for $2, 4$ \\
@@ -644,7 +630,7 @@ Different & $z(z-1)$ & $(z-2)^2$ \\
 \end{coursetable}
 By polynomial equality this gives
 \[
-P_{C_4}(z)=z(z-1)^2+z(z-1)(z-2)^2.
+P_{C_4}(z)=z(z-1)^2+z(z-1)(z-2)^2=z(z-1)(z^2-3z+3).
 \]
 For $C_5$, vertices $1, 3, 4$ either have three distinct colors, or the color at vertex $1$ also occurs at exactly one of vertices $3, 4$.
 \begin{coursetable}{@{}lYY@{}}
@@ -658,49 +644,21 @@ $1, 4$ equal & $z(z-1)$ & $(z-2)(z-1)$\\
 \end{coursetable}
 The cases are disjoint and exhaustive because vertices $3, 4$ are adjacent. Thus
 \[
-P_{C_5}(z)=z(z-1)(z-2)^3+2z(z-1)^2(z-2).
-\]
-The recursive method below recovers these same polynomials without case division.
-\end{example}
-\begin{formula}[Chromatic Polynomials of Standard Graphs]
-\begin{coursetable}{@{}lY@{}}
-\toprule
-Graph & Chromatic polynomial \\
-\midrule
-$E_n$ & $z^n$ \\
-$K_n$ & $z(z-1)\cdots(z-n+1)$ \\
-Tree $T_n$, including $P_n$ ($n\ge1$) & $z(z-1)^{n-1}$ \\
-$C_n$ ($n\ge3$) & $(z-1)^n+(-1)^n(z-1)$ \\
-Forest with $n$ vertices and $c$ components & $z^c(z-1)^{n-c}$ \\
-Disjoint union $G_1\cup\cdots\cup G_r$ & $\displaystyle\prod_{i=1}^r P_{G_i}(z)$ \\
-\bottomrule
-\end{coursetable}
-\end{formula}
-\begin{proof}
-For integer $z\ge0$, the complete graph uses distinct colors; a rooted tree uses any color at the root and $z-1$ possibilities at each child. The product holds because different components can be colored independently. For a cycle, deleting one edge gives $P_n$; contracting it gives $C_{n-1}$ for $n\ge4$. Thus
-\[
-P_{C_n}(z)=z(z-1)^{n-1}-P_{C_{n-1}}(z).
-\]
-For example, the direct counts for $C_4$ and $C_5$ above can now be recovered without case division:
-\[
 \begin{aligned}
-P_{C_4}(z)&=z(z-1)^3-P_{K_3}(z), \\
-P_{C_5}(z)&=z(z-1)^4-P_{C_4}(z).
+P_{C_5}(z)&=z(z-1)(z-2)^3+2z(z-1)^2(z-2)\\
+&=z(z-1)(z-2)(z^2-2z+2).
 \end{aligned}
 \]
-For the general formula, induction from $C_3$ gives
-\begin{align*}
-&z(z-1)^{n-1}-\big((z-1)^{n-1}+(-1)^{n-1}(z-1)\big)\\
-&\qquad=(z-1)^n+(-1)^n(z-1).\qedhere
-\end{align*}
-\end{proof}
-
-\begin{proposition}[Chromatic Polynomial Coefficients]
-For a simple graph on $n\ge1$ vertices and $m$ edges, $P_G$ is monic of degree $n$ and the coefficient of $z^{n-1}$ is $-m$.
-\end{proposition}
-\begin{proof}
-Induct on the edge count. If $m=0$, then $P_G(z)=z^n$. Otherwise, by induction, the leading term of $P_{G-e}$ is $z^n$ and its coefficient of $z^{n-1}$ is $-(m-1)$. The leading term of $P_{G/e}$ is $z^{n-1}$. Deletion--contraction leaves the leading coefficient $1$ and changes the coefficient of $z^{n-1}$ to $-(m-1)-1=-m$.
-\end{proof}
+\textit{Method 2.} Use deletion--contraction. Deleting any edge of $C_4$ gives $P_4$, and contracting it gives $C_3=K_3$. For $C_5$, the corresponding graphs are $P_5$ and $C_4$. Hence
+\[
+\begin{aligned}
+P_{C_4}(z)&=z(z-1)^3-z(z-1)(z-2)\\
+&=z(z-1)(z^2-3z+3),\\
+P_{C_5}(z)&=z(z-1)^4-P_{C_4}(z)\\
+&=z(z-1)(z-2)(z^2-2z+2).
+\end{aligned}
+\]
+\end{example}
 \begin{remark}
 A sequence of nonnegative numbers $(a_i)$ is log-concave if $a_i^2\ge a_{i-1}a_{i+1}$ at each interior index, and unimodal if it first weakly increases and then weakly decreases. The absolute values of the coefficients of a chromatic polynomial are log-concave and unimodal (the latter is Read's conjecture, now a theorem). The signs of the nonzero coefficients alternate. This advanced result is stated without proof.
 \end{remark}
@@ -727,13 +685,6 @@ Otherwise take an edge $e$ on a cycle. The cycle separates its inside from its o
 Thus $n-m+f$ is invariant. Repeat until a spanning tree remains, for which the invariant equals two.
 \end{majorproof}
 \graphfigure{EulerFormulaEdgeDeletion}
-\begin{corollary}[Euler's Formula for Disconnected Graphs]
-A nonempty plane graph with $c$ connected components satisfies $n-m+f=1+c$.
-\end{corollary}
-\begin{proof}
-Add $c-1$ edges between different components in the plane without creating new faces, obtaining a connected plane graph. Apply Euler's formula to its $m+c-1$ edges.
-\end{proof}
-
 \begin{definition}[Face Degree]
 The \emph{degree} $\deg(F)$ of a face $F$ is the number of edge sides incident with it, counting all boundary walks with multiplicity. A bridge occurs twice in the boundary of the same face.
 \end{definition}
@@ -819,8 +770,9 @@ In the graph below, delete the edge $ab$. Vertices $a, b$ then have degree two; 
 \graphfigure{ForbiddenSubdivision}
 \end{example}
 
+\Needspace{11\baselineskip}
 \begin{definition}[Dual Graph]
-For any plane graph $G$, the dual $G^*$ has one vertex for each face of $G$ (including the unbounded face). For each primal edge $e$, draw a dual edge $e^*$ crossing $e$ between the vertices of its two incident faces. A bridge produces a dual loop; parallel dual edges may occur. The dual depends on the embedding. The construction also applies to disconnected plane graphs.
+For any plane graph $G$, the dual $G^*$ has one vertex for each face of $G$ (including the unbounded face). For each primal edge $e$, draw a dual edge $e^*$ crossing $e$ between the vertices of its two incident faces. A bridge produces a dual loop; parallel dual edges may occur. The dual depends on the embedding.
 \graphfigure{PlanarDual}
 \end{definition}
 \begin{proposition}[Duality]
@@ -828,7 +780,7 @@ For every plane graph,
 \[
 |V(G^*)|=|F(G)|,\qquad |E(G^*)|=|E(G)|.
 \]
-If $G$ is connected, then additionally
+If $G$ is connected, then
 \[
 |F(G^*)|=|V(G)|.
 \]
@@ -904,7 +856,7 @@ Induct on the order $n$. The assertion holds when $n\le5$. For $n>5$, choose a v
 
 \textbf{Case 1.} $\deg(v)\le4$.\par\noindent Color $G-v$ by induction. At most four colors occur among its neighbors, so an available color extends the coloring to $v$.
 
-\textbf{Case 2.} $\deg(v)=5$.\par\noindent Some two neighbors $a, b$ of $v$ are nonadjacent: otherwise the five neighbors would induce $K_5$, contradicting planarity. Contract the two edges $av$ and $vb$ in the plane embedding, deleting loops and merging parallel edges. The resulting graph $H$ is planar, simple and has $n-2$ vertices; denote the contracted vertex by $w$.
+\Needspace{8\baselineskip}\noindent\textbf{Case 2.} $\deg(v)=5$.\par\noindent Some two neighbors $a, b$ of $v$ are nonadjacent: otherwise the five neighbors would induce $K_5$, contradicting planarity. Contract the two edges $av$ and $vb$ in the plane embedding, deleting loops and merging parallel edges. The resulting graph $H$ is planar, simple and has $n-2$ vertices; denote the contracted vertex by $w$.
 \graphfigure{FiveColorContraction}
 By induction, $H$ admits a proper $5$-coloring. Write $c_H$ for this coloring. Recover a coloring on $V(G)\setminus\{v\}$ by
 \[
